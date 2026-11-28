@@ -1,3 +1,4 @@
+import {mergeCriminalUnderworld} from './criminalUnderworld.mjs';
 import githubGeographyCreatorData from './creatorData.json';
 import openDataV2 from './openDataV2.json';
 import githubDataV3 from './githubDataV3.json';
@@ -109,7 +110,8 @@ export const missionEnrichmentReport=enrichMissionRecords(gtaTownExtendedReport.
 export const categoryEnrichmentReport=enrichCategories(missionEnrichmentReport.entries,shopEvidence);
 export const openDataV2Report=mergeOpenData(categoryEnrichmentReport.entries,openDataV2);
 export const githubDataV3Report=mergeGitHubData(openDataV2Report.entries,githubDataV3,githubGeographyCreatorData);
-export const entries=githubDataV3Report.entries;
+export const criminalUnderworldReport=mergeCriminalUnderworld(githubDataV3Report.entries);
+export const entries=criminalUnderworldReport.entries;
 export const entryById = Object.fromEntries(entries.map(x=>[x.id,x]));
 export const entriesFor = id => {const ids=descendantIds(id);return entries.filter(e=>e.collections.some(c=>ids.includes(c)));};
 export const getItemPath = item => entryById[item.id]?.path || '/explore';
