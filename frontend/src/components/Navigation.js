@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Eye, EyeOff, Grid2X2, Search, Bookmark, ArrowUpRight, Menu, X } from 'lucide-react';
+import { Eye, EyeOff, Grid2X2, Search, Bookmark, ArrowUpRight, Menu, ChevronUp } from 'lucide-react';
 import { sectionById } from '../data/sections';
 import { entries } from '../data/portal';
 import { image } from '../data/catalog';
@@ -64,8 +64,11 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
     <AnimateMegaMenu item={activeMenu} reduced={reduced}/>
     <motion.div className="reading-progress" style={{scaleX:progress}} aria-hidden="true"/>
   </header><div className={`town-floating-nav ${scrolled&&!scrolling?'is-visible':''} ${floatingOpen?'is-open':''}`} data-testid="floating-navigation">
-    <nav aria-label="Floating navigation">{navItems.map(item=><Link key={item.path} to={item.path} className={root===item.area?'nav-active':''}>{item.title}</Link>)}<Link to="/directory">Index</Link></nav>
-    <button type="button" aria-label={floatingOpen?'Close quick navigation':'Open quick navigation'} aria-expanded={floatingOpen} onClick={()=>setFloatingOpen(value=>!value)}>{floatingOpen?<X size={18}/>:<Menu size={18}/>}<span>{floatingOpen?'Close':'Explore'}</span></button>
+    <div className="town-floating-panel" aria-hidden={!floatingOpen}>
+      <header><span>Jump to</span><small>VICE ATLAS / NAVIGATION</small></header>
+      <nav aria-label="Floating navigation">{navItems.map((item,index)=><Link key={item.path} to={item.path} tabIndex={floatingOpen?0:-1} className={root===item.area?'nav-active':''}><small>{String(index+1).padStart(2,'0')}</small><strong>{item.title}</strong><ArrowUpRight size={14}/></Link>)}<Link to="/directory" tabIndex={floatingOpen?0:-1}><small>07</small><strong>Full index</strong><Grid2X2 size={14}/></Link></nav>
+    </div>
+    <button className="town-floating-trigger" type="button" aria-label={floatingOpen?'Close quick navigation':'Open quick navigation'} aria-expanded={floatingOpen} onClick={()=>setFloatingOpen(value=>!value)}><Menu size={18}/><span><small>VICE ATLAS</small><strong>{currentLabel}</strong></span><ChevronUp className="town-floating-chevron" size={17}/></button>
   </div></>;
 };
 
