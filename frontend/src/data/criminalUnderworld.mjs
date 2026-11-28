@@ -22,7 +22,7 @@ export const gangGroups = [
     "Kingfishers",
     "Smuggling network",
     "Grassrivers, South Leonida",
-    "A local outfit moving contraband through the wetlands.",
+    "A Grassrivers crew active in the opening chapter, moving contraband through the wetlands.",
     "Fishing Shacks|Sunrise RV Park|Manatee Motel",
     "https://www.gtabase.com/gta-6/gangs/kingfishers",
     {},
@@ -48,7 +48,7 @@ export const gangGroups = [
     "La Polilla Negra",
     "Drug cartel",
     "Watson Bay, Mariana County",
-    "A Colombian cartel with operations in the Watson Bay area.",
+    "A Colombian cartel of former paramilitaries with operations in the Watson Bay area.",
     "Palmer Fishing Warehouse|Watson Bay Safehouse",
     "https://www.gtabase.com/gta-6/gangs/la-polilla-negra",
     {},
@@ -261,23 +261,23 @@ const profiles={
   "kingfishers": {
     "Activities": "Smuggling; narcotics; exotic animals",
     "Origin": "United States",
-    "Story connections": "Brian Heder; Donnie; Lori Heder (enemies)"
+    "Story connections": "Brian Heder; Donnie; Lori Heder (enemies); Gone Fishing; Gear Up"
   },
   "kolt-associates": {
     "Activities": "Illicit painkillers",
     "Origin": "United States",
-    "Story connections": "Barbara Kolt (founder); Drew, Kasy and Ethan (leadership); Dunk and Vicki (enemies)"
+    "Story connections": "Barbara Kolt (founder); Drew, Kasy and Ethan (leadership); Dunk and Vicki (enemies); Girls’ Trip; Slam Dunk"
   },
   "la-polilla-negra": {
     "Activities": "Drug trafficking",
     "Origin": "Colombia",
-    "Story connections": "Monty; Sinfrontera National Bank"
+    "Story connections": "Monty; Sinfrontera National Bank; The Missing Link"
   },
   "m7": {
     "Activities": "Meth; cannabis; extortion",
     "Origin": "El Salvador",
     "Visual identity": "Facial tattoos",
-    "Story connections": "Mia Caminos (enemy); Terro and Viper (reported story connections)"
+    "Story connections": "Mia Caminos (enemy); Terro (reported leader); Viper (reported lieutenant); Mami Knows Best"
   },
   "ptt-youngin": {
     "Activities": "Illicit goods",
@@ -286,18 +286,20 @@ const profiles={
   "san4san": {
     "Activities": "Drug trade; music industry",
     "Origin": "Haiti",
-    "Story connections": "Raymond; Ernesto (members)"
+    "Story connections": "Raymond; Ernesto (members); Bricked Up"
   },
   "guardia-brothers": {
     "Activities": "Narcotics; hijacking; extortion; kidnapping; political corruption",
     "Origin": "Cuba",
-    "Story connections": "Raul Bautista (enemy); Yago"
+    "Story connections": "Raul Bautista (enemy); Yago; Crosstown Traffic; Brother to Brother"
   },
   "other-criminals": {
-    "Activities": "Drugs; illicit goods; smuggling"
+    "Activities": "Drugs; illicit goods; smuggling",
+    "Story connections": "East Coast Ballas (mentioned in dialogue, not established as an active tracker gang)"
   }
 };
 const factionImages={
+  "other-criminals": ["https://www.gtabase.com/images/gta-6/gangs/other-criminals-cover.png","GTABase · independent criminal category cover"],
   "final-chapter-mc": [
     "https://gtatown.com/img/rs/ambrosia_01-640.webp",
     "Rockstar Games via GTA Town · Final Chapter scene"
@@ -519,6 +521,47 @@ const operationEvidence={
     "Guide index": 40
   }
 };
+const storyFacts={
+  "albanian-mob": {
+    "Story connections": "Giorgio Gallo; Chapter 5"
+  },
+  "devils-dozen": {
+    "Story connections": "Donnie’s contact; Clear Skies"
+  },
+  "thrillbilly-mud-club": {
+    "Territory": "Kelly County",
+    "Story connections": "Billy (leader); Chapter 3; Final Chapter MC"
+  },
+  "brian-heder-crew": {
+    "Territory": "Leonida Keys",
+    "Story connections": "Brian Heder, Lori Heder, Cal Hampton, Donnie and Pilot Pete; Kingfishers rivalry"
+  },
+  "raul-bautista-crew": {
+    "Story connections": "Raul Bautista, Andrea, Karim, Felipe and Nicole Park; recruited from Chapter 3"
+  },
+  "kordell-grant-crew": {
+    "Territory": "Ajax Gym",
+    "Story connections": "Kordell Grant, Nate Bozer, Cisco and Raina"
+  },
+  "fap": {
+    "Story connections": "Megamundo; Andrés de León and Rafa; Chapter 4"
+  },
+  "cellerica": {
+    "Activities": "Vape-stick business",
+    "Story connections": "Cecilia; Andy; Clouds, Pillars and Tens (reported ranks)"
+  },
+  "the-dodos": {
+    "Story connections": "Pipework; Dodos Rising"
+  },
+  "only-raw-records": {
+    "Territory": "Vice City",
+    "Story connections": "Dre’Quan Priest, Boobie Ike and Real Dimez"
+  },
+  "dominican-cartel": {
+    "Territory": "Rialto Islands",
+    "Story connections": "Vespucci Mansion (reported association; independent tracker category)"
+  }
+};
 const OPERATIONS='https://gtatown.com/robberies/illegal-operations';
 const GUIDE='https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/';
 const MAP='https://www.gtabase.com/gta-6/map/?feature=gang-operation';
@@ -584,7 +627,7 @@ export function mergeCriminalUnderworld(existing){
  }
  for(const [id,title,type,description,spoiler,archive] of extras){
   const source=id==='dominican-cartel'?'https://allthings.how/gta-6-gangs-list/':['brian-heder-crew','only-raw-records'].includes(id)?OFFICIAL:STORY;
-  apply(base('faction-'+id,title,'Faction',type,'gangs',source,description,{'Tracker group':'Not a separate row in the nine-group tracker'},['gangs/story-factions','archive/organizations/'+archive],[ref('Reference',source),ref('Story faction guide',STORY)],spoiler));
+  apply(base('faction-'+id,title,'Faction',type,'gangs',source,description,{'Tracker group':'Not a separate row in the nine-group tracker',...storyFacts[id]},['gangs/story-factions','archive/organizations/'+archive],[ref('Reference',source),ref('Story faction guide',STORY)],spoiler));
  }
  apply(base('gang-operations-guide','Illegal operations & Pest Control','Guide','Gameplay guide','gangs',GUIDE,'Use the in-game Gangs tracker to follow completion across Leonida.',{'Named gangs':8,'Tracker groups':9,'Standard operations':operationCount,'Ultimate Edition bonus':bonusOperationCount,'Pest Control':'Complete an operation for each tracker group','Completion':'All 39 standard operations'},['guides','progress/100-percent'],[ref('PowerPyx location guide',GUIDE),ref('GTABase map',MAP)]));
  // Link only successfully matched canonical dossiers.
