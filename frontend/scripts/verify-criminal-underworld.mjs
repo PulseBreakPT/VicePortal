@@ -27,8 +27,8 @@ const areaResolved=mergeCriminalUnderworld([ambiguous,duplicateName]);
 assert.equal(areaResolved.entries.find(e=>e.id===duplicateName.id).attributes.Faction,'Kolt & Associates');
 assert.equal(areaResolved.entries.find(e=>e.id===ambiguous.id).attributes.Faction,undefined);
 
-assert.equal(result.entries.filter(e=>e.kind==='Faction'&&e.imageSource&&!e.placeholderImage).length,8);
-assert.equal(new Set(result.entries.filter(e=>e.imageSource).map(e=>e.image)).size,8);
+assert.equal(result.entries.filter(e=>e.kind==='Faction'&&e.imageSource&&!e.placeholderImage).length,9);
+assert.equal(new Set(result.entries.filter(e=>e.imageSource).map(e=>e.image)).size,9);
 assert.equal(operations.filter(e=>Number.isInteger(e.attributes['Guide index'])).length,40);
 assert.equal(operations.filter(e=>e.attributes['Reported take (GTA$)']).length,26);
 assert.equal(operations.filter(e=>e.attributes['Reported security']).length,28);
