@@ -31,6 +31,13 @@ try{
   const visible=async id=>page.getByTestId(id).waitFor({state:'visible',timeout:20000});
   const fit=async label=>{const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(size.scroll<=size.w+2,name+' '+label+' overflows: '+JSON.stringify(size));};
   await go('');await visible('hero-heading');await fit('home');
+  assert.equal(await page.locator('#home h1').count(),1,name+' cinematic hero heading');
+  const masthead=page.locator('.vice-cinematic-masthead');
+  await masthead.waitFor({state:'visible'});
+  await masthead.locator('img').evaluate(img=>img.decode());
+  assert.ok(await masthead.locator('img').evaluate(img=>img.naturalWidth>0),name+' cinematic artwork unavailable');
+  await masthead.getByRole('button',{name:'Watch trailer'}).waitFor({state:'visible'});
+  await page.locator('#atlas-tools .pause-menu').waitFor({state:'visible'});
   await page.screenshot({path:join(dir,name+'-home.png'),animations:'disabled'});
   if(width>1120){
    await page.getByTestId('vice-mega-garage').click();await page.locator('.vice-mega-menu').waitFor({state:'visible'});assert.ok(await page.locator('.vice-mega-links a').count()>0);await page.screenshot({path:join(dir,name+'-navigation.png'),animations:'disabled'});await page.keyboard.press('Escape');
