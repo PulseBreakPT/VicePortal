@@ -17,9 +17,14 @@ try{
   const esm=source.replace(/(from\s+['"]\.\/)([\w-]+)(['"])/g,'$1$2.mjs$3').replace(/(from\s+['"]\.\/)([\w-]+\.json)(['"])/g,'$1$2.mjs$3');
   await writeFile(join(dir,name.replace(/\.js$/,'.mjs')),esm);
  }
- const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
+ const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
  const openAudit={counts:openDataV2Report.counts,review:openDataV2Report.review,conflicts:openDataV2Report.conflicts};
- assert.equal(entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
+ assert.equal(openDataV2Report.entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
+ assert.equal(entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
+ const v3Audit={counts:githubDataV3Report.counts,byDataset:githubDataV3Report.byDataset,review:githubDataV3Report.review,conflicts:githubDataV3Report.conflicts};
+ await writeFile(join(root,'githubDataV3Audit.json'),JSON.stringify(v3Audit,null,2)+'\n');
+ console.log('GITHUB_V3_DOSSIERS '+JSON.stringify({counts:v3Audit.counts,byDataset:v3Audit.byDataset}));
+ for(const e of entries.filter(e=>e.creatorDataset==='github-v3')){assert.ok(e.source.startsWith('https://github.com/'));assert.ok(e.relatedSources.some(r=>r.label==='Source licence'));assert.equal(e.spoiler,false);}
  await writeFile(join(root,'openDataV2Audit.json'),JSON.stringify(openAudit,null,2)+'\n');
  console.log('OPEN_DATA_V2_DOSSIERS '+JSON.stringify(openAudit.counts));
  const {masterSections,MASTER}=await import(pathToFileURL(join(dir,'masterArchive.mjs')).href);
