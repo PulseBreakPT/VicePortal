@@ -23,7 +23,9 @@ export default function DetailPage({item,atlas}) {
   const relationshipIds=atlas.spoilers?(item.relatedCharacterIds||[]):[];
   const peerIndex=peers.findIndex(e=>e.id===item.id);
   const adjacent=new Set(peers.length>1&&peerIndex>=0?[peers[(peerIndex-1+peers.length)%peers.length].id,peers[(peerIndex+1)%peers.length].id]:[]);
-  const related=peers.filter(e=>e.id!==item.id&&(!adjacent.has(e.id)||relationshipIds.includes(e.id))).sort((a,b)=>Number(relationshipIds.includes(b.id))-Number(relationshipIds.includes(a.id))||Number(b.collections.some(c=>item.collections.includes(c)))-Number(a.collections.some(c=>item.collections.includes(c)))).slice(0,Math.max(3,relationshipIds.length));
+  const underworldIds=new Set(item.relatedUnderworldIds||[]);
+  const underworldRelated=entries.filter(e=>underworldIds.has(e.id)&&!hideSpoiler(e,atlas.spoilers));
+  const related=underworldRelated.length?underworldRelated:peers.filter(e=>e.id!==item.id&&(!adjacent.has(e.id)||relationshipIds.includes(e.id))).sort((a,b)=>Number(relationshipIds.includes(b.id))-Number(relationshipIds.includes(a.id))||Number(b.collections.some(c=>item.collections.includes(c)))-Number(a.collections.some(c=>item.collections.includes(c)))).slice(0,Math.max(3,relationshipIds.length));
   const task=checklist.find(t=>t.path===item.path);
   const share=async()=>{try{await navigator.clipboard.writeText(new URL(window.location.pathname,window.location.origin).href);toast.success('Page link copied.');}catch{toast.error('Could not copy. You can share the page address instead.');}};
   const view=buildDossier(item,atlas.spoilers);
