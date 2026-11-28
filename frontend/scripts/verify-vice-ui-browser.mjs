@@ -39,6 +39,17 @@ try{
   await masthead.getByRole('button',{name:'Watch trailer'}).waitFor({state:'visible'});
   await page.locator('#atlas-tools .pause-menu').waitFor({state:'visible'});
   await page.screenshot({path:join(dir,name+'-home.png'),animations:'disabled'});
+  assert.equal(await page.locator('.editorial-people .character-card').count(),2,name+' character chapters');
+  assert.equal(await page.locator('.region-grid .region-card').count(),6,name+' region postcards');
+  await page.getByTestId('character-open-jason-duval').scrollIntoViewIfNeeded();
+  await visible('character-open-jason-duval');
+  await fit('character chapters');
+  await page.screenshot({path:join(dir,name+'-people.png'),animations:'disabled'});
+  await page.getByTestId('region-open-vice-city').scrollIntoViewIfNeeded();
+  await visible('region-open-vice-city');
+  await fit('region postcards');
+  await page.screenshot({path:join(dir,name+'-places.png'),animations:'disabled'});
+  await page.evaluate(()=>window.scrollTo(0,0));
   if(width>1120){
    await page.getByTestId('vice-mega-garage').click();await page.locator('.vice-mega-menu').waitFor({state:'visible'});assert.ok(await page.locator('.vice-mega-links a').count()>0);await page.screenshot({path:join(dir,name+'-navigation.png'),animations:'disabled'});await page.keyboard.press('Escape');
   }else{
