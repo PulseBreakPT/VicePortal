@@ -70,3 +70,15 @@ const stuntCreator={datasets:{locations:{rows:sourceRows},collectibles:{rows:[st
 assert.equal(buildGeographicCrosswalk([...geoEntries,stuntEntry],{locations:[...markers,stuntMarker]},stuntCreator).bySourceId.get('stunt-001')?.method,'activity type + named target + coordinates');
 const wrongType={...stuntMarker,attributes:{...stuntMarker.attributes,'Map category':'bridge'}};
 assert.equal(buildGeographicCrosswalk([...geoEntries,stuntEntry],{locations:[...markers,wrongType]},stuntCreator).bySourceId.has('stunt-001'),false);
+
+// A landmark ID suffix is only used when source coordinates agree.
+const lRaw={name:'Hospital · Example',slug:'example-hospital-l123',map_x:400*64,map_y:500*64,url:'https://gtatown.com/locations/example-hospital-l123'};
+const lEntry={id:'landmark',kind:'Location',title:lRaw.name,source:lRaw.url,attributes:{}};
+const lMarker={id:'L123',title:'Medical Center',kind:'Location',sourceKey:'places',attributes:{'Open map X':400,'Open map Y':500,'Map category':'building'}};
+const lCreator={datasets:{locations:{rows:[...sourceRows,lRaw]},collectibles:{rows:[]}}};
+const lGeo=buildGeographicCrosswalk([...geoEntries,lEntry],{locations:markers,places:[lMarker]},lCreator);
+assert.equal(lGeo.bySourceId.get('L123')?.method,'shared upstream ID + coordinates');
+const displaced={...lMarker,attributes:{...lMarker.attributes,'Open map X':401}};
+const blocked=buildGeographicCrosswalk([...geoEntries,lEntry],{locations:markers,places:[displaced]},lCreator);
+assert.equal(blocked.bySourceId.has('L123'),false);
+assert.ok(blocked.blockedSourceIds.has('L123'));
