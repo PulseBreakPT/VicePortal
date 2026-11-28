@@ -19,3 +19,10 @@ assert.ok(!merged.entries.some(e=>e.id==='gang-op-ptt-youngin-illegal-goods-stor
 const ambiguous={id:'existing-stash',path:'/locations/existing-stash',title:'Stash House',kind:'Location',collections:['locations'],attributes:{}};
 assert.ok(mergeCriminalUnderworld([ambiguous]).review.some(e=>e.title==='Stash House'));
 console.log('Criminal underworld: counts, provenance, IDs, routes, repeat merge and ambiguity checks passed.');
+assert.equal(result.entries.length,61);
+assert.ok(operations.every(e=>e.attributes.Area&&e.relatedUnderworldIds?.length===1));
+assert.equal(result.entries.filter(e=>e.relatedUnderworldIds?.length).length,49);
+const duplicateName={...ambiguous,id:'correct-stash',path:'/locations/correct-stash',attributes:{Area:'Port Gellhorn'}};
+const areaResolved=mergeCriminalUnderworld([ambiguous,duplicateName]);
+assert.equal(areaResolved.entries.find(e=>e.id===duplicateName.id).attributes.Faction,'Kolt & Associates');
+assert.equal(areaResolved.entries.find(e=>e.id===ambiguous.id).attributes.Faction,undefined);
