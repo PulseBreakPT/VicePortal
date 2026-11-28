@@ -57,6 +57,8 @@ jobs:
         run: node scripts/verify-smooth.mjs
       - name: Verify cinematic catalogue organization
         run: node scripts/verify-catalogue.mjs
+      - name: Verify Vice Fits wardrobe model
+        run: node scripts/verify-vice-fits.mjs
       - name: Verify site-only UI controls
         run: node scripts/verify-site-ui.mjs
       - name: Verify unique landing and shared page content
