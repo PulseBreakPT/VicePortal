@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom';
 import { articles, characters, image } from '../data/catalog';
 import { Reveal, SaveButton, SectionHeading } from './AtlasUI';
 
-export const Characters = ({ open, saved, toggleSave, spoilers }) => <section id="characters" className="characters-section" data-testid="characters-section">
+export const Characters = ({ open, saved, toggleSave }) => <section id="characters" className="characters-section" data-testid="characters-section">
   <div className="characters-backdrop"><img src={image('jason_and_lucia_01')} alt="" loading="lazy"/></div>
   <div className="characters-inner">
     <Reveal className="characters-intro"><span className="eyebrow" data-testid="characters-eyebrow"><span className="section-index">02</span> PROTAGONISTS</span><h2 className="display" data-testid="characters-heading">THE<br/><span className="soft-pink">LEADS.</span></h2><p data-testid="characters-description">Everybody wants something. Meet the leads through Rockstar’s official introductions.</p><Link className="text-link" to="/characters" data-testid="characters-all">Browse all characters <ArrowUpRight size={12}/></Link><div className="duo-note" data-testid="characters-note"><span className="duo-line"/>GRAND THEFT AUTO VI<br/><small>Their backstories stay under wraps until you enable spoilers.</small></div></Reveal>
-    <div className="character-cards editorial-people">{characters.map((item, i) => <Reveal className={`character-card character-${i}`} key={item.id} delay={i * .12}>
-      <div className="editorial-person-art"><img src={item.image} alt={`${item.title} in Grand Theft Auto VI`} loading="lazy" decoding="async"/><div className="character-card-top"><SaveButton prefix="character-save" item={item} saved={saved} toggleSave={toggleSave}/></div><span className="editorial-photo-credit">ROCKSTAR GAMES / OFFICIAL IMAGERY</span></div>
-      <div className="character-card-copy"><span className="editorial-person-kicker">PEOPLE OF LEONIDA / 0{i+1}</span><h3 className="character-firstname display" data-testid={`character-name-${item.id}`}>{item.title}</h3><p className="editorial-person-lead">{i===0?'Looking for a quieter life.':'Ready to change her fortunes.'}</p>{spoilers&&<p className="editorial-person-bio">{item.description}</p>}<button type="button" className="editorial-chapter-link" data-testid={`character-open-${item.id}`} aria-label={`Read ${item.title}'s story`} onClick={() => open({ type: 'detail', item })}>Meet {item.title.split(' ')[0]} <ArrowUpRight size={18}/></button></div>
+    <div className="character-cards">{characters.map((item, i) => <Reveal className={`character-card character-${i}`} key={item.id} delay={i * .12}>
+      <img src={item.image} alt={`${item.title} in Grand Theft Auto VI`} loading="lazy"/><div className="card-scrim"/>
+      <button className="card-click-target" data-testid={`character-open-${item.id}`} aria-label={`Read ${item.title}'s story`} onClick={() => open({ type: 'detail', item })}/>
+      <div className="character-card-top"><SaveButton prefix="character-save" item={item} saved={saved} toggleSave={toggleSave}/></div>
+      <div className="character-card-copy"><span className="character-firstname display" data-testid={`character-name-${item.id}`}>{item.title.split(' ')[0]}<span>{item.title.split(' ')[1]}</span></span><span className="character-read">MEET THE CAST <ArrowUpRight size={17}/></span></div>
     </Reveal>)}</div>
   </div>
 </section>;
