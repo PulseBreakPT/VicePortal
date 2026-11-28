@@ -21,9 +21,9 @@ try{
  const openAudit={counts:openDataV2Report.counts,review:openDataV2Report.review,conflicts:openDataV2Report.conflicts};
  assert.equal(openDataV2Report.entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
  assert.equal(entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
- const v3Audit={counts:githubDataV3Report.counts,byDataset:githubDataV3Report.byDataset,review:githubDataV3Report.review,conflicts:githubDataV3Report.conflicts};
+ const v3Audit={counts:githubDataV3Report.counts,byDataset:githubDataV3Report.byDataset,geography:githubDataV3Report.geography,review:githubDataV3Report.review,conflicts:githubDataV3Report.conflicts};
  await writeFile(join(root,'githubDataV3Audit.json'),JSON.stringify(v3Audit,null,2)+'\n');
- console.log('GITHUB_V3_DOSSIERS '+JSON.stringify({counts:v3Audit.counts,byDataset:v3Audit.byDataset}));
+ console.log('GITHUB_V3_DOSSIERS '+JSON.stringify({counts:v3Audit.counts,byDataset:v3Audit.byDataset,geography:v3Audit.geography}));
  for(const e of entries.filter(e=>e.creatorDataset==='github-v3')){assert.ok(e.source.startsWith('https://github.com/'));assert.ok(e.relatedSources.some(r=>r.label==='Source licence'));assert.equal(e.spoiler,false);}
  await writeFile(join(root,'openDataV2Audit.json'),JSON.stringify(openAudit,null,2)+'\n');
  console.log('OPEN_DATA_V2_DOSSIERS '+JSON.stringify(openAudit.counts));

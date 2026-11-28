@@ -21,3 +21,9 @@ Run after V2. Match explicit GTA Town location URLs or unique named locations wi
 ## Validation and release
 
 GitHub Actions imports the pinned files, validates the normalized snapshot and source notices, runs identity fixtures and the complete production dossier audit, and publishes only from main. `githubDataV3ImportReport.json` and `githubDataV3Audit.json` record exact source counts, matches, new entries, conflicts and review reasons. Counts from different providers can overlap; records do not imply unique new dossiers. The initial committed snapshot is empty; real extraction happens in CI. A failed download blocks publication rather than silently publishing an empty V3 catalogue.
+
+## Geographic reconciliation pass
+
+Match source names after punctuation normalization, and unique GTA Town exported map-pin identities within eight units on the GTA Town map grid. The empirical transform is Open GTA 6 Map coordinates multiplied by 64; it is enabled only with at least 100 unique named control points and at least 75% inliers. GTADB centered coordinates use the map project's documented projection, calibrated separately on shared named landmark IDs. Neither grid is presented as real geographic latitude/longitude. Reject contradictory coordinate evidence, duplicate source-to-target identities, and ambiguous recording variants. Three reviewed mission spelling aliases require matching chapters; conflicting story order is not overwritten. Source records that fail these requirements remain in review.
+
+The second identity route recognizes GTA Town slugs ending in `-o` followed by the normalized upstream Open GTA 6 Map ID. This is accepted only when both sides have unique identifiers and their independently compared grid coordinates agree within the calibrated tolerance. Shared identifiers take priority over display names; contradictory or duplicate identifiers are not guessed.

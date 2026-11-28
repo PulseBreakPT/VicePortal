@@ -1,3 +1,4 @@
+import {buildGeographicCrosswalk} from './githubGeography.mjs';
 // Pinned, explicitly licensed input files. No third-party media or game dumps.
 export const githubSources={
  map:{repo:'fbritoferreira/gta6',sha:'77cd5024140f8ff857363998a210750191d9c777',credit:'Open GTA 6 Map (fbritoferreira and contributors)',license:'CC BY 4.0',notice:'LICENSE',files:{locations:'public/data/locations.json',places:'public/data/places.json',categories:'public/data/categories.json',removed:'public/data/removed.json'}},
@@ -63,7 +64,7 @@ export function normalizeGitHubData(raw){
  const missions=raw.missions.chapters.flatMap(c=>c.missions.map(r=>({title:r.name,attributes:fields({'Story order':safe(r.number),'Chapter order':safe(r.chapter_order),'Chapter':typeof c.chapter==='number'?'Chapter '+c.chapter+': '+c.title:''}),spoiler:r.spoiler!==false||!named(r.name)})));
  return {schema:1,locations,places,landmarks:rawLandmarks(raw.landmarks),tracks,stations,cheats,missions};
 }
-export function mergeGitHubData(entries,data){
+export function mergeGitHubData(entries,data,creator){
  const out=entries.slice(),idx=indexRows(out),review=[],conflicts=[],changed=new Set(),counts={rows:0,matched:0,enriched:0,fields:0,added:0,review:0,skipped:0},byDataset={};
  const stats=k=>byDataset[k]||=( {rows:0,matched:0,enriched:0,fields:0,added:0,review:0,skipped:0});
  function tick(k,m,n=1){counts[m]+=n;stats(k)[m]+=n;}
@@ -81,6 +82,8 @@ export function mergeGitHubData(entries,data){
   const item={id,title:r.title,kind,category:r.category,source:githubFile(p,k),path:'/'+collection+'/'+id,collections:[collection],status:'Community reference',spoiler:false,creatorDataset:'github-v3',dataCredit:githubSources[p].credit+' · '+githubSources[p].license,attributes:r.attributes,description:'Source-listed GTA VI record. Identity and factual metadata are attributed to the credited community dataset.',relatedSources:[...refs(p,k),...extra],image:'/images/creator-data-placeholder.svg',imageFallback:'/images/creator-data-placeholder.svg',placeholderImage:true};
   out.push(item);tick(key,'added');return out.length-1;
  }
+ const geo=buildGeographicCrosswalk(entries,data,creator);
+ let geographicMatches=0;
  const lm=new Map((data.landmarks||[]).map(r=>[r.id,r]));
  const mapToEntry=new Map(),claimedEntries=new Set();
  const sorted=[...(data.locations||[]),...(data.places||[])];
@@ -89,10 +92,17 @@ export function mergeGitHubData(entries,data){
   const k='map/'+r.sourceKey;tick(k,'rows');
   if(r.spoiler||!named(r.title)){tick(k,'skipped');continue;}
   if(r.alias){const i=mapToEntry.get(r.alias);if(i!==undefined){const {['Open GTA 6 Map ID']:omit,['Open map X']:omitX,['Open map Y']:omitY,...attributes}=r.attributes;fill(i,{...r,attributes},'map',r.sourceKey);mapToEntry.set(r.id,i);}else hold(k,r,'Explicit same_as target unresolved');continue;}
+  const spatial=geo.bySourceId.get(r.id);
+  if(spatial){
+   const i=spatial.index;
+   if(claimedEntries.has(i)){hold(k,r,'Spatial identity already claimed');continue;}
+   fill(i,r,'map',r.sourceKey,[{label:'GTA Town pin · '+spatial.method,url:spatial.url}]);
+   mapToEntry.set(r.id,i);claimedEntries.add(i);geographicMatches++;continue;
+  }
   let exact=unique(r.refs.flatMap(u=>idx.links.get(urlKey(u))||[])).filter(i=>out[i].kind===r.kind);
   const candidates=unique(idx.places.get(norm(r.title))||[]);
   const a=terms(r.area);
-  if(!exact.length)exact=candidates.filter(i=>out[i].kind===r.kind&&a.length&&areas(out[i]).some(x=>a.includes(x)&&(mapNamesByArea.get(compact(r.title)+'|'+x)||[]).length===1));
+  if(!exact.length)exact=candidates.filter(i=>out[i].kind===r.kind&&!geo.byEntry.has(i)&&(!geo.calibration.enabled||!geo.rawByEntry.has(i)||!Number.isFinite(r.attributes?.['Open map X'])||!Number.isFinite(r.attributes?.['Open map Y']))&&a.length&&areas(out[i]).some(x=>a.includes(x)&&(mapNamesByArea.get(compact(r.title)+'|'+x)||[]).length===1));
   if(exact.length===1&&out[exact[0]].kind===r.kind){
    const i=exact[0];if(claimedEntries.has(i)){hold(k,r,'Multiple map IDs for canonical record');continue;}fill(i,r,'map',r.sourceKey);mapToEntry.set(r.id,i);claimedEntries.add(i);continue;
   }
@@ -108,15 +118,17 @@ export function mergeGitHubData(entries,data){
   }else hold(k,r,'No independently resolvable canonical identity');
  }
  for(const r of data.landmarks||[]){
-  const k='landmarks/landmarks';tick(k,'rows');const i=mapToEntry.get(r.id);
-  if(i!==undefined&&named(r.title)&&norm(locName(out[i]))===norm(r.title)){
+  const k='landmarks/landmarks';tick(k,'rows');const shared=mapToEntry.get(r.id),spatial=geo.landmarkById.get(r.id);const i=shared!==undefined?shared:spatial?.index;
+  if(i!==undefined&&named(r.title)&&(norm(locName(out[i]))===norm(r.title)||spatial?.index===i)&&(!spatial||spatial.index===i)){
    fill(i,r,'landmarks','landmarks');
   }else {if(!named(r.title))tick(k,'skipped');else hold(k,r,'No shared matched map ID and name');}
  }
  for(const [key,kind] of [['cheats','Cheat'],['missions','Mission']])for(const r of data[key]||[]){
   const k='guide/'+key;tick(k,'rows');
   if(r.spoiler||(key==='cheats'&&r.status!=='verified')){tick(k,'skipped');continue;}
-  const matches=idx.title.get(kind+'|'+norm(r.title))||[];
+  const aliases={'South Leonida Estate':'South Leonida Real Estate','Car Services':'Car Service','Steal the Zorruso for Randy':'Steal the Zorrusso for Randy'};
+  let matches=idx.title.get(kind+'|'+norm(r.title))||[];
+  if(!matches.length&&key==='missions'&&aliases[r.title])matches=(idx.title.get(kind+'|'+norm(aliases[r.title]))||[]).filter(i=>norm(out[i].attributes?.Chapter)===norm(r.attributes.Chapter));
   if(matches.length!==1){hold(k,r,'No unique canonical title');continue;}
   // Avoid duplicating an existing input or mission order under another label.
   const e=out[matches[0]],a={...r.attributes};
@@ -141,5 +153,5 @@ export function mergeGitHubData(entries,data){
   if(matches.length===1){fill(matches[0],{title:r.name,attributes:fields({'Radio catalogue key':r.key,'Recording count (source index)':/^\d+$/.test(r.recordings)?Number(r.recordings):'', 'Broadcast format':r.kind})},'radio','stations');}
   else hold('radio/stations',{title:r.name},'Station or broadcast identity not unique');
  }
- counts.enriched=changed.size;return {entries:out,counts,byDataset,review,conflicts};
+ counts.enriched=changed.size;return {entries:out,counts,byDataset,review,conflicts,geography:{...geo.calibration,matched:geographicMatches}};
 }
