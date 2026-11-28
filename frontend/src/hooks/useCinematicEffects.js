@@ -3,7 +3,7 @@ import { pointerEffects, parallaxOffset } from './cinematicMath.mjs';
 import { velocityShift } from './smoothMath.mjs';
 
 const targets = '.portal-card:not(.is-list .portal-card), .hub-tile, .article-card, .gallery-card, .portal-button, .atlas-button';
-const heroTargets = '.portal-hero:not(.object-hero):not(.tool-hero), .pause-art, .town-experience-teaser';
+const heroTargets = '.portal-hero:not(.object-hero):not(.tool-hero), .pause-art, .town-experience-teaser, .vice-cinematic-masthead, .editorial-person-art';
 const vars = ['--cinema-x','--cinema-y','--cinema-rx','--cinema-ry','--cinema-dx','--cinema-dy'];
 
 export function useCinematicEffects(rootRef, path, reduced) {
@@ -19,7 +19,7 @@ export function useCinematicEffects(rootRef, path, reduced) {
       let active = null, point = null, frame = 0, scrollDirty = true;
       let previousY=window.scrollY, previousTime=performance.now(), velocityTimer=0, velocity=0;
       const heroes = Array.from(root.querySelectorAll(heroTargets));
-      const visible = new Set(heroes);
+      const visible = new Set(heroes.filter(el=>{const rect=el.getBoundingClientRect();return rect.bottom>=-80&&rect.top<=window.innerHeight+80;}));
       const reset = () => {
         if (active) {
           active.removeAttribute('data-cinema-active');
