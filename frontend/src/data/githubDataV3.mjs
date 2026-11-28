@@ -102,7 +102,7 @@ export function mergeGitHubData(entries,data,creator){
   let exact=unique(r.refs.flatMap(u=>idx.links.get(urlKey(u))||[])).filter(i=>out[i].kind===r.kind);
   const candidates=unique(idx.places.get(norm(r.title))||[]);
   const a=terms(r.area);
-  if(!exact.length)exact=candidates.filter(i=>out[i].kind===r.kind&&!geo.byEntry.has(i)&&a.length&&areas(out[i]).some(x=>a.includes(x)&&(mapNamesByArea.get(compact(r.title)+'|'+x)||[]).length===1));
+  if(!exact.length)exact=candidates.filter(i=>out[i].kind===r.kind&&!geo.byEntry.has(i)&&(!geo.calibration.enabled||!geo.rawByEntry.has(i)||!Number.isFinite(r.attributes?.['Open map X'])||!Number.isFinite(r.attributes?.['Open map Y']))&&a.length&&areas(out[i]).some(x=>a.includes(x)&&(mapNamesByArea.get(compact(r.title)+'|'+x)||[]).length===1));
   if(exact.length===1&&out[exact[0]].kind===r.kind){
    const i=exact[0];if(claimedEntries.has(i)){hold(k,r,'Multiple map IDs for canonical record');continue;}fill(i,r,'map',r.sourceKey);mapToEntry.set(r.id,i);claimedEntries.add(i);continue;
   }
