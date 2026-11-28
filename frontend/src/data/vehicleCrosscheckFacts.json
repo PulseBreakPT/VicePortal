@@ -2892,6 +2892,635 @@
           "url": "https://gtatown.com/garage/vehicles/vanessas-growler"
         }
       ]
+    },
+    {
+      "title": "Alpha Bison",
+      "source": "https://gtatown.com/garage/vehicles/alpha-bison",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/alpha-bison"
+        }
+      ]
+    },
+    {
+      "title": "Battler Picador",
+      "source": "https://gtatown.com/garage/vehicles/battler-picador",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/battler-picador"
+        }
+      ]
+    },
+    {
+      "title": "Blood Fever Sovereign",
+      "source": "https://gtatown.com/garage/vehicles/blood-fever-sovereign",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/blood-fever-sovereign"
+        }
+      ]
+    },
+    {
+      "title": "Blue Drake Penumbra",
+      "source": "https://gtatown.com/garage/vehicles/blue-drake-penumbra",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/blue-drake-penumbra"
+        }
+      ]
+    },
+    {
+      "title": "Blue Silk Walton",
+      "source": "https://gtatown.com/garage/vehicles/blue-silk-walton",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/blue-silk-walton"
+        }
+      ]
+    },
+    {
+      "title": "Booty Bang Cavalcade",
+      "source": "https://gtatown.com/garage/vehicles/booty-bang-cavalcade",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/booty-bang-cavalcade"
+        }
+      ]
+    },
+    {
+      "title": "Bourbon Windsor",
+      "source": "https://gtatown.com/garage/vehicles/bourbon-windsor",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/bourbon-windsor"
+        }
+      ]
+    },
+    {
+      "title": "Broken Oak Bobcat",
+      "source": "https://gtatown.com/garage/vehicles/broken-oak-bobcat",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/broken-oak-bobcat"
+        }
+      ]
+    },
+    {
+      "title": "Burning Cypher",
+      "source": "https://gtatown.com/garage/vehicles/burning-cypher",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/burning-cypher"
+        }
+      ]
+    },
+    {
+      "title": "Caliente Picador",
+      "source": "https://gtatown.com/garage/vehicles/caliente-picador",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/caliente-picador"
+        }
+      ]
+    },
+    {
+      "title": "Charred Toros",
+      "source": "https://gtatown.com/garage/vehicles/charred-toros",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/charred-toros"
+        }
+      ]
+    },
+    {
+      "title": "Copperheads Gauntlet",
+      "source": "https://gtatown.com/garage/vehicles/copperheads-gauntlet",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/copperheads-gauntlet"
+        }
+      ]
+    },
+    {
+      "title": "Darkling Dominator",
+      "source": "https://gtatown.com/garage/vehicles/darkling-dominator",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/darkling-dominator"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Banshee",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-banshee",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-banshee"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Devanity",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-devanity",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-devanity"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Gauntlet",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-gauntlet",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-gauntlet"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Hustler",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-hustler",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-hustler"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Journey",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-journey",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-journey"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Marshall",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-marshall",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-marshall"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Sovereign",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-sovereign",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-sovereign"
+        }
+      ]
+    },
+    {
+      "title": "DriveShaft Youga",
+      "source": "https://gtatown.com/garage/vehicles/driveshaft-youga",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/driveshaft-youga"
+        }
+      ]
+    },
+    {
+      "title": "DWNPLY's Schutzen",
+      "source": "https://gtatown.com/garage/vehicles/dwnplys-schutzen",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/dwnplys-schutzen"
+        }
+      ]
+    },
+    {
+      "title": "Enforcer Coquette",
+      "source": "https://gtatown.com/garage/vehicles/enforcer-coquette",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/enforcer-coquette"
+        }
+      ]
+    },
+    {
+      "title": "Jackals Caracara",
+      "source": "https://gtatown.com/garage/vehicles/jackals-caracara",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/jackals-caracara"
+        }
+      ]
+    },
+    {
+      "title": "Jackals Sanchez",
+      "source": "https://gtatown.com/garage/vehicles/jackals-sanchez",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/jackals-sanchez"
+        }
+      ]
+    },
+    {
+      "title": "Murica Dominator",
+      "source": "https://gtatown.com/garage/vehicles/murica-dominator",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/murica-dominator"
+        }
+      ]
+    },
+    {
+      "title": "Narcos Cavalcade",
+      "source": "https://gtatown.com/garage/vehicles/narcos-cavalcade",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/narcos-cavalcade"
+        }
+      ]
+    },
+    {
+      "title": "Oxygen Zombie Bobber",
+      "source": "https://gtatown.com/garage/vehicles/oxygen-zombie-bobber",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/oxygen-zombie-bobber"
+        }
+      ]
+    },
+    {
+      "title": "Peppermint Stanier",
+      "source": "https://gtatown.com/garage/vehicles/peppermint-stanier",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/peppermint-stanier"
+        }
+      ]
+    },
+    {
+      "title": "Pink Gin Tulip",
+      "source": "https://gtatown.com/garage/vehicles/pink-gin-tulip",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/pink-gin-tulip"
+        }
+      ]
+    },
+    {
+      "title": "Rampant Stallion",
+      "source": "https://gtatown.com/garage/vehicles/rampant-stallion",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/rampant-stallion"
+        }
+      ]
+    },
+    {
+      "title": "Red Hot Hustler",
+      "source": "https://gtatown.com/garage/vehicles/red-hot-hustler",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/red-hot-hustler"
+        }
+      ]
+    },
+    {
+      "title": "Rocket Slamvan",
+      "source": "https://gtatown.com/garage/vehicles/rocket-slamvan",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/rocket-slamvan"
+        }
+      ]
+    },
+    {
+      "title": "Seaspray Emerus",
+      "source": "https://gtatown.com/garage/vehicles/seaspray-emerus",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/seaspray-emerus"
+        }
+      ]
+    },
+    {
+      "title": "Status RSX",
+      "source": "https://gtatown.com/garage/vehicles/status-rsx",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/status-rsx"
+        }
+      ]
+    },
+    {
+      "title": "Turbo Ruiner",
+      "source": "https://gtatown.com/garage/vehicles/turbo-ruiner",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/turbo-ruiner"
+        }
+      ]
+    },
+    {
+      "title": "Valiant Tempesta",
+      "source": "https://gtatown.com/garage/vehicles/valiant-tempesta",
+      "attributes": {
+        "Availability": "Free spawn (GTA Town catalogue; registration fees may apply)"
+      },
+      "refs": [
+        {
+          "label": "GTA Town · free-spawn catalogue",
+          "url": "https://gtatown.com/garage/free-cars"
+        },
+        {
+          "label": "GTA Town · vehicle reference",
+          "url": "https://gtatown.com/garage/vehicles/valiant-tempesta"
+        }
+      ]
     }
   ]
 }
