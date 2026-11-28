@@ -61,3 +61,12 @@ const cardGeo=buildGeographicCrosswalk([...geoEntries,cardEntry],{locations:[...
 assert.equal(cardGeo.bySourceId.get('card-001')?.method,'card collection + variant + coordinates');
 const differentCard={...cardMarker,title:'Nine1Nine card: Example (Silver)'};
 assert.equal(buildGeographicCrosswalk([...geoEntries,cardEntry],{locations:[...markers,differentCard]},cardCreator).bySourceId.has('card-001'),false);
+
+// Typed activity aliases preserve the named target and require compatible activity type.
+const stuntRaw={name:'Stunt jump 10/130: Example Harbor',type:'Stunt jump',slug:'example-stunt',map_x:400*64,map_y:500*64,url:'https://gtatown.com/locations/example-stunt'};
+const stuntEntry={id:'stunt',kind:'Collectible',title:stuntRaw.name,source:stuntRaw.url,attributes:{}};
+const stuntMarker={id:'stunt-001',title:'Example Harbor Stunt Jump',kind:'Location',sourceKey:'locations',attributes:{'Open map X':400,'Open map Y':500,'Map category':'stunt'}};
+const stuntCreator={datasets:{locations:{rows:sourceRows},collectibles:{rows:[stuntRaw]}}};
+assert.equal(buildGeographicCrosswalk([...geoEntries,stuntEntry],{locations:[...markers,stuntMarker]},stuntCreator).bySourceId.get('stunt-001')?.method,'activity type + named target + coordinates');
+const wrongType={...stuntMarker,attributes:{...stuntMarker.attributes,'Map category':'bridge'}};
+assert.equal(buildGeographicCrosswalk([...geoEntries,stuntEntry],{locations:[...markers,wrongType]},stuntCreator).bySourceId.has('stunt-001'),false);
