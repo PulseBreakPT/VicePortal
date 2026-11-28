@@ -1,3 +1,4 @@
+import './verify-master-archive.mjs';
 import assert from 'node:assert/strict';
 import { readFile,writeFile,mkdtemp,rm,readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -16,7 +17,140 @@ try{
   const esm=source.replace(/(from\s+['"]\.\/)([\w-]+)(['"])/g,'$1$2.mjs$3').replace(/(from\s+['"]\.\/)([\w-]+\.json)(['"])/g,'$1$2.mjs$3');
   await writeFile(join(dir,name.replace(/\.js$/,'.mjs')),esm);
  }
- const {entries}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
+ const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
+ const openAudit={counts:openDataV2Report.counts,review:openDataV2Report.review,conflicts:openDataV2Report.conflicts};
+ assert.equal(openDataV2Report.entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
+ assert.equal(entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
+ const v3Audit={counts:githubDataV3Report.counts,byDataset:githubDataV3Report.byDataset,geography:githubDataV3Report.geography,review:githubDataV3Report.review,conflicts:githubDataV3Report.conflicts};
+ await writeFile(join(root,'githubDataV3Audit.json'),JSON.stringify(v3Audit,null,2)+'\n');
+ console.log('GITHUB_V3_DOSSIERS '+JSON.stringify({counts:v3Audit.counts,byDataset:v3Audit.byDataset,geography:v3Audit.geography}));
+ for(const e of entries.filter(e=>e.creatorDataset==='github-v3')){assert.ok(e.source.startsWith('https://github.com/'));assert.ok(e.relatedSources.some(r=>r.label==='Source licence'));assert.equal(e.spoiler,false);}
+ await writeFile(join(root,'openDataV2Audit.json'),JSON.stringify(openAudit,null,2)+'\n');
+ console.log('OPEN_DATA_V2_DOSSIERS '+JSON.stringify(openAudit.counts));
+ const {masterSections,MASTER}=await import(pathToFileURL(join(dir,'masterArchive.mjs')).href);
+ const masterIds=new Set(masterSections.map(s=>s.id));
+ assert.ok(entries.every(e=>(e.collections||[]).filter(c=>c.startsWith('archive')).every(c=>masterIds.has(c))),'Unregistered master collection');
+ const {sections}=await import(pathToFileURL(join(dir,'sections.mjs')).href);
+ const allSections=new Set(sections.map(s=>s.id));
+ assert.equal(new Set(entries.map(e=>e.path)).size,entries.length,'Duplicate dossier paths');
+ const extended=entries.filter(e=>e.creatorDataset==='gtatown-extra');
+ assert.ok(extended.length>=150,'Missing extended GTA Town records');
+ for(const e of extended){
+  assert.ok(e.collections.every(c=>allSections.has(c)),e.id+' unknown section');
+  assert.ok(e.source.startsWith('https://gtatown.com/'),e.id+' missing provenance');
+ }
+ const externalIds=entries.map(e=>e.gtaTownEntityId).filter(Boolean);
+ assert.equal(new Set(externalIds).size,externalIds.length,'Duplicate GTA Town source identity');
+ console.log('Extended GTA Town:',JSON.stringify({counts:gtaTownExtendedReport.counts,review:gtaTownExtendedReport.review.length,byKind:extended.reduce((m,e)=>(m[e.kind]=(m[e.kind]||0)+1,m),{})}));
+ const styleCoverage=gtaTownExtendedReport.styleCoverage;
+ assert.ok(styleCoverage.unique>=1068,'Style source coverage regressed');
+ for(const [type,minimum] of Object.entries({clothes:558,outfits:357,stores:56,brands:40})){
+  assert.ok(styleCoverage.byType[type].found>=minimum,'Style source coverage regressed: '+type);
+ }
+ const sourceStyleIds=entries.map(e=>e.gtaTownEntityId).filter(id=>id?.startsWith('/style/'));
+ assert.ok(sourceStyleIds.length>=980,'Style catalogue integration regressed');
+ assert.equal(styleCoverage.raw-styleCoverage.duplicateOccurrences,styleCoverage.unique);
+ assert.equal(styleCoverage.integratedSourceIds+styleCoverage.unresolvedSourceIds.length,styleCoverage.unique);
+ assert.ok(styleCoverage.integratedSourceIds>=1068,'Source identities were not integrated');
+ assert.equal(styleCoverage.byType.stores.remaining,null,'Inconsistent source denominator must not imply completion');
+ assert.ok(styleCoverage.byType.stores.sourceCountDiscrepancy>=6);
+ const typedStores=entries.filter(e=>e.kind==='Store chain'&&e.attributes?.['Source classification']==='Gun store');
+ assert.ok(typedStores.length>0&&typedStores.every(e=>e.collections.includes('archive/stores-services/gun-stores')));
+ assert.ok(typedStores.every(e=>Number.isInteger(e.attributes['Source-listed location count'])&&Number.isInteger(e.attributes['Source-listed clothing count'])));
+ console.log('GTA Town style source coverage:',JSON.stringify(styleCoverage));
+ const setRecords=entries.filter(e=>e.kind==='Collectible set'&&e.source?.includes('gtatown.com/collectibles/'));
+ assert.ok(setRecords.length>=20,'Collection set coverage regressed');
+ const {normalizeVehicles}=await import(pathToFileURL(join(dir,'vehicleNormalizer.mjs')).href);
+ const feed=JSON.parse(await readFile(join(root,'vehicleFeed.json'),'utf8'));
+ const sourceVehicles=normalizeVehicles(feed);
+ const byId=new Map(entries.map(e=>[e.id,e]));
+ for(const v of sourceVehicles){
+  const e=byId.get(v.id);
+  assert.ok(e&&e.kind==='Vehicle',v.id+' missing vehicle dossier');
+  if(v.topSpeedMph!==null)assert.equal(e.attributes['Top speed'],v.topSpeedMph+' mph (source-reported)');
+  if(v.realLife)assert.equal(e.attributes['Real-life reference'],v.realLife);
+  if(v.edition)assert.equal(e.attributes.Edition,v.edition);
+  if(v.mode)assert.equal(e.attributes['Game mode'],v.mode);
+ }
+ const vehicleDetails=await Promise.all(['gtatownVehicleDetailsA.json','gtatownVehicleDetailsB.json'].map(name=>readFile(join(root,name),'utf8').then(JSON.parse)));
+ const vehicleRows=vehicleDetails.flat();
+ assert.equal(new Set(vehicleRows.map(x=>x.source)).size,vehicleRows.length);
+ assert.ok(vehicleRows.length>=20);
+ const lookup=new Map(sourceVehicles.map(v=>[v.source,v]));
+ let reviewedVehicleCount=0;
+ for(const row of vehicleRows){
+  const v=lookup.get(row.source);
+  if(!v||v.title!==row.title)continue;
+  const e=byId.get(v.id);
+  for(const [name,value] of Object.entries(row.attributes)){
+   if(name==='GTA Town acquisition methods')assert.equal(e.attributes[name],value);
+  }
+  reviewedVehicleCount++;
+ }
+ assert.ok(reviewedVehicleCount>=20,'Reviewed vehicle coverage regression');
+ const vehicleProgress=entries.filter(e=>e.kind==='Vehicle');
+ const productionProgressCoverage=Object.fromEntries(['Era','Specialist workshop','Base model','Design style','Spawn Locations','Registration cost','Sell value (stolen)','Race rental'].map(k=>[k,vehicleProgress.filter(e=>!isUnknown(e.attributes?.[k])).length]));
+ assert.ok(productionProgressCoverage.Era>=276,'Era evidence not integrated');
+ assert.ok(productionProgressCoverage['Specialist workshop']>=128,'Workshop evidence not integrated');
+ assert.ok(productionProgressCoverage['Base model']>=281,'Base model evidence not integrated');
+ assert.ok(productionProgressCoverage['Design style']>=100,'Style evidence not integrated');
+ const crosschecked=JSON.parse(await readFile(join(root,'vehicleCrosscheckFacts.json'),'utf8'));
+ for(const row of crosschecked.rows){
+  const found=vehicleProgress.filter(e=>e.title===row.title);
+  assert.equal(found.length,1,'Duplicate or missing crosschecked vehicle: '+row.title);
+  for(const [field,value] of Object.entries(row.attributes))assert.ok(!isUnknown(found[0].attributes[field]),'Missing crosschecked field '+row.title+' '+field);
+  for(const ref of row.refs)assert.ok(found[0].relatedSources.some(x=>x.url===ref.url),'Missing crosscheck source '+row.title);
+ }
+ const freeSpawnRows=crosschecked.rows.filter(r=>r.refs.some(s=>s.url==='https://gtatown.com/garage/free-cars'));
+ assert.ok(freeSpawnRows.length>=223,'Free-spawn source coverage regressed');
+ assert.equal(new Set(freeSpawnRows.map(r=>r.source)).size,freeSpawnRows.length);
+ const freeSpawnIntegrated=freeSpawnRows.filter(r=>vehicleProgress.some(e=>e.title===r.title&&e.attributes.Availability===r.attributes.Availability)).length;
+ console.log('VEHICLE_FREE_SPAWN_COVERAGE '+JSON.stringify({reviewed:freeSpawnRows.length,integrated:freeSpawnIntegrated,retainedExisting:freeSpawnRows.length-freeSpawnIntegrated}));
+ console.log('VEHICLE_PROGRESS_PRODUCTION '+JSON.stringify(productionProgressCoverage));
+ const wildlifeEvidence=[['American Black Bear',3],['Black Fox',3],['Leonida Panther',2]];
+ for(const [title,count] of wildlifeEvidence){
+  const found=entries.filter(e=>e.kind==='Animal'&&e.title===title);
+  assert.equal(found.length,1,'Duplicate or missing wildlife dossier: '+title);
+  assert.equal(found[0].attributes['Mapped hunting spots'],count);
+  assert.ok(found[0].relatedSources.some(x=>x.url.startsWith('https://gtatown.com/map?find=a-')));
+ }
+ const lombike=entries.find(e=>e.kind==='Vehicle'&&e.title==='Walter Lombike');
+ assert.ok(lombike,'Missing Walter Lombike');
+ assert.equal(lombike.vehicleStats.speed,6.9);
+ assert.equal(lombike.vehicleStats.acceleration,7.9);
+ assert.equal(lombike.vehicleStats.handling,7.9);
+ assert.equal(lombike.vehicleStats.offroad,2.3);
+ const {enrichMissionRecords}=await import(pathToFileURL(join(dir,'gtatownMissionEnrichment.mjs')).href);
+ const fixtureSource='https://gtatown.com/track/missions/example';
+ const seed=[{id:'m1',kind:'Mission',title:'Example',source:fixtureSource,attributes:{Chapter:'Existing','Reward':'Not verified in this atlas'},path:'/missions/m1'},{id:'m2',kind:'Mission',title:'Example',source:'https://gtatown.com/track/missions/other',attributes:{},path:'/missions/m2'}];
+ const candidate={kind:'Mission',title:'Example',source:fixtureSource,attributes:{Chapter:'Different',Rewards:'$100','Story order':1}};
+ const merged=enrichMissionRecords(seed,[candidate]);
+ assert.equal(merged.counts.matched,1);
+ assert.equal(merged.counts.filled,2);
+ assert.equal(merged.counts.conflicts,1);
+ assert.equal(merged.entries[0].attributes.Chapter,'Existing');
+ assert.equal(merged.entries[0].attributes.Reward,'$100');
+ assert.equal(merged.entries[0].storyOrder,1);
+ assert.equal(merged.entries[1],seed[1]);
+ assert.equal(seed[0].attributes.Reward,'Not verified in this atlas');
+ console.log('Individual mission enrichment:',JSON.stringify({counts:missionEnrichmentReport.counts,review:missionEnrichmentReport.review.length}));
+ console.log('Vehicle field recovery:',JSON.stringify({records:sourceVehicles.length,topSpeed:sourceVehicles.filter(v=>v.topSpeedMph!==null).length,realLife:sourceVehicles.filter(v=>v.realLife).length,edition:sourceVehicles.filter(v=>v.edition).length,mode:sourceVehicles.filter(v=>v.mode).length,individual:reviewedVehicleCount}));
+ const masterCoverage=Object.fromEntries(MASTER.map(g=>[g.id,entries.filter(e=>e.collections.some(c=>c==='archive/'+g.id||c.startsWith('archive/'+g.id+'/'))).length]));
+ console.log('Master archive production coverage:',JSON.stringify(masterCoverage));
+ const categoryFacts=JSON.parse(await readFile(join(root,'gtatownCategoryFacts.json'),'utf8'));
+ assert.equal(categoryFacts.length,24);
+ for(const row of categoryFacts){
+  const found=entries.filter(e=>e.kind===row.kind&&e.title===row.title);
+  assert.equal(found.length,1,'Missing or repeated category fact: '+row.title);
+  assert.ok(found[0].collections.includes(row.section),'Missing category membership: '+row.title);
+  assert.ok(found[0].source===row.source||found[0].relatedSources?.some(s=>s.url===row.source),'Missing source: '+row.title);
+ }
+ for(const group of ['organizations','racing','appearance','economy','culture','items','gameplay'])assert.ok(masterCoverage[group]>0,'Missing category coverage: '+group);
+ assert.ok(categoryEnrichmentReport.counts.guides>=12,'Guide cross-indexing regression');
+ const shopEvidence=JSON.parse(await readFile(join(root,'gtatownShopEvidence.json'),'utf8'));
+ assert.equal(shopEvidence.length,29);
+ console.log('Category enrichment:',JSON.stringify({facts:categoryFacts.length,counts:categoryEnrichmentReport.counts,unmatchedShops:categoryEnrichmentReport.review}));
+
  const report={entries:entries.length,byKind:{},views:0,attributes:0,omissions:{},unknownKinds:[]};
  for(const entry of entries){
   report.byKind[entry.kind]=(report.byKind[entry.kind]||0)+1;
@@ -57,5 +191,23 @@ try{
  const credit={title:'Example',kind:'Character',source:'https://example.com',description:'Actor is credited for Host in Station, in the radio host cast. This credit establishes the role and programme, not an independent story biography.',attributes:{Role:'Host','Credited performer':'Actor',Programme:'Station','Media category':'Radio host'}};
  const creditView=buildDossier(credit,true);
  assert.equal(creditView.sections[0].paragraphs[0],'This credit establishes the role and programme, not an independent story biography.');
+ // Explicit gaps are a measurable lower bound, not a claim that every absent field applies.
+ const coverage={total:entries.length,withExplicitGaps:0,withoutExplicitGaps:0,withNoDocumentedAttributes:0,byKind:{},records:[]};
+ const metadata=new Set(['Dossier completeness','Source confidence','Source classification','Source-listed details']);
+ for(const e of entries){
+  const attributes=Object.entries(e.attributes||{}).filter(([name])=>!metadata.has(name));
+  const unknown=attributes.filter(([,v])=>isUnknown(v)||v==null||(Array.isArray(v)&&!v.length)||(v&&typeof v==='object'&&!Object.keys(v).length)).map(([name])=>name);
+  const known=attributes.length-unknown.length;
+  const group=coverage.byKind[e.kind]||={total:0,withExplicitGaps:0,withoutExplicitGaps:0,withNoDocumentedAttributes:0,missingFields:0};
+  group.total++;
+  if(unknown.length){coverage.withExplicitGaps++;group.withExplicitGaps++;group.missingFields+=unknown.length;}
+  else{coverage.withoutExplicitGaps++;group.withoutExplicitGaps++;}
+  if(!known){coverage.withNoDocumentedAttributes++;group.withNoDocumentedAttributes++;}
+  if(unknown.length||!known)coverage.records.push({id:e.id,title:e.title,kind:e.kind,path:e.path,missing:unknown,documentedFields:known});
+ }
+ assert.equal(coverage.withExplicitGaps+coverage.withoutExplicitGaps,entries.length);
+ coverage.records.sort((a,b)=>b.missing.length-a.missing.length||a.documentedFields-b.documentedFields||a.id.localeCompare(b.id));
+ await writeFile(join(root,'dossierCompletenessAudit.json'),JSON.stringify(coverage,null,2)+'\n');
+ console.log('DOSSIER_COMPLETENESS '+JSON.stringify({...coverage,records:undefined}));
  console.log('Universal dossier audit:',JSON.stringify(report));
 }finally{await rm(dir,{recursive:true,force:true});}

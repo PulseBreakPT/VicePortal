@@ -1,0 +1,880 @@
+[
+  {
+    "kind": "Vehicle",
+    "title": "Bottcher 015A",
+    "source": "https://gtatown.com/garage/vehicles/bottcher-015a",
+    "attributes": {
+      "Real-life reference": "Boeing 767, Boeing 777, Boeing 787",
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: Take one from an airfield, helipad or hangar. 1 fixed parking spot.\nsteal: Parked on a military base. Map: https://gtatown.com/map?m=mile-zero-air-station"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Bottcher 020",
+    "source": "https://gtatown.com/garage/vehicles/bottcher-020",
+    "attributes": {
+      "Real-life reference": "Boeing 747-400, Boeing 747-8i (upper deck)",
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: Take one from an airfield, helipad or hangar.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Bottcher Buzzard",
+    "source": "https://gtatown.com/garage/vehicles/bottcher-buzzard",
+    "attributes": {
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: On military ground; expect a wanted level.\nsteal: Parked on a military base. Map: https://gtatown.com/map?m=mile-zero-air-station"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Bottcher Duster",
+    "source": "https://gtatown.com/garage/vehicles/bottcher-duster",
+    "attributes": {
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: Take one from an airfield, helipad or hangar. 4 fixed parking spots.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Brimstone Golfer",
+    "source": "https://gtatown.com/garage/vehicles/brimstone-golfer",
+    "attributes": {
+      "Game mode": "story",
+      "GTA Town acquisition methods": "spawn: One-off spawn. Left unlocked.\ncheat: Post-story phone cheat menu (hold L1/LB+R1/RB). Unlock: all sports challenges."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Brute Ripley",
+    "source": "https://gtatown.com/garage/vehicles/brute-ripley",
+    "attributes": {
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: Steal from traffic or parking, then register it. 1 fixed parking spot.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Brute Taco Van",
+    "source": "https://gtatown.com/garage/vehicles/brute-taco-van",
+    "attributes": {
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: Steal from traffic or parking, then register it. 1 fixed parking spot.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Buckingham Valkyrie",
+    "source": "https://gtatown.com/garage/vehicles/buckingham-valkyrie",
+    "attributes": {
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: On military ground; expect a wanted level.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Buckingham Volatus",
+    "source": "https://gtatown.com/garage/vehicles/buckingham-volatus",
+    "attributes": {
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: Take one from an airfield, helipad or hangar. 1 fixed parking spot on the map.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Calder CB69",
+    "source": "https://gtatown.com/garage/vehicles/calder-cb69",
+    "attributes": {
+      "Real-life reference": "Horizon Power Catamarans PC60, Hudson Powercat 56",
+      "Game mode": "story",
+      "GTA Town acquisition methods": "steal: Take one from a dock or marina. Can't be registered.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Calder Dibnah",
+    "source": "https://gtatown.com/garage/vehicles/calder-dibnah",
+    "attributes": {
+      "Real-life reference": "2007 Azimut 85; Ferretti 720 (roof canopy)",
+      "GTA Town acquisition methods": "Found at docks or marinas; 66 fixed parking spots; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Calder Marquis",
+    "source": "https://gtatown.com/garage/vehicles/calder-marquis",
+    "attributes": {
+      "GTA Town acquisition methods": "Found at docks or marinas; 98 fixed parking spots; cannot be registered.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Calder Shasa",
+    "source": "https://gtatown.com/garage/vehicles/calder-shasa",
+    "attributes": {
+      "Real-life reference": "Sea Ray 350 Sundancer; Regal 33 Express",
+      "GTA Town acquisition methods": "Found at docks or marinas; 230 fixed parking spots; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Calder Yakuruna",
+    "source": "https://gtatown.com/garage/vehicles/calder-yakuruna",
+    "attributes": {
+      "Real-life reference": "Riva 86 Domino",
+      "GTA Town acquisition methods": "Found at docks or marinas; 49 fixed parking spots; cannot be registered.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Cold Case L35P",
+    "source": "https://gtatown.com/garage/vehicles/cold-case-l35p",
+    "attributes": {
+      "Real-life reference": "Contender 25T; Contender 24S (base model: Lure Predator L35P)",
+      "GTA Town acquisition methods": "Unique fixed spawn or reward.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Decker Crake",
+    "source": "https://gtatown.com/garage/vehicles/decker-crake",
+    "attributes": {
+      "Real-life reference": "Eurocopter EC135; Eurocopter EC130",
+      "GTA Town acquisition methods": "Available at airfields, helipads or hangars.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Dingus Garda",
+    "source": "https://gtatown.com/garage/vehicles/dingus-garda",
+    "attributes": {
+      "Real-life reference": "Defender-class Response Boat-Small (40 ft)",
+      "GTA Town acquisition methods": "GTA Town lists 112 fixed parking spots; source reports traffic or parking acquisition and registration.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Dot Matrix Dibnah",
+    "source": "https://gtatown.com/garage/vehicles/dot-matrix-dibnah",
+    "attributes": {
+      "Real-life reference": "2007 Azimut 85; Ferretti 720 (roof canopy; base model: Calder Dibnah)",
+      "GTA Town acquisition methods": "Unique spawn; parked in the source-listed area.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Dr Sheehan's Airboat",
+    "source": "https://gtatown.com/garage/vehicles/dr-sheehans-airboat",
+    "attributes": {
+      "Real-life reference": "Diamondback Airboats Work Boat series; American Airboats AirRanger; Panther Airboats (base model: Airgator Airboat 09)",
+      "GTA Town acquisition methods": "Unique spawn."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Endurex Aerobike",
+    "source": "https://gtatown.com/garage/vehicles/endurex-aerobike",
+    "attributes": {
+      "GTA Town acquisition methods": "Found parked or ridden; 27 fixed parking spots.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hauners Cargobob",
+    "source": "https://gtatown.com/garage/vehicles/hauners-cargobob",
+    "attributes": {
+      "GTA Town acquisition methods": "Military grounds; acquisition may trigger a wanted level.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hauners Ridgway",
+    "source": "https://gtatown.com/garage/vehicles/hauners-ridgway",
+    "attributes": {
+      "Real-life reference": "Chevrolet T17E1 Staghound",
+      "GTA Town acquisition methods": "Military grounds; acquisition may trigger a wanted level.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hulls Pontoon",
+    "source": "https://gtatown.com/garage/vehicles/hulls-pontoon",
+    "attributes": {
+      "GTA Town acquisition methods": "Docks or marinas; 17 fixed parking spots; cannot be registered.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Immortal BMX",
+    "source": "https://gtatown.com/garage/vehicles/immortal-bmx",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique spawn; Tuff BMX base model, Pedal Power standout set."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Inflatable Flamingo",
+    "source": "https://gtatown.com/garage/vehicles/inflatable-flamingo",
+    "attributes": {
+      "GTA Town acquisition methods": "Post-story phone cheat menu; unlock by destroying 50 cocaine flamingos. Not listed in Progress vehicle list.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Kyle's Mallard",
+    "source": "https://gtatown.com/garage/vehicles/kyles-mallard",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique spawn; Lapwing Mallard base model, Retro standout set."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lapwing Mallard",
+    "source": "https://gtatown.com/garage/vehicles/lapwing-mallard",
+    "attributes": {
+      "GTA Town acquisition methods": "Airfields, helipads or hangars; 2 fixed parking spots. Post-story cheat unlock: 5 vehicle challenges."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lapwing Streamer 216-C",
+    "source": "https://gtatown.com/garage/vehicles/lapwing-streamer-216-c",
+    "attributes": {
+      "GTA Town acquisition methods": "Airfields, helipads or hangars.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Meteor Duster",
+    "source": "https://gtatown.com/garage/vehicles/meteor-duster",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique spawn; Bottcher Duster base model, Retro standout set.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Rugger Cretacean",
+    "source": "https://gtatown.com/garage/vehicles/rugger-cretacean",
+    "attributes": {
+      "GTA Town acquisition methods": "Docks or marinas; 8 fixed parking spots; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Rugger Hemming",
+    "source": "https://gtatown.com/garage/vehicles/rugger-hemming",
+    "attributes": {
+      "GTA Town acquisition methods": "Docks or marinas; 18 fixed parking spots; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Tuff BMX",
+    "source": "https://gtatown.com/garage/vehicles/tuff-bmx",
+    "attributes": {
+      "GTA Town acquisition methods": "Found parked or ridden; 95 fixed parking spots. Post-story cheat unlock: 5 fitness challenges."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Walter Crusher",
+    "source": "https://gtatown.com/garage/vehicles/walter-crusher",
+    "attributes": {
+      "GTA Town acquisition methods": "Found parked or ridden; 9 fixed parking spots."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Henshaw Rhode",
+    "source": "https://gtatown.com/garage/vehicles/henshaw-rhode",
+    "attributes": {
+      "Real-life reference": "Contender 39ST (base model: Rugger Rhode)",
+      "GTA Town acquisition methods": "Unique Patriot variant; Lake Leonida spawn.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hulls Flatdeck",
+    "source": "https://gtatown.com/garage/vehicles/hulls-flatdeck",
+    "attributes": {
+      "Real-life reference": "Shipyard De Hoop Breuil / Brion Ro-Ro barges",
+      "GTA Town acquisition methods": "Docks or marinas; 5 fixed parking spots; cannot be registered.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hulls Seacab",
+    "source": "https://gtatown.com/garage/vehicles/hulls-seacab",
+    "attributes": {
+      "Real-life reference": "Water Taxi Miami bay boats",
+      "GTA Town acquisition methods": "GTA Town reports 11 fixed parking spots; acquisition and registration details remain unconfirmed.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Kowaachobee Airboat",
+    "source": "https://gtatown.com/garage/vehicles/kowaachobee-airboat",
+    "attributes": {
+      "Real-life reference": "Diamondback Airboats Work Boat series; American Airboats AirRanger; Panther Airboats (base model: Airgator Airboat 09)",
+      "GTA Town acquisition methods": "Unique Swamp Style variant; fixed spawn.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Midsummer Erode",
+    "source": "https://gtatown.com/garage/vehicles/midsummer-erode",
+    "attributes": {
+      "Real-life reference": "2024 Santa Cruz Vala; Mondraker Crafty (base model: Del Perro Erode)",
+      "GTA Town acquisition methods": "Unique Pedal Power variant; left unlocked at spawn."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Mosaic Dibnah",
+    "source": "https://gtatown.com/garage/vehicles/mosaic-dibnah",
+    "attributes": {
+      "Real-life reference": "2007 Azimut 85; Ferretti 720 (roof canopy; base model: Calder Dibnah)",
+      "GTA Town acquisition methods": "Unique Ultra-Luxe variant; fixed spawn or reward.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Nagasaki Tao",
+    "source": "https://gtatown.com/garage/vehicles/nagasaki-tao",
+    "attributes": {
+      "Real-life reference": "Yamaha 242 Limited; Yamaha 255XD",
+      "GTA Town acquisition methods": "Docks or marinas; 139 fixed parking spots; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Naughty Boy Airboat",
+    "source": "https://gtatown.com/garage/vehicles/naughty-boy-airboat",
+    "attributes": {
+      "Real-life reference": "Diamondback Airboats Work Boat series; American Airboats AirRanger; Panther Airboats (base model: Airgator Airboat 09)",
+      "GTA Town acquisition methods": "Unique Swamp Style variant; fixed spawn."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Ocean Pearl CB69",
+    "source": "https://gtatown.com/garage/vehicles/ocean-pearl-cb69",
+    "attributes": {
+      "Real-life reference": "Horizon Power Catamarans PC60; Hudson Powercat 56 (base model: Calder CB69)",
+      "GTA Town acquisition methods": "Unique Girlypop variant; fixed spawn.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Rainbow Ripple L20S",
+    "source": "https://gtatown.com/garage/vehicles/rainbow-ripple-l20s",
+    "attributes": {
+      "Real-life reference": "Contender 25 Bay; Key West 188 BR (base model: Lure Predator L20S)",
+      "GTA Town acquisition methods": "Unique Clout Chaser variant; Gambit Bay spawn."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Revolutionary Azure",
+    "source": "https://gtatown.com/garage/vehicles/revolutionary-azure",
+    "attributes": {
+      "Real-life reference": "Sea-Doo Spark (base model: Seashark Azure)",
+      "GTA Town acquisition methods": "Unique Patriot variant; fixed spawn.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Rudolph Tao",
+    "source": "https://gtatown.com/garage/vehicles/rudolph-tao",
+    "attributes": {
+      "Real-life reference": "Yamaha 242 Limited; Yamaha 255XD (base model: Nagasaki Tao)",
+      "GTA Town acquisition methods": "Unique Leonida Man variant; fixed spawn."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Rugger Fortune",
+    "source": "https://gtatown.com/garage/vehicles/rugger-fortune",
+    "attributes": {
+      "Real-life reference": "Custom Shrimp 82 IQF trawler",
+      "GTA Town acquisition methods": "Docks or marinas; 1 fixed parking spot; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Walter Lombike",
+    "source": "https://gtatown.com/garage/vehicles/walter-lombike",
+    "attributes": {
+      "Real-life reference": "Citi Bike Miami pedal-assist e-bike",
+      "GTA Town acquisition methods": "Found parked or ridden.",
+      "Speed rating": "6.9 / 10",
+      "Acceleration": "7.9 / 10",
+      "Handling": "7.9 / 10",
+      "Off-road rating": "2.3 / 10"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Westbound Azure",
+    "source": "https://gtatown.com/garage/vehicles/westbound-azure",
+    "attributes": {
+      "Real-life reference": "Sea-Doo Spark (base model: Seashark Azure)",
+      "GTA Town acquisition methods": "Unique Leonida Man variant; fixed spawn."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Will O' The Wisp Airboat",
+    "source": "https://gtatown.com/garage/vehicles/will-o-the-wisp-airboat",
+    "attributes": {
+      "Real-life reference": "Diamondback Airboats Work Boat series; American Airboats AirRanger; Panther Airboats (base model: Airgator Airboat 09)",
+      "GTA Town acquisition methods": "Unique Swamp Style variant; fixed spawn.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Dragonfly Volatus",
+    "source": "https://gtatown.com/garage/vehicles/dragonfly-volatus",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Ultra-Luxe variant; fixed spawn.",
+      "Seats": 4,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Dump",
+    "source": "https://gtatown.com/garage/vehicles/dump",
+    "attributes": {
+      "GTA Town acquisition methods": "Found in traffic or parking; 74 fixed parking spots. GTA Town lists registration.",
+      "Seats": 1,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Glacier Erode",
+    "source": "https://gtatown.com/garage/vehicles/glacier-erode",
+    "attributes": {
+      "Real-life reference": "2024 Santa Cruz Vala; Mondraker Crafty (base model: Del Perro Erode)",
+      "GTA Town acquisition methods": "Unique Pedal Power variant; fixed spawn.",
+      "Seats": 1,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hulls Sea Enchantress",
+    "source": "https://gtatown.com/garage/vehicles/hulls-sea-enchantress",
+    "attributes": {
+      "Real-life reference": "2005 Crusader Boats 34' GFY; Newton 36' Dive Special",
+      "GTA Town acquisition methods": "Docks or marinas; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "HVY Bulldozer",
+    "source": "https://gtatown.com/garage/vehicles/hvy-bulldozer",
+    "attributes": {
+      "GTA Town acquisition methods": "Found in traffic or parking; 269 fixed parking spots; registration available. Post-story cheat unlock: discover in Progress menu.",
+      "Drive": "AWD"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lacewing Maverick",
+    "source": "https://gtatown.com/garage/vehicles/lacewing-maverick",
+    "attributes": {
+      "Real-life reference": "Bell 206L LongRanger; Eurocopter AS350 (base model: Buckingham Maverick)",
+      "GTA Town acquisition methods": "Unique Law & Order variant; fixed spawn.",
+      "Seats": 4,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lapwing Nimbus",
+    "source": "https://gtatown.com/garage/vehicles/lapwing-nimbus",
+    "attributes": {
+      "GTA Town acquisition methods": "Airfields, helipads or hangars; 1 fixed parking spot.",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lure Predator L20S",
+    "source": "https://gtatown.com/garage/vehicles/lure-predator-l20s",
+    "attributes": {
+      "Real-life reference": "Contender 25 Bay; Key West 188 BR",
+      "GTA Town acquisition methods": "Docks or marinas; 272 fixed parking spots; cannot be registered. Appears in Unwanted Attention."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lure Predator L35P",
+    "source": "https://gtatown.com/garage/vehicles/lure-predator-l35p",
+    "attributes": {
+      "Real-life reference": "Contender 25T; Contender 24S",
+      "GTA Town acquisition methods": "Docks or marinas; cannot be registered. Appears in Gone Fishing."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Maibatsu Caddy",
+    "source": "https://gtatown.com/garage/vehicles/maibatsu-caddy",
+    "attributes": {
+      "Real-life reference": "Club Car Precedent",
+      "GTA Town acquisition methods": "Found in traffic or parking; 53 fixed parking spots; registration available."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "MTL CR5013",
+    "source": "https://gtatown.com/garage/vehicles/mtl-cr5013",
+    "attributes": {
+      "Real-life reference": "1978 American 9299",
+      "GTA Town acquisition methods": "Found in traffic or parking; 66 fixed parking spots; registration available.",
+      "Drive": "AWD"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Nagasaki Sea Sparrow",
+    "source": "https://gtatown.com/garage/vehicles/nagasaki-sea-sparrow",
+    "attributes": {
+      "GTA Town acquisition methods": "Airfields, helipads or hangars; 7 fixed parking spots, 5 mapped. Appears in Swamped at Big Pine. Post-story cheat unlock: 5 exploration challenges."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Rugger Rhode",
+    "source": "https://gtatown.com/garage/vehicles/rugger-rhode",
+    "attributes": {
+      "Real-life reference": "Contender 39ST",
+      "GTA Town acquisition methods": "Docks or marinas; 165 fixed parking spots; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Seashark Azure",
+    "source": "https://gtatown.com/garage/vehicles/seashark-azure",
+    "attributes": {
+      "Real-life reference": "Sea-Doo Spark",
+      "GTA Town acquisition methods": "Docks or marinas; 63 fixed parking spots; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Seashark Sedna",
+    "source": "https://gtatown.com/garage/vehicles/seashark-sedna",
+    "attributes": {
+      "Real-life reference": "Sea-Doo RXT-X 300; Yamaha WaveRunner",
+      "GTA Town acquisition methods": "Docks or marinas; 50 fixed parking spots, 1 mapped; cannot be registered."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Shining Sea Squalo",
+    "source": "https://gtatown.com/garage/vehicles/shining-sea-squalo",
+    "attributes": {
+      "Real-life reference": "Riviera M290 Sports Cruiser; Bayliner 2855 Ciera Sunbridge (base model: Shitzu Squalo)",
+      "GTA Town acquisition methods": "Unique Patriot variant; fixed spawn.",
+      "Seats": 2,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Stolen Valor 300-H",
+    "source": "https://gtatown.com/garage/vehicles/stolen-valor-300-h",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Retro variant; left unlocked at Bobcat Key.",
+      "Seats": 1,
+      "Spawn Locations": "Bobcat Key"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Street Art Squalo",
+    "source": "https://gtatown.com/garage/vehicles/street-art-squalo",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Fine Art variant; fixed spawn.",
+      "Seats": 2,
+      "Real-life reference": "Riviera M290 Sports Cruiser; Bayliner 2855 Ciera Sunbridge (base model: Shitzu Squalo)"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Typhoon Squalo",
+    "source": "https://gtatown.com/garage/vehicles/typhoon-squalo",
+    "attributes": {
+      "GTA Town acquisition methods": "Ultimate Edition reward.",
+      "Seats": 2,
+      "Real-life reference": "Riviera M290 Sports Cruiser; Bayliner 2855 Ciera Sunbridge (base model: Shitzu Squalo)",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "'92 Mammoth Patriot",
+    "source": "https://gtatown.com/garage/vehicles/mammoth-patriot-92",
+    "attributes": {
+      "GTA Town acquisition methods": "Military base; 3 fixed spots, 1 mapped.",
+      "Drive": "AWD",
+      "Spawn Locations": "Mile Zero Air Station"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Black Dragon Mallard",
+    "source": "https://gtatown.com/garage/vehicles/black-dragon-mallard",
+    "attributes": {
+      "GTA Town acquisition methods": "Reward for completing knife flight stunts.",
+      "Seats": 1,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Booty Bang Nimbus",
+    "source": "https://gtatown.com/garage/vehicles/booty-bang-nimbus",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Clout Chaser variant; fixed spawn.",
+      "Seats": 8,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Candyman Scorcher",
+    "source": "https://gtatown.com/garage/vehicles/candyman-scorcher",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Pedal Power variant; fixed spawn or reward.",
+      "Seats": 1,
+      "Drive": "RWD",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Cellerica Shamal",
+    "source": "https://gtatown.com/garage/vehicles/cellerica-shamal",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Ultra-Luxe variant; fixed spawn or reward.",
+      "Seats": 10,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Ghost Cruiser",
+    "source": "https://gtatown.com/garage/vehicles/ghost-cruiser",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Pedal Power variant; left unlocked at its fixed spawn.",
+      "Seats": 1,
+      "Drive": "RWD"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "HVY Airtug",
+    "source": "https://gtatown.com/garage/vehicles/hvy-airtug",
+    "attributes": {
+      "GTA Town acquisition methods": "Traffic or parking; 18 fixed spots, 1 mapped; registration available.",
+      "Drive": "RWD"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lapwing 300-H",
+    "source": "https://gtatown.com/garage/vehicles/lapwing-300-h",
+    "attributes": {
+      "GTA Town acquisition methods": "Airfields, helipads or hangars.",
+      "Seats": 1,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Lifta",
+    "source": "https://gtatown.com/garage/vehicles/lifta",
+    "attributes": {
+      "GTA Town acquisition methods": "Traffic or parking; 593 fixed parking spots; registration available.",
+      "Seats": 1,
+      "Drive": "AWD"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Love Fist Shamal",
+    "source": "https://gtatown.com/garage/vehicles/love-fist-shamal",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Throwback variant; fixed spawn.",
+      "Seats": 10,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Millionaire BMX",
+    "source": "https://gtatown.com/garage/vehicles/millionaire-bmx",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Pedal Power variant; fixed spawn.",
+      "Seats": 1,
+      "Drive": "RWD",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Pussycat Mammatus",
+    "source": "https://gtatown.com/garage/vehicles/pussycat-mammatus",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Girlypop variant; fixed spawn.",
+      "Seats": 4
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Seashark Hydroblast",
+    "source": "https://gtatown.com/garage/vehicles/seashark-hydroblast",
+    "attributes": {
+      "GTA Town acquisition methods": "Docks or marinas; cannot be registered. Appears in Dubious Provenance.",
+      "Seats": 2
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Shitzu Squalo",
+    "source": "https://gtatown.com/garage/vehicles/shitzu-squalo",
+    "attributes": {
+      "GTA Town acquisition methods": "Docks or marinas; 131 fixed parking spots; cannot be registered. Ultimate Edition bonus near Y Hotel, Chapter 4.",
+      "Seats": 2,
+      "Real-life reference": "Riviera M290 Sports Cruiser; Bayliner 2855 Ciera Sunbridge"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Silver Bullet Mallard",
+    "source": "https://gtatown.com/garage/vehicles/silver-bullet-mallard",
+    "attributes": {
+      "GTA Town acquisition methods": "Unique Retro variant; Wild Hog Point spawn.",
+      "Seats": 1,
+      "Spawn Locations": "Wild Hog Point",
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Speeder 700 GT",
+    "source": "https://gtatown.com/garage/vehicles/speeder-700-gt",
+    "attributes": {
+      "GTA Town acquisition methods": "Docks or marinas; 61 fixed spots; cannot be registered. Post-story cheat unlock: 5 combat challenges.",
+      "Seats": 4,
+      "Real-life reference": "Frauscher 1017 GT; Riva Aquariva Super; Cranchi E26 Classic"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "TH42 Telehandler",
+    "source": "https://gtatown.com/garage/vehicles/th42-telehandler",
+    "attributes": {
+      "GTA Town acquisition methods": "Traffic or parking; 145 fixed spots; registration available.",
+      "Seats": 1,
+      "Drive": "AWD",
+      "Real-life reference": "JCB 512 26TC"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Buckingham Shamal",
+    "source": "https://gtatown.com/garage/vehicles/buckingham-shamal",
+    "attributes": {
+      "GTA Town acquisition methods": "Airfields, helipads or hangars; 2 fixed parking spots.",
+      "Seats": 10,
+      "Source confidence": "not yet confirmed by two sources."
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Stanley Furrow TC 2350",
+    "source": "https://gtatown.com/garage/vehicles/stanley-furrow-tc-2350",
+    "attributes": {
+      "GTA Town acquisition methods": "Traffic or parking; registration available.",
+      "Seats": 1,
+      "Drive": "AWD",
+      "Real-life reference": "New Holland tractors; John Deere tractors"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Walter Cruiser",
+    "source": "https://gtatown.com/garage/vehicles/walter-cruiser",
+    "attributes": {
+      "GTA Town acquisition methods": "Found parked or ridden; 115 fixed parking spots.",
+      "Seats": 1,
+      "Drive": "RWD"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hauners APC",
+    "source": "https://gtatown.com/garage/vehicles/hauners-apc",
+    "attributes": {
+      "GTA Town acquisition methods": "Military base; wanted level expected.",
+      "Drive": "AWD",
+      "Spawn Locations": "Mile Zero Air Station"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hauners P-996 LAZER",
+    "source": "https://gtatown.com/garage/vehicles/hauners-p-996-lazer",
+    "attributes": {
+      "GTA Town acquisition methods": "Military base; post-story cheat unlock: all challenges.",
+      "Spawn Locations": "Mile Zero Air Station",
+      "Special Features": "Military aircraft tracker (source-reported)"
+    }
+  },
+  {
+    "kind": "Vehicle",
+    "title": "Hauners Rhino Tank",
+    "source": "https://gtatown.com/garage/vehicles/hauners-rhino-tank",
+    "attributes": {
+      "GTA Town acquisition methods": "Military base; cheat unlock: all survival challenges.",
+      "Drive": "AWD",
+      "Spawn Locations": "Mile Zero Air Station",
+      "Real-life reference": "M1 Abrams; Leopard 2A5 turret"
+    }
+  }
+]
