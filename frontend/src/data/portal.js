@@ -1,4 +1,6 @@
 import openDataV2 from './openDataV2.json';
+import githubDataV3 from './githubDataV3.json';
+import {mergeGitHubData} from './githubDataV3.mjs';
 import {mergeOpenData} from './openDataV2.mjs';
 import categoryFacts from './gtatownCategoryFacts.json';
 import shopEvidence from './gtatownShopEvidence.json';
@@ -105,7 +107,8 @@ export const gtaTownExtendedReport=extendGtaTown(buildMaster(universalReport.ent
 export const missionEnrichmentReport=enrichMissionRecords(gtaTownExtendedReport.entries,[...missionDetailsA,...missionDetailsB]);
 export const categoryEnrichmentReport=enrichCategories(missionEnrichmentReport.entries,shopEvidence);
 export const openDataV2Report=mergeOpenData(categoryEnrichmentReport.entries,openDataV2);
-export const entries=openDataV2Report.entries;
+export const githubDataV3Report=mergeGitHubData(openDataV2Report.entries,githubDataV3);
+export const entries=githubDataV3Report.entries;
 export const entryById = Object.fromEntries(entries.map(x=>[x.id,x]));
 export const entriesFor = id => {const ids=descendantIds(id);return entries.filter(e=>e.collections.some(c=>ids.includes(c)));};
 export const getItemPath = item => entryById[item.id]?.path || '/explore';
