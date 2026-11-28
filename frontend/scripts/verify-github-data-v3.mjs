@@ -51,3 +51,13 @@ assert.equal(sharedResult.bySourceId.get('food-001').method,'shared upstream ID 
 assert.equal(sharedResult.calibration.sharedIdMatches,1);
 const wrongPoint={...sharedMarker,attributes:{...sharedMarker.attributes,'Open map X':401}};
 assert.equal(buildGeographicCrosswalk(sharedEntries,{locations:[...markers,wrongPoint]},sharedCreator).bySourceId.has('food-001'),false);
+
+// Card aliases retain collection, character and colour variant; coordinates alone do not suffice.
+const cardRaw={name:'Nine1Nine Dancers card #12: Example (Gold)',type:'Collectible card',slug:'example-card',map_x:400*64,map_y:500*64,url:'https://gtatown.com/locations/example-card'};
+const cardEntry={id:'card',kind:'Collectible',title:cardRaw.name,source:cardRaw.url,attributes:{}};
+const cardMarker={id:'card-001',title:'Nine1Nine card: Example (Gold)',kind:'Collectible',sourceKey:'locations',attributes:{'Open map X':400,'Open map Y':500,'Map category':'card'}};
+const cardCreator={datasets:{locations:{rows:sourceRows},collectibles:{rows:[cardRaw]}}};
+const cardGeo=buildGeographicCrosswalk([...geoEntries,cardEntry],{locations:[...markers,cardMarker]},cardCreator);
+assert.equal(cardGeo.bySourceId.get('card-001')?.method,'card collection + variant + coordinates');
+const differentCard={...cardMarker,title:'Nine1Nine card: Example (Silver)'};
+assert.equal(buildGeographicCrosswalk([...geoEntries,cardEntry],{locations:[...markers,differentCard]},cardCreator).bySourceId.has('card-001'),false);
