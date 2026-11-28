@@ -27,10 +27,10 @@ const crossKind={
  basejump:['Base jump'],stunt:['Stunt jump'],knife:['Knife flight'],towatm:['Tow ATM'],race:['Race']
 };
 export function buildGeographicCrosswalk(entries,data,creator){
- const raw=[],byName=new Map(),byOriginalId=new Map(),byCard=new Map(),byActivity=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map(),rawByEntry=new Map();
+ const raw=[],byName=new Map(),byOriginalId=new Map(),byLandmarkOriginalId=new Map(),byCard=new Map(),byActivity=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map(),rawByEntry=new Map(),blockedSourceIds=new Set();
  for(const dataset of ['locations','collectibles'])for(const r of creator?.datasets?.[dataset]?.rows||[]){
   if(!finite(r.map_x)||!finite(r.map_y)||!r.url?.startsWith('https://gtatown.com/locations/')||!norm(r.name))continue;
-  const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);if(dataset==='collectibles'&&r.type==='Collectible card')add(byCard,cardIdentity(r.name),row);if(dataset==='collectibles')for(const [key,type] of Object.entries(activityTypes)){if(norm(r.type)===norm(type)&&activityIdentity(key,r.name))add(byActivity,key+'|'+activityIdentity(key,r.name),row);}const original=String(r.slug||r.url.split('/').at(-1)||'').match(/-o([a-z0-9]+)$/i);if(original)add(byOriginalId,norm(original[1]),row);
+  const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);if(dataset==='collectibles'&&r.type==='Collectible card')add(byCard,cardIdentity(r.name),row);if(dataset==='collectibles')for(const [key,type] of Object.entries(activityTypes)){if(norm(r.type)===norm(type)&&activityIdentity(key,r.name))add(byActivity,key+'|'+activityIdentity(key,r.name),row);}const original=String(r.slug||r.url.split('/').at(-1)||'').match(/-o([a-z0-9]+)$/i);if(original)add(byOriginalId,norm(original[1]),row);const landmark=String(r.slug||r.url.split('/').at(-1)||'').match(/-(l\d+)$/i);if(dataset==='locations'&&landmark)add(byLandmarkOriginalId,norm(landmark[1]),row);
  }
  entries.forEach((e,i)=>{if(!['Location','Collectible'].includes(e.kind))return;for(const u of unique([e.source,...(e.relatedSources||[]).map(r=>r.url)]))if(String(u).startsWith('https://gtatown.com/locations/'))add(entryByURL,url(u),i);});
  for(const t of raw)for(const i of unique(entryByURL.get(url(t.url))||[]))if(entries[i].kind===t.kind)add(rawByEntry,i,t);
@@ -39,10 +39,10 @@ export function buildGeographicCrosswalk(entries,data,creator){
  const anchors=rows.filter(r=>sourceNames.get(norm(r.title))?.length===1&&byName.get(norm(r.title))?.length===1).map(r=>dist(r,byName.get(norm(r.title))[0]));
  const inliers=anchors.filter(d=>d<=8).length;
  const calibration={anchors:anchors.length,inliers,scale:64,tolerance:8,enabled:anchors.length>=100&&inliers/anchors.length>=0.75};
- if(!calibration.enabled)return {bySourceId,byEntry,landmarkById,rawByEntry,calibration};
+ if(!calibration.enabled)return {bySourceId,byEntry,landmarkById,rawByEntry,blockedSourceIds,calibration};
  const sourceIdIndex=new Map();for(const r of rows)add(sourceIdIndex,norm(r.id),r);
  for(const r of rows){
-  const original=byOriginalId.get(norm(r.id))||[];
+  const original=r.sourceKey==='places'&&/^l\d+$/i.test(r.id)?(byLandmarkOriginalId.get(norm(r.id))||[]):(byOriginalId.get(norm(r.id))||[]);
   const sharedId=original.length===1&&sourceIdIndex.get(norm(r.id))?.length===1&&dist(r,original[0])<=8;
   let candidates=sharedId?original:(byName.get(norm(r.title))||[]).filter(t=>dist(r,t)<=8&&(t.kind===r.kind||(r.kind==='Location'&&t.kind==='Collectible'&&(crossKind[r.attributes['Map category']]||[]).some(x=>norm(x)===norm(t.type)))));
   let cardAlias=false;
@@ -55,7 +55,8 @@ export function buildGeographicCrosswalk(entries,data,creator){
    candidates=(byActivity.get(activity+'|'+activityIdentity(activity,r.title))||[]).filter(t=>dist(r,t)<=8);activityAlias=candidates.length===1;
   }
   // A contradictory original identifier cannot be bypassed with a name-only match.
-  if((original.length&&!sharedId)||candidates.length!==1)continue;
+  if(original.length&&!sharedId){blockedSourceIds.add(r.id);continue;}
+  if(candidates.length!==1)continue;
   const t=candidates[0],matches=unique(entryByURL.get(url(t.url))||[]).filter(i=>entries[i].kind===t.kind);
   if(matches.length!==1)continue;
   const i=matches[0];add(byEntry,i,{sourceId:r.id,index:i,url:t.url,distance:dist(r,t),method:sharedId?'shared upstream ID + coordinates':cardAlias?'card collection + variant + coordinates':activityAlias?'activity type + named target + coordinates':'name + coordinates'});
@@ -75,12 +76,16 @@ export function buildGeographicCrosswalk(entries,data,creator){
  if(calibration.landmarkEnabled){
   const claimed=new Map();
   for(const r of landmarkRows){
-   const [x,y]=projected(r),c=(byName.get(norm(r.title))||[]).filter(t=>t.kind==='Location'&&Math.hypot(x-t.map_x,y-t.map_y)<=8);
+   const [x,y]=projected(r),original=byLandmarkOriginalId.get(norm(r.id))||[],near=t=>t.kind==='Location'&&Math.hypot(x-t.map_x,y-t.map_y)<=8;
+   const shared=original.length===1&&near(original[0]);
+   if(original.length&&!shared)continue;
+   const c=shared?original:(byName.get(norm(r.title))||[]).filter(near);
    if(c.length!==1)continue;
    const targets=unique(entryByURL.get(url(c[0].url))||[]).filter(i=>entries[i].kind==='Location');
-   if(targets.length===1)add(claimed,targets[0],{id:r.id,index:targets[0],url:c[0].url});
+   if(targets.length===1)add(claimed,targets[0],{id:r.id,index:targets[0],url:c[0].url,method:shared?'GTADB landmark ID + projected coordinates':'GTADB name + projected coordinates'});
   }
-  for(const [i,v] of claimed)if(v.length===1)landmarkById.set(v[0].id,v[0]);
+  for(const [i,v] of claimed){const shared=v.filter(r=>r.method==='GTADB landmark ID + projected coordinates');const chosen=shared.length===1?shared[0]:v.length===1?v[0]:null;if(chosen)landmarkById.set(chosen.id,chosen);}
+  calibration.landmarkIdMatches=[...landmarkById.values()].filter(r=>r.method==='GTADB landmark ID + projected coordinates').length;
  }
- return {bySourceId,byEntry,landmarkById,rawByEntry,calibration};
+ return {bySourceId,byEntry,landmarkById,rawByEntry,blockedSourceIds,calibration};
 }
