@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       PUBLIC_URL: /VicePortal
@@ -101,21 +101,6 @@ jobs:
         run: yarn build
       - name: Prepare project-relative assets and route fallback
         run: node scripts/prepare-pages.mjs
-      - name: Install isolated browser test dependencies
-        run: |
-          npm install --prefix "$RUNNER_TEMP/vice-ui-test" --no-audit --no-fund playwright@1.58.2
-          "$RUNNER_TEMP/vice-ui-test/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Verify responsive Vice UI in Chromium
-        env:
-          VICE_PLAYWRIGHT_DIR: ${{ runner.temp }}/vice-ui-test
-        run: node scripts/verify-vice-ui-browser.mjs
-      - name: Upload responsive UI review
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: vice-ui-review
-          path: frontend/vice-ui-review/
-          if-no-files-found: warn
       - name: Stamp and validate deployable artifact
         run: node scripts/stamp-pages-build.mjs
       - uses: actions/upload-pages-artifact@v3

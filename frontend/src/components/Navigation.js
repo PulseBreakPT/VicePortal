@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Eye, EyeOff, Grid2X2, Search, Bookmark } from 'lucide-react';
-import { ViceMegaMenu, ViceMobileMenu } from './ViceNavigation';
 import { sectionById } from '../data/sections';
 import { entries } from '../data/portal';
 
@@ -25,7 +24,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
     const measure=()=>{
       const active=nav.querySelector('.nav-active');
       if(!active||!nav.clientWidth){setIndicator(null);return;}
-      setIndicator({x:active.getBoundingClientRect().left-nav.getBoundingClientRect().left,width:active.offsetWidth});
+      setIndicator({x:active.offsetLeft,width:active.offsetWidth});
     };
     measure();
     const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;
@@ -37,13 +36,12 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   useEffect(()=>{const handler=()=>setScrolled(window.scrollY>40);handler();window.addEventListener('scroll',handler,{passive:true});return()=>window.removeEventListener('scroll',handler);},[]);
   return <header className={`town-header ${scrolled?'is-stuck':''} ${pathname!=='/'?'portal-header':''}`} data-testid="site-header">
     <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">VICE<br/>ATLAS</span></Link>
-    <nav ref={navRef} className="town-nav smooth-nav" data-smooth-nav-ready={indicator?true:undefined} aria-label="Main navigation">{[['Map','/map','explore'],['Story','/story','story'],['Progress','/progress','progress'],['Garage','/garage','garage'],['Guides','/guides','guides'],['News','/news','news']].map(([title,path,area])=><div className="vice-nav-item" key={path}><Link to={path} data-testid={`nav-${title.toLowerCase()}`} className={root===area?'nav-active':''} aria-current={pathname===path?'page':undefined}>{title}</Link><ViceMegaMenu area={area} title={title} path={path}/></div>)}{indicator&&<motion.span className="smooth-nav-indicator" aria-hidden="true" initial={false} animate={{x:indicator.x,width:indicator.width}} transition={reduced?{duration:0}:{type:"spring",stiffness:340,damping:34,mass:.7}}/>}</nav>
+    <nav ref={navRef} className="town-nav smooth-nav" data-smooth-nav-ready={indicator?true:undefined} aria-label="Main navigation">{[['Map','/map','explore'],['Story','/story','story'],['Progress','/progress','progress'],['Garage','/garage','garage'],['Guides','/guides','guides'],['News','/news','news']].map(([title,path,area])=><Link key={path} to={path} data-testid={`nav-${title.toLowerCase()}`} className={root===area?'nav-active':''} aria-current={pathname===path?'page':undefined}>{title}</Link>)}{indicator&&<motion.span className="smooth-nav-indicator" aria-hidden="true" initial={false} animate={{x:indicator.x,width:indicator.width}} transition={reduced?{duration:0}:{type:"spring",stiffness:340,damping:34,mass:.7}}/>}</nav>
     <div className="town-header-actions">
       <button className="spoiler-toggle" data-testid="spoiler-toggle" aria-label={`Spoilers ${spoilers?'on':'off'}`} title={`Spoilers ${spoilers?'on':'off'}`} aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={17}/>:<EyeOff size={17}/>}<span>Spoilers {spoilers?'on':'off'}</span></button>
       <button className="town-icon" data-testid="open-search" aria-label="Search Vice Atlas" title="Search" onClick={()=>open({type:'search'})}><Search size={20}/></button>
       <Link to="/saved" className="town-icon your-atlas" data-testid="open-saved" title="Saved entries" aria-label={`Your atlas: ${saved.length} saved items`}><Bookmark size={18}/>{saved.length>0&&<span className="saved-count" data-testid="saved-count">{saved.length}</span>}</Link>
       <Link to="/directory" className="town-all-pages" data-testid="open-menu" aria-label="Full index"><Grid2X2 size={17}/><span>Full index</span></Link>
-      <ViceMobileMenu key={pathname}/>
     </div>
     <motion.div className="reading-progress" style={{scaleX:progress}} aria-hidden="true"/>
   </header>;
