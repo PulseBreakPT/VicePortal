@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { NeonCipher } from '../NeonCipher';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronRight, ChevronDown, Compass,PanelLeftClose,PanelLeftOpen } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, ChevronDown, Compass } from 'lucide-react';
 import { childrenOf, rootSections, sectionById } from '../../data/sections';
 import { entriesFor } from '../../data/portal';
 import { Reveal } from '../AtlasUI';
@@ -14,10 +13,7 @@ export const Breadcrumbs = ({section,item}) => {
   return <nav className="portal-breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs"><Link to="/" data-testid="breadcrumb-home">Vice Atlas</Link>{parents.map(p=><span key={p.id}><ChevronRight size={11}/><Link to={p.path} data-testid={`breadcrumb-${tid(p.id)}`} aria-current={!item&&p.id===section?.id?'page':undefined}>{p.title}</Link></span>)}{item&&<span data-testid="breadcrumb-current"><ChevronRight size={11}/>{item.title}</span>}</nav>;
 };
 export const Sidebar = () => <aside className="portal-sidebar" data-testid="portal-sidebar" data-lenis-prevent><Link className="sidebar-home" to="/directory" data-testid="sidebar-directory"><Compass size={17}/><span>FULL INDEX</span><ArrowUpRight size={15}/></Link><AtlasTree prefix="sidebar"/></aside>;
-export const PortalLayout = ({children}) => {
- const [collapsed,setCollapsed]=useState(false);
- return <div className={'portal-layout vice-layout'+(collapsed?' vice-sidebar-collapsed':'')}><div className="vice-sidebar-slot"><button type="button" className="vice-sidebar-toggle" aria-expanded={!collapsed} aria-label={collapsed?'Expand navigation':'Collapse navigation'} onClick={()=>setCollapsed(v=>!v)} data-testid="vice-sidebar-toggle">{collapsed?<PanelLeftOpen size={19}/>:<><PanelLeftClose size={19}/><span>Hide navigation</span></>}</button>{!collapsed&&<Sidebar/>}</div><div className="portal-main"><MobileAtlasNavigation/>{children}</div></div>;
-};
+export const PortalLayout = ({children}) => <div className="portal-layout"><Sidebar/><div className="portal-main"><MobileAtlasNavigation/>{children}</div></div>;
 
 export const PageHero = ({section,eyebrow,children,compact=false}) => {
   const records=entriesFor(section.id).length;
