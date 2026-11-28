@@ -433,3 +433,16 @@
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.atlas-app .vice-media-feature:hover img{transform:scale(1.035)}}
 @media(max-width:650px){.atlas-app .vice-media-features{grid-template-columns:minmax(0,1fr)}.atlas-app .media-feature-videos{min-height:290px}.atlas-app .vice-media-tabs{gap:16px}.atlas-app .vice-media-feature-copy{padding:22px}}
 @media(prefers-reduced-motion:reduce){.atlas-app .vice-media-feature img{transition:none}}
+
+
+/* Five-film launch presentation: scrolling controls keep touch targets intact. */
+.atlas-app .rs-trailer-controls{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;padding:5px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.atlas-app .rs-trailer-controls button,.atlas-app .rs-trailer-controls a{flex-shrink:0;white-space:nowrap}
+.atlas-app .rs-trailer-controls button[aria-pressed=true]{background:#fff0dd;color:#171428;border-color:#fff0dd}
+.atlas-app .rs-trailer-heading h2{font-size:clamp(38px,7vw,110px);max-width:16ch;margin-inline:auto;overflow-wrap:anywhere}
+.atlas-app .vice-launch-status{display:inline-flex;align-items:center;gap:8px;color:#fff4ed;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.atlas-app .vice-launch-status:before{content:'';width:7px;height:7px;border-radius:50%;background:#ffb5d2;flex-shrink:0}
+.atlas-app .vice-launch-platforms{font-size:12px;line-height:1.45;color:#fff0dd;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:12px}
+.atlas-app .vice-launch-platforms a{color:#fff0dd;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1200px){.atlas-app .rs-trailer-controls{justify-content:safe center}}
+@media(max-width:650px){.atlas-app .rs-trailer-controls{bottom:62px;left:12px;right:12px}.atlas-app .rs-trailer-controls button,.atlas-app .rs-trailer-controls a{font-size:12px;min-height:44px}}
