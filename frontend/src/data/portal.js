@@ -39,7 +39,7 @@ import townWorld from './gtatownWorld.json';
 import townFacts from './gtatownExtraFacts.json';
 import masterVerified from './masterVerified.json';
 import {buildMaster} from './masterArchive.mjs';
-import { articles, gallery, image, officialUrl, regions, vehicles } from './catalog';
+import { articles, gallery, image, officialUrl, regions, vehicles, officialFilms } from './catalog';
 import { descendantIds } from './sections';
 import { characterRecords } from './characterRecords';
 import { vehicleRecords } from './vehicleRecords';
@@ -100,7 +100,7 @@ const baseEntries = [
   ...vehicles.map(x=>base(x,'vehicles',[x.id==='backcountry-buggy'?'vehicles/off-road':x.id==='island-hopper'?'vehicles/aircraft':'vehicles/customisation'],'Visual spotlight')),
   ...carEntries,...weaponEntries,...radioEntries,...creatorRecords,
   ...guides.map(([id,title,section,photo,description,paragraphs])=>({...base({id,title,kind:'Guide',category:section.startsWith('game')?'Game information':'Field guide',image:image(photo),description,paragraphs,source:officialUrl},section,[section],['night-culture','reading-the-trailers','first-steps','source-guide','atlas-privacy'].includes(id)?'Fan editorial':'Official source'),spoiler:id==='story-premise'})),
-  ...[['trailer-1','Trailer 1','QdBZY2fkU-0','rs-trailer2'],['trailer-2','Trailer 2','VQRLujxTm3c','jason_and_lucia_01']].map(([id,title,videoId,photo])=>base({id,title,kind:'Video',image:image(photo),videoId,description:'Grand Theft Auto VI · An official film by Rockstar Games',source:`https://www.youtube.com/watch?v=${videoId}`},'videos',['videos'])),
+  ...officialFilms.map(({id,title,videoId,photo})=>base({id,title,kind:'Video',image:image(photo),videoId,description:'Grand Theft Auto VI · An official film by Rockstar Games',source:`https://www.youtube.com/watch?v=${videoId}`},'videos',['videos'])),
   base({id:'leonida-key-art',title:'Jason & Lucia — key art',kind:'Artwork',image:image('rs-poster-2'),description:'Official GTA VI promotional artwork. This is not presented as confirmed retail packaging.',source:officialUrl},'artwork',['artwork','wallpapers','covers']),
 ];
 export const universalReport=buildUniversal(universalSnapshot,universalSources,baseEntries.map(completeDossier));
