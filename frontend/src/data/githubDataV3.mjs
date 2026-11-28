@@ -92,6 +92,7 @@ export function mergeGitHubData(entries,data,creator){
   const k='map/'+r.sourceKey;tick(k,'rows');
   if(r.spoiler||!named(r.title)){tick(k,'skipped');continue;}
   if(r.alias){const i=mapToEntry.get(r.alias);if(i!==undefined){const {['Open GTA 6 Map ID']:omit,['Open map X']:omitX,['Open map Y']:omitY,...attributes}=r.attributes;fill(i,{...r,attributes},'map',r.sourceKey);mapToEntry.set(r.id,i);}else hold(k,r,'Explicit same_as target unresolved');continue;}
+  if(geo.blockedSourceIds.has(r.id)){hold(k,r,'Shared source ID has conflicting or ambiguous coordinates');continue;}
   const spatial=geo.bySourceId.get(r.id);
   if(spatial){
    const i=spatial.index;
@@ -120,7 +121,7 @@ export function mergeGitHubData(entries,data,creator){
  for(const r of data.landmarks||[]){
   const k='landmarks/landmarks';tick(k,'rows');const shared=mapToEntry.get(r.id),spatial=geo.landmarkById.get(r.id);const i=shared!==undefined?shared:spatial?.index;
   if(i!==undefined&&named(r.title)&&(norm(locName(out[i]))===norm(r.title)||spatial?.index===i)&&(!spatial||spatial.index===i)){
-   fill(i,r,'landmarks','landmarks');
+   fill(i,r,'landmarks','landmarks',spatial?[{label:'GTA Town pin · '+spatial.method,url:spatial.url}]:[]);
   }else {if(!named(r.title))tick(k,'skipped');else hold(k,r,'No shared matched map ID and name');}
  }
  for(const [key,kind] of [['cheats','Cheat'],['missions','Mission']])for(const r of data[key]||[]){
