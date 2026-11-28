@@ -72,6 +72,10 @@ try{
   assert.ok(!(await page.getByTestId('gallery-heading').innerText()).includes('[object Object]'),name+' gallery title');
   await go('experience');
   await visible('rs-trailer-section');
+  assert.equal(await page.locator('.rs-trailer-controls button').count(),5);
+  assert.match(await page.getByTestId('rs-trailer-heading').innerText(),/LAUNCH TRAILER/);
+  await page.getByTestId('rs-select-out-now').click();
+  assert.match(await page.getByTestId('rs-trailer-heading').innerText(),/OUT NOW/);
   await page.getByTestId('rs-select-trailer-1').click();
   assert.match(await page.getByTestId('rs-trailer-heading').innerText(),/TRAILER 1/);
   assert.equal(await page.locator('.rs-inline-player iframe').count(),0);
@@ -91,6 +95,7 @@ try{
   await page.screenshot({path:join(dir,name+'-media-features.png'),animations:'disabled'});
   await page.getByTestId('vice-media-tabs').getByRole('link',{name:'Screenshots',exact:true}).click();
   await page.waitForURL('**/screenshots');
+  await page.locator('[data-testid="vice-media-tabs"] a[aria-current="page"]').filter({hasText:'Screenshots'}).waitFor({state:'visible'});
   assert.equal(await page.getByTestId('vice-media-tabs').getByRole('link',{name:'Screenshots',exact:true}).getAttribute('aria-current'),'page');
   await fit('media collection');
   await go('vehicles');await visible('catalog-filter');await fit('catalogue');
