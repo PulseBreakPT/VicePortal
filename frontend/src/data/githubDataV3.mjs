@@ -103,7 +103,7 @@ export function mergeGitHubData(entries,data){
   const generic=/^(?:location|building|hotel|restaurant|garage|house|shop|store|parking|unknown|apartment|residential|road|bridge|park|beach|gas station|warehouse)(?: \d+)?$/i.test(name);
   if(r.sourceKey==='places'&&r.kind==='Location'&&l&&norm(l.title)===name&&a.length&&terms(l.area).some(x=>a.includes(x))&&!generic&&name.length>=5&&names.get(compact(r.title))?.length===1){
    const attrs={...r.attributes,...fields({Area:r.area})};
-   const i=create({...r,attributes:attrs},'map','places','github-v3-place-'+slug(r.id),'locations','Location');
+   const i=create({...r,attributes:attrs},'map','places','locations','github-v3-place-'+slug(r.id),'Location');
    mapToEntry.set(r.id,i);claimedEntries.add(i);add(idx.places,name,i);add(idx.allNames,compact(r.title),i);
   }else hold(k,r,'No independently resolvable canonical identity');
  }
