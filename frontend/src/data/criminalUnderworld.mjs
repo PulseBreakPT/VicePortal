@@ -126,6 +126,7 @@ export const gangGroups = [
   ]
 ];
 const extras = [
+  ["dominican-cartel","Dominican Cartel","Drug cartel","A reported cartel associated with Vespucci Mansion in Rialto Islands. The site belongs to the Other Criminals tracker category.",true,"cartels"],
   [
     "albanian-mob",
     "Albanian Mob",
@@ -327,8 +328,9 @@ export function mergeCriminalUnderworld(existing){
   const area=normalize(candidate.attributes.Area);
   const areaMatches=isOperation&&area?compatible.filter(i=>['Area','Region','District','Neighborhood','Neighbourhood'].some(k=>String(entries[i].attributes?.[k]||'').split(/[,;·]/).some(s=>normalize(s)===area))):[];
   const selected=direct>=0?[direct]:areaMatches.length===1?areaMatches:compatible;
+  const conflictingArea=isOperation&&direct<0&&selected.length===1&&areaMatches.length===0&&['Area','Region','District','Neighborhood','Neighbourhood'].some(k=>!unknown(entries[selected[0]].attributes?.[k]));
   const generic=isOperation&&/^(stash house|weed grow|biker hideout|fishing shacks)$/i.test(candidate.title);
-  if((matches.length>1&&direct<0&&areaMatches.length!==1)||(matches.length&&selected.length!==1)||(generic&&direct<0&&selected.length===1&&areaMatches.length!==1&&normalize(entries[selected[0]].attributes?.Faction)!==normalize(candidate.attributes.Faction))){
+  if(conflictingArea||(matches.length>1&&direct<0&&areaMatches.length!==1)||(matches.length&&selected.length!==1)||(generic&&direct<0&&selected.length===1&&areaMatches.length!==1&&normalize(entries[selected[0]].attributes?.Faction)!==normalize(candidate.attributes.Faction))){
    review.push({title:candidate.title,reason:'Existing identity requires review',candidateIds:matches.map(i=>entries[i].id)});counts.review++;return;
   }
   if(selected.length===1){
@@ -353,7 +355,7 @@ export function mergeCriminalUnderworld(existing){
   }
  }
  for(const [id,title,type,description,spoiler,archive] of extras){
-  const source=['brian-heder-crew','only-raw-records'].includes(id)?OFFICIAL:STORY;
+  const source=id==='dominican-cartel'?'https://allthings.how/gta-6-gangs-list/':['brian-heder-crew','only-raw-records'].includes(id)?OFFICIAL:STORY;
   apply(base('faction-'+id,title,'Faction',type,'gangs',source,description,{'Tracker group':'Not a separate row in the nine-group tracker'},['gangs/story-factions','archive/organizations/'+archive],[ref('Reference',source),ref('Story faction guide',STORY)],spoiler));
  }
  apply(base('gang-operations-guide','Illegal operations & Pest Control','Guide','Gameplay guide','gangs',GUIDE,'Use the in-game Gangs tracker to follow completion across Leonida.',{'Named gangs':8,'Tracker groups':9,'Standard operations':operationCount,'Ultimate Edition bonus':bonusOperationCount,'Pest Control':'Complete an operation for each tracker group','Completion':'All 39 standard operations'},['guides','progress/100-percent'],[ref('PowerPyx location guide',GUIDE),ref('GTABase map',MAP)]));
