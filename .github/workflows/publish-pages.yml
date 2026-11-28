@@ -23,6 +23,7 @@ jobs:
       PUBLIC_URL: /VicePortal
       GENERATE_SOURCEMAP: 'false'
       CI: 'false'
+      REACT_APP_VICE_FITS_API: ${{ vars.VICE_FITS_API_URL }}
     defaults:
       run:
         working-directory: frontend

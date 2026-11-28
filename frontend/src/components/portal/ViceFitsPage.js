@@ -6,6 +6,7 @@ import {hideSpoiler} from '../../data/creatorRecords';
 import {SiteSelect} from '../ui/site-select';
 import {buildFashionIndex,classification,priceRange,normalizeSelection,estimate,filterFashion,parseShared,shareQuery} from './viceFitsModel.mjs';
 import './ViceFits.css';
+import ViceFitsCommunity from './ViceFitsCommunity';
 
 const KEY='vice-fits-looks-v1';
 const readLooks=()=>{try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(data)?data.filter(v=>v&&typeof v.name==='string'&&Array.isArray(v.ids)).slice(0,50):[];}catch{return [];}};
@@ -16,7 +17,7 @@ export default function ViceFitsPage({atlas}){
  const {search}=useLocation();
  const index=useMemo(()=>buildFashionIndex([...allIndex.items,...allIndex.stores].filter(e=>!hideSpoiler(e,atlas.spoilers))),[atlas.spoilers]);
  const byId=useMemo(()=>new Map(index.items.map(e=>[e.id,e])),[index]);
- const [look,setLook]=useState(()=>search.includes('pieces=')?parseShared(search,byId):{name:'My look',character:'Unspecified',ids:[]});
+ const [look,setLook]=useState(()=>new URLSearchParams(search).has('pieces')?parseShared(search,byId):{name:'My look',character:'Unspecified',ids:[]});
  const [saved,setSaved]=useState(readLooks);
  const [query,setQuery]=useState(''),[category,setCategory]=useState('All'),[store,setStore]=useState('All'),[limit,setLimit]=useState(24),[view,setView]=useState('Pieces'),[notice,setNotice]=useState(''),[shareLink,setShareLink]=useState('');
  const ids=normalizeSelection(look.ids,byId);
@@ -59,6 +60,7 @@ export default function ViceFitsPage({atlas}){
     {saved.map((s,i)=><div className="fits-saved" key={i}><button type="button" onClick={()=>{setLook({name:s.name.slice(0,80),character:['Jason','Lucia','Unspecified'].includes(s.character)?s.character:'Unspecified',ids:normalizeSelection(s.ids,byId)});setShareLink('');}}>{s.name} · {normalizeSelection(s.ids,byId).length} items</button><button type="button" aria-label={'Delete '+s.name} onClick={()=>persist(saved.filter((_,n)=>n!==i))}><Trash2 size={15}/></button></div>)}
    </aside>
   </div>
-  <p className="portal-muted">Data: <a href="https://gtatown.com/style" target="_blank" rel="noreferrer">GTA Town</a> and the existing atlas dossiers. Community outfit-sharing concept inspired by <a href="https://gtafits.com/" target="_blank" rel="noreferrer">GTA Fits</a>. No public user accounts, live rankings or game-save integration.</p>
+  <ViceFitsCommunity look={look} ids={ids} byId={byId} onLoad={next=>{setLook(next);setShareLink('');}}/>
+  <p className="portal-muted">Data: <a href="https://gtatown.com/style" target="_blank" rel="noreferrer">GTA Town</a> and the existing atlas dossiers. Community outfit-sharing concept inspired by <a href="https://gtafits.com/" target="_blank" rel="noreferrer">GTA Fits</a>. No game-save integration.</p>
  </section>;
 }

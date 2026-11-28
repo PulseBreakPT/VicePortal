@@ -1,4 +1,5 @@
 import asyncio
+from vice_fits import create_router as create_fits_router, initialize as initialize_fits
 from contextlib import suppress
 from fastapi import FastAPI, APIRouter, Query
 from dotenv import load_dotenv
@@ -88,6 +89,8 @@ async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
 
 # Include the router in the main app
 app.include_router(api_router)
+if os.getenv('VICE_FITS_ENABLED') == 'true':
+    app.include_router(create_fits_router(db))
 
 app.add_middleware(
     CORSMiddleware,
@@ -106,6 +109,10 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("startup")
 async def start_index_build():
+    if os.getenv('VICE_FITS_ENABLED') == 'true':
+        if len(os.getenv('VICE_FITS_ADMIN_TOKEN', '')) < 32:
+            raise RuntimeError('Configure VICE_FITS_ADMIN_TOKEN before enabling community')
+        await initialize_fits(db)
     app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
 
 @app.on_event("shutdown")
