@@ -91,6 +91,7 @@ try{
   await page.screenshot({path:join(dir,name+'-media-features.png'),animations:'disabled'});
   await page.getByTestId('vice-media-tabs').getByRole('link',{name:'Screenshots',exact:true}).click();
   await page.waitForURL('**/screenshots');
+  await page.locator('[data-testid="vice-media-tabs"] a[aria-current="page"]').filter({hasText:'Screenshots'}).waitFor({state:'visible'});
   assert.equal(await page.getByTestId('vice-media-tabs').getByRole('link',{name:'Screenshots',exact:true}).getAttribute('aria-current'),'page');
   await fit('media collection');
   await go('vehicles');await visible('catalog-filter');await fit('catalogue');
