@@ -70,7 +70,7 @@ export function mergeGitHubData(entries,data){
  function fill(i,r,p,k,extra=[]){
   const key=p+'/'+k;tick(key,'matched');
   const old=out[i],a={...old.attributes};let n=0;
-  for(const [f,v] of Object.entries(r.attributes||{})){if(!known(v))continue;const existing=Object.keys(a).find(x=>norm(x)===norm(f))||f;if(!known(a[existing])){a[existing]=v;n++;}else if(norm(a[existing])!==norm(v))conflicts.push({dataset:key,id:r.id||r.title,entryId:old.id,field:existing,retained:a[existing],candidate:v});}
+  for(const [f,v] of Object.entries(r.attributes||{})){if(!known(v))continue;const aliases={'real life reference':['real life','real counterpart','real life inspiration'],'available services':['services'],'unlock requirement':['unlock','requirement'],'chapter order':['order within chapter']};const equivalent=Object.keys(a).filter(x=>norm(x)===norm(f)||(aliases[norm(f)]||[]).includes(norm(x)));const existing=equivalent.find(x=>known(a[x]))||equivalent[0]||f;if(!known(a[existing])){a[existing]=v;n++;}else if(norm(a[existing])!==norm(v))conflicts.push({dataset:key,id:r.id||r.title,entryId:old.id,field:existing,retained:a[existing],candidate:v});}
   if(!n)return;
   out[i]={...old,attributes:a,relatedSources:[...new Map([...(old.relatedSources||[]),...refs(p,k),...extra].map(x=>[x.url,x])).values()]};changed.add(old.id);tick(key,'enriched');tick(key,'fields',n);
  }
@@ -81,19 +81,19 @@ export function mergeGitHubData(entries,data){
   out.push(item);tick(key,'added');return out.length-1;
  }
  const lm=new Map((data.landmarks||[]).map(r=>[r.id,r]));
- const mapToEntry=new Map();
+ const mapToEntry=new Map(),claimedEntries=new Set();
  const sorted=[...(data.locations||[]),...(data.places||[])];
- const names=new Map();for(const r of sorted)if(named(r.title))add(names,compact(r.title),r);
+ const names=new Map(),mapNamesByArea=new Map();for(const r of sorted)if(named(r.title)){add(names,compact(r.title),r);for(const a of terms(r.area))add(mapNamesByArea,compact(r.title)+'|'+a,r);}
  for(const r of sorted){
   const k='map/'+r.sourceKey;tick(k,'rows');
   if(r.spoiler||!named(r.title)){tick(k,'skipped');continue;}
-  if(r.alias){const i=mapToEntry.get(r.alias);if(i!==undefined){const {['Open GTA 6 Map ID']:omit,...attributes}=r.attributes;fill(i,{...r,attributes},'map',r.sourceKey);mapToEntry.set(r.id,i);}else hold(k,r,'Explicit same_as target unresolved');continue;}
+  if(r.alias){const i=mapToEntry.get(r.alias);if(i!==undefined){const {['Open GTA 6 Map ID']:omit,['Open map X']:omitX,['Open map Y']:omitY,...attributes}=r.attributes;fill(i,{...r,attributes},'map',r.sourceKey);mapToEntry.set(r.id,i);}else hold(k,r,'Explicit same_as target unresolved');continue;}
   let exact=unique(r.refs.flatMap(u=>idx.links.get(urlKey(u))||[]));
   const candidates=unique(idx.places.get(norm(r.title))||[]);
   const a=terms(r.area);
-  if(!exact.length)exact=candidates.filter(i=>out[i].kind===r.kind&&a.length&&areas(out[i]).some(x=>a.includes(x)));
+  if(!exact.length)exact=candidates.filter(i=>out[i].kind===r.kind&&a.length&&areas(out[i]).some(x=>a.includes(x)&&(mapNamesByArea.get(compact(r.title)+'|'+x)||[]).length===1));
   if(exact.length===1&&out[exact[0]].kind===r.kind){
-   const i=exact[0];if([...mapToEntry.values()].includes(i)){hold(k,r,'Multiple map IDs for canonical record');continue;}fill(i,r,'map',r.sourceKey);mapToEntry.set(r.id,i);continue;
+   const i=exact[0];if(claimedEntries.has(i)){hold(k,r,'Multiple map IDs for canonical record');continue;}fill(i,r,'map',r.sourceKey);mapToEntry.set(r.id,i);claimedEntries.add(i);continue;
   }
   if(exact.length||candidates.length||idx.allNames.has(compact(r.title))){hold(k,r,'Existing name or ambiguous identity');continue;}
   // New named places only: shared upstream landmark ID, matching name, no existing name,
@@ -103,7 +103,7 @@ export function mergeGitHubData(entries,data){
   if(r.sourceKey==='places'&&r.kind==='Location'&&l&&norm(l.title)===name&&a.length&&terms(l.area).some(x=>a.includes(x))&&!generic&&name.length>=5&&names.get(compact(r.title))?.length===1){
    const attrs={...r.attributes,...fields({Area:r.area})};
    const i=create({...r,attributes:attrs},'map','places','github-v3-place-'+slug(r.id),'locations','Location');
-   mapToEntry.set(r.id,i);add(idx.places,name,i);add(idx.allNames,compact(r.title),i);
+   mapToEntry.set(r.id,i);claimedEntries.add(i);add(idx.places,name,i);add(idx.allNames,compact(r.title),i);
   }else hold(k,r,'No independently resolvable canonical identity');
  }
  for(const r of data.landmarks||[]){
