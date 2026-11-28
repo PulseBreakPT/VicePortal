@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {buildFashionIndex,normalizeSelection,estimate,filterFashion,parseShared,shareQuery,priceRange} from '../src/components/portal/viceFitsModel.mjs';
+const store={id:'shop',path:'/shop',title:'Suburban',kind:'Store chain',collections:['archive/stores-services/clothing-stores']};
+const e={id:'top',path:'/top',title:'T-shirt',kind:'Clothing',attributes:{'Source-listed price':'$22 to $70','Source-listed details':'Brand · Suburban'}};
+const unknown={id:'hat',path:'/hat',title:'Hat',kind:'Clothing',attributes:{'Source-listed details':'Suburban-ish'}};
+const i=buildFashionIndex([store,e,e,unknown]);
+assert.equal(i.items.length,2);
+assert.deepEqual(i.matches.get('top'),[store]);
+assert.deepEqual(i.matches.get('hat'),[]);
+assert.deepEqual(filterFashion(i,{store:'shop'}),[e]);
+assert.deepEqual(priceRange(e),{min:22,max:70});
+assert.equal(priceRange(unknown),null);
+assert.deepEqual(estimate([e,unknown]),{min:22,max:70,unknown:1});
+const allowed=new Map(i.items.map(x=>[x.id,x]));
+assert.deepEqual(normalizeSelection(['top','top','fake'],allowed),['top']);
+assert.deepEqual(parseShared(shareQuery({name:'Beach & night',character:'Lucia',ids:['top','fake']}),allowed),{name:'Beach & night',character:'Lucia',ids:['top']});
+console.log('Vice Fits model checks passed');

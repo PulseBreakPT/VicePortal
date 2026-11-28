@@ -75,6 +75,7 @@ const rows = [
   ['guides/cheats/playstation','PlayStation cheats','guides/cheats','A different way to play. Cheat-code records for GTA VI on PlayStation.','vice_city_06'],
   ['guides/cheats/xbox','Xbox cheats','guides/cheats','Your game, your call. Cheat-code records for GTA VI on Xbox.','vice_city_06'],
   ['guides/cheats/pc','PC cheats','guides/cheats','Patience is part of the game. A console announcement alone establishes neither PC availability nor cheat support.','vice_city_06'],
+  ['guides/fits','Vice Fits','guides','Build a look. Track down the pieces, plan your purchases and share your wardrobe.','lucia_caminos_01'],
   ['guides/clothing','Clothing & appearance','guides','Dress for the occasion. The wardrobe: outfits, appearance and documented availability.','lucia_caminos_01'],
   ['guides/faq','Frequently asked questions','guides','Good questions deserve straight answers. The essentials about platforms, sources, bookmarks and atlas progress.','leonida_keys_01'],
   ['mechanics','Gameplay mechanics','guides','Learn the rules of the road. How Leonida works, according to documented gameplay systems.','garage-preview'],
