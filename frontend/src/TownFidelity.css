@@ -5,30 +5,37 @@
 .atlas-app .town-header,.atlas-app.portal-mode .town-header.portal-header,.atlas-app .town-header.is-stuck,.atlas-app.portal-mode .town-header.portal-header.is-stuck{background:transparent;backdrop-filter:none;border-bottom-color:transparent;transition:opacity .24s ease,transform .24s ease}
 .atlas-app .town-header.is-stuck{opacity:0;transform:translateY(-115%);pointer-events:none}
 
-/* A compact dock takes over after the masthead. Its route panel opens above the content. */
-.town-floating-nav{position:fixed;left:50%;bottom:22px;z-index:80;opacity:0;visibility:hidden;transform:translate(-50%,18px);transition:opacity .2s ease,transform .25s ease,visibility .2s}
+/* Research-led bottom navigation: four stable destinations plus a secondary More sheet. */
+.town-floating-nav{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:80;width:min(470px,calc(100vw - 24px));opacity:0;visibility:hidden;transform:translate(-50%,18px);transition:opacity .2s ease,transform .25s ease,visibility .2s}
 .town-floating-nav.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.town-floating-trigger{display:grid;grid-template-columns:22px minmax(95px,1fr) 18px;align-items:center;gap:11px;min-width:190px;min-height:52px;padding:7px 13px;border:1px solid #ffffff1c;border-radius:14px;background:#20213af2;color:var(--cream);box-shadow:0 18px 46px #07081575,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(22px);text-align:left;transition:background-color .2s,border-color .2s,transform .2s}
-.town-floating-trigger:hover{background:#292a48;border-color:#ffffff2b;transform:translateY(-2px)}
-.town-floating-trigger>svg:first-child{color:var(--pink)}
-.town-floating-trigger>span{display:flex;flex-direction:column;gap:3px;min-width:0}
-.town-floating-trigger small{font:600 8px/1 'Plus Jakarta Sans',sans-serif;color:#aaa1ba;letter-spacing:.1em}
-.town-floating-trigger strong{font:700 15px/1 'Barlow Condensed',sans-serif;color:var(--cream);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.town-floating-chevron{color:#a89db7;transition:transform .26s ease}
-.town-floating-nav.is-open .town-floating-chevron{transform:rotate(180deg)}
-.town-floating-panel{position:absolute;left:50%;bottom:calc(100% + 10px);width:440px;padding:10px;border:1px solid #ffffff18;border-radius:17px;background:#20213af7;box-shadow:0 24px 70px #07081599,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translate(-50%,10px) scale(.97);transform-origin:bottom center;pointer-events:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility .2s}
+.town-bottom-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;border:1px solid #ffffff1c;border-radius:18px;background:#20213af2;box-shadow:0 18px 46px #07081575,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(22px)}
+.town-bottom-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:54px;padding:6px 5px;border-radius:12px;color:#a9a1b8;transition:background-color .2s,color .2s,transform .18s}
+.town-bottom-item>svg{flex-shrink:0}
+.town-bottom-item>span{font:600 9px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.town-bottom-item:hover{background:#ffffff09;color:var(--cream)}
+.town-bottom-item:active{transform:scale(.97)}
+.town-bottom-item.nav-active{background:#2f2e52;color:var(--cream)}
+.town-bottom-item.nav-active:before{content:'';position:absolute;top:3px;left:50%;width:18px;height:2px;border-radius:2px;background:var(--pink);transform:translateX(-50%)}
+.town-bottom-item.nav-active>svg{color:var(--pink)}
+.town-floating-panel{position:absolute;left:50%;bottom:calc(100% + 10px);width:100%;padding:10px;border:1px solid #ffffff18;border-radius:17px;background:#20213af7;box-shadow:0 24px 70px #07081599,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translate(-50%,10px) scale(.97);transform-origin:bottom center;pointer-events:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility .2s}
 .town-floating-nav.is-open .town-floating-panel{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);pointer-events:auto}
 .town-floating-panel>header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 8px 13px}
 .town-floating-panel>header>span{font:700 22px/1 'Barlow Condensed',sans-serif;color:var(--cream);text-transform:uppercase}
 .town-floating-panel>header>small{font:600 8px/1 'Plus Jakarta Sans',sans-serif;color:#9d94ae;letter-spacing:.1em}
 .town-floating-panel>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.town-floating-panel>nav>a{display:grid;grid-template-columns:23px 1fr 15px;align-items:center;gap:9px;min-height:49px;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:#17182b;color:#d9d2e2;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
-.town-floating-panel>nav>a>small{font:600 9px 'Barlow Condensed',sans-serif;color:#817a91}
-.town-floating-panel>nav>a>strong{font:600 13px 'Plus Jakarta Sans',sans-serif}
+.town-floating-panel>nav>a{display:grid;grid-template-columns:22px minmax(0,1fr) 15px;align-items:center;gap:9px;min-height:58px;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:#17182b;color:#d9d2e2;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.town-floating-panel>nav>a>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.town-floating-panel>nav>a strong{font:600 12px/1 'Plus Jakarta Sans',sans-serif}
+.town-floating-panel>nav>a small{font:500 8px/1.2 'Plus Jakarta Sans',sans-serif;color:#8f879e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .town-floating-panel>nav>a>svg{color:#8d849c}
 .town-floating-panel>nav>a:hover{background:#292a48;border-color:#ffffff12;color:var(--cream);transform:translateY(-1px)}
 .town-floating-panel>nav>a.nav-active{background:var(--pink);color:var(--ink)}
-.town-floating-panel>nav>a.nav-active>small,.town-floating-panel>nav>a.nav-active>svg{color:var(--ink)}
+.town-floating-panel>nav>a.nav-active small,.town-floating-panel>nav>a.nav-active>svg{color:var(--ink)}
+.town-floating-search{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:9px;width:100%;min-height:48px;margin-top:6px;padding:9px 12px;border-radius:10px;background:#111222;color:var(--cream);text-align:left;transition:background-color .2s,color .2s}
+.town-floating-search:hover{background:#fff9cb;color:var(--ink)}
+.town-floating-search>small{font-size:8px;color:#8f879e}
+.town-floating-search:hover>small{color:var(--ink)}
+.portal-mode #main-content{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 /* GTA Town's active tab reads as a soft segmented capsule instead of a loose underline. */
 .atlas-app .town-nav.smooth-nav{gap:2px;padding:0;background:transparent;border:0}
@@ -119,16 +126,18 @@
   .portal-card-copy h3{font-size:23px}
   .portal-card-copy p{font-size:9px;min-height:31px}
   .directory-grid{gap:12px}
-  .town-floating-nav{left:50%;right:auto;bottom:13px;transform:translate(-50%,18px)}
+  .town-floating-nav{left:50%;right:auto;bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 20px);transform:translate(-50%,18px)}
   .town-floating-nav.is-visible{transform:translate(-50%,0)}
-  .town-floating-trigger{min-width:176px;min-height:49px;border-radius:13px}
-  .town-floating-panel{width:min(338px,calc(100vw - 24px));border-radius:15px;padding:8px}
+  .town-bottom-bar{border-radius:16px;padding:5px;gap:2px}
+  .town-bottom-item{min-height:52px;border-radius:11px}
+  .town-bottom-item>span{font-size:8px}
+  .town-floating-panel{width:100%;border-radius:15px;padding:8px}
   .town-floating-panel>header{padding:6px 7px 11px}
   .town-floating-panel>header>span{font-size:20px}
   .town-floating-panel>header>small{font-size:7px}
   .town-floating-panel>nav{gap:4px}
-  .town-floating-panel>nav>a{grid-template-columns:19px 1fr 13px;gap:7px;min-height:46px;padding:8px;border-radius:9px}
-  .town-floating-panel>nav>a>strong{font-size:11px}
+  .town-floating-panel>nav>a{grid-template-columns:19px minmax(0,1fr) 13px;gap:7px;min-height:54px;padding:8px;border-radius:9px}
+  .town-floating-panel>nav>a strong{font-size:11px}
 }
 
 @media(max-width:380px){
@@ -137,4 +146,5 @@
 
 @media(prefers-reduced-motion:reduce){
   .atlas-app .smooth-nav-indicator{transition:none!important}
+  .town-floating-nav,.town-floating-panel,.town-bottom-item{transition:none!important}
 }
