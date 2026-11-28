@@ -89,8 +89,11 @@ try{
   assert.match(await page.getByTestId('rs-trailer-heading').innerText(),/TRAILER 2/);
   await fit('trailer scene');
   await page.screenshot({path:join(dir,name+'-trailer.png'),animations:'disabled'});
+  await page.getByRole('link',{name:'Official music',exact:true}).waitFor({state:'visible'});
+  assert.equal(await page.getByRole('link',{name:'Official music',exact:true}).getAttribute('href'),'https://www.rockstargames.com/VI/music');
   await go('media');
   await visible('vice-media-tabs');await visible('vice-media-features');
+  assert.equal(await page.getByTestId('vice-media-tabs').getByRole('link').count(),6);
   await fit('media features');
   await page.screenshot({path:join(dir,name+'-media-features.png'),animations:'disabled'});
   await page.getByTestId('vice-media-tabs').getByRole('link',{name:'Screenshots',exact:true}).click();
