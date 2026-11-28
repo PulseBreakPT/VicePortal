@@ -11,16 +11,26 @@ function cardIdentity(title){
  const match=String(title||'').match(/^(Nine1Nine|Jack of Hearts|Delights)(?: Dancers)? card(?: #\d+)?:\s*(.+\([^)]+\))$/i);
  return match?norm(match[1])+'|'+norm(match[2]):'';
 }
+// Category-specific aliases strip only the documented presentation prefix or ordinal.
+const activityTypes={stunt:'Stunt jump',basejump:'Base jump',knife:'Knife flight',bridge:'Under the bridge',magazine:'Magazine',safe:'Safe'};
+function activityIdentity(key,title){
+ let name=String(title||'');
+ if(['stunt','basejump','knife','bridge'].includes(key)){
+  name=name.replace(/^(?:Stunt jump|Base jump|Knife flight|Under.the.bridge flight|Under the Bridge)\s*(?:\d+\/\d+)?\s*:\s*/i,'').replace(/\s+(?:Stunt Jump|Base Jump|Knife Flight)$/i,'');
+ }else if(key==='magazine')name=name.replace(/^Magazine:\s*/i,'');
+ else if(key==='safe')name=name.replace(/\s*\(code \d+\)$/i,'');
+ const keyName=norm(name);return keyName.length>=5?keyName:'';
+}
 const crossKind={
  safe:['Safe'],hoop:['Basketball hoop'],bridge:['Under the bridge'],weapon:['Weapon pickup','Unique weapon'],
  smash:["Smash 'n' Grab"],bank:['Bank job'],payday:['Payday loan store'],other:['Easter egg'],meditation:['Meditation spot'],
  basejump:['Base jump'],stunt:['Stunt jump'],knife:['Knife flight'],towatm:['Tow ATM'],race:['Race']
 };
 export function buildGeographicCrosswalk(entries,data,creator){
- const raw=[],byName=new Map(),byOriginalId=new Map(),byCard=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map(),rawByEntry=new Map();
+ const raw=[],byName=new Map(),byOriginalId=new Map(),byCard=new Map(),byActivity=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map(),rawByEntry=new Map();
  for(const dataset of ['locations','collectibles'])for(const r of creator?.datasets?.[dataset]?.rows||[]){
   if(!finite(r.map_x)||!finite(r.map_y)||!r.url?.startsWith('https://gtatown.com/locations/')||!norm(r.name))continue;
-  const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);if(dataset==='collectibles'&&r.type==='Collectible card')add(byCard,cardIdentity(r.name),row);const original=String(r.slug||r.url.split('/').at(-1)||'').match(/-o([a-z0-9]+)$/i);if(original)add(byOriginalId,norm(original[1]),row);
+  const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);if(dataset==='collectibles'&&r.type==='Collectible card')add(byCard,cardIdentity(r.name),row);if(dataset==='collectibles')for(const [key,type] of Object.entries(activityTypes)){if(norm(r.type)===norm(type)&&activityIdentity(key,r.name))add(byActivity,key+'|'+activityIdentity(key,r.name),row);}const original=String(r.slug||r.url.split('/').at(-1)||'').match(/-o([a-z0-9]+)$/i);if(original)add(byOriginalId,norm(original[1]),row);
  }
  entries.forEach((e,i)=>{if(!['Location','Collectible'].includes(e.kind))return;for(const u of unique([e.source,...(e.relatedSources||[]).map(r=>r.url)]))if(String(u).startsWith('https://gtatown.com/locations/'))add(entryByURL,url(u),i);});
  for(const t of raw)for(const i of unique(entryByURL.get(url(t.url))||[]))if(entries[i].kind===t.kind)add(rawByEntry,i,t);
@@ -39,15 +49,21 @@ export function buildGeographicCrosswalk(entries,data,creator){
   if(!original.length&&!candidates.length&&r.attributes?.['Map category']==='card'&&cardIdentity(r.title)){
    candidates=(byCard.get(cardIdentity(r.title))||[]).filter(t=>dist(r,t)<=8);cardAlias=candidates.length===1;
   }
+  let activityAlias=false;
+  const activity=r.attributes?.['Map category'];
+  if(!original.length&&!candidates.length&&Object.hasOwn(activityTypes,activity)&&activityIdentity(activity,r.title)){
+   candidates=(byActivity.get(activity+'|'+activityIdentity(activity,r.title))||[]).filter(t=>dist(r,t)<=8);activityAlias=candidates.length===1;
+  }
   // A contradictory original identifier cannot be bypassed with a name-only match.
   if((original.length&&!sharedId)||candidates.length!==1)continue;
   const t=candidates[0],matches=unique(entryByURL.get(url(t.url))||[]).filter(i=>entries[i].kind===t.kind);
   if(matches.length!==1)continue;
-  const i=matches[0];add(byEntry,i,{sourceId:r.id,index:i,url:t.url,distance:dist(r,t),method:sharedId?'shared upstream ID + coordinates':cardAlias?'card collection + variant + coordinates':'name + coordinates'});
+  const i=matches[0];add(byEntry,i,{sourceId:r.id,index:i,url:t.url,distance:dist(r,t),method:sharedId?'shared upstream ID + coordinates':cardAlias?'card collection + variant + coordinates':activityAlias?'activity type + named target + coordinates':'name + coordinates'});
  }
  for(const [i,matches] of byEntry){const shared=matches.filter(m=>m.method==='shared upstream ID + coordinates');const selected=shared.length===1?shared[0]:matches.length===1?matches[0]:null;if(selected)bySourceId.set(selected.sourceId,selected);}
  calibration.sharedIdMatches=[...bySourceId.values()].filter(m=>m.method==='shared upstream ID + coordinates').length;
  calibration.cardAliasMatches=[...bySourceId.values()].filter(m=>m.method==='card collection + variant + coordinates').length;
+ calibration.activityAliasMatches=[...bySourceId.values()].filter(m=>m.method==='activity type + named target + coordinates').length;
  // GTADB uses centered game coordinates. Its transform is documented by Open GTA 6 Map.
  // Verify the transformation on shared source IDs before using it independently.
  const placeById=new Map(rows.filter(r=>r.sourceKey==='places').map(r=>[r.id,r]));
