@@ -40,3 +40,14 @@ assert.equal(buildGeographicCrosswalk(geoEntries,{locations:duplicated},sourceCr
 const incorrect={...markers[0],title:'Different object'};
 assert.equal(buildGeographicCrosswalk(geoEntries,{locations:[...markers.slice(1),incorrect]},sourceCreator).bySourceId.has('m0'),false);
 console.log('Geographic calibration and mutual unique matching fixtures passed');
+
+// A unique original marker ID plus the calibrated position resolves differing labels.
+const sharedRows=[...sourceRows,{name:'Restaurant · Different name',slug:'restaurant-district-ofood001',map_x:400*64,map_y:500*64,url:'https://gtatown.com/locations/restaurant-district-ofood001'}];
+const sharedEntries=[...geoEntries,{id:'restaurant',kind:'Location',title:'Restaurant · Different name',source:sharedRows.at(-1).url,attributes:{}}];
+const sharedMarker={id:'food-001',title:'Original name',kind:'Location',sourceKey:'locations',attributes:{'Open map X':400,'Open map Y':500,'Map category':'food'}};
+const sharedCreator={datasets:{locations:{rows:sharedRows},collectibles:{rows:[]}}};
+const sharedResult=buildGeographicCrosswalk(sharedEntries,{locations:[...markers,sharedMarker]},sharedCreator);
+assert.equal(sharedResult.bySourceId.get('food-001').method,'shared upstream ID + coordinates');
+assert.equal(sharedResult.calibration.sharedIdMatches,1);
+const wrongPoint={...sharedMarker,attributes:{...sharedMarker.attributes,'Open map X':401}};
+assert.equal(buildGeographicCrosswalk(sharedEntries,{locations:[...markers,wrongPoint]},sharedCreator).bySourceId.has('food-001'),false);
