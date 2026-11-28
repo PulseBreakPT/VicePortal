@@ -69,6 +69,22 @@ try{
   await page.locator('.gallery-grid').scrollIntoViewIfNeeded();
   await fit('media gallery');
   await page.screenshot({path:join(dir,name+'-gallery.png'),animations:'disabled'});
+  assert.ok(!(await page.getByTestId('gallery-heading').innerText()).includes('[object Object]'),name+' gallery title');
+  await go('experience');
+  await visible('rs-trailer-section');
+  await page.getByTestId('rs-select-trailer-1').click();
+  assert.match(await page.getByTestId('rs-trailer-heading').innerText(),/TRAILER 1/);
+  assert.equal(await page.locator('.rs-inline-player iframe').count(),0);
+  await page.getByTestId('rs-trailer-play').click();
+  const trailer=page.locator('.rs-inline-player iframe');
+  await trailer.waitFor({state:'visible'});
+  assert.match(await trailer.getAttribute('src'),/QdBZY2fkU-0/);
+  await page.getByRole('button',{name:'Close trailer player'}).click();
+  assert.equal(await trailer.count(),0);
+  await page.getByTestId('rs-select-trailer-2').click();
+  assert.match(await page.getByTestId('rs-trailer-heading').innerText(),/TRAILER 2/);
+  await fit('trailer scene');
+  await page.screenshot({path:join(dir,name+'-trailer.png'),animations:'disabled'});
   await go('vehicles');await visible('catalog-filter');await fit('catalogue');
   if(width>950){await page.getByTestId('vice-sidebar-toggle').click();assert.equal(await page.getByTestId('vice-sidebar-toggle').getAttribute('aria-expanded'),'false');await page.getByTestId('vice-sidebar-toggle').click();await visible('portal-sidebar');}
   await page.getByTestId('catalog-filter').fill('Emerus');await page.locator('[data-testid="catalog-results"] .portal-card').first().waitFor({state:'visible'});await fit('filtered catalogue');await page.screenshot({path:join(dir,name+'-catalogue.png'),animations:'disabled'});
