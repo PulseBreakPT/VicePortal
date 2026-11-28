@@ -85,6 +85,14 @@ try{
   assert.match(await page.getByTestId('rs-trailer-heading').innerText(),/TRAILER 2/);
   await fit('trailer scene');
   await page.screenshot({path:join(dir,name+'-trailer.png'),animations:'disabled'});
+  await go('media');
+  await visible('vice-media-tabs');await visible('vice-media-features');
+  await fit('media features');
+  await page.screenshot({path:join(dir,name+'-media-features.png'),animations:'disabled'});
+  await page.getByTestId('vice-media-tabs').getByRole('link',{name:'Screenshots',exact:true}).click();
+  await page.waitForURL('**/screenshots');
+  assert.equal(await page.getByTestId('vice-media-tabs').getByRole('link',{name:'Screenshots',exact:true}).getAttribute('aria-current'),'page');
+  await fit('media collection');
   await go('vehicles');await visible('catalog-filter');await fit('catalogue');
   if(width>950){await page.getByTestId('vice-sidebar-toggle').click();assert.equal(await page.getByTestId('vice-sidebar-toggle').getAttribute('aria-expanded'),'false');await page.getByTestId('vice-sidebar-toggle').click();await visible('portal-sidebar');}
   await page.getByTestId('catalog-filter').fill('Emerus');await page.locator('[data-testid="catalog-results"] .portal-card').first().waitFor({state:'visible'});await fit('filtered catalogue');await page.screenshot({path:join(dir,name+'-catalogue.png'),animations:'disabled'});
