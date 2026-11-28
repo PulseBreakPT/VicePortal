@@ -208,6 +208,94 @@ const extras = [
   ]
 ];
 
+const TOWN='https://gtatown.com/gangs';
+const EDITIONS='https://www.rockstargames.com/VI/editions';
+const operationAreas={
+  "Farm Fix Meth Lab": "East Ambrosia",
+  "Biker Hideout": "East Ambrosia",
+  "Hog Stars Garage": "Ambrosia",
+  "Irons Building Supply": "Ambrosia",
+  "Fishing Shacks": "Southern Grassrivers",
+  "Sunrise RV Park": "Southern Grassrivers",
+  "Manatee Motel": "Southern Grassrivers",
+  "Kingpin Bowling": "Port Gellhorn",
+  "June Warehouse": "Port Gellhorn",
+  "La Cascara Motel": "Port Gellhorn",
+  "Brooks Boatworks": "Port Gellhorn",
+  "Stash House": "Port Gellhorn",
+  "Palmer Fishing Warehouse": "Watson Bay",
+  "Watson Bay Safehouse": "Watson Bay",
+  "M7 Compound": "Hamlet",
+  "Weed Grow": "Tallaloko",
+  "Southside Trap House": "Southside",
+  "Kamar Devon Community Center": "Southside",
+  "Illegal Goods Store": "Southside",
+  "Sound4Sond Studio": "Stockyard",
+  "La Perle Trap House": "La Perle",
+  "Illegal Sneaker Trade": "Vice City",
+  "JanJak’s Garage": "La Perle",
+  "Parlor Apartments": "Rockridge",
+  "Saber Shipping Yard": "Little Cuba",
+  "Casa Guardia": "Little Cuba",
+  "Saber Shipping Facility": "Balsero",
+  "Exotic Animals Front": "Key Lento",
+  "Mill Station Radar Base": "Northern Grassrivers",
+  "Industrial Weed Grow": "Breakwater Quarry",
+  "Slator Towing Inc": "Salton",
+  "Leonida Carrier Warehouse": "Balsero",
+  "Cigar Import Front": "La Perle",
+  "Chatfield Storage & Logistics": "Waxman Island",
+  "Ocean Beach Lab": "Ocean Beach East",
+  "Vespucci Mansion": "Rialto Islands",
+  "Gas Station Meth Front": "South Ambrosia",
+  "Walker Farm": "Frogswater",
+  "Backroom Weed Front": "Port Gellhorn",
+  "Carter Mining Boathouse": "Bonanza"
+};
+const profiles={
+  "final-chapter-mc": {
+    "Activities": "Meth trade; extortion; racketeering",
+    "Origin": "United States"
+  },
+  "kingfishers": {
+    "Activities": "Smuggling; narcotics; exotic animals",
+    "Origin": "United States",
+    "Story connections": "Brian Heder; Donnie; Lori Heder (enemies)"
+  },
+  "kolt-associates": {
+    "Activities": "Illicit painkillers",
+    "Origin": "United States",
+    "Story connections": "Barbara Kolt (founder); Drew, Kasy and Ethan (leadership); Dunk and Vicki (enemies)"
+  },
+  "la-polilla-negra": {
+    "Activities": "Drug trafficking",
+    "Origin": "Colombia",
+    "Story connections": "Monty; Sinfrontera National Bank"
+  },
+  "m7": {
+    "Activities": "Meth; cannabis; extortion",
+    "Origin": "El Salvador",
+    "Visual identity": "Facial tattoos",
+    "Story connections": "Terro (leader); Viper (lieutenant); Mia Caminos (enemy)"
+  },
+  "ptt-youngin": {
+    "Activities": "Illicit goods",
+    "Origin": "United States"
+  },
+  "san4san": {
+    "Activities": "Drug trade; music industry",
+    "Origin": "Haiti",
+    "Story connections": "Raymond; Ernesto (members)"
+  },
+  "guardia-brothers": {
+    "Activities": "Narcotics; hijacking; extortion; kidnapping; political corruption",
+    "Origin": "Cuba",
+    "Story connections": "Raul Bautista (enemy); Yago"
+  },
+  "other-criminals": {
+    "Activities": "Drugs; illicit goods; smuggling"
+  }
+};
 const GUIDE='https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/';
 const MAP='https://www.gtabase.com/gta-6/map/?feature=gang-operation';
 const STORY='https://gta6walk.com/guides/gta-6-gangs-and-factions/';
@@ -236,9 +324,11 @@ export function mergeCriminalUnderworld(existing){
    if(isOperation)return ['Location','Property','Collectible','Activity','Gang operation','Business','Store'].includes(e.kind);
    return ['Faction','Gang','Organization','Organisation','Group','Club','Brand','Criminal organization','Record label','Company'].includes(e.kind)||e.collections?.includes('gangs')||e.collections?.some(c=>c.startsWith('archive/organizations/'));
   });
-  const selected=direct>=0?[direct]:compatible;
+  const area=normalize(candidate.attributes.Area);
+  const areaMatches=isOperation&&area?compatible.filter(i=>['Area','Region','District','Neighborhood','Neighbourhood'].some(k=>String(entries[i].attributes?.[k]||'').split(/[,;·]/).some(s=>normalize(s)===area))):[];
+  const selected=direct>=0?[direct]:areaMatches.length===1?areaMatches:compatible;
   const generic=isOperation&&/^(stash house|weed grow|biker hideout|fishing shacks)$/i.test(candidate.title);
-  if((matches.length>1&&direct<0)||(matches.length&&selected.length!==1)||(generic&&direct<0&&selected.length===1&&normalize(entries[selected[0]].attributes?.Faction)!==normalize(candidate.attributes.Faction))){
+  if((matches.length>1&&direct<0&&areaMatches.length!==1)||(matches.length&&selected.length!==1)||(generic&&direct<0&&selected.length===1&&areaMatches.length!==1&&normalize(entries[selected[0]].attributes?.Faction)!==normalize(candidate.attributes.Faction))){
    review.push({title:candidate.title,reason:'Existing identity requires review',candidateIds:matches.map(i=>entries[i].id)});counts.review++;return;
   }
   if(selected.length===1){
@@ -253,13 +343,13 @@ export function mergeCriminalUnderworld(existing){
   const operations=raw.split('|');
   const section=type==='Street gang'?'street-gangs':type==='Outlaw motorcycle club'?'motorcycle-clubs':type==='Crime family'?'crime-families':type==='Drug cartel'?'cartels':type==='Smuggling network'?'smuggling':'independent';
   const archive=type==='Crime family'?'mafia':type==='Drug cartel'?'cartels':type==='Outlaw motorcycle club'?'clubs':'factions';
-  apply(base('faction-'+id,title,'Faction',type,'gangs',source,description,{Territory:area,'Tracked operations':operations.length,'Operation names':operations.join(' · '),...attributes},['gangs/'+section,'archive/organizations/'+archive,...(id==='other-criminals'?[]:['archive/organizations/gangs'])],[ref('GTABase faction profile',source),ref('PowerPyx operation index',GUIDE),ref('GTABase operation map',MAP)]),aliases);
+  apply(base('faction-'+id,title,'Faction',type,'gangs',source,description,{Territory:area,'Tracked operations':operations.length,'Operation names':operations.join(' · '),...attributes,...profiles[id]},['gangs/'+section,'archive/organizations/'+archive,...(id==='other-criminals'?[]:['archive/organizations/gangs'])],[ref('GTABase faction profile',source),ref('PowerPyx operation index',GUIDE),ref('GTABase operation map',MAP),ref('GTA Town gang index',TOWN),ref('Story faction guide',STORY),...(id==='ptt-youngin'?[ref('Rockstar edition details',EDITIONS)]:[])]),aliases);
   const list=id==='ptt-youngin'?[...operations,'Illegal Goods Store']:operations;
   for(const name of list){
    const bonus=id==='ptt-youngin'&&name==='Illegal Goods Store';
    const label=bonus?'PTT Youngin$ Illegal Goods Store':name;
    const alias=bonus?['Illegal Goods Store']:name==='Sound4Sond Studio'?['Sound4Sound Studio']:[];
-   apply(base('gang-op-'+id+'-'+slug(name),label,'Gang operation','Illegal operation','gangs/operations',GUIDE,'An in-game illegal operation indexed in the credited location guide.',{Faction:title,'Edition availability':bonus?'Ultimate Edition only':'Standard and Ultimate','Counts toward 100%':bonus?'No':'Yes'},['locations'],[ref('PowerPyx operation index',GUIDE),ref('GTABase interactive map',MAP),ref('Faction profile',source)]),alias,true);
+   apply(base('gang-op-'+id+'-'+slug(name),label,'Gang operation','Illegal operation','gangs/operations',GUIDE,'An in-game illegal operation indexed in the credited location guide.',{Faction:title,Area:operationAreas[name],'Edition availability':bonus?'Ultimate Edition only':'Standard and Ultimate','Counts toward 100%':bonus?'No':'Yes'},['locations'],[ref('PowerPyx operation index',GUIDE),ref('GTABase interactive map',MAP),ref('Faction profile',source),ref('GTA Town gang index',TOWN),...(bonus?[ref('Rockstar edition details',EDITIONS)]:[])]),alias,true);
   }
  }
  for(const [id,title,type,description,spoiler,archive] of extras){
@@ -267,5 +357,12 @@ export function mergeCriminalUnderworld(existing){
   apply(base('faction-'+id,title,'Faction',type,'gangs',source,description,{'Tracker group':'Not a separate row in the nine-group tracker'},['gangs/story-factions','archive/organizations/'+archive],[ref('Reference',source),ref('Story faction guide',STORY)],spoiler));
  }
  apply(base('gang-operations-guide','Illegal operations & Pest Control','Guide','Gameplay guide','gangs',GUIDE,'Use the in-game Gangs tracker to follow completion across Leonida.',{'Named gangs':8,'Tracker groups':9,'Standard operations':operationCount,'Ultimate Edition bonus':bonusOperationCount,'Pest Control':'Complete an operation for each tracker group','Completion':'All 39 standard operations'},['guides','progress/100-percent'],[ref('PowerPyx location guide',GUIDE),ref('GTABase map',MAP)]));
- return {entries,counts,review};
+ // Link only successfully matched canonical dossiers.
+ const factions=entries.filter(e=>e.collections?.includes('gangs')&&!e.collections?.includes('gangs/operations'));
+ const groupIds=new Map();
+ for(const g of gangGroups){const canonical=factions.find(e=>[g[1],...g[8]].some(n=>normalize(n)===normalize(e.title)));if(canonical)groupIds.set(normalize(g[1]),canonical.id);}
+ const related=new Map();
+ function connect(a,b){if(!a||!b||a===b)return; if(!related.has(a))related.set(a,[]);related.get(a).push(b);}
+ for(const e of entries){if(!e.collections?.includes('gangs/operations'))continue;const faction=groupIds.get(normalize(e.attributes?.Faction));if(faction){connect(e.id,faction);connect(faction,e.id);}}
+ return {entries:entries.map(e=>related.has(e.id)?{...e,relatedUnderworldIds:uniq(related.get(e.id))}:e),counts,review};
 }
