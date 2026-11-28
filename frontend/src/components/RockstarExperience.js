@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Play } from 'lucide-react';
-import { image } from '../data/catalog';
+import { image, officialFilms } from '../data/catalog';
 import { Reveal } from './AtlasUI';
 import { Link } from 'react-router-dom';
 
@@ -22,20 +22,21 @@ const OfficialPoster = () => {
 };
 
 const TrailerScene = () => {
-  const [selected,setSelected]=useState('2');
+  const [selected,setSelected]=useState('launch-trailer');
   const [playing,setPlaying]=useState(false);
-  const videoId=selected==='1'?'QdBZY2fkU-0':'VQRLujxTm3c';
+  const film=officialFilms.find(f=>f.id===selected)||officialFilms[0];
+  const {videoId}=film;
   const ref = useRef(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-4%', '5%']);
   return <section className="rs-trailer-scene" id="rs-trailer" ref={ref} data-testid="rs-trailer-section">
-    <motion.picture className="rs-trailer-art" style={reduced ? {} : { y }}>{selected==='2'&&<source media="(max-width: 650px)" srcSet={image('rs-launch-mobile')}/>}<img src={image(selected==='2'?'rs-launch':'rs-trailer2')} alt="Official GTA VI promotional artwork" loading="lazy"/></motion.picture>
+    <motion.picture className="rs-trailer-art" style={reduced ? {} : { y }}>{film.mobilePhoto&&<source media="(max-width: 650px)" srcSet={image(film.mobilePhoto)}/>}<img src={image(film.photo)} alt="Official GTA VI promotional artwork" loading="lazy"/></motion.picture>
     <div className="rs-trailer-shade"/>
-    <Reveal className="rs-trailer-heading"><p data-testid="rs-trailer-watch-label">WATCH</p><h2 data-testid="rs-trailer-heading">TRAILER {selected}</h2></Reveal>
-    {playing?<div className="rs-inline-player"><iframe key={videoId} title={'Official GTA VI Trailer '+selected} src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><button type="button" className="rs-player-close" onClick={()=>setPlaying(false)} aria-label="Close trailer player">Close ×</button></div>:<button className="rs-cinema-play" data-testid="rs-trailer-play" aria-label={'Watch official Grand Theft Auto VI Trailer '+selected} onClick={() => setPlaying(true)}><Play size={37} fill="currentColor" strokeWidth={1}/></button>}
-    <div className="rs-trailer-controls" role="group" aria-label="Choose official trailer">{['1','2'].map(n=><button type="button" key={n} aria-pressed={selected===n} onClick={()=>{setSelected(n);setPlaying(false);}} data-testid={'rs-select-trailer-'+n}>Trailer {n}</button>)}<a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight size={14}/></a></div>
-    <div className="rs-scene-bottom"><span data-testid="rs-trailer-credit">ARTWORK © ROCKSTAR GAMES</span><span data-testid="rs-trailer-caption">JASON DUVAL & LUCIA CAMINOS</span><a href="#rs-only-in-leonida" data-testid="rs-trailer-next" aria-label="View the regions section"><ArrowDown size={19}/></a></div>
+    <Reveal className="rs-trailer-heading"><p data-testid="rs-trailer-watch-label">WATCH</p><h2 data-testid="rs-trailer-heading">{film.title.toUpperCase()}</h2></Reveal>
+    {playing?<div className="rs-inline-player"><iframe key={videoId} title={'Official GTA VI '+film.title} src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><button type="button" className="rs-player-close" onClick={()=>setPlaying(false)} aria-label="Close trailer player">Close ×</button></div>:<button className="rs-cinema-play" data-testid="rs-trailer-play" aria-label={'Watch official Grand Theft Auto VI '+film.title} onClick={() => setPlaying(true)}><Play size={37} fill="currentColor" strokeWidth={1}/></button>}
+    <div className="rs-trailer-controls" role="group" aria-label="Choose official trailer">{officialFilms.map(f=><button type="button" key={f.id} aria-pressed={selected===f.id} onClick={()=>{setSelected(f.id);setPlaying(false);}} data-testid={'rs-select-'+f.id}>{f.title}</button>)}<a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight size={14}/></a></div>
+    <div className="rs-scene-bottom"><span data-testid="rs-trailer-credit">ARTWORK © ROCKSTAR GAMES</span><span data-testid="rs-trailer-caption">{film.date}</span><a href="#rs-only-in-leonida" data-testid="rs-trailer-next" aria-label="View the regions section"><ArrowDown size={19}/></a></div>
   </section>;
 };
 
