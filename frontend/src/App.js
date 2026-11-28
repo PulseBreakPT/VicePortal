@@ -38,6 +38,7 @@ import './Smooth.css';
 import './Catalogue.css';
 import './SiteUI.css';
 import './Performance.css';
+import './ViceUI.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
