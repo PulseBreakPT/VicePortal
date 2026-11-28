@@ -12,18 +12,19 @@ const crossKind={
  basejump:['Base jump'],stunt:['Stunt jump'],knife:['Knife flight'],towatm:['Tow ATM'],race:['Race']
 };
 export function buildGeographicCrosswalk(entries,data,creator){
- const raw=[],byName=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map();
+ const raw=[],byName=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map(),rawByEntry=new Map();
  for(const dataset of ['locations','collectibles'])for(const r of creator?.datasets?.[dataset]?.rows||[]){
   if(!finite(r.map_x)||!finite(r.map_y)||!r.url?.startsWith('https://gtatown.com/locations/')||!norm(r.name))continue;
   const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);
  }
  entries.forEach((e,i)=>{if(!['Location','Collectible'].includes(e.kind))return;for(const u of unique([e.source,...(e.relatedSources||[]).map(r=>r.url)]))if(String(u).startsWith('https://gtatown.com/locations/'))add(entryByURL,url(u),i);});
+ for(const t of raw)for(const i of unique(entryByURL.get(url(t.url))||[]))if(entries[i].kind===t.kind)add(rawByEntry,i,t);
  const rows=[...(data.locations||[]),...(data.places||[])].filter(r=>!r.spoiler&&!r.alias&&coords(r).every(finite)&&norm(r.title));
  for(const r of rows)add(sourceNames,norm(r.title),r);
  const anchors=rows.filter(r=>sourceNames.get(norm(r.title))?.length===1&&byName.get(norm(r.title))?.length===1).map(r=>dist(r,byName.get(norm(r.title))[0]));
  const inliers=anchors.filter(d=>d<=8).length;
  const calibration={anchors:anchors.length,inliers,scale:64,tolerance:8,enabled:anchors.length>=100&&inliers/anchors.length>=0.75};
- if(!calibration.enabled)return {bySourceId,byEntry,landmarkById,calibration};
+ if(!calibration.enabled)return {bySourceId,byEntry,landmarkById,rawByEntry,calibration};
  for(const r of rows){
   const candidates=(byName.get(norm(r.title))||[]).filter(t=>dist(r,t)<=8&&(t.kind===r.kind||(r.kind==='Location'&&t.kind==='Collectible'&&(crossKind[r.attributes['Map category']]||[]).some(x=>norm(x)===norm(t.type)))));
   if(candidates.length!==1)continue;
