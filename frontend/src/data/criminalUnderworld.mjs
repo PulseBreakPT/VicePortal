@@ -277,7 +277,7 @@ const profiles={
     "Activities": "Meth; cannabis; extortion",
     "Origin": "El Salvador",
     "Visual identity": "Facial tattoos",
-    "Story connections": "Terro (leader); Viper (lieutenant); Mia Caminos (enemy)"
+    "Story connections": "Mia Caminos (enemy); Terro and Viper (reported story connections)"
   },
   "ptt-youngin": {
     "Activities": "Illicit goods",
@@ -297,6 +297,229 @@ const profiles={
     "Activities": "Drugs; illicit goods; smuggling"
   }
 };
+const factionImages={
+  "final-chapter-mc": [
+    "https://gtatown.com/img/rs/ambrosia_01-640.webp",
+    "Rockstar Games via GTA Town · Final Chapter scene"
+  ],
+  "san4san": [
+    "https://gtatown.com/img/rs/vice_city_09-640.webp",
+    "Rockstar Games via GTA Town · contextual street scene"
+  ],
+  "ptt-youngin": [
+    "https://www.gtabase.com/images/gta-6/gangs/ptt-youngins-cover.png",
+    "GTABase · faction cover"
+  ],
+  "guardia-brothers": [
+    "https://gtatown.com/img/rs/vice_city_15-640.webp",
+    "Rockstar Games via GTA Town · contextual marina scene"
+  ],
+  "m7": [
+    "https://www.gtabase.com/images/gta-6/gangs/m7-cover.png",
+    "GTABase · faction cover"
+  ],
+  "la-polilla-negra": [
+    "https://gtatown.com/img/rs/grassrivers_05-640.webp",
+    "Rockstar Games via GTA Town · contextual wetlands scene"
+  ],
+  "kingfishers": [
+    "https://gtatown.com/img/rs/grassrivers_03-640.webp",
+    "Rockstar Games via GTA Town · contextual wetlands scene"
+  ],
+  "kolt-associates": [
+    "https://www.gtabase.com/images/gta-6/gangs/kolt-and-associates-cover.png",
+    "GTABase · faction cover"
+  ]
+};
+const operationEvidence={
+  "Fishing Shacks": {
+    "Guide index": 1,
+    "Unlock chapter": 1,
+    "Reported security": "High",
+    "Reported take (GTA$)": "4,000–16,000"
+  },
+  "Exotic Animals Front": {
+    "Guide index": 2,
+    "Unlock chapter": 1,
+    "Reported security": "Medium",
+    "Reported take (GTA$)": "5,000–7,000"
+  },
+  "M7 Compound": {
+    "Guide index": 3,
+    "Unlock chapter": 2,
+    "Reported security": "High"
+  },
+  "Sunrise RV Park": {
+    "Guide index": 4,
+    "Unlock chapter": 2,
+    "Reported security": "High",
+    "Reported take (GTA$)": "23,800–42,200"
+  },
+  "Manatee Motel": {
+    "Guide index": 5,
+    "Unlock chapter": 2,
+    "Reported security": "High",
+    "Reported take (GTA$)": "2,800–6,200"
+  },
+  "Kingpin Bowling": {
+    "Guide index": 6,
+    "Unlock chapter": 2,
+    "Reported security": "High",
+    "Reported take (GTA$)": "15,100–25,600"
+  },
+  "June Warehouse": {
+    "Guide index": 7,
+    "Unlock chapter": 2,
+    "Reported security": "High",
+    "Reported take (GTA$)": "5,800–10,200"
+  },
+  "La Cascara Motel": {
+    "Guide index": 8,
+    "Unlock chapter": 2,
+    "Reported security": "High",
+    "Reported take (GTA$)": "21,600–47,200"
+  },
+  "Brooks Boatworks": {
+    "Guide index": 9,
+    "Unlock chapter": 2,
+    "Reported security": "High",
+    "Reported take (GTA$)": "30,100–42,600"
+  },
+  "Stash House": {
+    "Guide index": 10,
+    "Unlock chapter": 2,
+    "Reported security": "Medium"
+  },
+  "Industrial Weed Grow": {
+    "Guide index": 11,
+    "Unlock chapter": 2,
+    "Reported security": "High",
+    "Reported take (GTA$)": "15,200–28,500"
+  },
+  "Backroom Weed Front": {
+    "Guide index": 12,
+    "Unlock chapter": 2,
+    "Reported security": "Low",
+    "Reported take (GTA$)": "7,000–13,500"
+  },
+  "Sound4Sond Studio": {
+    "Guide index": 13,
+    "Reported security": "High",
+    "Reported take (GTA$)": "8,000–18,900"
+  },
+  "La Perle Trap House": {
+    "Guide index": 14
+  },
+  "Illegal Sneaker Trade": {
+    "Guide index": 15
+  },
+  "JanJak’s Garage": {
+    "Guide index": 16,
+    "Reported security": "High",
+    "Reported take (GTA$)": "14,300–22,000"
+  },
+  "Parlor Apartments": {
+    "Guide index": 17
+  },
+  "Southside Trap House": {
+    "Guide index": 18
+  },
+  "Kamar Devon Community Center": {
+    "Guide index": 19,
+    "Reported security": "High"
+  },
+  "Saber Shipping Yard": {
+    "Guide index": 20,
+    "Reported take (GTA$)": "13,000–22,000"
+  },
+  "Casa Guardia": {
+    "Guide index": 21,
+    "Reported security": "High",
+    "Reported take (GTA$)": "19,400–27,000"
+  },
+  "Saber Shipping Facility": {
+    "Guide index": 22
+  },
+  "Slator Towing Inc": {
+    "Guide index": 23,
+    "Reported security": "High",
+    "Reported take (GTA$)": "5,500–7,500"
+  },
+  "Leonida Carrier Warehouse": {
+    "Guide index": 24,
+    "Reported security": "High",
+    "Reported take (GTA$)": "12,000–13,000"
+  },
+  "Cigar Import Front": {
+    "Guide index": 25,
+    "Reported security": "Low",
+    "Reported take (GTA$)": "9,500–10,500"
+  },
+  "Chatfield Storage & Logistics": {
+    "Guide index": 26,
+    "Reported security": "High",
+    "Reported take (GTA$)": "5,500–6,500"
+  },
+  "Ocean Beach Lab": {
+    "Guide index": 27,
+    "Reported take (GTA$)": "6,200–7,200"
+  },
+  "Vespucci Mansion": {
+    "Guide index": 28
+  },
+  "Hog Stars Garage": {
+    "Guide index": 29,
+    "Reported security": "High",
+    "Reported take (GTA$)": "5,300–6,300"
+  },
+  "Irons Building Supply": {
+    "Guide index": 30,
+    "Reported security": "High",
+    "Reported take (GTA$)": "9,400–24,600"
+  },
+  "Gas Station Meth Front": {
+    "Guide index": 31,
+    "Reported security": "Low",
+    "Reported take (GTA$)": "8,100–14,400"
+  },
+  "Walker Farm": {
+    "Guide index": 32
+  },
+  "Palmer Fishing Warehouse": {
+    "Guide index": 33,
+    "Reported security": "High",
+    "Reported take (GTA$)": "14,400–22,600"
+  },
+  "Watson Bay Safehouse": {
+    "Guide index": 34
+  },
+  "Mill Station Radar Base": {
+    "Guide index": 35,
+    "Reported security": "High"
+  },
+  "Weed Grow": {
+    "Guide index": 36
+  },
+  "Carter Mining Boathouse": {
+    "Guide index": 37,
+    "Reported security": "High",
+    "Reported take (GTA$)": "18,000–37,000"
+  },
+  "Farm Fix Meth Lab": {
+    "Guide index": 38,
+    "Reported security": "High",
+    "Reported take (GTA$)": "22,500–37,600"
+  },
+  "Biker Hideout": {
+    "Guide index": 39,
+    "Reported security": "High",
+    "Reported take (GTA$)": "10,100–13,300"
+  },
+  "Illegal Goods Store": {
+    "Guide index": 40
+  }
+};
+const OPERATIONS='https://gtatown.com/robberies/illegal-operations';
 const GUIDE='https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/';
 const MAP='https://www.gtabase.com/gta-6/map/?feature=gang-operation';
 const STORY='https://gta6walk.com/guides/gta-6-gangs-and-factions/';
@@ -309,6 +532,11 @@ const links=a=>[...new Map(a.filter(x=>x?.url).map(x=>[x.url,x])).values()];
 const ref=(label,url)=>({label,url});
 const unknown=v=>v==null||v===''||/^(not verified|unknown|unverified|not documented)/i.test(String(v));
 const base=(id,title,kind,category,section,source,description,attributes,collections,relatedSources,spoiler=false)=>({id,title,kind,category,path:'/'+section+'/'+id,collections:uniq([section,...collections]),source,description,attributes,relatedSources,status:'Community reference',creatorDataset:'criminal-underworld',verifiedOn:'2026-11-28',spoiler,image:IMAGE,imageFallback:IMAGE,placeholderImage:true});
+function withFactionImage(record,id){
+ const media=factionImages[id];
+ if(!media)return record;
+ return {...record,image:media[0],imageSource:media[1],imageFallback:IMAGE,placeholderImage:false,relatedSources:links([...record.relatedSources,ref('Image source · '+media[1],media[0])])};
+}
 export const operationCount=gangGroups.reduce((n,g)=>n+g[5].split('|').length,0);
 export const bonusOperationCount=1;
 export function mergeCriminalUnderworld(existing){
@@ -336,7 +564,7 @@ export function mergeCriminalUnderworld(existing){
   if(selected.length===1){
    const i=selected[0],old=entries[i],attributes={...old.attributes};
    Object.entries(candidate.attributes).forEach(([k,v])=>{if(unknown(attributes[k]))attributes[k]=v;});
-   entries[i]={...old,attributes,collections:uniq([...(old.collections||[]),...candidate.collections]),relatedSources:links([...(old.relatedSources||[]),ref('Original record',old.source),...candidate.relatedSources,ref('Underworld reference',candidate.source)])};counts.enriched++;return;
+   entries[i]={...old,attributes,collections:uniq([...(old.collections||[]),...candidate.collections]),relatedSources:links([...(old.relatedSources||[]),ref('Original record',old.source),...candidate.relatedSources,ref('Underworld reference',candidate.source)]),...((old.placeholderImage||!old.image)&&!candidate.placeholderImage?{image:candidate.image,imageSource:candidate.imageSource,imageFallback:candidate.imageFallback,placeholderImage:false}:{})};counts.enriched++;return;
   }
   if(entries.some(e=>e.path===candidate.path)){review.push({title:candidate.title,reason:'Existing route collision'});counts.review++;return;}
   index(candidate,entries.length);entries.push(candidate);counts.added++;
@@ -345,13 +573,13 @@ export function mergeCriminalUnderworld(existing){
   const operations=raw.split('|');
   const section=type==='Street gang'?'street-gangs':type==='Outlaw motorcycle club'?'motorcycle-clubs':type==='Crime family'?'crime-families':type==='Drug cartel'?'cartels':type==='Smuggling network'?'smuggling':'independent';
   const archive=type==='Crime family'?'mafia':type==='Drug cartel'?'cartels':type==='Outlaw motorcycle club'?'clubs':'factions';
-  apply(base('faction-'+id,title,'Faction',type,'gangs',source,description,{Territory:area,'Tracked operations':operations.length,'Operation names':operations.join(' · '),...attributes,...profiles[id]},['gangs/'+section,'archive/organizations/'+archive,...(id==='other-criminals'?[]:['archive/organizations/gangs'])],[ref('GTABase faction profile',source),ref('PowerPyx operation index',GUIDE),ref('GTABase operation map',MAP),ref('GTA Town gang index',TOWN),ref('Story faction guide',STORY),...(id==='ptt-youngin'?[ref('Rockstar edition details',EDITIONS)]:[])]),aliases);
+  apply(withFactionImage(base('faction-'+id,title,'Faction',type,'gangs',source,description,{Territory:area,'Tracked operations':operations.length,'Operation names':operations.join(' · '),...attributes,...profiles[id]},['gangs/'+section,'archive/organizations/'+archive,...(id==='other-criminals'?[]:['archive/organizations/gangs'])],[ref('GTABase faction profile',source),ref('PowerPyx operation index',GUIDE),ref('GTABase operation map',MAP),ref('GTA Town gang index',TOWN),ref('Story faction guide',STORY),...(id==='ptt-youngin'?[ref('Rockstar edition details',EDITIONS)]:[])]),id),aliases);
   const list=id==='ptt-youngin'?[...operations,'Illegal Goods Store']:operations;
   for(const name of list){
    const bonus=id==='ptt-youngin'&&name==='Illegal Goods Store';
    const label=bonus?'PTT Youngin$ Illegal Goods Store':name;
    const alias=bonus?['Illegal Goods Store']:name==='Sound4Sond Studio'?['Sound4Sound Studio']:[];
-   apply(base('gang-op-'+id+'-'+slug(name),label,'Gang operation','Illegal operation','gangs/operations',GUIDE,'An in-game illegal operation indexed in the credited location guide.',{Faction:title,Area:operationAreas[name],'Edition availability':bonus?'Ultimate Edition only':'Standard and Ultimate','Counts toward 100%':bonus?'No':'Yes'},['locations'],[ref('PowerPyx operation index',GUIDE),ref('GTABase interactive map',MAP),ref('Faction profile',source),ref('GTA Town gang index',TOWN),...(bonus?[ref('Rockstar edition details',EDITIONS)]:[])]),alias,true);
+   apply(base('gang-op-'+id+'-'+slug(name),label,'Gang operation','Illegal operation','gangs/operations',GUIDE,'An in-game illegal operation indexed in the credited location guide.',{Faction:title,Area:operationAreas[name],...operationEvidence[name],'Edition availability':bonus?'Ultimate Edition only':'Standard and Ultimate','Counts toward 100%':bonus?'No':'Yes'},['locations'],[ref('PowerPyx operation index',GUIDE),ref('GTABase interactive map',MAP),ref('Faction profile',source),ref('GTA Town gang index',TOWN),ref('GTA Town operation evidence',OPERATIONS),...(bonus?[ref('Rockstar edition details',EDITIONS)]:[])]),alias,true);
   }
  }
  for(const [id,title,type,description,spoiler,archive] of extras){
