@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Play } from 'lucide-react';
 import { image } from '../data/catalog';
@@ -21,16 +21,20 @@ const OfficialPoster = () => {
   </div>;
 };
 
-const TrailerScene = ({ open }) => {
+const TrailerScene = () => {
+  const [selected,setSelected]=useState('2');
+  const [playing,setPlaying]=useState(false);
+  const videoId=selected==='1'?'QdBZY2fkU-0':'VQRLujxTm3c';
   const ref = useRef(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-4%', '5%']);
   return <section className="rs-trailer-scene" id="rs-trailer" ref={ref} data-testid="rs-trailer-section">
-    <motion.picture className="rs-trailer-art" style={reduced ? {} : { y }}><source media="(max-width: 650px)" srcSet={image('rs-launch-mobile')}/><img src={image('rs-launch')} alt="Official artwork of Jason and Lucia beside a red car at sunset in Leonida" loading="lazy"/></motion.picture>
+    <motion.picture className="rs-trailer-art" style={reduced ? {} : { y }}>{selected==='2'&&<source media="(max-width: 650px)" srcSet={image('rs-launch-mobile')}/>}<img src={image(selected==='2'?'rs-launch':'rs-trailer2')} alt="Official GTA VI promotional artwork" loading="lazy"/></motion.picture>
     <div className="rs-trailer-shade"/>
-    <Reveal className="rs-trailer-heading"><p data-testid="rs-trailer-watch-label">WATCH</p><h2 data-testid="rs-trailer-heading">TRAILER 2</h2></Reveal>
-    <button className="rs-cinema-play" data-testid="rs-trailer-play" aria-label="Watch official Grand Theft Auto VI Trailer 2" onClick={() => open({ type: 'trailer' })}><Play size={37} fill="currentColor" strokeWidth={1}/></button>
+    <Reveal className="rs-trailer-heading"><p data-testid="rs-trailer-watch-label">WATCH</p><h2 data-testid="rs-trailer-heading">TRAILER {selected}</h2></Reveal>
+    {playing?<div className="rs-inline-player"><iframe key={videoId} title={'Official GTA VI Trailer '+selected} src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><button type="button" className="rs-player-close" onClick={()=>setPlaying(false)} aria-label="Close trailer player">Close ×</button></div>:<button className="rs-cinema-play" data-testid="rs-trailer-play" aria-label={'Watch official Grand Theft Auto VI Trailer '+selected} onClick={() => setPlaying(true)}><Play size={37} fill="currentColor" strokeWidth={1}/></button>}
+    <div className="rs-trailer-controls" role="group" aria-label="Choose official trailer">{['1','2'].map(n=><button type="button" key={n} aria-pressed={selected===n} onClick={()=>{setSelected(n);setPlaying(false);}} data-testid={'rs-select-trailer-'+n}>Trailer {n}</button>)}<a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight size={14}/></a></div>
     <div className="rs-scene-bottom"><span data-testid="rs-trailer-credit">ARTWORK © ROCKSTAR GAMES</span><span data-testid="rs-trailer-caption">JASON DUVAL & LUCIA CAMINOS</span><a href="#rs-only-in-leonida" data-testid="rs-trailer-next" aria-label="View the regions section"><ArrowDown size={19}/></a></div>
   </section>;
 };
@@ -42,4 +46,4 @@ const WorldFeature = ({ open }) => <section className="rs-editorial" id="rs-only
   <div className="rs-editorial-end"><span data-testid="rs-editorial-source">OFFICIAL ARTWORK & SCREENSHOTS © ROCKSTAR GAMES</span><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="rs-visit-official">Visit the official GTA VI website <ArrowUpRight size={15}/></a></div>
 </section>;
 
-export const RockstarExperience = ({ open }) => <section className="rockstar-experience" id="experience" data-testid="rockstar-experience"><OfficialPoster/><TrailerScene open={open}/><WorldFeature open={open}/></section>;
+export const RockstarExperience = ({ open }) => <section className="rockstar-experience" id="experience" data-testid="rockstar-experience"><OfficialPoster/><TrailerScene/><WorldFeature open={open}/></section>;
