@@ -7,6 +7,8 @@ on:
       - 'frontend/**'
       - '.github/workflows/publish-pages.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
@@ -33,13 +35,43 @@ jobs:
           node-version: '22'
       - name: Install Yarn Classic
         run: npm install --global yarn@1.22.22
+      - name: Locate Yarn package cache
+        id: yarn-cache
+        run: echo "dir=$(yarn cache dir)" >> "$GITHUB_OUTPUT"
+      - name: Restore Yarn package cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.yarn-cache.outputs.dir }}
+          key: yarn-v1-${{ runner.os }}-node22-${{ hashFiles('frontend/package.json', 'frontend/yarn.lock') }}
+          restore-keys: yarn-v1-${{ runner.os }}-node22-
       - name: Install frontend dependencies
         run: yarn install --non-interactive --network-timeout 120000
+      - name: Select daily data snapshot
+        id: data-date
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore verified external data snapshot
+        id: data-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            frontend/src/data/creatorData.json
+            frontend/src/data/vehicleFeed.json
+            frontend/src/data/vehicleImageMissing.json
+            frontend/src/data/vehicleImageAudit.json
+            frontend/src/data/openDataV2.json
+            frontend/src/data/openDataV2ImportReport.json
+            frontend/src/data/githubDataV3.json
+            frontend/src/data/githubDataV3ImportReport.json
+            frontend/public/open-data/
+          key: vice-data-v1-${{ steps.data-date.outputs.day }}-${{ hashFiles('frontend/src/data/**', 'frontend/scripts/import-*.mjs', 'frontend/scripts/audit-vehicle-images.mjs') }}
       - name: Download and validate GTA Town creator datasets
+        if: steps.data-cache.outputs.cache-hit != 'true'
         run: node scripts/import-creator-data.mjs
       - name: Import licensed GTA Atlas and GTA6Gang data
+        if: steps.data-cache.outputs.cache-hit != 'true'
         run: node scripts/import-open-data-v2.mjs
       - name: Import licensed pinned GitHub datasets V3
+        if: steps.data-cache.outputs.cache-hit != 'true'
         run: node scripts/import-github-data-v3.mjs
       - name: Verify GitHub data V3 import and merge rules
         run: node scripts/verify-github-data-v3.mjs
@@ -68,6 +100,7 @@ jobs:
       - name: Verify character catalogue
         run: node scripts/verify-character-catalogue.mjs
       - name: Import full public vehicle catalogue (retain reviewed snapshot if unavailable)
+        if: steps.data-cache.outputs.cache-hit != 'true'
         continue-on-error: true
         run: node scripts/import-vehicles.mjs
       - name: Verify vehicle catalogue
@@ -77,7 +110,23 @@ jobs:
       - name: Audit every universal dossier and spoiler state
         run: node scripts/verify-universal-dossiers.mjs
       - name: Audit vehicle image availability and duplicate bytes
+        if: steps.data-cache.outputs.cache-hit != 'true'
         run: node scripts/audit-vehicle-images.mjs
+      - name: Save verified external data snapshot
+        if: steps.data-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            frontend/src/data/creatorData.json
+            frontend/src/data/vehicleFeed.json
+            frontend/src/data/vehicleImageMissing.json
+            frontend/src/data/vehicleImageAudit.json
+            frontend/src/data/openDataV2.json
+            frontend/src/data/openDataV2ImportReport.json
+            frontend/src/data/githubDataV3.json
+            frontend/src/data/githubDataV3ImportReport.json
+            frontend/public/open-data/
+          key: ${{ steps.data-cache.outputs.cache-primary-key }}
       - name: Upload vehicle image audit and snapshot
         uses: actions/upload-artifact@v4
         with:
@@ -101,6 +150,11 @@ jobs:
         run: yarn build
       - name: Prepare project-relative assets and route fallback
         run: node scripts/prepare-pages.mjs
+      - name: Restore Chromium browser binaries
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.58.2-chromium
       - name: Install isolated browser test dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/vice-ui-test" --no-audit --no-fund playwright@1.58.2
