@@ -1,6 +1,6 @@
 // Compare the two source map coordinate grids, never actual game/world coordinates.
 const norm=v=>String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
-const add=(m,k,v)=>{if(!k)return;if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
+const add=(m,k,v)=>{if(k===null||k===undefined||k==='')return;if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const coords=r=>[r.attributes?.['Open map X'],r.attributes?.['Open map Y']];
 const dist=(r,t)=>Math.hypot(coords(r)[0]*64-t.map_x,coords(r)[1]*64-t.map_y);
@@ -15,7 +15,7 @@ export function buildGeographicCrosswalk(entries,data,creator){
  const raw=[],byName=new Map(),byOriginalId=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map(),rawByEntry=new Map();
  for(const dataset of ['locations','collectibles'])for(const r of creator?.datasets?.[dataset]?.rows||[]){
   if(!finite(r.map_x)||!finite(r.map_y)||!r.url?.startsWith('https://gtatown.com/locations/')||!norm(r.name))continue;
-  const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);const original=String(r.slug||'').match(/-o([a-z0-9]+)$/);if(original)add(byOriginalId,original[1],row);
+  const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);const original=String(r.slug||r.url.split('/').at(-1)||'').match(/-o([a-z0-9]+)$/i);if(original)add(byOriginalId,norm(original[1]),row);
  }
  entries.forEach((e,i)=>{if(!['Location','Collectible'].includes(e.kind))return;for(const u of unique([e.source,...(e.relatedSources||[]).map(r=>r.url)]))if(String(u).startsWith('https://gtatown.com/locations/'))add(entryByURL,url(u),i);});
  for(const t of raw)for(const i of unique(entryByURL.get(url(t.url))||[]))if(entries[i].kind===t.kind)add(rawByEntry,i,t);
@@ -56,5 +56,5 @@ export function buildGeographicCrosswalk(entries,data,creator){
   }
   for(const [i,v] of claimed)if(v.length===1)landmarkById.set(v[0].id,v[0]);
  }
- return {bySourceId,byEntry,calibration};
+ return {bySourceId,byEntry,landmarkById,rawByEntry,calibration};
 }
