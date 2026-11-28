@@ -118,15 +118,17 @@ export function mergeGitHubData(entries,data,creator){
   }else hold(k,r,'No independently resolvable canonical identity');
  }
  for(const r of data.landmarks||[]){
-  const k='landmarks/landmarks';tick(k,'rows');const i=mapToEntry.get(r.id);
-  if(i!==undefined&&named(r.title)&&norm(locName(out[i]))===norm(r.title)){
+  const k='landmarks/landmarks';tick(k,'rows');const shared=mapToEntry.get(r.id),spatial=geo.landmarkById.get(r.id);const i=shared!==undefined?shared:spatial?.index;
+  if(i!==undefined&&named(r.title)&&(norm(locName(out[i]))===norm(r.title)||spatial?.index===i)&&(!spatial||spatial.index===i)){
    fill(i,r,'landmarks','landmarks');
   }else {if(!named(r.title))tick(k,'skipped');else hold(k,r,'No shared matched map ID and name');}
  }
  for(const [key,kind] of [['cheats','Cheat'],['missions','Mission']])for(const r of data[key]||[]){
   const k='guide/'+key;tick(k,'rows');
   if(r.spoiler||(key==='cheats'&&r.status!=='verified')){tick(k,'skipped');continue;}
-  const matches=idx.title.get(kind+'|'+norm(r.title))||[];
+  const aliases={'South Leonida Estate':'South Leonida Real Estate','Car Services':'Car Service','Steal the Zorruso for Randy':'Steal the Zorrusso for Randy'};
+  let matches=idx.title.get(kind+'|'+norm(r.title))||[];
+  if(!matches.length&&key==='missions'&&aliases[r.title])matches=(idx.title.get(kind+'|'+norm(aliases[r.title]))||[]).filter(i=>norm(out[i].attributes?.Chapter)===norm(r.attributes.Chapter));
   if(matches.length!==1){hold(k,r,'No unique canonical title');continue;}
   // Avoid duplicating an existing input or mission order under another label.
   const e=out[matches[0]],a={...r.attributes};
