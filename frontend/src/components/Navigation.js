@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Eye, EyeOff, Grid2X2, Search, Bookmark, ArrowUpRight } from 'lucide-react';
+import { Eye, EyeOff, Grid2X2, Search, Bookmark, ArrowUpRight, Menu, X } from 'lucide-react';
 import { sectionById } from '../data/sections';
 import { entries } from '../data/portal';
 import { image } from '../data/catalog';
@@ -23,12 +23,16 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   const reduced=useReducedMotion();
   const [indicator,setIndicator]=useState(null);
   const [openMenu,setOpenMenu]=useState(null);
+  const [scrolling,setScrolling]=useState(false);
+  const [floatingOpen,setFloatingOpen]=useState(false);
+  const scrollTimer=useRef(null);
   const {pathname}=useLocation();
   const {scrollYProgress}=useScroll();
   const progress=useSpring(scrollYProgress,{stiffness:170,damping:35});
   let current=sectionById[pathname.slice(1)] || sectionById[entries.find(e=>e.path===pathname)?.collections[0]];
   while(current?.parent)current=sectionById[current.parent];
   const root=current?.id;
+  const currentLabel=navItems.find(item=>item.area===root)?.title||'Vice Atlas';
   useEffect(()=>{
     const nav=navRef.current;
     if(!nav)return;
@@ -44,10 +48,12 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
     window.addEventListener('resize',measure,{passive:true});
     return()=>{observer?.disconnect();window.removeEventListener('resize',measure);};
   },[root]);
-  useEffect(()=>{const handler=()=>setScrolled(window.scrollY>40);handler();window.addEventListener('scroll',handler,{passive:true});return()=>window.removeEventListener('scroll',handler);},[]);
+  useEffect(()=>{const handler=()=>{setScrolled(window.scrollY>40);setScrolling(true);setFloatingOpen(false);window.clearTimeout(scrollTimer.current);scrollTimer.current=window.setTimeout(()=>setScrolling(false),220);};setScrolled(window.scrollY>40);window.addEventListener('scroll',handler,{passive:true});return()=>{window.removeEventListener('scroll',handler);window.clearTimeout(scrollTimer.current);};},[]);
+  useEffect(()=>{setFloatingOpen(false);},[pathname]);
   const activeMenu=navItems.find(item=>item.title===openMenu);
-  return <header className={`town-header ${scrolled?'is-stuck':''} ${pathname!=='/'?'portal-header':''} ${activeMenu?'has-mega-menu':''}`} data-testid="site-header" onMouseLeave={()=>setOpenMenu(null)}>
+  return <><header className={`town-header ${scrolled?'is-stuck':''} ${pathname!=='/'?'portal-header':''} ${activeMenu?'has-mega-menu':''}`} data-testid="site-header" onMouseLeave={()=>setOpenMenu(null)}>
     <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">VICE<br/>ATLAS</span></Link>
+    <span className="town-current-section" aria-hidden="true">{currentLabel}</span>
     <nav ref={navRef} className="town-nav smooth-nav" data-smooth-nav-ready={indicator?true:undefined} aria-label="Main navigation">{navItems.map(item=><Link key={item.path} to={item.path} data-testid={`nav-${item.title.toLowerCase()}`} className={root===item.area?'nav-active':''} aria-current={pathname===item.path?'page':undefined} onMouseEnter={()=>setOpenMenu(item.title)} onFocus={()=>setOpenMenu(item.title)} aria-expanded={openMenu===item.title}>{item.title}</Link>)}{indicator&&<motion.span className="smooth-nav-indicator" aria-hidden="true" initial={false} animate={{x:indicator.x,width:indicator.width}} transition={reduced?{duration:0}:{type:"spring",stiffness:340,damping:34,mass:.7}}/>}</nav>
     <div className="town-header-actions">
       <button className="spoiler-toggle" data-testid="spoiler-toggle" aria-label={`Spoilers ${spoilers?'on':'off'}`} title={`Spoilers ${spoilers?'on':'off'}`} aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={17}/>:<EyeOff size={17}/>}<span>Spoilers {spoilers?'on':'off'}</span></button>
@@ -57,7 +63,10 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
     </div>
     <AnimateMegaMenu item={activeMenu} reduced={reduced}/>
     <motion.div className="reading-progress" style={{scaleX:progress}} aria-hidden="true"/>
-  </header>;
+  </header><div className={`town-floating-nav ${scrolled&&!scrolling?'is-visible':''} ${floatingOpen?'is-open':''}`} data-testid="floating-navigation">
+    <nav aria-label="Floating navigation">{navItems.map(item=><Link key={item.path} to={item.path} className={root===item.area?'nav-active':''}>{item.title}</Link>)}<Link to="/directory">Index</Link></nav>
+    <button type="button" aria-label={floatingOpen?'Close quick navigation':'Open quick navigation'} aria-expanded={floatingOpen} onClick={()=>setFloatingOpen(value=>!value)}>{floatingOpen?<X size={18}/>:<Menu size={18}/>}<span>{floatingOpen?'Close':'Explore'}</span></button>
+  </div></>;
 };
 
 const AnimateMegaMenu = ({item,reduced}) => <motion.div className="town-mega-menu" aria-hidden={!item} initial={false} animate={{opacity:item?1:0,y:item?0:-8,pointerEvents:item?'auto':'none'}} transition={{duration:reduced?0:.18}}>
