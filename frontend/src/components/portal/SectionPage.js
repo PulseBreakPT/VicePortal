@@ -21,13 +21,13 @@ const faq=[
 ];
 const Coverage = () => <section className="coverage-section" data-testid="coverage-status"><div><FileSearch size={26}/><h2 data-testid="coverage-heading">Nothing on file yet.</h2></div><div><span className="coverage-status" data-testid="coverage-label">PENDING SOURCE CHECK</span><p data-testid="coverage-description">An empty catalogue is not evidence that the feature is missing from GTA VI.</p><p data-testid="coverage-policy">We do not fill gaps with data from other GTA games.</p><div><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="coverage-official-source">Official GTA VI site <ArrowUpRight size={16}/></a><Link to="/guides/getting-started/source-guide" data-testid="coverage-source-policy">Sources and verification <ArrowRight size={16}/></Link></div></div></section>;
 
-const mediaTabs=[['media','Featured'],['videos','Videos'],['screenshots','Screenshots'],['artwork','Artwork']];
+const mediaTabs=[['media','Featured'],['videos','Videos'],['screenshots','Screenshots'],['artwork','Artwork'],['wallpapers','Wallpapers'],['covers','Covers']];
 const MediaNavigation=({section})=><nav className="vice-media-tabs" aria-label="Media collections" data-testid="vice-media-tabs">{mediaTabs.map(([id,label])=><Link key={id} to={sectionById[id].path} aria-current={section.id===id?'page':undefined}>{label}</Link>)}</nav>;
 const MediaFeatures=()=> <section className="vice-media-features" aria-label="Featured media" data-testid="vice-media-features">{[
  ['videos','Official films','Trailers and extended footage','rs-trailer2'],
  ['screenshots','Leonida in frame','Explore the screenshot archive','rs-screens'],
  ['artwork','Art & wallpapers','Explore official promotional artwork','rs-poster-2']
-].map(([id,title,copy,photo])=><Link key={id} to={sectionById[id].path} className={'vice-media-feature media-feature-'+id} data-testid={'media-feature-'+id}><img src={image(photo)} alt="" loading="lazy" decoding="async"/><span className="vice-media-feature-copy"><small>{sectionById[id].title}</small><strong>{title}</strong><span>{copy} <ArrowUpRight size={20}/></span></span></Link>)}<a className="vice-media-official" href="https://www.rockstargames.com/VI/media" target="_blank" rel="noreferrer">Official media and downloads <ArrowUpRight size={16}/></a></section>;
+].map(([id,title,copy,photo])=><Link key={id} to={sectionById[id].path} className={'vice-media-feature media-feature-'+id} data-testid={'media-feature-'+id}><img src={image(photo)} alt="" loading="lazy" decoding="async"/><span className="vice-media-feature-copy"><small>{sectionById[id].title}</small><strong>{title}</strong><span>{copy} <ArrowUpRight size={20}/></span></span></Link>)}<a className="vice-media-official" href="https://www.rockstargames.com/VI/launch-gallery" target="_blank" rel="noreferrer">Official launch gallery <ArrowUpRight size={16}/></a><a className="vice-media-official" href="https://www.rockstargames.com/VI/media" target="_blank" rel="noreferrer">Official media and downloads <ArrowUpRight size={16}/></a></section>;
 
 export default function SectionPage({section,atlas}) {
   const items=entriesFor(section.id);
