@@ -17,10 +17,14 @@ try{
   const esm=source.replace(/(from\s+['"]\.\/)([\w-]+)(['"])/g,'$1$2.mjs$3').replace(/(from\s+['"]\.\/)([\w-]+\.json)(['"])/g,'$1$2.mjs$3');
   await writeFile(join(dir,name.replace(/\.js$/,'.mjs')),esm);
  }
- const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
+ const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report,criminalUnderworldReport}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
  const openAudit={counts:openDataV2Report.counts,review:openDataV2Report.review,conflicts:openDataV2Report.conflicts};
  assert.equal(openDataV2Report.entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
- assert.equal(entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
+ assert.equal(githubDataV3Report.entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
+ assert.equal(entries.length,githubDataV3Report.entries.length+criminalUnderworldReport.counts.added,'Underworld canonical count');
+ assert.equal(criminalUnderworldReport.counts.added+criminalUnderworldReport.counts.enriched+criminalUnderworldReport.counts.review,61,'Underworld candidate accounting');
+ console.log('CRIMINAL_UNDERWORLD '+JSON.stringify({counts:criminalUnderworldReport.counts,review:criminalUnderworldReport.review}));
+ await writeFile(join(root,'criminalUnderworldAudit.json'),JSON.stringify({counts:criminalUnderworldReport.counts,review:criminalUnderworldReport.review},null,2)+'\n');
  const v3Audit={counts:githubDataV3Report.counts,byDataset:githubDataV3Report.byDataset,geography:githubDataV3Report.geography,review:githubDataV3Report.review,conflicts:githubDataV3Report.conflicts};
  await writeFile(join(root,'githubDataV3Audit.json'),JSON.stringify(v3Audit,null,2)+'\n');
  console.log('GITHUB_V3_DOSSIERS '+JSON.stringify({counts:v3Audit.counts,byDataset:v3Audit.byDataset,geography:v3Audit.geography}));
