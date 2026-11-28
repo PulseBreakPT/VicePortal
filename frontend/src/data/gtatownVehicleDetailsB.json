@@ -618,7 +618,7 @@
     "title": "Stolen Valor 300-H",
     "source": "https://gtatown.com/garage/vehicles/stolen-valor-300-h",
     "attributes": {
-      "GTA Town acquisition methods": "Unique Retro variant; unlocked at Bobcat Key.",
+      "GTA Town acquisition methods": "Unique Retro variant; left unlocked at Bobcat Key.",
       "Seats": 1,
       "Spawn Locations": "Bobcat Key"
     }
@@ -700,7 +700,7 @@
     "title": "Ghost Cruiser",
     "source": "https://gtatown.com/garage/vehicles/ghost-cruiser",
     "attributes": {
-      "GTA Town acquisition methods": "Unique Pedal Power variant; unlocked at spawn.",
+      "GTA Town acquisition methods": "Unique Pedal Power variant; left unlocked at its fixed spawn.",
       "Seats": 1,
       "Drive": "RWD"
     }
