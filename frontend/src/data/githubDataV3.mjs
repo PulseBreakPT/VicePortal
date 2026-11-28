@@ -15,6 +15,7 @@ const safe=v=>typeof v==='string'||typeof v==='number'||typeof v==='boolean'?v:'
 const named=v=>known(v)&&!/^\?|^\[|^unnamed\b|^unknown\b/i.test(String(v).trim());
 const unique=v=>[...new Set(v)];
 const slug=v=>norm(v).replace(/ /g,'-');
+const hash=v=>{let h=2166136261;for(const c of String(v)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};
 function add(map,key,v){if(!key)return;if(!map.has(key))map.set(key,[]);map.get(key).push(v);}
 function terms(v){return String(v??'').split(/[,;·]/).map(norm).filter(Boolean);}
 const areas=e=>[e.attributes?.Area,e.attributes?.Region,e.attributes?.District,e.attributes?.Neighbourhood,e.attributes?.Neighborhood,e.attributes?.County].flatMap(terms);
@@ -88,7 +89,7 @@ export function mergeGitHubData(entries,data){
   const k='map/'+r.sourceKey;tick(k,'rows');
   if(r.spoiler||!named(r.title)){tick(k,'skipped');continue;}
   if(r.alias){const i=mapToEntry.get(r.alias);if(i!==undefined){const {['Open GTA 6 Map ID']:omit,['Open map X']:omitX,['Open map Y']:omitY,...attributes}=r.attributes;fill(i,{...r,attributes},'map',r.sourceKey);mapToEntry.set(r.id,i);}else hold(k,r,'Explicit same_as target unresolved');continue;}
-  let exact=unique(r.refs.flatMap(u=>idx.links.get(urlKey(u))||[]));
+  let exact=unique(r.refs.flatMap(u=>idx.links.get(urlKey(u))||[])).filter(i=>out[i].kind===r.kind);
   const candidates=unique(idx.places.get(norm(r.title))||[]);
   const a=terms(r.area);
   if(!exact.length)exact=candidates.filter(i=>out[i].kind===r.kind&&a.length&&areas(out[i]).some(x=>a.includes(x)&&(mapNamesByArea.get(compact(r.title)+'|'+x)||[]).length===1));
@@ -125,10 +126,16 @@ export function mergeGitHubData(entries,data){
  }
  const trackGroups=new Map();
  for(const r of data.tracks||[]){tick('radio/tracks','rows');const k=songKey(r.title,r.artist);if(!trackGroups.has(k))trackGroups.set(k,{title:r.title,artist:r.artist,stations:new Set()});trackGroups.get(k).stations.add(r.station);}
+ const songNames=new Set(out.filter(e=>e.kind==='Song').map(e=>compact(e.title)));
+ const sourceSongNames=new Map();for(const [k,r] of trackGroups)add(sourceSongNames,compact(r.title),k);
+ const stationNames=new Set((data.stations||[]).map(r=>norm(r.name)));
  for(const [k,r] of trackGroups){const matches=idx.songs.get(k)||[],attrs={'Recording artist':r.artist,'Radio tracklist stations':[...r.stations].sort().join(' · ')};
   if(matches.length===1){const e=out[matches[0]];if(known(e.attributes?.['Source listing']))delete attrs['Radio tracklist stations'];fill(matches[0],{...r,attributes:attrs},'radio','tracks');}
   else if(matches.length)hold('radio/tracks',r,'Ambiguous recording identity');
-  else hold('radio/tracks',r,'New recording or artist alias requires review');
+  else if(!songNames.has(compact(r.title))&&sourceSongNames.get(compact(r.title))?.length===1&&named(r.artist)&&norm(r.title).length>=3&&[...r.stations].every(s=>stationNames.has(norm(s)))){
+   const id='github-v3-song-'+slug(r.title+' '+r.artist).slice(0,100)+'-'+hash(k);
+   create({...r,category:'Songs',attributes:attrs},'radio','tracks','archive/music/songs',id,'Song');songNames.add(compact(r.title));
+  }else hold('radio/tracks',r,'New recording or artist alias requires review');
  }
  for(const r of data.stations||[]){tick('radio/stations','rows');const matches=idx.title.get('Radio station|'+norm(r.name))||[];
   if(matches.length===1){fill(matches[0],{title:r.name,attributes:fields({'Radio catalogue key':r.key,'Recording count (source index)':/^\d+$/.test(r.recordings)?Number(r.recordings):'', 'Broadcast format':r.kind})},'radio','stations');}
