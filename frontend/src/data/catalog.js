@@ -32,3 +32,12 @@ export const vehicles = [
   {id:'island-hopper',kind:'Vehicle spotlight',title:'Aircraft over the Keys',subtitle:'Aircraft in official Leonida Keys imagery.',category:'Air & water',image:image('leonida_keys_01'),tag:'IMAGE REFERENCE',description:'An aircraft appears above the Leonida Keys in this official image. Its model and specifications are not verified in this atlas.',details:['Official screenshot','Leonida Keys','Image reference'],source:officialUrl},
 ];
 export const catalog = [...regions, ...characters, ...articles, ...gallery, ...vehicles];
+ // Official video identities, sourced from Rockstar Games' video archive and YouTube channel.
+ // Artwork is existing promotional imagery, not asserted to be a frame from each film.
+export const officialFilms=[
+ {id:'launch-trailer',title:'Launch Trailer',videoId:'rz1B4B2yBZY',photo:'rs-launch',mobilePhoto:'rs-launch-mobile',date:'2026-10-15',officialSource:'https://www.rockstargames.com/VI/launch-trailer'},
+ {id:'extended-look',title:'An Extended Look',videoId:'tJbzMqJGH4k',photo:'vice_city_11',date:'2026-08-27',officialSource:'https://www.rockstargames.com/VI/media/videos'},
+ {id:'out-now',title:'Out Now',videoId:'T95WGWkx7P0',photo:'rs-screens',date:'2026-11-19',officialSource:'https://www.rockstargames.com/VI/media/videos'},
+ {id:'trailer-2',title:'Trailer 2',videoId:'VQRLujxTm3c',photo:'jason_and_lucia_01',date:'2025-05-06',officialSource:'https://www.rockstargames.com/VI/media/videos'},
+ {id:'trailer-1',title:'Trailer 1',videoId:'QdBZY2fkU-0',photo:'rs-trailer2',date:'2023-12-04',officialSource:'https://www.rockstargames.com/VI/media/videos'}
+];
