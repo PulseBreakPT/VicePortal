@@ -55,6 +55,20 @@ try{
   }else{
    await page.getByTestId('vice-mobile-menu').click();await page.locator('.vice-fullscreen-sheet').waitFor({state:'visible'});await page.screenshot({path:join(dir,name+'-navigation.png'),animations:'disabled'});await page.keyboard.press('Escape');
   }
+  await page.getByTestId('vice-mobile-menu').click();
+  await page.locator('.vice-editorial-menu').waitFor({state:'visible'});
+  await page.getByTestId('editorial-menu-places').click();
+  await page.getByRole('navigation',{name:'Places destinations'}).getByRole('link',{name:'Vice City',exact:true}).waitFor({state:'visible'});
+  await page.getByTestId('editorial-menu-media').click();
+  await page.getByRole('navigation',{name:'Media destinations'}).getByRole('link',{name:'Screenshots',exact:true}).waitFor({state:'visible'});
+  await page.getByTestId('editorial-menu-all').click();
+  await page.locator('.vice-editorial-menu .atlas-tree').waitFor({state:'visible'});
+  await page.screenshot({path:join(dir,name+'-editorial-menu.png'),animations:'disabled'});
+  await page.keyboard.press('Escape');
+  await page.locator('.vice-editorial-menu').waitFor({state:'hidden'});
+  await page.locator('.gallery-grid').scrollIntoViewIfNeeded();
+  await fit('media gallery');
+  await page.screenshot({path:join(dir,name+'-gallery.png'),animations:'disabled'});
   await go('vehicles');await visible('catalog-filter');await fit('catalogue');
   if(width>950){await page.getByTestId('vice-sidebar-toggle').click();assert.equal(await page.getByTestId('vice-sidebar-toggle').getAttribute('aria-expanded'),'false');await page.getByTestId('vice-sidebar-toggle').click();await visible('portal-sidebar');}
   await page.getByTestId('catalog-filter').fill('Emerus');await page.locator('[data-testid="catalog-results"] .portal-card').first().waitFor({state:'visible'});await fit('filtered catalogue');await page.screenshot({path:join(dir,name+'-catalogue.png'),animations:'disabled'});
