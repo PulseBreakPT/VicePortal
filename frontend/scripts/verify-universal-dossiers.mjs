@@ -96,6 +96,11 @@ try{
   for(const [field,value] of Object.entries(row.attributes))assert.ok(!isUnknown(found[0].attributes[field]),'Missing crosschecked field '+row.title+' '+field);
   for(const ref of row.refs)assert.ok(found[0].relatedSources.some(x=>x.url===ref.url),'Missing crosscheck source '+row.title);
  }
+ const freeSpawnRows=crosschecked.rows.filter(r=>r.refs.some(s=>s.url==='https://gtatown.com/garage/free-cars'));
+ assert.ok(freeSpawnRows.length>=223,'Free-spawn source coverage regressed');
+ assert.equal(new Set(freeSpawnRows.map(r=>r.source)).size,freeSpawnRows.length);
+ const freeSpawnIntegrated=freeSpawnRows.filter(r=>vehicleProgress.some(e=>e.title===r.title&&e.attributes.Availability===r.attributes.Availability)).length;
+ console.log('VEHICLE_FREE_SPAWN_COVERAGE '+JSON.stringify({reviewed:freeSpawnRows.length,integrated:freeSpawnIntegrated,retainedExisting:freeSpawnRows.length-freeSpawnIntegrated}));
  console.log('VEHICLE_PROGRESS_PRODUCTION '+JSON.stringify(productionProgressCoverage));
  const wildlifeEvidence=[['American Black Bear',3],['Black Fox',3],['Leonida Panther',2]];
  for(const [title,count] of wildlifeEvidence){
