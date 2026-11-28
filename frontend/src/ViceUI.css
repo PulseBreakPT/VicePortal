@@ -446,3 +446,10 @@
 .atlas-app .vice-launch-platforms a{color:#fff0dd;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:1200px){.atlas-app .rs-trailer-controls{justify-content:safe center}}
 @media(max-width:650px){.atlas-app .rs-trailer-controls{bottom:62px;left:12px;right:12px}.atlas-app .rs-trailer-controls button,.atlas-app .rs-trailer-controls a{font-size:12px;min-height:44px}}
+
+
+.atlas-app .rs-music-feature{min-height:300px}
+.atlas-app .rs-music-feature .rs-feature-shade{background:linear-gradient(90deg,transparent 10%,#24132b5c 42%,#130e24ee 90%)}
+.atlas-app .rs-music-actions{display:flex;flex-wrap:wrap;gap:8px}
+.atlas-app .rs-music-actions .rs-pill{min-height:44px;padding:13px 17px;font-size:12px;box-shadow:none}
+@media(max-width:650px){.atlas-app .rs-music-feature{min-height:420px}.atlas-app .rs-music-feature .rs-feature-shade{background:linear-gradient(0deg,#130e24f5 0%,#130e2488 45%,transparent 100%)}.atlas-app .rs-music-actions .rs-pill{padding:10px 12px}}
