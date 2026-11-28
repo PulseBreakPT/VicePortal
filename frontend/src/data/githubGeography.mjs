@@ -12,7 +12,7 @@ const crossKind={
  basejump:['Base jump'],stunt:['Stunt jump'],knife:['Knife flight'],towatm:['Tow ATM'],race:['Race']
 };
 export function buildGeographicCrosswalk(entries,data,creator){
- const raw=[],byName=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map();
+ const raw=[],byName=new Map(),sourceNames=new Map(),entryByURL=new Map(),bySourceId=new Map(),byEntry=new Map(),landmarkById=new Map();
  for(const dataset of ['locations','collectibles'])for(const r of creator?.datasets?.[dataset]?.rows||[]){
   if(!finite(r.map_x)||!finite(r.map_y)||!r.url?.startsWith('https://gtatown.com/locations/')||!norm(r.name))continue;
   const row={...r,kind:dataset==='locations'?'Location':'Collectible'};raw.push(row);add(byName,norm(r.name),row);
@@ -23,7 +23,7 @@ export function buildGeographicCrosswalk(entries,data,creator){
  const anchors=rows.filter(r=>sourceNames.get(norm(r.title))?.length===1&&byName.get(norm(r.title))?.length===1).map(r=>dist(r,byName.get(norm(r.title))[0]));
  const inliers=anchors.filter(d=>d<=8).length;
  const calibration={anchors:anchors.length,inliers,scale:64,tolerance:8,enabled:anchors.length>=100&&inliers/anchors.length>=0.75};
- if(!calibration.enabled)return {bySourceId,byEntry,calibration};
+ if(!calibration.enabled)return {bySourceId,byEntry,landmarkById,calibration};
  for(const r of rows){
   const candidates=(byName.get(norm(r.title))||[]).filter(t=>dist(r,t)<=8&&(t.kind===r.kind||(r.kind==='Location'&&t.kind==='Collectible'&&(crossKind[r.attributes['Map category']]||[]).some(x=>norm(x)===norm(t.type)))));
   if(candidates.length!==1)continue;
@@ -32,5 +32,23 @@ export function buildGeographicCrosswalk(entries,data,creator){
   const i=matches[0];add(byEntry,i,{sourceId:r.id,index:i,url:t.url,distance:dist(r,t)});
  }
  for(const [i,matches] of byEntry)if(matches.length===1)bySourceId.set(matches[0].sourceId,matches[0]);
+ // GTADB uses centered game coordinates. Its transform is documented by Open GTA 6 Map.
+ // Verify the transformation on shared source IDs before using it independently.
+ const placeById=new Map(rows.filter(r=>r.sourceKey==='places').map(r=>[r.id,r]));
+ const landmarkRows=(data.landmarks||[]).filter(r=>finite(r.attributes?.['GTADB game X'])&&finite(r.attributes?.['GTADB game Y'])&&norm(r.title));
+ const projected=r=>[(r.attributes['GTADB game X']+16384)*2,(16384-r.attributes['GTADB game Y'])*2];
+ const errors=landmarkRows.flatMap(r=>{const p=placeById.get(r.id);if(!p||norm(p.title)!==norm(r.title))return [];const [x,y]=projected(r);return [Math.hypot(x-coords(p)[0]*64,y-coords(p)[1]*64)];});
+ const good=errors.filter(x=>x<=8).length;
+ calibration.landmarkAnchors=errors.length;calibration.landmarkInliers=good;calibration.landmarkEnabled=errors.length>=100&&good/errors.length>=0.75;
+ if(calibration.landmarkEnabled){
+  const claimed=new Map();
+  for(const r of landmarkRows){
+   const [x,y]=projected(r),c=(byName.get(norm(r.title))||[]).filter(t=>t.kind==='Location'&&Math.hypot(x-t.map_x,y-t.map_y)<=8);
+   if(c.length!==1)continue;
+   const targets=unique(entryByURL.get(url(c[0].url))||[]).filter(i=>entries[i].kind==='Location');
+   if(targets.length===1)add(claimed,targets[0],{id:r.id,index:targets[0],url:c[0].url});
+  }
+  for(const [i,v] of claimed)if(v.length===1)landmarkById.set(v[0].id,v[0]);
+ }
  return {bySourceId,byEntry,calibration};
 }
