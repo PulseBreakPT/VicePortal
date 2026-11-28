@@ -96,7 +96,7 @@ export function mergeGitHubData(entries,data,creator){
   if(spatial){
    const i=spatial.index;
    if(claimedEntries.has(i)){hold(k,r,'Spatial identity already claimed');continue;}
-   fill(i,r,'map',r.sourceKey,[{label:'GTA Town pin · coordinate and name match',url:spatial.url}]);
+   fill(i,r,'map',r.sourceKey,[{label:'GTA Town pin · '+spatial.method,url:spatial.url}]);
    mapToEntry.set(r.id,i);claimedEntries.add(i);geographicMatches++;continue;
   }
   let exact=unique(r.refs.flatMap(u=>idx.links.get(urlKey(u))||[])).filter(i=>out[i].kind===r.kind);
