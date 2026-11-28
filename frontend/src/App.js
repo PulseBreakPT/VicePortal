@@ -38,7 +38,7 @@ import './Smooth.css';
 import './Catalogue.css';
 import './SiteUI.css';
 import './Performance.css';
-import './VibrantTown.css';
+import './TownFidelity.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
