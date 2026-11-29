@@ -39,7 +39,7 @@ const routes=[
     await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
     await page.getByTestId(marker).first().waitFor({state:'visible',timeout:30000});
     await page.locator('.atlas-app.va-architecture').waitFor();
-    await page.evaluate(()=>document.fonts.ready);
+    await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
     const metrics=await page.evaluate(()=>{
      const root=document.documentElement;
      const h=document.querySelector('main h1');
@@ -63,6 +63,7 @@ const routes=[
    await page.getByTestId('catalog-filter').fill('zzzz-visual-qa-no-match');
    await page.getByTestId('catalog-empty').waitFor({state:'visible'});
    await page.getByTestId('catalog-clear').click();
+   await page.evaluate(()=>window.scrollTo(0,0));
    await page.getByTestId('open-search').click();
    await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
    await page.keyboard.press('Escape');
