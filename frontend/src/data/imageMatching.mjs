@@ -376,11 +376,6 @@ const reviewedCovers={
     "imageSubject": "Jason's mullet hairstyle",
     "imageSourceUrl": "https://totalgta.com/gallery/"
   },
-  "archive/appearance/makeup": {
-    "image": "https://totalgta.com/_astro/ultimate-edition-saras-salon-03.6X24Gy6y_11dnI3.webp",
-    "imageSubject": "Lucia at the beauty salon",
-    "imageSourceUrl": "https://totalgta.com/gallery/"
-  },
   "archive/world/rivers": {
     "image": "https://totalgta.com/_astro/mount-kalaga-national-park-06.BwIa3qLp_27yt7H.webp",
     "imageSubject": "Kayak on a Mount Kalaga river",
@@ -429,11 +424,6 @@ const reviewedCovers={
   "archive/organizations/clubs": {
     "image": "https://totalgta.com/_astro/ambrosia.B57GS8r6_ZeCsUF.webp",
     "imageSubject": "Ambrosia motorcycle club",
-    "imageSourceUrl": "https://totalgta.com/gallery/"
-  },
-  "archive/racing/off-road-races": {
-    "image": "https://totalgta.com/_astro/67-vapid-dominator-buggy.BZ5WGk-I_oPRwI.webp",
-    "imageSubject": "Dominator Buggy on dirt track",
     "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "archive/wildlife/fish": {
