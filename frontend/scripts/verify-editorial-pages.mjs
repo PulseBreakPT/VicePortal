@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const read=p=>readFile(new URL('../src/'+p,import.meta.url),'utf8');
+const [app,css,layout,nav,dossier,catalog,section,dir,map,progress,compare,fits,over]=await Promise.all(['App.js','EditorialPages.css','components/portal/PortalLayout.js','components/portal/AtlasNavigation.js','components/portal/DetailPage.js','components/portal/CatalogGrid.js','components/portal/SectionPage.js','components/portal/DirectoryPage.js','components/portal/MapPage.js','components/portal/ProgressPage.js','components/portal/ComparePage.js','components/portal/ViceFitsPage.js','components/Overlays.js'].map(read));
+assert.ok(app.indexOf("import './EditorialPages.css'")>app.indexOf("import './VisualArchitecture.css'"));
+for(const x of ['<PortalLayout>','va-editorial-page','<SectionPage','<DetailPage','<DirectoryPage','<RockstarExperience','<CompactFooter'])assert.ok(app.includes(x),x);
+for(const x of ['va-editorial-layout','<MobileAtlasNavigation/>','va-page-scene','<motion.img','useReducedMotion','useScroll','data-testid="page-hero"'])assert.ok(layout.includes(x),x);
+assert.ok(!layout.includes('<Sidebar/>'));
+for(const x of ['<AtlasTree prefix="mobile-nav"/>','va-editorial-sheet','setOpen(false)'])assert.ok(nav.includes(x),x);
+for(const x of ['va-dossier-opening','DossierMedia','DossierMeta','DossierContent','DossierPager','entryThemeStyle(item)'])assert.ok(dossier.includes(x),x);
+for(const x of ['<PageHero','<MapPage','<ProgressPage','<ComparePage','<ViceFitsPage','<CatalogGrid','faq-list','<Coverage/>'])assert.ok(section.includes(x),x);
+for(const [source,markers] of [[catalog,['is-list','placeholderImage','captureCardFlight','load-more','SaveButton']],[dir,['<PageHero','directory-area-card']],[map,['setZoom','locationThemeStyle']],[progress,['toggleComplete','savedItems']],[compare,['useSearchParams','SiteSelect']],[fits,['localStorage','fits-builder','shareQuery']],[over,['va-editorial-search','hideSpoiler']]])for(const x of markers)assert.ok(source.includes(x),x);
+for(const x of ['.va-page-scene.portal-hero','.va-dossier-opening','.portal-grid.is-list','.portal-map.entity-theme-map','.progress-stats','.comparison-column','.directory-area-card','.fits-builder','.faq-list','.portal-not-found','.va-editorial-sheet','.va-editorial-search','.atlas-footer-index','max-width:650px','prefers-reduced-motion:reduce','forced-colors:active','@media print'])assert.ok(css.includes(x),x);
+assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);
+console.log('Universal editorial route coverage and retained controls passed (source-level checks).');
