@@ -95,6 +95,79 @@
     linear-gradient(145deg,var(--location-surface-alt),var(--location-surface));
 }
 
+/* The same identity travels with an entity outside catalogue cards and dossiers. */
+.location-showcase-theme,.character-showcase-theme {
+  border-color:color-mix(in srgb,var(--location-accent) 34%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--location-ink) 7%,transparent),0 18px 55px color-mix(in srgb,var(--location-glow) 12%,#05070f33);
+}
+.location-showcase-theme .card-scrim,.character-showcase-theme .card-scrim {
+  background:linear-gradient(0deg,color-mix(in srgb,var(--location-surface) 96%,transparent),color-mix(in srgb,var(--location-surface) 24%,transparent) 72%,transparent);
+}
+.location-showcase-theme h3,.location-showcase-theme .card-eyebrow,
+.location-showcase-theme .region-label,.location-showcase-theme .round-arrow,
+.character-showcase-theme .character-firstname,.character-showcase-theme .character-firstname>span,
+.character-showcase-theme .character-read { color:var(--location-accent); }
+.location-showcase-theme .round-arrow,.character-showcase-theme .save-button {
+  border-color:color-mix(in srgb,var(--location-accent) 38%,transparent);
+  background:color-mix(in srgb,var(--location-surface) 78%,transparent);
+}
+
+.entity-theme-map {
+  border-color:color-mix(in srgb,var(--location-accent) 28%,transparent);
+  background:linear-gradient(145deg,var(--location-surface-alt),var(--location-surface));
+  box-shadow:0 18px 55px #05070f38,0 0 42px color-mix(in srgb,var(--location-glow) 9%,transparent);
+}
+.entity-theme-map .portal-map-stage {
+  background:
+    radial-gradient(circle at 82% 18%,color-mix(in srgb,var(--location-secondary) 14%,transparent),transparent 42%),
+    linear-gradient(145deg,color-mix(in srgb,var(--location-surface) 90%,#080913),#0d1020);
+}
+.entity-theme-map .portal-map-regions { border-color:color-mix(in srgb,var(--location-accent) 18%,transparent); }
+.entity-theme-map-option {
+  position:relative;
+  border:1px solid transparent;
+  color:var(--location-ink);
+}
+.entity-theme-map-option::before {
+  content:'';
+  width:3px;
+  height:28px;
+  border-radius:4px;
+  flex-shrink:0;
+  background:var(--location-accent);
+  opacity:.62;
+}
+.entity-theme-map .portal-map-regions>.entity-theme-map-option:hover:not(.active) {
+  background:color-mix(in srgb,var(--location-surface-alt) 82%,transparent);
+  border-color:color-mix(in srgb,var(--location-accent) 22%,transparent);
+}
+.entity-theme-map .portal-map-regions>.entity-theme-map-option.active {
+  color:var(--location-ink);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--location-surface-alt) 84%,var(--location-accent)),var(--location-surface));
+  border-color:color-mix(in srgb,var(--location-accent) 52%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--location-ink) 10%,transparent),0 8px 24px color-mix(in srgb,var(--location-glow) 16%,transparent);
+}
+.entity-theme-map .portal-map-regions>.entity-theme-map-option.active :is(span,small) { color:color-mix(in srgb,var(--location-ink) 72%,var(--location-secondary)); }
+.entity-theme-map-option strong,.entity-theme-map-option>svg { color:var(--location-accent); }
+.entity-theme-preview {
+  color:var(--location-ink);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--location-surface-alt) 91%,transparent),color-mix(in srgb,var(--location-surface) 94%,transparent));
+  border-color:color-mix(in srgb,var(--location-accent) 38%,transparent);
+  box-shadow:0 10px 35px #03050b55,0 0 26px color-mix(in srgb,var(--location-glow) 12%,transparent);
+}
+.entity-theme-map .entity-theme-preview:hover { background:linear-gradient(120deg,color-mix(in srgb,var(--location-surface-alt) 78%,var(--location-accent)),var(--location-surface)); }
+.entity-theme-preview small,.entity-theme-preview strong,.entity-theme-preview svg { color:var(--location-accent); }
+
+.entity-theme-result {
+  padding-inline:10px;
+  border-color:color-mix(in srgb,var(--location-accent) 25%,transparent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--location-surface) 70%,transparent),transparent 72%);
+}
+.entity-theme-result small,.entity-theme-result strong,.entity-theme-result>svg { color:var(--location-accent); }
+.entity-theme-result:hover { background:linear-gradient(90deg,color-mix(in srgb,var(--location-surface-alt) 88%,transparent),transparent); }
+.entity-theme-pager strong,.entity-theme-pager>svg { color:var(--location-accent); }
+.entity-theme-pager>img { border-color:color-mix(in srgb,var(--location-accent) 42%,transparent); }
+
 @media(max-width:650px) {
   .location-detail-theme::before,.character-detail-theme::before { inset:-74px -18px -45px; }
   .location-card-theme .portal-card-copy h3,.character-card-theme .portal-card-copy h3 { font-size:31px; }
@@ -106,4 +179,5 @@
   .location-card-theme,.character-card-theme,.location-detail-theme .record-media-panel,.character-detail-theme .record-media-panel { background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important; }
   .location-detail-theme::before,.character-detail-theme::before,.location-card-theme .portal-card-image::after,.character-card-theme .portal-card-image::after { display:none; }
   .location-detail-theme .record-heading h1,.character-detail-theme .record-heading h1,.location-detail-theme .record-related-heading h2,.character-detail-theme .record-related-heading h2 { background:none!important;color:CanvasText!important;-webkit-text-fill-color:currentColor!important;filter:none!important; }
+  .location-showcase-theme,.character-showcase-theme,.entity-theme-map,.entity-theme-preview,.entity-theme-result { background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important;color:CanvasText!important; }
 }
