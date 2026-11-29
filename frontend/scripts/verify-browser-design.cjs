@@ -41,6 +41,10 @@ const routes=[
     await page.locator('.atlas-app.va-architecture').waitFor();
     if(['characters','vehicles','weapons','regions'].includes(name)){const hero=page.getByTestId('page-hero');assert.equal(await hero.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),'0px',name+' must use full-bleed chapter');}
     if(['characters','vehicles','weapons','regions'].includes(name)){const card=page.locator('.portal-card').first();if(await card.count()){for(const selector of ['.portal-card-copy>p','.portal-card-copy>.record-status','.portal-card-image>span']){const el=card.locator(selector).first();if(await el.count())assert.equal(await el.evaluate(n=>getComputedStyle(n).display),'none',selector+' catalogue subtitle');}}}
+    if(['characters','vehicles','weapons','regions'].includes(name)){
+      assert.equal(await page.locator('.portal-card .save-button').count(),0,'catalogue card save button');
+      assert.equal(await page.getByTestId('page-kicker').evaluate(el=>getComputedStyle(el).display),'none','decorative hero overline');
+    }
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
     if(name==='experience')assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
@@ -59,6 +63,10 @@ const routes=[
     }
     if(name==='home'){
       const headings=await page.locator('main h2').allTextContents();
+      for(const selector of ['.world-panorama-top','.characters-intro>.eyebrow','.section-heading .eyebrow','.pause-overline','.wire-label-row>.eyebrow']){
+       const el=page.locator(selector).first();if(await el.count())assert.equal(await el.evaluate(n=>getComputedStyle(n).display),'none',selector+' decorative label');
+      }
+      assert.equal(await page.locator('.region-card .save-button,.character-card .save-button,.article-card .save-button,.gallery-card .save-button').count(),0,'image cards must not render save buttons');
       for(const selector of ['.region-card-copy p','.gallery-overlay small','.hub-tile-caption p','.article-card>p','.character-read','.pause-row-copy>span']){const el=page.locator(selector).first();if(await el.count())assert.equal(await el.evaluate(n=>getComputedStyle(n).display),'none',selector+' secondary text must be hidden');}
       assert.equal(await page.getByTestId('gallery-heading').evaluate(el=>getComputedStyle(el).textAlign),'center');
       assert.ok(headings.every(t=>!t.includes('[object Object]')),'JSX editorial heading must remain text');
