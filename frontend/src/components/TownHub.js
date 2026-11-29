@@ -20,7 +20,7 @@ const hubCovers={
   online:'vice_city_11',
   mechanics:'garage-preview',
 };
-const HubPhoto=({id})=><img className="hub-cover-photo" src={image(hubCovers[id])} alt="" loading="lazy" decoding="async"/>;
+const HubPhoto=({id})=><img className="hub-cover-photo" src={image(hubCovers[id])} alt="" loading="eager" decoding="async"/>;
 const hubIcons={Compass,House,Search,Trophy,Users,Gamepad2};
 export const ProgressPreview = ({saved}) => {
   const count=catalog.filter(item=>saved.includes(item.id)).length;
