@@ -4,7 +4,7 @@ import {sources,specs,adaptRow} from '../src/data/openDataV2.mjs';
 const dest=new URL('../src/data/openDataV2.json',import.meta.url);
 const previous=JSON.parse(await readFile(dest,'utf8'));
 const datasets={...previous.datasets},report=[];
-async function download(provider,key,min){
+async function downloadOnce(provider,key,min){
  const ext=provider==='gang'&&key!=='ledger'?'csv':'json',url=sources[provider].base+key+'.'+ext;
  const res=await fetch(url,{headers:{Accept:ext==='csv'?'text/csv,application/octet-stream':'application/json','User-Agent':'ViceAtlas/2.0 (licensed public data; cached build)'},signal:AbortSignal.timeout(60000)});
  if(!res.ok)throw Error('HTTP '+res.status);
@@ -16,12 +16,22 @@ async function download(provider,key,min){
  if(new Set(result.map(r=>r.id)).size!==result.length)throw Error('Duplicate source IDs');
  return result;
 }
+// Retry transient upstream errors with bounded backoff; never accept invalid or incomplete data.
+async function download(provider,key,min){
+ let last;
+ for(let attempt=1;attempt<=4;attempt++){
+  try{return await downloadOnce(provider,key,min);}
+  catch(error){last=error;console.warn('OPEN_DATA_RETRY '+provider+'/'+key+' attempt '+attempt+'/4: '+error.message);if(attempt<4)await new Promise(resolve=>setTimeout(resolve,1500*2**(attempt-1)));}
+ }
+ throw last;
+}
+const validSnapshot=(rows,min)=>Array.isArray(rows)&&rows.length>=min&&rows.every(r=>r&&typeof r.id==='string'&&r.id&&r.title)&&new Set(rows.map(r=>r.id)).size===rows.length;
 const tasks=Object.entries(specs).flatMap(([p,keys])=>Object.entries(keys).map(([k,n])=>[p,k,n]));
 // Bounded parallelism: one request per source file, no per-entity crawling.
 for(let i=0;i<tasks.length;i+=4)await Promise.all(tasks.slice(i,i+4).map(async ([p,k,min])=>{
  const id=p+'/'+k;
  try{const rows=await download(p,k,Math.max(min,datasets[id]?.length||0));datasets[id]=rows;report.push({id,status:'downloaded',rows:rows.length});}
- catch(e){report.push({id,status:datasets[id]?.length?'retained':'unavailable',rows:datasets[id]?.length||0,error:e.message});}
+ catch(e){const valid=validSnapshot(datasets[id],min);report.push({id,status:valid?'retained':'unavailable',rows:datasets[id]?.length||0,error:e.message});}
 }));
 const snapshot={schema:1,datasets};
 const tmp=new URL('../src/data/openDataV2.tmp.json',import.meta.url);
