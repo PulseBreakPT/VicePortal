@@ -58,6 +58,20 @@ const routes=[
     if(name==='home'){
       const headings=await page.locator('main h2').allTextContents();
       assert.ok(headings.every(t=>!t.includes('[object Object]')),'JSX editorial heading must remain text');
+      assert.match(await page.getByTestId('gallery-heading').textContent(),/OFFICIAL\s*SCREENSHOTS/i);
+      const geometry=await page.evaluate(()=>{
+        const cards=['.hub-field-notes','.hub-progress'].map(sel=>{const el=document.querySelector(sel);const preview=el.querySelector('.hub-field-preview,.hub-progress-preview').getBoundingClientRect();const caption=el.querySelector('.hub-tile-caption').getBoundingClientRect();return {selector:sel,previewBottom:preview.bottom,captionTop:caption.top};});
+        const title=document.querySelector('.pause-title-area').getBoundingClientRect(),map=document.querySelector('.pause-art').getBoundingClientRect(),menu=document.querySelector('.pause-menu').getBoundingClientRect();
+        return {cards,titleBottom:title.bottom,mapTop:map.top,mapBottom:map.bottom,menuTop:menu.top};
+      });
+      for(const card of geometry.cards)assert.ok(card.previewBottom<=card.captionTop+1,card.selector+' preview overlaps caption');
+      if(size==='mobile'){assert.ok(geometry.titleBottom<=geometry.mapTop+2,'pause map must follow introduction');assert.ok(geometry.mapBottom<=geometry.menuTop+2,'pause map overlaps menu');}
+      for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','quick-destinations'],['.town-banner','game-information'],['.hub-field-notes','cheats'],['.gallery-section','gallery']]){
+        const target=page.locator(selector).first();
+        await target.scrollIntoViewIfNeeded();
+        await page.screenshot({path:path.join(out,size+'-home-'+label+'.png'),animations:'disabled',timeout:30000});
+      }
+      await page.evaluate(()=>window.scrollTo(0,0));
     }
     if(name==='character-dossier'){
       const frame=page.getByTestId('detail-media-frame');
