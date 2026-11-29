@@ -120,6 +120,22 @@ const routes=[
       }
       const galleryTitle=await page.locator('.gallery-overlay strong').first().evaluate(el=>getComputedStyle(el).maxWidth);
       assert.equal(galleryTitle,'none','gallery title must use available width');
+      // Verify all Explore More destinations render real, distinct bundled photographs.
+      const quickCards=page.locator('.explore-more .quick-photo-card');
+      assert.equal(await quickCards.count(),6,'all six Explore More cards must exist');
+      const quickSources=[];
+      for(let i=0;i<6;i++){
+        const card=quickCards.nth(i);
+        await card.scrollIntoViewIfNeeded();
+        const img=card.locator('img.quick-card-photo');
+        assert.equal(await img.count(),1,'each Explore More card requires an image');
+        await img.evaluate(el=>el.decode());
+        const info=await img.evaluate(el=>({src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,box:el.getBoundingClientRect().width,display:getComputedStyle(el).display}));
+        assert.ok(info.w>0&&info.h>0&&info.box>0&&info.display!=='none','Explore More image must be loaded and visible');
+        assert.match(info.src,/\\/images\\/[a-z0-9_-]+\\.webp$/i);
+        quickSources.push(info.src);
+      }
+      assert.equal(new Set(quickSources).size,6,'Explore More photographs must be distinct');
       for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','quick-destinations'],['.town-banner','game-information'],['.hub-field-notes','cheats'],['.gallery-section','gallery']]){
         const target=page.locator(selector).first();
         await target.scrollIntoViewIfNeeded();
