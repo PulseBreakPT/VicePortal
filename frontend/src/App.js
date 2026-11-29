@@ -45,6 +45,7 @@ import './VisualArchitecture.css';
 import './EditorialPages.css';
 import './EditorialPolish.css';
 import './CinematicChapters.css';
+import './ArtDirection.css';
 
 function AtlasApp() {
   const atlas = useAtlas();

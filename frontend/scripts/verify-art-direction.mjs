@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const read=p=>readFile(new URL('../src/'+p,import.meta.url),'utf8');
+const [app,css,cipher,media,detail,layout]=await Promise.all(['App.js','ArtDirection.css','components/NeonCipher.js','components/portal/dossier/DossierMedia.js','components/portal/DetailPage.js','components/portal/PortalLayout.js'].map(read));
+assert.ok(app.indexOf("import './ArtDirection.css'")>app.indexOf("import './CinematicChapters.css'"));
+for(const x of ['--ad-display','--ad-title','--ad-body','--ad-section','--ad-ease','-webkit-text-fill-color:currentColor!important','.neon-cipher-original','--va-image-ratio','data-scene-type','data-section-id','--location-accent','--location-glow','.record-video iframe','.rs-poster-frame','.record-prose','.va-profile-scene','.gallery-card','max-width:650px','prefers-reduced-motion:reduce','forced-colors:active','@media print'])assert.ok(css.includes(x),x);
+assert.ok(cipher.includes('primitive?text:value'));
+assert.ok(media.includes('naturalWidth:width')&&media.includes('--va-image-ratio')&&media.includes('data-image-evidence'));
+assert.ok(detail.includes('data-record-kind={item.kind}')&&detail.includes('entryThemeStyle(item)'));
+assert.ok(layout.includes('data-scene-type=')&&layout.includes('data-section-id='));
+assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);
+console.log('Art direction cascade, glyph paint, adaptive image layout and responsive contracts passed.');

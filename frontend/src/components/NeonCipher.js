@@ -4,7 +4,8 @@ import { cipherDuration, cipherFrame, CIPHER_MAX_LENGTH } from './cipherMath.mjs
 
 // The real text never changes. Only the aria-hidden decorative overlay is decoded.
 export function NeonCipher({value, variant='title', block=false}) {
-  const text=String(value ?? '');
+  const primitive=typeof value==='string'||typeof value==='number';
+  const text=primitive?String(value):'';
   const root=useRef(null);
   const overlay=useRef(null);
   const played=useRef(false);
@@ -66,5 +67,5 @@ export function NeonCipher({value, variant='title', block=false}) {
       document.removeEventListener('visibilitychange',visibilityChanged);
     };
   },[text,variant,reduced]);
-  return <span ref={root} className={`neon-cipher neon-cipher-${variant}${block?' neon-cipher-block':''}`}><span className="neon-cipher-original">{text}</span><span ref={overlay} className="neon-cipher-overlay" aria-hidden="true"/></span>;
+  return <span ref={root} className={`neon-cipher neon-cipher-${variant}${block?' neon-cipher-block':''}`}><span className="neon-cipher-original">{primitive?text:value}</span><span ref={overlay} className="neon-cipher-overlay" aria-hidden="true"/></span>;
 }

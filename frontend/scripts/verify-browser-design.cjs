@@ -44,6 +44,30 @@ const routes=[
     if(name==='experience')assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
+    const titlePaint=await page.locator('main h1').evaluate(el=>{
+      const leaves=[...el.querySelectorAll('.neon-cipher-original')];
+      const nodes=leaves.length?leaves:[el];
+      return nodes.map(n=>{const s=getComputedStyle(n);return {text:n.textContent,fill:s.webkitTextFillColor,color:s.color,opacity:s.opacity,visibility:s.visibility};});
+    });
+    for(const paint of titlePaint){
+      assert.ok(paint.text.trim()&&!paint.text.includes('[object Object]'),name+' malformed title');
+      assert.ok(!/transparent|rgba\([^)]*,\s*0(?:\.0+)?\s*\)/i.test(paint.fill),name+' transparent title fill: '+paint.fill);
+      assert.equal(paint.opacity,'1',name+' hidden title');
+      assert.equal(paint.visibility,'visible',name+' invisible title');
+    }
+    if(name==='home'){
+      const headings=await page.locator('main h2').allTextContents();
+      assert.ok(headings.every(t=>!t.includes('[object Object]')),'JSX editorial heading must remain text');
+    }
+    if(name==='character-dossier'){
+      const frame=page.getByTestId('detail-media-frame');
+      const img=frame.locator('img');
+      if(await img.count()){
+        await img.evaluate(el=>Promise.race([el.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,4000))]));
+        const ratio=await img.evaluate(el=>{const p=el.parentElement.getBoundingClientRect();return el.naturalWidth&&el.naturalHeight?{image:el.naturalWidth/el.naturalHeight,frame:p.width/p.height}:null;});
+        if(ratio)assert.ok(ratio.frame>0.6&&ratio.frame<3,'adaptive portrait frame must remain usable');
+      }
+    }
     const metrics=await page.evaluate(()=>{
      const root=document.documentElement;
      const h=document.querySelector('main h1');
@@ -51,7 +75,7 @@ const routes=[
      return {width:root.clientWidth,scrollWidth:root.scrollWidth,h1:document.querySelectorAll('main h1').length,headingWidth:box?.width||0,headingFont:h?getComputedStyle(h).fontFamily:'',architecture:!!document.querySelector('.va-architecture')};
     });
     await page.screenshot({path:path.join(out,size+'-'+name+'.png'),animations:'disabled',timeout:30000});
-    const result={size,route:route||'/',...metrics,errors:[...errors]};
+    const result={size,route:route||'/',...metrics,titlePaint,errors:[...errors]};
     report.push(result);await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
     assert.equal(metrics.architecture,true,name+' missing root architecture');
     assert.ok(metrics.scrollWidth<=metrics.width+2,name+' horizontal overflow');
