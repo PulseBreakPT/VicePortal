@@ -85,7 +85,12 @@ const routes=[
       assert.equal(launchDesign.radius,'8px','primary imagery uses editorial corners');
       assert.equal(launchDesign.hubRadius,'8px','secondary imagery uses editorial corners');
       assert.ok(launchDesign.heroHeight>=480,'opening scene must remain cinematic');
-      assert.equal(launchDesign.quickColumns,size==='mobile'?2:3,'primary destination grid must remain responsive');
+      assert.equal(launchDesign.quickColumns,size==='mobile'?2:4,'primary destination grid must remain responsive');
+      const editorial=await page.evaluate(()=>{const cards=[...document.querySelectorAll('#start-here .quick-photo-card')],img=document.querySelector('#jump-in .home-hub-image'),caption=document.querySelector('#jump-in .hub-tile-caption');return {lead:cards[0].getBoundingClientRect().width,regular:cards[1].getBoundingClientRect().width,imageBottom:img.getBoundingClientRect().bottom,captionTop:caption.getBoundingClientRect().top};});
+      if(size==='desktop')assert.ok(editorial.lead>editorial.regular*1.8,'featured navigation card must be wider');
+      assert.ok(editorial.imageBottom<=editorial.captionTop+2,'secondary navigation caption must follow photography');
+      assert.equal(await page.getByTestId('home-film-jump').getAttribute('href'),'#home-film');
+      assert.ok((await page.getByTestId('home-experience-trailer').getAttribute('href')).endsWith('/videos/trailer-2'),'trailer route must remain available');
       for(const id of ['map','story','progress','garage','guides','news']){
         const photo=page.getByTestId('pause-'+id).locator('.pause-thumbnail');
         await photo.scrollIntoViewIfNeeded();

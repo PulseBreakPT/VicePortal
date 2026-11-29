@@ -2,7 +2,7 @@ import {sectionById} from '../data/sections';
 import { NeonCipher } from './NeonCipher';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, BookOpen, CarFront, CheckCircle2, Map, Newspaper, Send } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, BookOpen, CarFront, CheckCircle2, Map, Newspaper, Send, Play } from 'lucide-react';
 import { image } from '../data/catalog';
 
 export const pauseItems = [
@@ -31,7 +31,7 @@ export const Hero = ({ open, children }) => {
     <section ref={sceneRef} className="va-opening-scene" aria-labelledby="vice-opening-title">
       <motion.picture className="va-opening-art" style={reduced?{}:{y:sceneY}}><source media="(max-width:650px)" srcSet={image('rs-launch-mobile')}/><img src={image('rs-launch')} alt="" fetchPriority="high" decoding="async"/></motion.picture>
       <div className="va-opening-shade"/>
-      <div className="va-opening-copy"><span className="pause-overline">YOUR INDEPENDENT GTA VI FIELD GUIDE</span><h1 id="vice-opening-title" className="pause-title" data-testid="hero-heading">{['LEONIDA', 'UNFILTERED'].map((line, i) => <span className="pause-mask" key={line}><motion.span initial={reduced ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: .85, delay: .12 + i * .1, ease: [.16, 1, .3, 1] }}><NeonCipher value={line} block/></motion.span></span>)}</h1><p>Your independent guide to the people, places and gameplay of Grand Theft Auto VI.</p><a className="va-opening-cta" href="#start-here">Explore the atlas <ArrowDown size={18}/></a></div>
+      <div className="va-opening-copy"><span className="pause-overline">YOUR INDEPENDENT GTA VI FIELD GUIDE</span><h1 id="vice-opening-title" className="pause-title" data-testid="hero-heading">{['LEONIDA', 'UNFILTERED'].map((line, i) => <span className="pause-mask" key={line}><motion.span initial={reduced ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: .85, delay: .12 + i * .1, ease: [.16, 1, .3, 1] }}><NeonCipher value={line} block/></motion.span></span>)}</h1><p>Your independent guide to the people, places and gameplay of Grand Theft Auto VI.</p><div className="home-opening-actions"><a className="va-opening-cta" href="#start-here">Explore the atlas <ArrowDown size={18}/></a><a className="home-film-cta" href="#home-film" data-testid="home-film-jump"><Play size={16} fill="currentColor" aria-hidden="true"/> Watch the trailer</a></div></div>
       <span className="va-opening-credit">Artwork © Rockstar Games</span>
     </section>
     {children}
