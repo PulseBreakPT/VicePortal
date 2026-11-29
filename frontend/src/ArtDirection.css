@@ -1,0 +1,183 @@
+
+/* Rockstar Art Direction — Vice Atlas's own independent editorial identity.
+   Final cascade: type, image geometry, light, route rhythm and interaction.
+   No gradient clipping on nested/animated glyphs: solid paint is the fallback
+   AND the default, so opacity or text-fill inheritance cannot erase titles. */
+.atlas-app.va-architecture{
+ --ad-display:var(--va-display);
+ --ad-cream:#fff0d6;
+ --ad-pink:#f7b7d0;
+ --ad-text:#efe7f1;
+ --ad-muted:#d7cde0;
+ --ad-scene:#111222;
+ --ad-section:clamp(48px,7vw,110px);
+ --ad-edge:clamp(24px,6vw,104px);
+ --ad-title:clamp(58px,8.5vw,132px);
+ --ad-body:clamp(16px,1.3vw,20px);
+ --ad-ease:cubic-bezier(.16,1,.3,1);
+}
+.atlas-app.va-architecture :is(h1,h2,h3,.pause-mask>span,.character-firstname,.character-firstname>span,.portal-kicker,.progress-stats strong,.neon-cipher-original){
+ background-image:none!important;
+ -webkit-text-fill-color:currentColor!important;
+ -webkit-text-stroke:0!important;
+ background-clip:border-box!important;
+ -webkit-background-clip:border-box!important;
+}
+.atlas-app.va-architecture :is(h1,h2,h3) .neon-cipher-original{
+ color:inherit!important;
+ -webkit-text-fill-color:currentColor!important;
+}
+.atlas-app.va-architecture .neon-cipher-overlay{
+ -webkit-text-fill-color:currentColor!important;
+ -webkit-text-stroke:0!important;
+}
+.atlas-app.va-architecture :is(.pause-title,.portal-hero h1,.section-title,.world-panorama-copy h2,.characters-intro h2,.town-experience-copy h2,.rs-editorial-intro h2,.rs-trailer-heading h2){
+ color:var(--ad-cream);font-family:var(--ad-display);font-weight:800;
+ text-shadow:0 3px 22px #09091570;
+}
+.atlas-app.va-architecture .pause-mask>span{color:var(--ad-cream)}
+.atlas-app.va-architecture .pause-mask:last-child>span{color:var(--ad-pink)}
+.atlas-app.va-architecture .soft-pink{color:var(--ad-pink)}
+.atlas-app.va-architecture .world-panorama-copy h2>span{color:#b7e3de}
+.atlas-app.va-architecture .rs-editorial-intro h2>em{color:var(--ad-pink)}
+.atlas-app.va-architecture .portal-hero .portal-kicker{color:var(--ad-pink)}
+.atlas-app.va-architecture .va-editorial-page .record-heading h1,
+.atlas-app.va-architecture .va-editorial-page .record-related-heading h2{color:var(--location-accent,var(--ad-cream))}
+.atlas-app.va-architecture .va-editorial-page .record-section-title h2{color:var(--location-accent,var(--ad-cream))}
+.atlas-app.va-architecture .va-editorial-page .record-quick-facts dd{color:var(--location-ink,var(--ad-cream))}
+.atlas-app.va-architecture .portal-card-copy h3{color:var(--location-accent,var(--ad-cream))}
+.atlas-app.va-architecture .portal-card-copy>a:hover h3{color:var(--location-accent,var(--ad-pink))}
+.atlas-app.va-architecture .portal-layout.va-editorial-layout{padding-top:clamp(84px,7vw,108px)}
+.atlas-app.va-architecture .va-context-nav{margin-bottom:10px}
+.atlas-app.va-architecture .portal-breadcrumbs{margin-bottom:clamp(14px,1.5vw,24px)}
+.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero){
+ min-height:clamp(480px,72svh,840px);
+ margin-bottom:var(--ad-section);
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero) .portal-hero-copy{
+ padding:var(--ad-edge);width:min(100%,1150px);
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero) .portal-hero-copy h1{
+ font-size:var(--ad-title);line-height:.91;margin-block:14px 22px;
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-copy p,
+.atlas-app.va-architecture .va-opening-copy>p{font-size:var(--ad-body);line-height:1.55;color:var(--ad-text)}
+.atlas-app.va-architecture .va-page-scene .portal-hero-copy h1,
+.atlas-app.va-architecture .va-opening-copy .pause-title{max-width:100%;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.atlas-app.va-architecture .va-page-scene .portal-hero-copy{position:relative;z-index:2}
+.atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-scrim{
+ background:linear-gradient(0deg,#111222f5 0%,#111222c4 19%,#11122230 65%,transparent 90%),linear-gradient(90deg,#141123ad 0%,#14112335 55%,transparent 85%);
+}
+.atlas-app.va-architecture .va-page-scene[data-scene-type="object"] .portal-hero-image{
+ object-fit:contain;object-position:88% 40%;opacity:1;padding:clamp(20px,4vw,70px);
+}
+.atlas-app.va-architecture .va-page-scene[data-scene-type="object"] .portal-hero-scrim{
+ background:linear-gradient(90deg,#111222f7 0%,#111222aa 35%,transparent 90%),linear-gradient(0deg,#111222 0%,transparent 62%);
+}
+.atlas-app.va-architecture .va-page-scene[data-section-id="characters"] .portal-hero-image{object-position:center 25%}
+.atlas-app.va-architecture .va-page-scene[data-section-id="vehicles"] .portal-hero-image{object-position:center 48%}
+.atlas-app.va-architecture .va-page-scene[data-section-id="guides/fits"] .portal-hero-image{object-position:72% 35%}
+.atlas-app.va-architecture .va-page-scene[data-section-id="regions"] .portal-hero-image{object-position:center 50%}
+.atlas-app.va-architecture .va-page-scene.portal-hero.tool-hero{min-height:clamp(290px,44svh,480px)}
+.atlas-app.va-architecture .va-page-scene.tool-hero h1{font-size:clamp(44px,6vw,92px)}
+.atlas-app.va-architecture .va-page-scene.tool-hero .portal-hero-copy{padding:clamp(24px,4vw,54px)}
+.atlas-app.va-architecture .va-page-scene.tool-hero .portal-hero-scrim{background:linear-gradient(90deg,#111222e8,#11122285 50%,transparent),linear-gradient(0deg,#111222f0,transparent 90%)}
+.atlas-app.va-architecture .va-opening-shade{background:linear-gradient(0deg,#111222 0%,#111222d6 16%,#11122230 62%,transparent 85%),linear-gradient(90deg,#1411239e,transparent 88%)}
+.atlas-app.va-architecture .va-opening-copy .pause-title{font-size:clamp(64px,9vw,150px)}
+.atlas-app.va-architecture .va-opening-copy .pause-mask{overflow:visible}
+.atlas-app.va-architecture .va-opening-copy .pause-mask>span{display:block}
+.atlas-app.va-architecture .va-opening-copy .pause-mask .neon-cipher{white-space:normal}
+.atlas-app.va-architecture .va-opening-copy{max-width:100%}
+.atlas-app.va-architecture .va-profile-scene{
+ background:radial-gradient(ellipse at 70% 22%,color-mix(in srgb,var(--location-glow,var(--va-accent)) 25%,transparent),transparent 72%);
+}
+.atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-heading h1{
+ font-size:clamp(56px,7vw,110px);line-height:.94;
+}
+.atlas-app.va-architecture .va-editorial-page .record-media-panel[data-image-evidence="reference"] .record-image:not(.record-video){
+ aspect-ratio:var(--va-image-ratio,16/10);min-height:0;
+}
+.atlas-app.va-architecture .va-editorial-page .record-stage.is-expanded .record-image{aspect-ratio:auto}
+.atlas-app.va-architecture .va-editorial-page .record-media-panel[data-image-evidence="reference"] .record-image>img{
+ object-fit:contain;max-height:min(76svh,800px);
+}
+.atlas-app.va-architecture .va-editorial-page .record-stage.is-expanded .record-image>img{max-height:none}
+.atlas-app.va-architecture .va-editorial-page .record-media-panel[data-image-evidence="placeholder"] .record-image{aspect-ratio:16/10;max-height:380px}
+.atlas-app.va-architecture .va-editorial-page .record-media-panel[data-image-evidence="placeholder"] .record-image>img{object-fit:contain;padding:28px}
+.atlas-app.va-architecture .va-editorial-page .record-media-panel{background:var(--location-surface,var(--va-panel-dark));overflow:hidden}
+.atlas-app.va-architecture .va-editorial-page .record-radio .record-image>img{max-width:340px;max-height:340px}
+.atlas-app.va-architecture .va-editorial-page .record-reading-section{scroll-margin-top:24px;padding-bottom:clamp(32px,5vw,72px)}
+.atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{font-size:clamp(25px,2.7vw,42px);line-height:1.18}
+.atlas-app.va-architecture .va-editorial-page .record-prose>p:not(.record-lead){font-size:var(--ad-body);max-width:65ch;color:var(--ad-text)}
+.atlas-app.va-architecture .va-editorial-page .record-section-title h2{font-size:clamp(34px,4vw,64px)}
+.atlas-app.va-architecture .va-editorial-page .record-section-title>span{color:var(--location-accent,var(--ad-pink))}
+.atlas-app.va-architecture .va-editorial-page .record-source{align-self:start}
+.atlas-app.va-architecture .record-context-image{margin:0}
+.atlas-app.va-architecture .record-context-image img{display:block;width:100%;max-height:720px;object-fit:contain;background:var(--location-surface,var(--ad-scene))}
+.atlas-app.va-architecture .record-video{aspect-ratio:16/9}
+.atlas-app.va-architecture .record-video iframe{width:100%;height:100%;border:0}
+.atlas-app.va-architecture :is(.record-video-play,.rs-cinema-play){border-radius:999px;min-height:52px}
+.atlas-app.va-architecture .record-video-play{background:var(--ad-cream);color:var(--ad-scene);border:0}
+.atlas-app.va-architecture :is(.record-video-play,.rs-cinema-play):hover{background:var(--ad-pink);color:var(--ad-scene)}
+.atlas-app.va-architecture .rs-feature-copy>h3{font-size:clamp(45px,6vw,88px)}
+.atlas-app.va-architecture .rs-poster-frame{max-width:min(100%,1280px);margin-inline:auto}
+.atlas-app.va-architecture .rs-poster-frame img{display:block;max-height:90svh;object-fit:contain}
+.atlas-app.va-architecture .section{padding-block:var(--ad-section)}
+.atlas-app.va-architecture .section-heading{align-items:end}
+.atlas-app.va-architecture .section-description p{font-size:var(--ad-body);color:var(--ad-text)}
+.atlas-app.va-architecture .world-panorama-shade,.atlas-app.va-architecture .town-experience-shade{background:linear-gradient(0deg,#111222e8,transparent 85%)}
+.atlas-app.va-architecture .gallery-card .gallery-overlay{background:linear-gradient(0deg,#111222e8,transparent)}
+.atlas-app.va-architecture .gallery-card .gallery-overlay strong{color:var(--ad-cream)}
+.atlas-app.va-architecture .character-card .character-firstname{color:var(--location-accent,var(--ad-cream))}
+.atlas-app.va-architecture .region-card h3{color:var(--location-accent,var(--ad-cream))}
+.atlas-app.va-architecture .catalogue-group-heading h3{color:var(--ad-cream)}
+.atlas-app.va-architecture .portal-card-copy p{color:var(--ad-text)}
+.atlas-app.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta,.va-scene-next,.va-footer-up){
+ transition:background-color .22s,color .22s,transform .28s var(--ad-ease),border-color .22s;
+}
+.atlas-app.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta):active{transform:scale(.97)}
+.atlas-app.va-architecture :is(a,button,summary,input,select):focus-visible{outline:2px solid var(--ad-cream);outline-offset:4px}
+@media(min-width:1050px){
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;padding-block:clamp(24px,4vw,64px)}
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-media-panel{align-self:center}
+}
+@media(max-width:650px){
+ .atlas-app.va-architecture{--ad-edge:22px;--ad-section:52px;--ad-title:clamp(44px,11.5vw,72px);--ad-body:16px}
+ .atlas-app.va-architecture .portal-layout.va-editorial-layout{padding-top:84px}
+ .atlas-app.va-architecture .va-context-nav{margin-bottom:10px}
+ .atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero){min-height:clamp(420px,68svh,620px)}
+ .atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero) .portal-hero-copy{padding:22px 22px 76px}
+ .atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-copy h1{font-size:var(--ad-title)}
+ .atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-copy p{font-size:15px}
+ .atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-scrim{background:linear-gradient(0deg,#111222fa,#111222be 32%,#11122248 62%,transparent 93%)}
+ .atlas-app.va-architecture .va-page-scene[data-scene-type="object"] .portal-hero-image{object-position:center 10%;padding:12px 0 42%;opacity:1}
+ .atlas-app.va-architecture .va-page-scene[data-section-id="guides/fits"] .portal-hero-image{object-position:78% 28%}
+ .atlas-app.va-architecture .va-page-scene[data-section-id="characters"] .portal-hero-image{object-position:50% 20%}
+ .atlas-app.va-architecture .va-page-scene.portal-hero.tool-hero{min-height:320px}
+ .atlas-app.va-architecture .va-page-scene.tool-hero .portal-hero-copy{padding:24px}
+ .atlas-app.va-architecture .va-page-scene.tool-hero h1{font-size:clamp(40px,10vw,64px)}
+ .atlas-app.va-architecture .va-opening-copy .pause-title{font-size:clamp(50px,12vw,80px)}
+ .atlas-app.va-architecture .va-opening-copy .pause-mask{overflow:visible}
+ .atlas-app.va-architecture .va-opening-copy .pause-title .neon-cipher-original{overflow-wrap:anywhere}
+ .atlas-app.va-architecture .va-opening-scene{padding-bottom:60px}
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-heading h1{font-size:clamp(46px,12vw,74px)}
+ .atlas-app.va-architecture .va-editorial-page .record-media-panel[data-image-evidence="reference"] .record-image:not(.record-video){aspect-ratio:var(--va-image-ratio,16/10)}
+ .atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{font-size:clamp(24px,7vw,34px)}
+ .atlas-app.va-architecture .va-editorial-page .record-section-title h2{font-size:clamp(30px,8vw,42px)}
+ .atlas-app.va-architecture .rs-poster-frame img{max-height:75svh}
+}
+@media(max-width:359px){
+ .atlas-app.va-architecture .va-opening-copy .pause-title{font-size:11.5vw}
+ .atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-copy h1{font-size:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .atlas-app.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta,.va-scene-next,.va-footer-up){transition:none!important;transform:none!important}
+ .atlas-app.va-architecture .neon-cipher-original{opacity:1!important}
+}
+@media(forced-colors:active){
+ .atlas-app.va-architecture :is(h1,h2,h3,.pause-mask>span,.neon-cipher-original){color:CanvasText!important;text-shadow:none!important;-webkit-text-fill-color:CanvasText!important}
+}
+@media print{
+ .atlas-app.va-architecture :is(h1,h2,h3,.pause-mask>span,.neon-cipher-original){color:black!important;-webkit-text-fill-color:black!important;text-shadow:none!important}
+ .atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero){min-height:0}
+}

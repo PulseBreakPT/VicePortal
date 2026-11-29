@@ -73,6 +73,8 @@ jobs:
         run: node scripts/verify-visual-architecture.mjs
       - name: Verify universal editorial route coverage
         run: node scripts/verify-editorial-pages.mjs
+      - name: Verify art direction integration
+        run: node scripts/verify-art-direction.mjs
       - name: Verify cinematic catalogue organization
         run: node scripts/verify-catalogue.mjs
       - name: Verify Vice Fits wardrobe model
