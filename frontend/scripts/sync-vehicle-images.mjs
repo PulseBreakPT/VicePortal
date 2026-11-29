@@ -144,9 +144,10 @@ export function collectImageReferences(html,rows){
    // A missing-image card must never inherit an image from its neighbours.
    if(!imgs.length||/\bno image yet\b/i.test(plain(body)))continue;
    const label=vehicleSlug(plain(body)),altKeys=imgs.map(x=>vehicleSlug(attr(x,'alt'))).filter(Boolean);
-   // Require the actual linked dossier slug to equal the normalized vehicle title.
-   // Nonstandard aliases require a separately reviewed manifest entry.
-   const candidates=titles.filter(({key,full})=>(key===page.slug||full===page.slug)&&(altKeys.includes(key)||altKeys.includes(full)||label===key||label.startsWith(key+'-')));
+   // Match the exact source dossier slug as well as normalized names. Year-first
+   // display names and year-last source slugs are not different vehicles.
+   // Card title/alt evidence is still mandatory.
+   const candidates=titles.filter(({row,key,full})=>(key===page.slug||full===page.slug||safeURL(row.source,'page')?.slug===page.slug)&&(altKeys.includes(key)||altKeys.includes(full)||label===key||label.startsWith(key+'-')));
    if(candidates.length!==1)continue;
    const {row,key,full}=candidates[0];
    if(altKeys.some(alt=>alt!==key&&alt!==full&&titles.some(t=>t.key===alt||t.full===alt)))continue;

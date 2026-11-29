@@ -1,10 +1,310 @@
 {
+  "vehicle-07-bravado-buffalo": {
+    "title": "'07 Bravado Buffalo",
+    "image": "https://gtatown.com/img/pc/vehicles/bravado-buffalo-07-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/bravado-buffalo-07",
+    "evidence": "exact-index-card"
+  },
   "vehicle-1010-cheetah": {
     "title": "1010 Cheetah",
     "image": "https://gtavibase.win/assets/media/gta-6/tools/vehicles/grotti-1010-cheetah.webp?v=1795546016",
     "source": "https://gtavibase.win/en/gta-6/checklist/vehicles/",
     "credit": "MetaForge via GTA VI Base · game imagery © respective rights holders",
     "evidence": "exact-tracker-variant"
+  },
+  "vehicle-19-bravado-buffalo": {
+    "title": "'19 Bravado Buffalo",
+    "image": "https://gtatown.com/img/pc/vehicles/bravado-buffalo-19-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/bravado-buffalo-19",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-20-declasse-impaler": {
+    "title": "'20 Declasse Impaler",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-impaler-20-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-impaler-20",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-32-vapid-hustler": {
+    "title": "'32 Vapid Hustler",
+    "image": "https://gtatown.com/img/pc/vehicles/vapid-hustler-32-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/vapid-hustler-32",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-55-vapid-stanier": {
+    "title": "'55 Vapid Stanier",
+    "image": "https://gtatown.com/img/pc/vehicles/vapid-stanier-55-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/vapid-stanier-55",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-59-albany-devanity": {
+    "title": "'59 Albany Devanity",
+    "image": "https://gtatown.com/img/pc/vehicles/albany-devanity-59-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/albany-devanity-59",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-64-declasse-mamba-gt": {
+    "title": "'64 Declasse Mamba GT",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-mamba-gt-64-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-mamba-gt-64",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-64-invetero-coquette": {
+    "title": "'64 Invetero Coquette",
+    "image": "https://gtatown.com/img/pc/vehicles/invetero-coquette-64-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/invetero-coquette-64",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-65-albany-buccaneer": {
+    "title": "'65 Albany Buccaneer",
+    "image": "https://gtatown.com/img/pc/vehicles/albany-buccaneer-65-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/albany-buccaneer-65",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-65-dundreary-chino": {
+    "title": "'65 Dundreary Chino",
+    "image": "https://gtatown.com/img/pc/vehicles/dundreary-chino-65-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/dundreary-chino-65",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-65-vapid-dominator": {
+    "title": "'65 Vapid Dominator",
+    "image": "https://gtatown.com/img/pc/vehicles/vapid-dominator-65-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/vapid-dominator-65",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-67-sirius-transgressor": {
+    "title": "'67 Sirius Transgressor",
+    "image": "https://gtatown.com/img/pc/vehicles/sirius-transgressor-67-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/sirius-transgressor-67",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-68-classique-stallion": {
+    "title": "'68 Classique Stallion",
+    "image": "https://gtatown.com/img/pc/vehicles/classique-stallion-68-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/classique-stallion-68",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-70-vapid-ganado": {
+    "title": "'70 Vapid Ganado",
+    "image": "https://gtatown.com/img/pc/vehicles/vapid-ganado-70-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/vapid-ganado-70",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-70-vapid-reclaimer": {
+    "title": "'70 Vapid Reclaimer",
+    "image": "https://gtatown.com/img/pc/vehicles/vapid-reclaimer-70-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/vapid-reclaimer-70",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-70-vapid-riata": {
+    "title": "'70 Vapid Riata",
+    "image": "https://gtatown.com/img/pc/vehicles/vapid-riata-70-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/vapid-riata-70",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-72-declasse-picador": {
+    "title": "'72 Declasse Picador",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-picador-72-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-picador-72",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-72-declasse-tulip": {
+    "title": "'72 Declasse Tulip",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-tulip-72-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-tulip-72",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-72-dinka-enduro": {
+    "title": "'72 Dinka Enduro",
+    "image": "https://gtatown.com/img/pc/vehicles/dinka-enduro-72-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/dinka-enduro-72",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-74-declasse-vamos": {
+    "title": "'74 Declasse Vamos",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-vamos-74-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-vamos-74",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-77-albany-manana": {
+    "title": "'77 Albany Manana",
+    "image": "https://gtatown.com/img/pc/vehicles/albany-manana-77-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/albany-manana-77",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-77-imponte-phoenix": {
+    "title": "'77 Imponte Phoenix",
+    "image": "https://gtatown.com/img/pc/vehicles/imponte-phoenix-77-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/imponte-phoenix-77",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-79-bravado-youga-xl": {
+    "title": "'79 Bravado Youga XL",
+    "image": "https://gtatown.com/img/pc/vehicles/bravado-youga-xl-79-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/bravado-youga-xl-79",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-80-declasse-impaler": {
+    "title": "'80 Declasse Impaler",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-impaler-80-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-impaler-80",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-81-declasse-walton": {
+    "title": "'81 Declasse Walton",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-walton-81-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-walton-81",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-82-canis-crawler": {
+    "title": "'82 Canis Crawler",
+    "image": "https://gtatown.com/img/pc/vehicles/canis-crawler-82-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/canis-crawler-82",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-82-imponte-ruiner": {
+    "title": "'82 Imponte Ruiner",
+    "image": "https://gtatown.com/img/pc/vehicles/imponte-ruiner-82-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/imponte-ruiner-82",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-82-maibatsu-caddy": {
+    "title": "'82 Maibatsu Caddy",
+    "image": "https://gtatown.com/img/pc/vehicles/maibatsu-caddy-82-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/maibatsu-caddy-82",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-84-declasse-bobcat-xl": {
+    "title": "'84 Declasse Bobcat XL",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-bobcat-xl-84-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-bobcat-xl-84",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-84-karin-rebel": {
+    "title": "'84 Karin Rebel",
+    "image": "https://gtatown.com/img/pc/vehicles/karin-rebel-84-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/karin-rebel-84",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-85-albany-emperor": {
+    "title": "'85 Albany Emperor",
+    "image": "https://gtatown.com/img/pc/vehicles/albany-emperor-85-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/albany-emperor-85",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-85-dinka-blista": {
+    "title": "'85 Dinka Blista",
+    "image": "https://gtatown.com/img/pc/vehicles/dinka-blista-85-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/dinka-blista-85",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-85-karin-futo": {
+    "title": "'85 Karin Futo",
+    "image": "https://gtatown.com/img/pc/vehicles/karin-futo-85-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/karin-futo-85",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-85-ubermacht-sentinel": {
+    "title": "'85 Übermacht Sentinel",
+    "image": "https://gtatown.com/img/pc/vehicles/ubermacht-sentinel-85-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/ubermacht-sentinel-85",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-86-declasse-rancher": {
+    "title": "'86 Declasse Rancher",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-rancher-86-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-rancher-86",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-88-pfister-comet": {
+    "title": "'88 Pfister Comet",
+    "image": "https://gtatown.com/img/pc/vehicles/pfister-comet-88-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/pfister-comet-88",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-90-annis-elegy": {
+    "title": "'90 Annis Elegy",
+    "image": "https://gtatown.com/img/pc/vehicles/annis-elegy-90-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/annis-elegy-90",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-90-willard-lasso": {
+    "title": "'90 Willard Lasso",
+    "image": "https://gtatown.com/img/pc/vehicles/willard-lasso-90-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/willard-lasso-90",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-92-mammoth-patriot": {
+    "title": "'92 Mammoth Patriot",
+    "image": "https://gtatown.com/img/pc/vehicles/mammoth-patriot-92-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/mammoth-patriot-92",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-92-willard-grouse": {
+    "title": "'92 Willard Grouse",
+    "image": "https://gtatown.com/img/pc/vehicles/willard-grouse-92-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/willard-grouse-92",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-93-dundreary-arcturus": {
+    "title": "'93 Dundreary Arcturus",
+    "image": "https://gtatown.com/img/pc/vehicles/dundreary-arcturus-93-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/dundreary-arcturus-93",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-95-annis-hellion": {
+    "title": "'95 Annis Hellion",
+    "image": "https://gtatown.com/img/pc/vehicles/annis-hellion-95-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/annis-hellion-95",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-95-bravado-bison-900": {
+    "title": "'95 Bravado Bison 900",
+    "image": "https://gtatown.com/img/pc/vehicles/bravado-bison-900-95-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/bravado-bison-900-95",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-95-declasse-impaler-sz": {
+    "title": "'95 Declasse Impaler SZ",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-impaler-sz-95-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-impaler-sz-95",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-96-pegassi-infernus": {
+    "title": "'96 Pegassi Infernus",
+    "image": "https://gtatown.com/img/pc/vehicles/pegassi-infernus-96-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/pegassi-infernus-96",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-97-interstate-benson": {
+    "title": "'97 Interstate Benson",
+    "image": "https://gtatown.com/img/pc/vehicles/interstate-benson-97-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/interstate-benson-97",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-97-maibatsu-penumbra-ff": {
+    "title": "'97 Maibatsu Penumbra FF",
+    "image": "https://gtatown.com/img/pc/vehicles/maibatsu-penumbra-ff-97-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/maibatsu-penumbra-ff-97",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-98-declasse-burrito": {
+    "title": "'98 Declasse Burrito",
+    "image": "https://gtatown.com/img/pc/vehicles/declasse-burrito-98-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/declasse-burrito-98",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-98-karin-feroci": {
+    "title": "'98 Karin Feroci",
+    "image": "https://gtatown.com/img/pc/vehicles/karin-feroci-98-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/karin-feroci-98",
+    "evidence": "exact-index-card"
+  },
+  "vehicle-98-vapid-stanier": {
+    "title": "'98 Vapid Stanier",
+    "image": "https://gtatown.com/img/pc/vehicles/vapid-stanier-98-294.webp",
+    "source": "https://gtatown.com/garage/vehicles/vapid-stanier-98",
+    "evidence": "exact-index-card"
   },
   "vehicle-acid-youga": {
     "title": "Acid Youga",

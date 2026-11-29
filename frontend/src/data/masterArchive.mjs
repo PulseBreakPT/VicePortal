@@ -1,3 +1,4 @@
+import {sectionMedia} from './imageMatching.mjs';
 // Master archive is an alternate index of canonical dossiers, not a second database.
 // Taxonomy entries are editorial navigation; an empty category is not evidence of gameplay.
 export const MASTER = [
@@ -687,7 +688,7 @@ const key = (id,sub) => 'archive/'+id+(sub?'/'+masterSlug(sub):'');
 export const masterSections = [
  {id:'archive',title:'Master archive',parent:null,description:'Every source-backed file in one index. Browse by subject, without duplicating a dossier.',image:'/images/vice_city_11.webp'},
  ...MASTER.flatMap(group=>[{id:key(group.id),title:group.title,parent:'archive',description:'Source-backed '+group.title.toLowerCase()+' records. Empty categories remain unverified.',image:'/images/leonida_keys_01.webp'},...group.subcategories.map(title=>({id:key(group.id,title),title,parent:key(group.id),description:'Documented '+title.toLowerCase()+' entries. Unverified content is not inferred.',image:'/images/leonida_keys_01.webp'}))])
-].map(s=>({...s,path:'/'+s.id,kind:'Section',source:'https://www.rockstargames.com/VI'}));
+].map(s=>({...s,...sectionMedia(s),path:'/'+s.id,kind:'Section',source:'https://www.rockstargames.com/VI'}));
 
 const collectionRules = {
  'vehicles':['vehicles'],'weapons':['weapons'],'characters':['characters'],'gangs':['organizations','Gangs'],'missions':['story'],'regions':['world','Regions'],'locations':['world'],'properties':['real-estate'],'animals':['wildlife'],'activities':['activities'],'collectibles':['collections'],'radio':['music','Radio stations'],'television':['culture','TV shows'],'nightlife':['nightlife-food'],'brands':['corporations'],'guides/clothing':['fashion'],'guides/money':['economy'],'mechanics':['gameplay'],'challenges':['progression','Challenges'],'trophies':['progression','Trophies'],'progress/100-percent':['progression','Completion'],'guides/cheats':['cheats'],'online':['multiplayer'],
