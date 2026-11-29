@@ -48,6 +48,7 @@ import './CinematicChapters.css';
 import './ArtDirection.css';
 import './HomeRefinement.css';
 import './CompactHome.css';
+import './TitleOnly.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
