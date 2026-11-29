@@ -141,6 +141,7 @@ const routes=[
    await page.keyboard.press('Escape');
    await context.close();
   }
+  await require('./verify-photo-archive.cjs').verifyPhotoArchive(browser,'http://127.0.0.1:'+server.address().port+base,out);
   console.log('Browser visual QA passed:',report.length,'route/viewport combinations and navigation/search smoke checks');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

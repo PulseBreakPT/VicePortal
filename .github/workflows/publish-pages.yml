@@ -145,7 +145,7 @@ jobs:
     # Only the trusted main ref can publish the artifact.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: write
@@ -166,3 +166,19 @@ jobs:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
           EXPECTED_SHA: ${{ github.sha }}
         run: node frontend/scripts/verify-live-pages.mjs
+      - name: Install live Chromium verifier
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vice-live-qa" --no-save playwright@1.58.2
+          "$RUNNER_TEMP/vice-live-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Verify published photo archive geometry
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+          QA_OUTPUT: live-photo-qa
+        run: NODE_PATH="$RUNNER_TEMP/vice-live-qa/node_modules" node frontend/scripts/verify-photo-archive.cjs
+      - name: Upload published photo archive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-photo-qa
+          path: live-photo-qa/
+          if-no-files-found: warn
