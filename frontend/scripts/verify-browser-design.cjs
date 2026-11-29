@@ -125,6 +125,7 @@ const routes=[
         const card=hubCards.nth(i);
         const img=card.locator('img.hub-cover-photo');
         assert.equal(await img.count(),1,'destination card '+i+' requires a bundled cover');
+        await img.scrollIntoViewIfNeeded();
         await img.evaluate(el=>el.decode());
         const info=await img.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,boxW:r.width,boxH:r.height,display:s.display,visibility:s.visibility,opacity:Number(s.opacity)};});
         assert.ok(info.w>0&&info.h>0&&info.boxW>0&&info.boxH>0&&info.display!=='none'&&info.visibility==='visible'&&info.opacity===1,'destination card '+i+' cover must be loaded and visible');
