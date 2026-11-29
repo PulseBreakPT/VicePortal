@@ -10,6 +10,28 @@ async function verifyPhotoArchive(browser,url,out){
   try{
    const page=await context.newPage();
    await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
+   const explore=page.getByTestId('quick-destinations');
+   await explore.waitFor({state:'visible',timeout:30000});
+   const cards=explore.locator('a.quick-photo-card');
+   assert.equal(await cards.count(),6,'Explore More must contain six photo cards');
+   const exploreImages=[];
+   for(let i=0;i<6;i++){
+    const card=cards.nth(i);
+    await card.scrollIntoViewIfNeeded();
+    const img=card.locator('img.quick-card-photo');
+    await img.evaluate(el=>el.decode());
+    const info=await img.evaluate(el=>{
+     const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+     return {src:el.currentSrc,naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,width:r.width,height:r.height,visible:style.visibility==='visible'&&style.display!=='none'&&Number(style.opacity)>0,title:el.parentElement.textContent.trim()};
+    });
+    assert.ok(info.naturalWidth>0&&info.naturalHeight>0&&info.width>0&&info.height>0&&info.visible,'Missing Explore More image at '+width+': '+info.title);
+    const asset=new URL(info.src);
+    assert.equal(asset.origin,new URL(url).origin,'Explore More must use same-origin images');
+    assert.ok(asset.pathname.includes('/images/')&&asset.pathname.endsWith('.webp'));
+    exploreImages.push(info);
+   }
+   assert.equal(new Set(exploreImages.map(i=>i.src)).size,6,'Explore More image duplication');
+   await explore.screenshot({path:out+'/explore-more-'+width+'.png',animations:'disabled',timeout:30000});
    const grid=page.getByTestId('photo-archive-grid');
    await grid.waitFor({state:'visible',timeout:30000});
    await grid.scrollIntoViewIfNeeded();
@@ -59,7 +81,7 @@ async function verifyPhotoArchive(browser,url,out){
    await checkRegions(2);
    await page.getByTestId('regions-filter-all-regions').click();
    await checkRegions(6);
-   results.push({width,columns,layout,regionLayout});
+   results.push({width,columns,layout,regionLayout,exploreImages});
   }finally{await context.close();}
  }
  await fs.writeFile(out+'/photo-archive-report.json',JSON.stringify(results,null,2));
