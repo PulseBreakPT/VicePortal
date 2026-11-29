@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { image, regions } from '../data/catalog';
 import { Filters, Reveal, SaveButton } from './AtlasUI';
+import { locationThemeStyle } from '../data/locationThemes';
 
 export const WorldPanorama = () => {
   const ref = useRef(null);
@@ -24,7 +25,7 @@ export const World = ({ open, saved, toggleSave }) => {
     <WorldPanorama/>
     <div className="filter-row"><Filters options={['All regions', 'City life', 'Coast', 'The wilds']} value={filter} setValue={setFilter} prefix="regions"/>{filter!=='All regions'&&<span className="result-label" data-testid="region-result-count">{String(items.length).padStart(2, '0')} MATCHES</span>}</div>
     <div className={`region-grid ${filter !== 'All regions' ? 'is-filtered' : ''}`} data-testid="region-grid">
-      {items.map((item, i) => <Reveal key={item.id} className={`region-card region-${item.id}`} delay={i * .055}>
+      {items.map((item, i) => <Reveal key={item.id} className={`region-card region-${item.id} location-showcase-theme`} data-entry-theme={item.id} style={locationThemeStyle(item)} delay={i * .055}>
         <img src={item.image} alt={item.title === 'Mount Kalaga' ? 'Official Mount Kalaga National Park postcard' : `${item.title} in Grand Theft Auto VI`} loading="lazy"/>
         <div className="card-scrim"/>
         <button className="card-click-target" data-testid={`region-open-${item.id}`} onClick={() => open({ type: 'detail', item })} aria-label={`Explore ${item.title}`}/>
