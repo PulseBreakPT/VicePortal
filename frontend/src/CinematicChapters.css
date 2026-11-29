@@ -116,3 +116,137 @@
 @media(prefers-reduced-motion:reduce){.va-scene-next{transition:none!important;transform:none!important}}
 @media(forced-colors:active){.va-scene-next,.va-footer-up{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}}
 @media print{.va-scene-next,.va-footer-signoff{display:none!important}.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero){min-height:0;margin-inline:0;width:100%}}
+
+/* Universal art direction: shared twilight palette and soft editorial controls.
+   Route and entity accents remain independent. Fonts and imagery already in
+   the project are reused; no Rockstar brand font or logo is downloaded. */
+:root{
+ --va-twilight:#1f1f38;
+ --va-midnight:#18182d;
+ --va-ink-dark:#111222;
+ --va-abyss:#0c0d1b;
+ --va-cream-light:#fff1dc;
+ --va-petal:#f3b6cf;
+ --va-panel-light:#38365d;
+ --va-panel-dark:#252644;
+ --va-night-gradient:linear-gradient(189deg,var(--va-twilight),var(--va-midnight) 30%,var(--va-ink-dark) 65%,var(--va-abyss));
+ --va-panel-gradient:linear-gradient(155deg,var(--va-panel-light),var(--va-panel-dark) 68%,var(--va-twilight));
+ --va-sunset-gradient:linear-gradient(110deg,#8c87ce,#edacc6 55%,#f2c79e);
+ --va-control-light:#fff1dc;
+ --va-control-dark:#111222;
+}
+.atlas-app.va-architecture{
+ --va-night:var(--va-ink-dark);
+ --va-ink:var(--va-cream-light);
+ --va-cream:var(--va-cream-light);
+ --va-muted:#ddd0e7;
+ --va-panel:color-mix(in srgb,var(--va-scene) 36%,var(--va-panel-dark));
+ --va-border:color-mix(in srgb,var(--va-accent) 18%,#ffffff18);
+ --rs-control:var(--va-petal);
+ --rs-control-hover:var(--va-control-light);
+ background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--va-accent) 10%,transparent),transparent 40rem),var(--va-night-gradient);
+}
+.atlas-app.va-architecture .rockstar-ribbon{
+ background:var(--va-sunset-gradient);color:var(--va-ink-dark);border:0;
+ font-weight:700;letter-spacing:.08em;
+}
+.atlas-app.va-architecture .town-header.vice-rs-header,
+.atlas-app.va-architecture.portal-mode .town-header.vice-rs-header.portal-header{
+ background:transparent;border:0;box-shadow:none;
+}
+.atlas-app.va-architecture .vice-rs-header .town-brand{color:var(--va-cream-light)}
+.atlas-app.va-architecture .vice-rs-cta{background:var(--va-control-light);color:var(--va-control-dark)}
+.atlas-app.va-architecture .vice-rs-cta:hover{background:var(--va-petal)}
+.atlas-app.va-architecture .reading-progress{background:var(--va-sunset-gradient)}
+.atlas-app.va-architecture .town-floating-nav .town-bottom-bar{background:color-mix(in srgb,var(--va-midnight) 94%,transparent);border-color:#e4cbe34a}
+.atlas-app.va-architecture .town-bottom-item.nav-active{color:var(--va-cream-light)}
+.vice-rs-drawer{background:var(--va-night-gradient)}
+.vice-rs-nav-list>a:first-child:not([aria-current="page"]){color:#cfc0ed}
+.vice-rs-nav-list [aria-current="page"],.vice-rs-nav-list>a:first-child:not([aria-current="page"]):hover{color:var(--va-cream-light)}
+.vice-rs-drawer .vice-rs-close{border-color:var(--va-petal);color:var(--va-petal)}
+.vice-rs-drawer .vice-rs-close:hover{background:var(--va-petal);color:var(--va-ink-dark)}
+/* All primary actions share one pill silhouette; secondary actions keep
+   outlined surfaces. Never override disabled or saved/complete semantics. */
+.atlas-app.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta,.town-experience-copy a:first-child,.town-all-pages):not(.secondary):not(.completed):not(:disabled){
+ border-radius:999px;background:var(--va-petal);color:var(--va-control-dark);
+ font-weight:700;box-shadow:none;min-height:48px;
+}
+.atlas-app.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta,.town-experience-copy a:first-child,.town-all-pages):not(.secondary):not(.completed):not(:disabled):hover{
+ background:var(--va-control-light);color:var(--va-control-dark);
+}
+.atlas-app.va-architecture :is(.filter-button,.portal-tabs button,.fits-tabs button){
+ border-radius:999px;min-height:44px;font-weight:600;
+}
+.atlas-app.va-architecture :is(.filter-button.active,.portal-tabs button.active,.fits-tabs button[aria-pressed=true]){
+ background:var(--location-accent,var(--va-petal));color:var(--va-ink-dark);border-color:transparent;
+}
+.atlas-app.va-architecture :is(.filter-button:not(.active),.portal-tabs button:not(.active),.fits-tabs button[aria-pressed=false]){
+ color:var(--va-cream-light);border:1px solid var(--va-border);background:transparent;
+}
+.atlas-app.va-architecture :is(.portal-input,.site-select-trigger,.site-filter-trigger,.site-destinations-trigger,.site-mobile-trigger){
+ border-color:var(--va-border);background:color-mix(in srgb,var(--va-midnight) 86%,var(--va-panel-light));color:var(--va-cream-light);
+}
+.atlas-app.va-architecture :is(.record-share,.map-zoom-controls button,.record-media-toolbar button,.record-media-toolbar a){
+ border-radius:999px;min-height:44px;min-width:44px;
+}
+.atlas-app.va-architecture :is(.record-share,.map-zoom-controls button,.record-media-toolbar button,.record-media-toolbar a):hover{
+ color:var(--va-cream-light);border-color:var(--va-petal);
+}
+.site-ui-surface.va-editorial-sheet,.site-ui-surface.site-filter-popover,.site-ui-surface.site-destinations-menu,.site-ui-surface.site-select-content,.site-ui-surface.site-command-popover,.atlas-modal.va-editorial-search{
+ background:var(--va-panel-gradient)!important;color:var(--va-cream-light)!important;
+}
+.site-ui-surface :is(.site-select-item,.site-command-item,[role="menuitem"])[data-highlighted],
+.site-ui-surface .site-command-item[data-selected=true]{background:#ffffff15!important;color:var(--va-cream-light)!important}
+.atlas-app.va-architecture .va-editorial-page :is(.record-meta,.record-source,.comparison-column,.directory-area-card,.fits-card,.fits-builder,.fits-intro,.progress-stats,.coverage-section,.faq-list details){
+ background-image:linear-gradient(155deg,color-mix(in srgb,var(--location-surface-alt,var(--va-panel-light)) 72%,var(--va-midnight)),var(--location-surface,var(--va-panel-dark)) 78%);
+}
+.atlas-app.va-architecture .va-editorial-page .record-heading h1{
+ -webkit-text-fill-color:currentColor;background-image:none;filter:none;color:var(--location-accent,var(--va-cream-light));
+}
+.atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{
+ font:700 clamp(25px,3vw,46px)/1.14 var(--va-display);letter-spacing:-.012em;
+ color:var(--location-secondary,var(--va-petal));max-width:38ch;text-wrap:pretty;
+}
+.atlas-app.va-architecture .va-editorial-page .record-section-title>span{
+ color:var(--location-secondary,var(--va-petal));font:700 18px/1 var(--va-display);
+}
+.atlas-app.va-architecture .va-editorial-page .record-image-caption{background:var(--location-surface,var(--va-midnight))}
+.atlas-app.va-architecture .va-editorial-page .record-media-toolbar{background:var(--location-surface,var(--va-midnight))}
+.atlas-app.va-architecture .va-editorial-page .record-source-button{background:var(--va-petal);color:var(--va-ink-dark)}
+.atlas-app.va-architecture .va-editorial-page .record-source-button:hover{background:var(--va-cream-light)}
+/* Related cards were wrapped for scroll reveal. Give them the same image
+   geometry as the main catalogue instead of letting absolutely positioned
+   artwork collapse the card's natural height. */
+.atlas-app.va-architecture .record-related .portal-grid{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:var(--va-gap)}
+.atlas-app.va-architecture .record-related .portal-grid>div{min-width:0}
+.atlas-app.va-architecture .record-related .portal-grid>div>.portal-card{
+ display:grid;grid-template-rows:1fr;min-height:clamp(340px,30vw,460px);height:100%;
+ border:0;border-radius:var(--va-radius);background:var(--location-surface,var(--va-panel));box-shadow:none;isolation:isolate;
+}
+.atlas-app.va-architecture .record-related .portal-grid>div>.person-card{min-height:clamp(410px,36vw,570px)}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card{grid-template-rows:auto 1fr;min-height:0}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-image{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:16/10;background:radial-gradient(ellipse,var(--va-panel-light),var(--va-midnight))}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-image img{object-fit:contain;padding:22px;background:transparent}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-image::before{background:linear-gradient(0deg,#11122238,transparent)}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-copy{align-self:stretch}
+.atlas-app.va-architecture .record-related .portal-grid>div>.portal-card[data-media-evidence="placeholder"] img{object-fit:contain;padding:24px}
+.atlas-app.va-architecture .record-related .portal-grid>div>.portal-card .portal-card-copy h3{color:var(--location-accent,var(--va-cream-light))}
+.atlas-app.va-architecture .article-card{background:var(--va-panel-gradient)}
+.atlas-app.va-architecture .article-card>p{color:var(--va-muted)}
+.atlas-app.va-architecture .atlas-footer-index,.atlas-app.va-architecture .va-footer-signoff{
+ background:radial-gradient(ellipse at 18% 0%,#8d62a326,transparent 65%),var(--va-night-gradient);
+}
+@media(max-width:650px){
+ .atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{font-size:clamp(24px,6.8vw,33px)}
+ .atlas-app.va-architecture .record-related .portal-grid{grid-template-columns:1fr}
+ .atlas-app.va-architecture .record-related .portal-grid>div>.portal-card{min-height:360px}
+ .atlas-app.va-architecture .record-related .portal-grid>div>.object-card{min-height:0}
+}
+@media(forced-colors:active){
+ .atlas-app.va-architecture .va-editorial-page .record-heading h1{-webkit-text-fill-color:CanvasText;color:CanvasText}
+ .atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{color:CanvasText}
+}
+@media print{
+ .atlas-app.va-architecture .va-editorial-page .record-heading h1,.atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{color:black}
+ .atlas-app.va-architecture .va-editorial-page :is(.record-meta,.record-source){background-image:none!important}
+}
