@@ -107,6 +107,20 @@ const routes=[
        return {gallery:grid('.gallery-grid'),regions:grid('.region-grid'),characters:grid('.character-cards'),hub:shelf.children.length,hubOverflow:shelf.scrollWidth>shelf.clientWidth+2};
       });
       assert.equal(compact.hub,9,'all hub destinations retained');
+      const hubCards=page.locator('[data-testid="home-carousel-track-destinations"] .hub-tile');
+      assert.equal(await hubCards.count(),9,'all nine destination cards must exist');
+      const expectedHubCovers=['story-preview','leonida_keys_01','vice_city_06','mount_kalaga_national_park_01','port_gellhorn_01','grassrivers_03','vice_city_24','vice_city_11','garage-preview'];
+      const renderedHubCovers=[];
+      for(let i=0;i<9;i++){
+        const img=hubCards.nth(i).locator('img.hub-cover-photo');
+        assert.equal(await img.count(),1,'destination card '+i+' requires a bundled cover');
+        await img.evaluate(el=>el.decode());
+        const info=await img.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,boxW:r.width,boxH:r.height,display:s.display,visibility:s.visibility,opacity:Number(s.opacity)};});
+        assert.ok(info.w>0&&info.h>0&&info.boxW>0&&info.boxH>0&&info.display!=='none'&&info.visibility==='visible'&&info.opacity===1,'destination card '+i+' cover must be loaded and visible');
+        renderedHubCovers.push(new URL(info.src).pathname.split('/').pop().replace(/\.webp$/,''));
+      }
+      assert.deepEqual(renderedHubCovers,expectedHubCovers,'destination covers must match their subjects');
+      assert.equal(new Set(renderedHubCovers).size,9,'destination covers must be distinct');
       assert.equal(compact.characters,2,'character portraits side by side');
       if(size==='mobile'){assert.equal(compact.gallery,2,'mobile screenshot grid');assert.equal(compact.regions,2,'mobile region grid');assert.ok(compact.hubOverflow,'mobile destination carousel must scroll horizontally');}
       if(size==='mobile'){
