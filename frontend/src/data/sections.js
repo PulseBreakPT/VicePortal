@@ -1,3 +1,5 @@
+import { resolveSectionImages } from './imageMatching.mjs';
+import { vehicleRecords } from './vehicleRecords';
 import { masterSections } from './masterArchive.mjs';
 import { image, officialUrl } from './catalog';
 
@@ -108,7 +110,7 @@ const rows = [
 ];
 
 const legacySections = rows.map(([id, title, parent, description, photo]) => ({ id, title, parent, description, image: image(photo), path: `/${id}`, kind: 'Section', source: officialUrl }));
-export const sections = [...legacySections, ...masterSections];
+export const sections = resolveSectionImages([...legacySections, ...masterSections],vehicleRecords);
 export const sectionById = Object.fromEntries(sections.map(s => [s.id, s]));
 export const childrenOf = id => sections.filter(s => s.parent === id);
 export const rootSections = sections.filter(s => !s.parent);
