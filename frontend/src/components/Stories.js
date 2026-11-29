@@ -2,12 +2,13 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { articles, characters, image } from '../data/catalog';
 import { Reveal, SaveButton, SectionHeading } from './AtlasUI';
+import { entryThemeStyle } from '../data/locationThemes';
 
 export const Characters = ({ open, saved, toggleSave }) => <section id="characters" className="characters-section" data-testid="characters-section">
   <div className="characters-backdrop"><img src={image('jason_and_lucia_01')} alt="" loading="lazy"/></div>
   <div className="characters-inner">
     <Reveal className="characters-intro"><span className="eyebrow" data-testid="characters-eyebrow"><span className="section-index">02</span> PROTAGONISTS</span><h2 className="display" data-testid="characters-heading">THE<br/><span className="soft-pink">LEADS.</span></h2><p data-testid="characters-description">Everybody wants something. Meet the leads through Rockstar’s official introductions.</p><Link className="text-link" to="/characters" data-testid="characters-all">Browse all characters <ArrowUpRight size={12}/></Link><div className="duo-note" data-testid="characters-note"><span className="duo-line"/>GRAND THEFT AUTO VI<br/><small>Their backstories stay under wraps until you enable spoilers.</small></div></Reveal>
-    <div className="character-cards">{characters.map((item, i) => <Reveal className={`character-card character-${i}`} key={item.id} delay={i * .12}>
+    <div className="character-cards">{characters.map((item, i) => <Reveal className={`character-card character-${i} character-showcase-theme`} data-entry-theme={item.id} style={entryThemeStyle(item)} key={item.id} delay={i * .12}>
       <img src={item.image} alt={`${item.title} in Grand Theft Auto VI`} loading="lazy"/><div className="card-scrim"/>
       <button className="card-click-target" data-testid={`character-open-${item.id}`} aria-label={`Read ${item.title}'s story`} onClick={() => open({ type: 'detail', item })}/>
       <div className="character-card-top"><SaveButton prefix="character-save" item={item} saved={saved} toggleSave={toggleSave}/></div>
