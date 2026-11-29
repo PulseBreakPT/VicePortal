@@ -51,6 +51,7 @@ import './CompactHome.css';
 import './TitleOnly.css';
 import './HomeHierarchy.css';
 import './LaunchHome.css';
+import './CinematicHomeV2.css';
 
 function AtlasApp() {
   const atlas = useAtlas();

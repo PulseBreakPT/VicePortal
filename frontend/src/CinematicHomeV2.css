@@ -1,0 +1,150 @@
+/* Editorial composition: high-impact lead photography, magazine-style catalogues
+   and a dedicated trailer chapter. Scoped to home, not shared dossier components. */
+.atlas-app.va-architecture[data-atlas-area="home"]{
+ --cinema-paper:#fff1d7;--cinema-rose:#ffc1d1;--cinema-night:#15131b;
+ --cinema-edge:clamp(16px,4vw,70px);--cinema-gap:clamp(8px,1.25vw,18px);
+ --launch-gutter:var(--cinema-edge);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .va-opening-scene{
+ min-height:clamp(620px,96svh,1050px);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .va-opening-shade{
+ background:linear-gradient(0deg,#15131b 0%,#15131be3 8%,#15131b60 35%,transparent 66%),linear-gradient(180deg,#15131b45,transparent 26%);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .va-opening-copy .pause-title{
+ font-size:clamp(76px,10.8vw,164px);line-height:.86;letter-spacing:-.04em;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-opening-actions{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-cta{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;
+ border:1px solid #fff1d7ac;border-radius:999px;color:var(--cinema-paper);background:#15131b55;
+ font-size:15px;font-weight:700;text-decoration:none;transition:background .25s,color .25s;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-cta:hover{background:var(--cinema-paper);color:var(--cinema-night)}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here>div h2{
+ font:800 clamp(40px,6.3vw,90px)/.95 var(--va-display);letter-spacing:-.035em;color:var(--cinema-paper);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here nav{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:var(--cinema-gap);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here nav>a.quick-photo-card{
+ aspect-ratio:auto;min-height:clamp(205px,23vw,370px)!important;
+ height:100%;padding:20px 34px;border-radius:8px!important;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here nav>a.quick-featured{
+ grid-column:span 2!important;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here .quick-featured>span{
+ font-size:clamp(34px,4.6vw,66px);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here .quick-photo-card>span{
+ margin-inline:auto;max-width:100%;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here .quick-photo-card::before{
+ background:linear-gradient(0deg,#100d17f2, #100d1766 27%,transparent 64%);
+}
+/* A different visual rhythm for secondary discovery: photography above the title,
+   no repeated dark overlays, floating icons or tiny metadata. */
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-destination-grid{
+ gap:clamp(14px,2vw,28px) var(--cinema-gap);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-destination-grid>.hub-tile{
+ display:flex;flex-direction:column;justify-content:flex-start;aspect-ratio:auto!important;
+ min-height:0!important;height:auto!important;background:transparent;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile::after{display:none!important}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-hub-image{
+ position:relative;overflow:hidden;aspect-ratio:16/9;width:100%;border-radius:8px;background:#28222e;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-hub-image>img.hub-cover-photo{
+ position:absolute;inset:0;display:block!important;visibility:visible!important;opacity:1!important;z-index:0;
+ width:100%;height:100%;object-fit:cover;filter:none;transition:transform .55s cubic-bezier(.16,1,.3,1);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile-caption{
+ position:relative;inset:auto;min-height:60px;display:grid;align-content:center;
+ padding:12px 23px!important;flex:1;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile-caption h3{
+ font:800 clamp(23px,2.9vw,42px)/1.02 var(--va-display);text-shadow:none;margin:0;color:var(--cinema-paper);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-small .hub-tile-arrow{
+ right:9px;bottom:22px;color:var(--cinema-rose);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile:hover .home-hub-image>img{transform:scale(1.035)}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile:hover h3{color:var(--cinema-rose)}
+/* Give the information banner its own composition rather than another grid card. */
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .town-banner{
+ background:#f7d8c6;color:#241824;border-radius:8px;overflow:hidden;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .town-banner h2,
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .town-banner h2>span{color:#241824}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .town-banner>button{
+ background:#241824;color:#fff1d7;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .town-banner>button:hover{background:#523647}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group h3{color:var(--cinema-rose)}
+/* Full-bleed trailer chapter, with a legible action panel below the artwork.
+   The original experience and trailer routes are retained. */
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+ min-height:0;height:auto;margin:0;overflow:hidden;background:#291c29;scroll-margin-top:70px;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter>picture{
+ position:relative;inset:auto;display:block;aspect-ratio:2.1;max-height:680px;width:100%;grid-row:1;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter>picture img{
+ width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-shade{display:none}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy{
+ grid-row:2;position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:100%;max-width:none;padding:clamp(28px,5vw,65px) var(--cinema-edge);background:#291c29;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy h2{
+ font:800 clamp(36px,6.1vw,88px)/.96 var(--va-display);margin:0 0 24px;color:var(--cinema-paper);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy h2>span{color:var(--cinema-rose)}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy>div{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:12px;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-credit{
+ position:absolute;top:12px;right:var(--cinema-edge);bottom:auto;color:#fff1d7;font-size:10px;background:#15131b99;padding:5px 8px;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy>div>a{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy>div>a:first-child{background:var(--cinema-rose);color:var(--cinema-night)}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy>div>a:last-child{border:1px solid #fff1d7a0;color:var(--cinema-paper);background:transparent}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy>div>a:hover{background:var(--cinema-paper);color:var(--cinema-night)}
+@media(max-width:950px){
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here nav>a.quick-featured{grid-column:auto!important}
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here nav>a.quick-photo-card{min-height:0!important;aspect-ratio:4/3;height:auto;padding:14px 22px}
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here .quick-featured>span{font-size:clamp(23px,3.8vw,40px)}
+}
+@media(max-width:650px){
+ .atlas-app.va-architecture[data-atlas-area="home"] .va-opening-scene{min-height:clamp(480px,80svh,700px);padding-bottom:54px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .va-opening-copy .pause-title{font-size:clamp(45px,12.4vw,76px)}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-opening-actions{gap:8px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-opening-actions>a{min-height:46px;padding-inline:14px;font-size:13px}
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here nav>a.quick-photo-card{aspect-ratio:4/3;padding:10px 18px}
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here .quick-photo-card>span{font-size:clamp(22px,6vw,32px)}
+ .atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-hub-image{aspect-ratio:4/3}
+ .atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile-caption{min-height:56px;padding:9px 13px!important}
+ .atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile-caption h3{font-size:clamp(20px,5.2vw,28px)}
+ .atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-small .hub-tile-arrow{right:1px;bottom:22px;width:12px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter>picture{aspect-ratio:16/10}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-film-chapter .town-experience-copy>div>a{font-size:13px;min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ .atlas-app.va-architecture[data-atlas-area="home"] :is(.home-film-cta,.home-hub-image>img){transition:none!important;transform:none!important}
+}
+@media(forced-colors:active){
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-film-cta{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}
+}
+@media print{
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-film-cta{display:none}
+}
