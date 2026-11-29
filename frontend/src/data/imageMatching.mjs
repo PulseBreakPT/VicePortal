@@ -18,15 +18,15 @@ const photos={
 // Reviewed editorial category covers, with per-image provenance. Aliases share only a related subject.
 const reviewedCovers={
   "activities": {
-    "image": "https://leonidaexplorer.com/assets/images/screenshots/Places/Mount%20Kalaga%20National%20Park/Mount_Kalaga_National_Park_06.jpg",
-    "imageSubject": "Kayaking in Mount Kalaga",
-    "imageSourceUrl": "https://leonidaexplorer.com/",
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-06.BwIa3qLp_27yt7H.webp",
+    "imageSubject": "Kayak on a Mount Kalaga river",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "mount_kalaga_national_park_01"
   },
   "archive/activities": {
-    "image": "https://leonidaexplorer.com/assets/images/screenshots/Places/Mount%20Kalaga%20National%20Park/Mount_Kalaga_National_Park_06.jpg",
-    "imageSubject": "Kayaking in Mount Kalaga",
-    "imageSourceUrl": "https://leonidaexplorer.com/",
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-06.BwIa3qLp_27yt7H.webp",
+    "imageSubject": "Kayak on a Mount Kalaga river",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "mount_kalaga_national_park_01"
   },
   "animals": {
@@ -57,77 +57,77 @@ const reviewedCovers={
     "local": "real_dimez_01"
   },
   "archive/music": {
-    "image": "https://media.gtaboom.com/media/images/e1/07/Real-Dimez-2.jpg",
-    "imageSubject": "Real Dimez recording music (editorial music cover)",
-    "imageSourceUrl": "https://www.gtaboom.com/real-dimez-6616",
+    "image": "https://allgtaworld.com/official/newswire/album.jpg",
+    "imageSubject": "Official GTA VI soundtrack cover",
+    "imageSourceUrl": "https://allgtaworld.com/screenshots",
     "local": "real_dimez_01"
   },
   "mechanics/wanted": {
-    "image": "https://images.gamersyde.com/image_grand_theft_auto_vi-45515-5436_0009.jpg",
+    "image": "https://totalgta.com/_astro/grassrivers.D5l_Pi69_2dXP03.webp",
     "imageSubject": "Police pursuit in Grassrivers",
-    "imageSourceUrl": "https://www.gamersyde.com/news_new_gta_vi_trailer-23967_en.html"
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "archive/organizations/police-departments": {
-    "image": "https://images.gamersyde.com/image_grand_theft_auto_vi-45515-5436_0009.jpg",
+    "image": "https://totalgta.com/_astro/grassrivers.D5l_Pi69_2dXP03.webp",
     "imageSubject": "Police pursuit in Grassrivers",
-    "imageSourceUrl": "https://www.gamersyde.com/news_new_gta_vi_trailer-23967_en.html"
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "vehicles/customisation": {
-    "image": "https://www.igrandtheftauto.com/content/images/ultimate-edition-rideout-customs-03.jpg?etag=6a3e6caa",
+    "image": "https://totalgta.com/_astro/ultimate-edition-rideout-customs-03.DKbPFJdi_xdYF4.webp",
     "imageSubject": "Rideout Customs workshop",
-    "imageSourceUrl": "https://www.igrandtheftauto.com/gta6/images/ultimate-edition-rideout-customs-03",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "garage-preview"
   },
   "archive/vehicles/customization": {
-    "image": "https://www.igrandtheftauto.com/content/images/ultimate-edition-rideout-customs-03.jpg?etag=6a3e6caa",
+    "image": "https://totalgta.com/_astro/ultimate-edition-rideout-customs-03.DKbPFJdi_xdYF4.webp",
     "imageSubject": "Rideout Customs workshop",
-    "imageSourceUrl": "https://www.igrandtheftauto.com/gta6/images/ultimate-edition-rideout-customs-03",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "garage-preview"
   },
   "archive/stores-services/mod-shops": {
-    "image": "https://www.igrandtheftauto.com/content/images/ultimate-edition-rideout-customs-03.jpg?etag=6a3e6caa",
+    "image": "https://totalgta.com/_astro/ultimate-edition-rideout-customs-03.DKbPFJdi_xdYF4.webp",
     "imageSubject": "Rideout Customs workshop",
-    "imageSourceUrl": "https://www.igrandtheftauto.com/gta6/images/ultimate-edition-rideout-customs-03",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "garage-preview"
   },
   "vehicles/boats": {
-    "image": "https://pbs.twimg.com/media/HMPBpfoWgAAG4lc.jpg",
-    "imageSubject": "Shitzu Squalo speedboat",
-    "imageSourceUrl": "https://x.com/GTAWikiOfficial/status/2072713175242256544",
+    "image": "https://totalgta.com/_astro/shitzu-squalo.BWbUMnan_ZEEnWf.webp",
+    "imageSubject": "Shitzu Squalo at dusk",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "leonida_keys_01"
   },
   "archive/vehicles/watercraft": {
-    "image": "https://pbs.twimg.com/media/HMPBpfoWgAAG4lc.jpg",
-    "imageSubject": "Shitzu Squalo speedboat",
-    "imageSourceUrl": "https://x.com/GTAWikiOfficial/status/2072713175242256544",
+    "image": "https://totalgta.com/_astro/shitzu-squalo.BWbUMnan_ZEEnWf.webp",
+    "imageSubject": "Shitzu Squalo at dusk",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "leonida_keys_01"
   },
   "vehicles/aircraft": {
-    "image": "https://resizer.ladbiblegroup.com/unsafe/rs%3Afit%3A3840%3A0%3A0%3A0/g%3Asm/q%3A70/aHR0cHM6Ly9ldS1pbWFnZXMuY29udGVudHN0YWNrLmNvbS92My9hc3NldHMvYmx0YjVkOTI3NTdhYzFlZTA0NS9ibHRkNWQ2MmRiMDQ4NzhiYmE0LzY4MjIwMGY3NWEyMWRhODEzZjdlYWNkNi9ndGEtNi1sZW9uaWRhLWtleXMuanBlZw.webp",
-    "imageSubject": "Seaplane above Leonida Keys",
-    "imageSourceUrl": "https://www.uniladtech.com/gaming/gta-6-fans-spot-game-changing-upgrade-475174-20250512",
+    "image": "https://totalgta.com/_astro/leonida-keys.C3gX3Hk3_1QU30W.webp",
+    "imageSubject": "Seaplane above the Leonida Keys",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "leonida_keys_01"
   },
   "archive/vehicles/aircraft": {
-    "image": "https://resizer.ladbiblegroup.com/unsafe/rs%3Afit%3A3840%3A0%3A0%3A0/g%3Asm/q%3A70/aHR0cHM6Ly9ldS1pbWFnZXMuY29udGVudHN0YWNrLmNvbS92My9hc3NldHMvYmx0YjVkOTI3NTdhYzFlZTA0NS9ibHRkNWQ2MmRiMDQ4NzhiYmE0LzY4MjIwMGY3NWEyMWRhODEzZjdlYWNkNi9ndGEtNi1sZW9uaWRhLWtleXMuanBlZw.webp",
-    "imageSubject": "Seaplane above Leonida Keys",
-    "imageSourceUrl": "https://www.uniladtech.com/gaming/gta-6-fans-spot-game-changing-upgrade-475174-20250512",
+    "image": "https://totalgta.com/_astro/leonida-keys.C3gX3Hk3_1QU30W.webp",
+    "imageSubject": "Seaplane above the Leonida Keys",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "leonida_keys_01"
   },
   "properties": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg",
-    "imageSubject": "Jason's safehouse vehicles",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+    "image": "https://totalgta.com/_astro/jasons-safehouse-vehicles.y-2kY1kC_SY8Os.webp",
+    "imageSubject": "Jason's coastal safehouse",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "archive/real-estate": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg",
-    "imageSubject": "Jason's safehouse vehicles",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+    "image": "https://totalgta.com/_astro/jasons-safehouse-vehicles.y-2kY1kC_SY8Os.webp",
+    "imageSubject": "Jason's coastal safehouse",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "archive/real-estate/safehouses": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg",
-    "imageSubject": "Jason's safehouse vehicles",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+    "image": "https://totalgta.com/_astro/jasons-safehouse-vehicles.y-2kY1kC_SY8Os.webp",
+    "imageSubject": "Jason's coastal safehouse",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "archive/real-estate/garages": {
     "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_RIDEOUT_CUSTOMS_02.0u9jg4xxbm_yd.jpg",
@@ -135,9 +135,9 @@ const reviewedCovers={
     "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
   },
   "archive/activities/leisure": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_06.166ouq5pjd7h0.jpg",
-    "imageSubject": "Mount Kalaga kayak activity",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-06.BwIa3qLp_27yt7H.webp",
+    "imageSubject": "Kayak on a Mount Kalaga river",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "weapons/customisation": {
     "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_WEAPON_VARIANTS_01.12licq0_o7mb5.jpg",
@@ -173,43 +173,43 @@ const reviewedCovers={
     "local": "lucia_caminos_01"
   },
   "guides/clothing": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SARAS_SALON_01.0gn7dwlvcgz17.jpg",
+    "image": "https://totalgta.com/_astro/saras-unisex-salon.B7uNCCeo_P9hp0.webp",
     "imageSubject": "Sara's Unisex Salon",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "lucia_caminos_01"
   },
   "archive/appearance": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SARAS_SALON_01.0gn7dwlvcgz17.jpg",
+    "image": "https://totalgta.com/_astro/saras-unisex-salon.B7uNCCeo_P9hp0.webp",
     "imageSubject": "Sara's Unisex Salon",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "lucia_caminos_01"
   },
   "archive/stores-services/beauty-salons": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SARAS_SALON_01.0gn7dwlvcgz17.jpg",
+    "image": "https://totalgta.com/_astro/saras-unisex-salon.B7uNCCeo_P9hp0.webp",
     "imageSubject": "Sara's Unisex Salon",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "lucia_caminos_01"
   },
   "archive/appearance/tattoos": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_ELECTRIC_FANG_01.04tsytu7qp2b-.jpg",
-    "imageSubject": "Electric Fang Tattoo",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+    "image": "https://totalgta.com/_astro/electric-fang-tattoo.CFff0CMP_Z1SfgzB.webp",
+    "imageSubject": "Electric Fang Tattoo studio",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "archive/stores-services/tattoo-studios": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_ELECTRIC_FANG_01.04tsytu7qp2b-.jpg",
-    "imageSubject": "Electric Fang Tattoo",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+    "image": "https://totalgta.com/_astro/electric-fang-tattoo.CFff0CMP_Z1SfgzB.webp",
+    "imageSubject": "Electric Fang Tattoo studio",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "vehicles/off-road": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_VAPID_BUGGY_01.0jxfiql~371ik.jpg",
-    "imageSubject": "Vapid Dominator Buggy",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "image": "https://totalgta.com/_astro/67-vapid-dominator-buggy.BZ5WGk-I_oPRwI.webp",
+    "imageSubject": "Dominator Buggy on dirt track",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "garage-preview"
   },
   "archive/vehicles/off-road": {
-    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_VAPID_BUGGY_01.0jxfiql~371ik.jpg",
-    "imageSubject": "Vapid Dominator Buggy",
-    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "image": "https://totalgta.com/_astro/67-vapid-dominator-buggy.BZ5WGk-I_oPRwI.webp",
+    "imageSubject": "Dominator Buggy on dirt track",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "garage-preview"
   },
   "archive/equipment": {
@@ -223,24 +223,24 @@ const reviewedCovers={
     "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
   },
   "archive/activities/diving": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Leonida_Keys_07.0z9tb69ssp4rq-768x432.avif",
-    "imageSubject": "Reef diving in Leonida Keys",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "image": "https://allgtaworld.com/official/launch/leonida-keys-07.jpg",
+    "imageSubject": "Reef diver and lionfish",
+    "imageSourceUrl": "https://allgtaworld.com/screenshots"
   },
   "archive/world/underwater-locations": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Leonida_Keys_07.0z9tb69ssp4rq-768x432.avif",
-    "imageSubject": "Reef diving in Leonida Keys",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "image": "https://allgtaworld.com/official/launch/leonida-keys-07.jpg",
+    "imageSubject": "Reef diver and lionfish",
+    "imageSourceUrl": "https://allgtaworld.com/screenshots"
   },
   "archive/wildlife/marine-wildlife": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Leonida_Keys_07.0z9tb69ssp4rq-768x432.avif",
-    "imageSubject": "Reef diving in Leonida Keys",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "image": "https://allgtaworld.com/official/launch/leonida-keys-07.jpg",
+    "imageSubject": "Reef diver and lionfish",
+    "imageSourceUrl": "https://allgtaworld.com/screenshots"
   },
   "archive/activities/gyms": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_Duval_15.0oze53sounjp2-768x432.avif",
+    "image": "https://allgtaworld.com/official/launch/jason-duval-15.jpg",
     "imageSubject": "Jason lifting weights",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "imageSourceUrl": "https://allgtaworld.com/screenshots"
   },
   "archive/criminal-underworld/store-robberies": {
     "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_and_Lucia_15.0m-_zbmcy2zr-768x432.avif",
@@ -253,9 +253,9 @@ const reviewedCovers={
     "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
   },
   "archive/stores-services/gas-stations": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_22.0-9jlb822ng-768x432.avif",
+    "image": "https://totalgta.com/_astro/vice-city-neon-gas-station-at-night.jLtYj1Vr_25R8fE.webp",
     "imageSubject": "Vice City gas station",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "imageSourceUrl": "https://totalgta.com/gallery/"
   },
   "archive/wildlife/dogs": {
     "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_19.01ow62.xq_.64i-768x432.avif",
@@ -293,21 +293,21 @@ const reviewedCovers={
     "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
   },
   "nightlife": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_13.0iq8ff474tsdx-768x432.avif",
-    "imageSubject": "Vice City nightclub",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "image": "https://totalgta.com/_astro/vice-city-nightclub-dance-floor-dj.DMgv63iy_Z1SsrJD.webp",
+    "imageSubject": "Vice City nightclub and DJ",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "vice_city_06"
   },
   "archive/nightlife-food": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_13.0iq8ff474tsdx-768x432.avif",
-    "imageSubject": "Vice City nightclub",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "image": "https://totalgta.com/_astro/vice-city-nightclub-dance-floor-dj.DMgv63iy_Z1SsrJD.webp",
+    "imageSubject": "Vice City nightclub and DJ",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "vice_city_06"
   },
   "archive/nightlife-food/nightclubs": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_13.0iq8ff474tsdx-768x432.avif",
-    "imageSubject": "Vice City nightclub",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "image": "https://totalgta.com/_astro/vice-city-nightclub-dance-floor-dj.DMgv63iy_Z1SsrJD.webp",
+    "imageSubject": "Vice City nightclub and DJ",
+    "imageSourceUrl": "https://totalgta.com/gallery/",
     "local": "vice_city_06"
   },
   "mechanics/driving": {
@@ -325,6 +325,131 @@ const reviewedCovers={
     "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_17.0er79m2u3nygs-768x432.avif",
     "imageSubject": "Vice City police canal pursuit",
     "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/wildlife/mammals": {
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-05.Cjv5tqCr_Z4vlP3.webp",
+    "imageSubject": "Cougar and deer by a forest stream",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/environment/habitats": {
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-05.Cjv5tqCr_Z4vlP3.webp",
+    "imageSubject": "Cougar and deer by a forest stream",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/activities/hunting": {
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-03.9HDrJt-E_2sLcIw.webp",
+    "imageSubject": "Hunters in the Mount Kalaga forest",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/wildlife/huntable-species": {
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-03.9HDrJt-E_2sLcIw.webp",
+    "imageSubject": "Hunters in the Mount Kalaga forest",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/architecture/factories": {
+    "image": "https://totalgta.com/_astro/ambrosia-02.BGDZJEzi_ZkWWmb.webp",
+    "imageSubject": "Ambrosia industrial skyline at night",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/environment/day-night-cycle": {
+    "image": "https://totalgta.com/_astro/ambrosia-02.BGDZJEzi_ZkWWmb.webp",
+    "imageSubject": "Ambrosia industrial skyline at night",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/architecture/motels": {
+    "image": "https://totalgta.com/_astro/port-gellhorn.BOcrKETp_ZMGtyN.webp",
+    "imageSubject": "Starlet Motel, Port Gellhorn",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/architecture/marinas": {
+    "image": "https://totalgta.com/_astro/vice-city-marina-yachts-downtown-skyline.DYM6Gk4x_Z1QXKFA.webp",
+    "imageSubject": "Vice City marina",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/world/bays": {
+    "image": "https://totalgta.com/_astro/vice-city-marina-yachts-downtown-skyline.DYM6Gk4x_Z1QXKFA.webp",
+    "imageSubject": "Vice City marina",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/appearance/hairstyles": {
+    "image": "https://totalgta.com/_astro/ultimate-edition-saras-salon-02.P-lMXdIe_ADR7.webp",
+    "imageSubject": "Jason's mullet hairstyle",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/appearance/makeup": {
+    "image": "https://totalgta.com/_astro/ultimate-edition-saras-salon-03.6X24Gy6y_11dnI3.webp",
+    "imageSubject": "Lucia at the beauty salon",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/world/rivers": {
+    "image": "https://totalgta.com/_astro/mount-kalaga-national-park-06.BwIa3qLp_27yt7H.webp",
+    "imageSubject": "Kayak on a Mount Kalaga river",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/real-estate/houses": {
+    "image": "https://totalgta.com/_astro/jasons-safehouse-vehicles.y-2kY1kC_SY8Os.webp",
+    "imageSubject": "Jason's coastal safehouse",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/architecture/houses": {
+    "image": "https://totalgta.com/_astro/jasons-safehouse-vehicles.y-2kY1kC_SY8Os.webp",
+    "imageSubject": "Jason's coastal safehouse",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/vehicles/bicycles": {
+    "image": "https://totalgta.com/_astro/leonida-keys-02.CjTtNCc4_ZpnqfJ.webp",
+    "imageSubject": "Cyclist in the Leonida Keys",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "vehicles/bicycles": {
+    "image": "https://totalgta.com/_astro/leonida-keys-02.CjTtNCc4_ZpnqfJ.webp",
+    "imageSubject": "Cyclist in the Leonida Keys",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/activities/basketball": {
+    "image": "https://totalgta.com/_astro/leonida.DRhpoek7_Z2d71dh.webp",
+    "imageSubject": "Vice City basketball courts and buildings",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/architecture/buildings": {
+    "image": "https://totalgta.com/_astro/leonida.DRhpoek7_Z2d71dh.webp",
+    "imageSubject": "Vice City basketball courts and buildings",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/world/roads": {
+    "image": "https://totalgta.com/_astro/mount-kalaga.DfnItf0w_Z1jLLOQ.webp",
+    "imageSubject": "Highway in Mount Kalaga",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/world/highways": {
+    "image": "https://totalgta.com/_astro/mount-kalaga.DfnItf0w_Z1jLLOQ.webp",
+    "imageSubject": "Highway in Mount Kalaga",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/organizations/clubs": {
+    "image": "https://totalgta.com/_astro/ambrosia.B57GS8r6_ZeCsUF.webp",
+    "imageSubject": "Ambrosia motorcycle club",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/racing/off-road-races": {
+    "image": "https://totalgta.com/_astro/67-vapid-dominator-buggy.BZ5WGk-I_oPRwI.webp",
+    "imageSubject": "Dominator Buggy on dirt track",
+    "imageSourceUrl": "https://totalgta.com/gallery/"
+  },
+  "archive/wildlife/fish": {
+    "image": "https://allgtaworld.com/official/launch/leonida-keys-07.jpg",
+    "imageSubject": "Reef diver and lionfish",
+    "imageSourceUrl": "https://allgtaworld.com/screenshots"
+  },
+  "archive/wildlife/aquatic": {
+    "image": "https://allgtaworld.com/official/launch/leonida-keys-07.jpg",
+    "imageSubject": "Reef diver and lionfish",
+    "imageSourceUrl": "https://allgtaworld.com/screenshots"
+  },
+  "archive/architecture/resorts": {
+    "image": "https://allgtaworld.com/official/launch/vice-city-26.jpg",
+    "imageSubject": "Vice City resort pool",
+    "imageSourceUrl": "https://allgtaworld.com/screenshots"
   }
 };
 const icons={
