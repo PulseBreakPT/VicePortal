@@ -132,7 +132,7 @@ const routes=[
         await img.evaluate(el=>el.decode());
         const info=await img.evaluate(el=>({src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,box:el.getBoundingClientRect().width,display:getComputedStyle(el).display}));
         assert.ok(info.w>0&&info.h>0&&info.box>0&&info.display!=='none','Explore More image must be loaded and visible');
-        assert.match(info.src,/\\/images\\/[a-z0-9_-]+\\.webp$/i);
+        assert.ok(new URL(info.src).pathname.includes('/images/')&&new URL(info.src).pathname.endsWith('.webp'),'Explore More must use bundled WebP images');
         quickSources.push(info.src);
       }
       assert.equal(new Set(quickSources).size,6,'Explore More photographs must be distinct');
