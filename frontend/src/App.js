@@ -41,6 +41,7 @@ import './Performance.css';
 import './TownFidelity.css';
 import './RockstarCards.css';
 import './LocationThemes.css';
+import './VisualArchitecture.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
@@ -69,7 +70,7 @@ function AtlasApp() {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true, autoRaf: true, prevent: node => node.hasAttribute('data-lenis-prevent') });
     return () => lenis.destroy();
   }, [reduced]);
-  return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app ${!home?'portal-mode':''}`} data-atlas-area={area?.id || 'home'}>
+  return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={area?.id || 'home'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
     {home && <RockstarRibbon/>}
     <Navigation {...atlas}/>
