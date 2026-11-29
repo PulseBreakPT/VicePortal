@@ -32,6 +32,13 @@ try{
  assert.ok(entries.every(e=>(e.collections||[]).filter(c=>c.startsWith('archive')).every(c=>masterIds.has(c))),'Unregistered master collection');
  const {sections}=await import(pathToFileURL(join(dir,'sections.mjs')).href);
  const allSections=new Set(sections.map(s=>s.id));
+ const {imageAudit}=await import(pathToFileURL(join(dir,'imageMatching.mjs')).href);
+ const visualAudit=imageAudit(sections,entries);
+ assert.ok(sections.every(s=>s.image&&s.imageEvidence&&s.imageFallback),'Unclassified section image');
+ assert.ok(entries.every(e=>e.image&&e.imageEvidence&&e.imageFallback),'Unclassified dossier image');
+ assert.ok(sections.filter(s=>s.id.startsWith('archive/')).every(s=>s.image!=='/images/leonida_keys_01.webp'||s.id==='archive/world/islands'),'Unrelated Keys image in master archive');
+ await writeFile(join(root,'universalImageAudit.json'),JSON.stringify(visualAudit,null,2)+'\n');
+ console.log('UNIVERSAL_IMAGE_AUDIT '+JSON.stringify({...visualAudit,unverifiedRecords:visualAudit.unverifiedRecords.length,representatives:visualAudit.representatives.length}));
  assert.equal(new Set(entries.map(e=>e.path)).size,entries.length,'Duplicate dossier paths');
  const extended=entries.filter(e=>e.creatorDataset==='gtatown-extra');
  assert.ok(extended.length>=150,'Missing extended GTA Town records');
