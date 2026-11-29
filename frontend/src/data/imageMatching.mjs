@@ -30,19 +30,19 @@ const reviewedCovers={
     "local": "mount_kalaga_national_park_01"
   },
   "animals": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Grassrivers_07.0txitddjiq5o1-768x432.avif",
-    "imageSubject": "Grassrivers alligator",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "image": "https://images.cgames.de/images/gamestar/290/gta-6-alligatoren-in-vice-city_6397982.jpg",
+    "imageSubject": "GTA VI alligator",
+    "imageSourceUrl": "https://www.gamestar.de/artikel/gta-6-alle-tiere%2C3446455.html"
   },
   "archive/wildlife": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Grassrivers_07.0txitddjiq5o1-768x432.avif",
-    "imageSubject": "Grassrivers alligator",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "image": "https://images.cgames.de/images/gamestar/290/gta-6-alligatoren-in-vice-city_6397982.jpg",
+    "imageSubject": "GTA VI alligator",
+    "imageSourceUrl": "https://www.gamestar.de/artikel/gta-6-alle-tiere%2C3446455.html"
   },
   "archive/wildlife/reptiles": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Grassrivers_07.0txitddjiq5o1-768x432.avif",
-    "imageSubject": "Grassrivers alligator",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+    "image": "https://images.cgames.de/images/gamestar/290/gta-6-alligatoren-in-vice-city_6397982.jpg",
+    "imageSubject": "GTA VI alligator",
+    "imageSourceUrl": "https://www.gamestar.de/artikel/gta-6-alle-tiere%2C3446455.html"
   },
   "radio": {
     "image": "https://media.gtaboom.com/media/images/e1/07/Real-Dimez-2.jpg",
@@ -103,15 +103,15 @@ const reviewedCovers={
     "local": "leonida_keys_01"
   },
   "vehicles/aircraft": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_Duval_17.0tp7hiuz.e385-768x432.avif",
-    "imageSubject": "Speedboat scene with helicopters",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "image": "https://resizer.ladbiblegroup.com/unsafe/rs%3Afit%3A3840%3A0%3A0%3A0/g%3Asm/q%3A70/aHR0cHM6Ly9ldS1pbWFnZXMuY29udGVudHN0YWNrLmNvbS92My9hc3NldHMvYmx0YjVkOTI3NTdhYzFlZTA0NS9ibHRkNWQ2MmRiMDQ4NzhiYmE0LzY4MjIwMGY3NWEyMWRhODEzZjdlYWNkNi9ndGEtNi1sZW9uaWRhLWtleXMuanBlZw.webp",
+    "imageSubject": "Seaplane above Leonida Keys",
+    "imageSourceUrl": "https://www.uniladtech.com/gaming/gta-6-fans-spot-game-changing-upgrade-475174-20250512",
     "local": "leonida_keys_01"
   },
   "archive/vehicles/aircraft": {
-    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_Duval_17.0tp7hiuz.e385-768x432.avif",
-    "imageSubject": "Speedboat scene with helicopters",
-    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "image": "https://resizer.ladbiblegroup.com/unsafe/rs%3Afit%3A3840%3A0%3A0%3A0/g%3Asm/q%3A70/aHR0cHM6Ly9ldS1pbWFnZXMuY29udGVudHN0YWNrLmNvbS92My9hc3NldHMvYmx0YjVkOTI3NTdhYzFlZTA0NS9ibHRkNWQ2MmRiMDQ4NzhiYmE0LzY4MjIwMGY3NWEyMWRhODEzZjdlYWNkNi9ndGEtNi1sZW9uaWRhLWtleXMuanBlZw.webp",
+    "imageSubject": "Seaplane above Leonida Keys",
+    "imageSourceUrl": "https://www.uniladtech.com/gaming/gta-6-fans-spot-game-changing-upgrade-475174-20250512",
     "local": "leonida_keys_01"
   },
   "properties": {
