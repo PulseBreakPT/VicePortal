@@ -92,11 +92,9 @@ const routes=[
       assert.ok(headings.every(t=>!t.includes('[object Object]')),'JSX editorial heading must remain text');
       assert.match(await page.getByTestId('gallery-heading').textContent(),/OFFICIAL\s*SCREENSHOTS/i);
       const geometry=await page.evaluate(()=>{
-        const cards=['.hub-field-notes','.hub-progress'].map(sel=>{const el=document.querySelector(sel);const preview=el.querySelector('.hub-field-preview,.hub-progress-preview').getBoundingClientRect();const caption=el.querySelector('.hub-tile-caption').getBoundingClientRect();return {selector:sel,previewBottom:preview.bottom,captionTop:caption.top};});
         const title=document.querySelector('.pause-title-area').getBoundingClientRect(),map=document.querySelector('.pause-art').getBoundingClientRect(),menu=document.querySelector('.pause-menu').getBoundingClientRect();
-        return {cards,titleBottom:title.bottom,mapTop:map.top,mapBottom:map.bottom,menuTop:menu.top};
+        return {titleBottom:title.bottom,mapTop:map.top,mapBottom:map.bottom,menuTop:menu.top};
       });
-      for(const card of geometry.cards)assert.ok(card.previewBottom<=card.captionTop+1,card.selector+' preview overlaps caption');
       if(size==='mobile'){assert.ok(geometry.titleBottom<=geometry.mapTop+2,'pause map must follow introduction');assert.ok(geometry.mapBottom<=geometry.menuTop+2,'pause map overlaps menu');}
       const selectedPaint=await page.getByTestId('pause-map').locator('strong').evaluate(el=>({color:getComputedStyle(el).color,fill:getComputedStyle(el).webkitTextFillColor}));
       assert.equal(selectedPaint.color,'rgb(20, 21, 38)','selected map title must be dark on cream');
@@ -106,12 +104,12 @@ const routes=[
        const shelf=document.querySelector('[data-testid="home-carousel-track-destinations"]');
        return {gallery:grid('.gallery-grid'),regions:grid('.region-grid'),characters:grid('.character-cards'),hub:shelf.children.length,hubOverflow:shelf.scrollWidth>shelf.clientWidth+2};
       });
-      assert.equal(compact.hub,9,'all hub destinations retained');
+      assert.equal(compact.hub,6,'secondary navigation must remain focused');
       const hubCards=page.locator('[data-testid="home-carousel-track-destinations"] .hub-tile');
-      assert.equal(await hubCards.count(),9,'all nine destination cards must exist');
-      const expectedHubCovers=['story-preview','leonida_keys_01','vice_city_06','mount_kalaga_national_park_01','port_gellhorn_01','grassrivers_03','vice_city_24','vice_city_11','garage-preview'];
+      assert.equal(await hubCards.count(),6,'all six secondary destination cards must exist');
+      const expectedHubCovers=['guides-preview','garage-preview','grassrivers_03','mount_kalaga_national_park_01','vice_city_12','vice_city_09'];
       const renderedHubCovers=[];
-      for(let i=0;i<9;i++){
+      for(let i=0;i<6;i++){
         const card=hubCards.nth(i);
         const img=card.locator('img.hub-cover-photo');
         assert.equal(await img.count(),1,'destination card '+i+' requires a bundled cover');
@@ -121,7 +119,7 @@ const routes=[
         renderedHubCovers.push(new URL(info.src).pathname.split('/').pop().replace(/\.webp$/,''));
       }
       assert.deepEqual(renderedHubCovers,expectedHubCovers,'destination covers must match their subjects');
-      assert.equal(new Set(renderedHubCovers).size,9,'destination covers must be distinct');
+      assert.equal(new Set(renderedHubCovers).size,6,'destination covers must be distinct');
       assert.equal(compact.characters,2,'character portraits side by side');
       if(size==='mobile'){assert.equal(compact.gallery,2,'mobile screenshot grid');assert.equal(compact.regions,2,'mobile region grid');assert.ok(compact.hubOverflow,'mobile destination carousel must scroll horizontally');}
       if(size==='mobile'){
@@ -135,9 +133,10 @@ const routes=[
       }
       const galleryTitle=await page.locator('.gallery-overlay strong').first().evaluate(el=>getComputedStyle(el).maxWidth);
       assert.equal(galleryTitle,'none','gallery title must use available width');
-      // Verify all Explore More destinations render real, distinct bundled photographs.
+      // Verify the primary navigation contains the six highest-demand lookup tasks.
       const quickCards=page.locator('.explore-more .quick-photo-card');
-      assert.equal(await quickCards.count(),6,'all six Explore More cards must exist');
+      assert.equal(await quickCards.count(),6,'all six primary navigation cards must exist');
+      assert.deepEqual(await quickCards.allTextContents(),['Map','Missions','Characters','Vehicles','Weapons','Cheats']);
       const quickSources=[];
       for(let i=0;i<6;i++){
         const card=quickCards.nth(i);
@@ -151,7 +150,9 @@ const routes=[
         quickSources.push(info.src);
       }
       assert.equal(new Set(quickSources).size,6,'Explore More photographs must be distinct');
-      for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','quick-destinations'],['.town-banner','game-information'],['.hub-field-notes','cheats'],['.gallery-section','gallery']]){
+      const priorityOrder=await page.evaluate(()=>['.town-destinations','#world','#characters','#jump-in','.town-experience-teaser','.wire-section','.gallery-section'].map(selector=>{const el=document.querySelector(selector);return [selector,el?el.getBoundingClientRect().top+window.scrollY:null];}));
+      assert.ok(priorityOrder.every((entry,index)=>index===0||entry[1]>priorityOrder[index-1][1]),'homepage sections must follow priority order');
+      for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','start-here'],['.town-banner','game-information'],['.town-hub-grid','secondary-navigation'],['.gallery-section','gallery']]){
         const target=page.locator(selector).first();
         await target.scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(out,size+'-home-'+label+'.png'),animations:'disabled',timeout:30000});
@@ -161,8 +162,8 @@ const routes=[
         await page.setViewportSize({width:320,height:740});
         const narrow=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
         assert.ok(narrow.scroll<=narrow.w+2,'320px homepage overflow');
-        await page.getByTestId('hub-cheats-open').scrollIntoViewIfNeeded();
-        await page.screenshot({path:path.join(out,'mobile-320-home-cheats.png'),animations:'disabled'});
+        await page.getByTestId('quick-guides-cheats').scrollIntoViewIfNeeded();
+        await page.screenshot({path:path.join(out,'mobile-320-home-start-here.png'),animations:'disabled'});
         await page.setViewportSize(viewport);await page.evaluate(()=>window.scrollTo(0,0));
       }
     }
