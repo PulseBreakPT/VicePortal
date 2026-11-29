@@ -24,14 +24,15 @@ for(let w=20;w<=1000;w+=20){
  }
 }
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
-const paths=['../src/Smooth.css','../src/App.js','../src/hooks/useCardFlight.js','../src/hooks/useCinematicEffects.js','../src/components/Navigation.js','../src/components/Hero.js','../src/components/AtlasUI.js','../src/components/KineticTitle.js','../src/components/Odometer.js','../src/components/portal/CatalogGrid.js','../src/components/portal/ProgressPage.js','../src/components/portal/dossier/DossierMedia.js'];
-const [css,app,flight,scroll,nav,hero,reveal,kinetic,odo,cards,progress,media]=await Promise.all(paths.map(read));
+const paths=['../src/Smooth.css','../src/App.js','../src/hooks/useCardFlight.js','../src/hooks/useCinematicEffects.js','../src/components/Navigation.js','../src/components/Hero.js','../src/components/AtlasUI.js','../src/components/KineticTitle.js','../src/components/Odometer.js','../src/components/portal/CatalogGrid.js','../src/components/portal/ProgressPage.js','../src/components/portal/dossier/DossierMedia.js','../src/RockstarNavigation.css'];
+const [css,app,flight,scroll,nav,hero,reveal,kinetic,odo,cards,progress,media,navCss]=await Promise.all(paths.map(read));
 const requirements=[
  [css,['smooth-flight-ghost','smooth-letter','smooth-aurora','smooth-sweep','smooth-roll-in','smooth-roll-out','::details-content','smooth-accordion-in','data-cinema-active','--smooth-velocity','--cinema-parallax','prefers-reduced-motion:reduce','pointer:coarse','radial-gradient','focus-within']],
  [app,["import './Smooth.css'","import './NeonCipher.css'","useCardFlight(path,hiddenVehicle?undefined:item?.id)",'<KineticTitle value="THE GTA VI EXPERIENCE"/>']],
  [flight,['event.ctrlKey','event.metaKey','source.id!==itemId','image.currentSrc||image.src','duration:420','animation.finished.then(stop,stop)','ghost.remove()','cancelAnimationFrame(frame)','document.hidden']],
  [scroll,['velocityShift','clearTimeout(velocityTimer)','--smooth-velocity','requestAnimationFrame(update)']],
- [nav,['ResizeObserver','smooth-nav-indicator','type:"spring"','observer?.disconnect()']],
+ [nav,['useSpring(scrollYProgress','<Dialog.Root','<Dialog.Content','<Dialog.Close','onCloseAutoFocus={afterClose}','clearTimeout(scrollTimer.current)','setGroup(item)','scrolled&&!scrolling&&!menuOpen']],
+ [navCss,['@keyframes vice-rs-enter','@keyframes vice-rs-exit','prefers-reduced-motion:reduce','overscroll-behavior:contain','focus-visible','forced-colors:active']],
  [hero,['AnimatePresence mode="sync"',"filter:'blur(2px)'","filter:'blur(0px)'"]],
  [reveal,["className === 'section-description'","filter:'blur(3px)'"]],
  [kinetic,['smooth-kinetic-letter','aria-hidden="true"','useReducedMotion']],
