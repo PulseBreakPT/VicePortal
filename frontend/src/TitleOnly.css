@@ -95,3 +95,24 @@
 .atlas-app .rs-editorial-intro h2{margin-top:0}
 /* Defensive rule for any image-card save control rendered by future modules. */
 .atlas-app :is(.region-card,.character-card,.gallery-card,.portal-card,.article-card,.hub-tile,.directory-area-card) .save-button{display:none!important}
+
+/* Explore More: photo cards remain a responsive grid, never an empty icon-only row. */
+.atlas-app.va-architecture .town-destinations.explore-more nav>a.quick-photo-card{
+ position:relative;isolation:isolate;overflow:hidden;min-height:112px;align-items:flex-end;
+ color:#fff;background:#252644;padding:14px;gap:8px;
+}
+.atlas-app.va-architecture .town-destinations.explore-more .quick-card-photo{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:block;
+ transition:transform .35s ease;
+}
+.atlas-app.va-architecture .town-destinations.explore-more .quick-photo-card::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,13,26,.06) 10%,rgba(13,13,26,.25) 45%,rgba(13,13,26,.9) 100%);pointer-events:none;
+}
+.atlas-app.va-architecture .town-destinations.explore-more .quick-photo-card>span{
+ position:relative;font-weight:700;text-shadow:0 1px 5px #000;
+}
+.atlas-app.va-architecture .town-destinations.explore-more .quick-photo-card>svg{color:#fff;position:relative}
+.atlas-app.va-architecture .town-destinations.explore-more .quick-photo-card:hover,.atlas-app.va-architecture .town-destinations.explore-more .quick-photo-card:focus-visible{color:#fff;background:#252644}
+.atlas-app.va-architecture .town-destinations.explore-more .quick-photo-card:hover .quick-card-photo{transform:scale(1.055)}
+@media(max-width:650px){.atlas-app.va-architecture .town-destinations.explore-more nav>a.quick-photo-card{min-height:112px;padding:12px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.atlas-app.va-architecture .town-destinations.explore-more .quick-card-photo{transition:none!important;transform:none!important}}
