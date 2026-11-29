@@ -86,6 +86,9 @@
 .atlas-app :is(.portal-icon-button,.icon-button,.save-button,.town-icon,.round-arrow):active { transform:scale(.94) }
 
 /* Full-bleed catalogue cards follow the official trailer-card composition. */
+.atlas-app .cinematic-catalogue .portal-grid:not(.is-list) {
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+}
 .atlas-app .portal-grid:not(.is-list)>.portal-card {
   display:grid;
   grid-template-rows:1fr;
@@ -148,7 +151,7 @@
 .atlas-app .portal-grid:not(.is-list) .portal-card-copy>a { color:#fff }
 .atlas-app .portal-grid:not(.is-list) .portal-card-copy h3 {
   color:#fff;
-  font-size:clamp(30px,3vw,48px);
+  font-size:clamp(30px,2.4vw,40px);
   line-height:.98;
   letter-spacing:-.025em;
   text-transform:uppercase;
@@ -183,8 +186,10 @@
   font-weight:700;
 }
 .atlas-app .portal-grid:not(.is-list) .object-card .portal-card-image img {
-  padding:clamp(26px,4vw,54px);
-  background:radial-gradient(circle at 50% 38%,#3a3b625c,transparent 56%),#20213a;
+  object-fit:cover;
+  object-position:center;
+  padding:0;
+  background:#20213a;
 }
 .atlas-app .portal-grid:not(.is-list) .person-card { min-height:clamp(450px,42vw,620px) }
 
@@ -262,6 +267,10 @@
   .atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature):focus-within,
   .atlas-app .portal-grid:not(.is-list)>.portal-card:hover,
   .atlas-app .portal-grid:not(.is-list)>.portal-card:focus-within { transform:none }
+}
+
+@media(min-width:421px) and (max-width:850px) {
+  .atlas-app .cinematic-catalogue .portal-grid:not(.is-list) { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 
 @media(max-width:420px) {
