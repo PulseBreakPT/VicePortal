@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dial
 import { entries } from '../data/portal';
 import {hideSpoiler} from '../data/creatorRecords';
 import { sections } from '../data/sections';
+import { entryThemeFor, entryThemeStyle } from '../data/locationThemes';
 
 // Search is intentionally the only modal in the application.
 export const Overlays = ({modal,setModal,query,setQuery,open,triggerRef,spoilers}) => {
@@ -20,7 +21,7 @@ export const Overlays = ({modal,setModal,query,setQuery,open,triggerRef,spoilers
     <span className="eyebrow" data-testid="search-eyebrow">VICE ATLAS</span><DialogTitle className="display" data-testid="list-title">FIND IT.</DialogTitle><DialogDescription data-testid="list-description">Looking for someone or something? Search the atlas.</DialogDescription>
     <label className="search-field"><Search size={22}/><input autoFocus data-testid="catalog-search-input" aria-label="Search the atlas" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name or keyword"/>{query&&<button data-testid="search-clear-query" aria-label="Clear search" onClick={()=>setQuery('')}><X size={17}/></button>}</label>
     <div className="search-index-bar"><div className="portal-tabs">{['All','Pages','Dossiers'].map(s=><button key={s} aria-pressed={scope===s} className={scope===s?'active':''} data-testid={`search-scope-${s.toLowerCase()}`} onClick={()=>setScope(s)}>{s}</button>)}</div><p className="search-count" data-testid="search-result-count" aria-live="polite">{query.trim()||scope!=='All'?`${results.length} RESULTS`:'QUICK DESTINATIONS'}</p></div>
-    <div data-testid="search-results">{results.slice(0,100).map(item=><button className="portal-search-result" key={`${item.kind}-${item.id}`} data-testid={`search-open-${item.id.replaceAll('/','-')}`} onClick={()=>{setScope('All');open({type:'detail',item});}}><img src={item.image} alt=""/><span><small>{item.kind==='Section'?'DESTINATION':item.kind.toUpperCase()}</small><strong>{item.title}</strong></span><ArrowUpRight size={19}/></button>)}</div>
+    <div data-testid="search-results">{results.slice(0,100).map(item=>{const theme=entryThemeFor(item);return <button className={`portal-search-result ${theme?'entity-theme-result':''}`} data-entry-theme={theme?.label} style={entryThemeStyle(item)} key={`${item.kind}-${item.id}`} data-testid={`search-open-${item.id.replaceAll('/','-')}`} onClick={()=>{setScope('All');open({type:'detail',item});}}><img src={item.image} alt=""/><span><small>{item.kind==='Section'?'DESTINATION':item.kind.toUpperCase()}</small><strong>{item.title}</strong></span><ArrowUpRight size={19}/></button>;})}</div>
     {results.length>100&&<p className="portal-muted">First 100 matches shown. Narrow your search to see more.</p>}{!results.length&&<div className="empty-state" data-testid="catalog-empty-state"><Compass/><h3>Nothing on file.</h3><p>Try another name or keyword.</p><button className="portal-button" data-testid="search-clear" onClick={()=>{setQuery('');setScope('All');}}>Clear search</button></div>}
   </div></div></DialogContent></Dialog>;
 };
