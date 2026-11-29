@@ -112,7 +112,9 @@ const routes=[
       const expectedHubCovers=['story-preview','leonida_keys_01','vice_city_06','mount_kalaga_national_park_01','port_gellhorn_01','grassrivers_03','vice_city_24','vice_city_11','garage-preview'];
       const renderedHubCovers=[];
       for(let i=0;i<9;i++){
-        const img=hubCards.nth(i).locator('img.hub-cover-photo');
+        const card=hubCards.nth(i);
+        await card.scrollIntoViewIfNeeded();
+        const img=card.locator('img.hub-cover-photo');
         assert.equal(await img.count(),1,'destination card '+i+' requires a bundled cover');
         await img.evaluate(el=>el.decode());
         const info=await img.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,boxW:r.width,boxH:r.height,display:s.display,visibility:s.visibility,opacity:Number(s.opacity)};});
