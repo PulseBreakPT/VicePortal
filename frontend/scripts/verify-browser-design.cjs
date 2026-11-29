@@ -74,6 +74,18 @@ const routes=[
       assert.equal(paint.visibility,'visible',name+' invisible title');
     }
     if(name==='home'){
+      const launchDesign=await page.evaluate(()=>{
+        const home=document.querySelector('.atlas-app[data-atlas-area="home"]');
+        const card=document.querySelector('#start-here .quick-photo-card');
+        const hub=document.querySelector('#jump-in .hub-tile');
+        const hero=document.querySelector('.va-opening-scene');
+        return {ink:getComputedStyle(home).getPropertyValue('--launch-ink').trim(),radius:getComputedStyle(card).borderTopLeftRadius,hubRadius:getComputedStyle(hub).borderTopLeftRadius,heroHeight:hero.getBoundingClientRect().height,quickColumns:getComputedStyle(card.parentElement).gridTemplateColumns.split(' ').length};
+      });
+      assert.equal(launchDesign.ink,'#15131b','homepage launch art direction must be loaded');
+      assert.equal(launchDesign.radius,'8px','primary imagery uses editorial corners');
+      assert.equal(launchDesign.hubRadius,'8px','secondary imagery uses editorial corners');
+      assert.ok(launchDesign.heroHeight>=480,'opening scene must remain cinematic');
+      assert.equal(launchDesign.quickColumns,size==='mobile'?2:3,'primary destination grid must remain responsive');
       for(const id of ['map','story','progress','garage','guides','news']){
         const photo=page.getByTestId('pause-'+id).locator('.pause-thumbnail');
         await photo.scrollIntoViewIfNeeded();

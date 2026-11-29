@@ -50,6 +50,7 @@ import './HomeRefinement.css';
 import './CompactHome.css';
 import './TitleOnly.css';
 import './HomeHierarchy.css';
+import './LaunchHome.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
