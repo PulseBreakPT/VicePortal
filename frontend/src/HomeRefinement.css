@@ -160,3 +160,160 @@
 @media(prefers-reduced-motion:reduce){.atlas-app.va-architecture .town-bottom-item,.atlas-app.va-architecture .town-floating-nav{transition:none!important}}
 @media(forced-colors:active){.atlas-app.va-architecture .town-hub-grid .hub-tile,.atlas-app.va-architecture .town-bottom-bar{border:1px solid CanvasText}}
 @media print{.vice-rs-spoilers,.town-floating-nav{display:none!important}}
+
+/* Screenshot review, round two. Preserve the actual visual identity and make
+   the most used areas intentional, accessible, and compact on touch screens. */
+.atlas-app.va-architecture{
+ --home-night:#151628;--home-violet:#252641;--home-raised:#343451;
+ --home-cream:#fff0d6;--home-pink:#f3b6cf;--home-lilac:#d3c7eb;
+}
+.atlas-app.va-architecture .pause-home{
+ background:radial-gradient(ellipse at 75% 4%,#32294355,transparent 58%),linear-gradient(180deg,#1d1d32,#141526);
+}
+.atlas-app.va-architecture .pause-home .pause-row{
+ color:var(--home-cream);border:1px solid transparent;
+ transition:background-color .24s,color .24s,border-color .24s;
+}
+.atlas-app.va-architecture .pause-home .pause-row .pause-row-copy>strong{
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;
+ text-shadow:none!important;
+}
+.atlas-app.va-architecture .pause-home .pause-row.selected{
+ background:var(--home-cream);color:#141526!important;border-color:transparent;
+ box-shadow:none;
+}
+.atlas-app.va-architecture .pause-home .pause-row.selected .pause-row-copy>strong,
+.atlas-app.va-architecture .pause-home .pause-row.selected .pause-row-icon{
+ color:#141526!important;-webkit-text-fill-color:#141526!important;
+}
+.atlas-app.va-architecture .pause-home .pause-row.selected .pause-row-copy>span{color:#454253}
+.atlas-app.va-architecture .pause-home .pause-selection{background:var(--home-cream);z-index:0}
+.atlas-app.va-architecture .pause-home .pause-row:not(.selected):hover{background:#ffffff09;border-color:#ffffff20}
+.atlas-app.va-architecture .pause-home .pause-row:not(.selected) .pause-row-icon{color:var(--home-lilac)}
+.atlas-app.va-architecture .pause-home .pause-art{
+ background:radial-gradient(ellipse at 50% 40%,#39304f,#17182b 75%);border:1px solid #d5c7e91b;
+}
+.atlas-app.va-architecture .pause-art .night-map{
+ width:auto;max-width:100%;height:100%;aspect-ratio:1440/1928;margin-inline:auto;
+}
+.atlas-app.va-architecture .pause-art .night-map img{mask-image:radial-gradient(ellipse at 50% 48%,#000 73%,transparent 100%)}
+.atlas-app.va-architecture .pause-map-caption{
+ position:absolute;z-index:3;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;gap:12px;
+ text-align:left;padding:44px 20px 20px;background:linear-gradient(0deg,#101121f5,#101121af 35%,transparent);
+}
+.atlas-app.va-architecture .pause-map-caption>span:first-child{display:flex;flex-direction:column;gap:4px}
+.atlas-app.va-architecture .pause-map-caption small{font:700 12px/1.2 var(--va-display);letter-spacing:.1em;color:var(--home-pink)}
+.atlas-app.va-architecture .pause-map-caption strong{font:800 clamp(30px,4vw,55px)/.95 var(--va-display);color:var(--home-cream)}
+.atlas-app.va-architecture .pause-map-cta{flex:none;width:44px;height:44px;border:1px solid #fff0d67a;border-radius:50%;display:grid;place-items:center;color:var(--home-cream);background:#15152699}
+.atlas-app.va-architecture .pause-map-button:hover .pause-map-cta{background:var(--home-cream);color:#141526}
+.atlas-app.va-architecture .pause-map-source{position:absolute;top:12px;right:14px;z-index:3;font-size:10px;color:var(--home-lilac);background:#151526b0;border-radius:999px;padding:5px 9px}
+.atlas-app.va-architecture .town-destinations{background:linear-gradient(180deg,#141526,#1b1b2f);padding-top:12px}
+.atlas-app.va-architecture .town-destinations nav>a{background:#24253d;border-color:#c8b7e11e;border-radius:14px;min-height:60px}
+.atlas-app.va-architecture .town-destinations nav>a>svg:first-child{width:20px;height:20px}
+.atlas-app.va-architecture .town-destinations nav>a>svg:last-child{width:14px;height:14px}
+.atlas-app.va-architecture .town-destinations nav>a>span{font-weight:600}
+.atlas-app.va-architecture .town-hub{background:linear-gradient(180deg,#1b1b2f,#17182a)}
+.atlas-app.va-architecture .town-banner{
+ grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding:0;gap:0;overflow:hidden;
+ background:linear-gradient(135deg,#31304d,#202139);
+}
+.atlas-app.va-architecture .hub-banner-art{position:relative;min-width:0;height:100%;overflow:hidden;isolation:isolate;background:#191a2d}
+.atlas-app.va-architecture .hub-banner-art>img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover;object-position:center}
+.atlas-app.va-architecture .hub-banner-art:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,#28273e80);pointer-events:none}
+.atlas-app.va-architecture .town-banner>.hub-banner-copy{padding:clamp(22px,3vw,48px);min-width:0}
+.atlas-app.va-architecture .hub-editorial-label{display:block;font:700 11px/1.25 var(--va-display);letter-spacing:.085em;color:var(--home-pink);margin-bottom:9px}
+.atlas-app.va-architecture .town-banner h2{font-size:clamp(38px,5.1vw,76px);line-height:.91}
+.atlas-app.va-architecture .town-banner h2>span{display:block}
+.atlas-app.va-architecture .town-banner>button{grid-column:2;justify-self:start;margin:0 clamp(22px,3vw,48px) clamp(22px,3vw,48px);min-width:min(230px,calc(100% - 44px));max-width:calc(100% - 44px);white-space:normal}
+.atlas-app.va-architecture .town-banner>.hub-banner-art{grid-row:1/3}
+.atlas-app.va-architecture .hub-banner-arrow{margin-left:auto}
+.atlas-app.va-architecture .town-section-title{max-width:18ch;text-wrap:balance;font-size:clamp(38px,5.6vw,80px);margin-bottom:24px}
+.atlas-app.va-architecture .town-hub-grid .hub-tile{
+ border:1px solid #d5c5ee12;box-shadow:none;background-color:#202139;
+}
+.atlas-app.va-architecture .town-hub-grid .hub-tile-caption{padding:clamp(16px,2.1vw,30px)}
+.atlas-app.va-architecture .town-hub-grid .hub-tile-caption h3{overflow-wrap:normal;word-break:normal;line-height:1}
+.atlas-app.va-architecture .town-hub-grid .hub-tile-caption p{color:#e8dfef}
+.atlas-app.va-architecture .town-hub-grid .hub-progress,.atlas-app.va-architecture .town-hub-grid .hub-field-notes{
+ background:radial-gradient(ellipse at 80% 0%,#55446580,transparent 80%),linear-gradient(145deg,#292a44,#17182a);
+}
+.atlas-app.va-architecture .town-hub-grid .hub-progress-preview,.atlas-app.va-architecture .town-hub-grid .hub-field-preview{padding-bottom:10px}
+.atlas-app.va-architecture .hub-field-preview>div{border-bottom-color:#d5c7e426}
+.atlas-app.va-architecture .hub-field-preview small{min-width:20px}
+.atlas-app.va-architecture .hub-field-preview p{font-weight:600}
+.atlas-app.va-architecture .hub-ring{width:clamp(68px,8vw,108px);height:clamp(68px,8vw,108px)}
+.atlas-app.va-architecture .hub-progress-key>div{border-bottom:1px solid #ffffff0f;padding-block:2px}
+.atlas-app.va-architecture .hub-progress-key>div>span:last-child{color:var(--home-cream);font-variant-numeric:tabular-nums;font-weight:600}
+.atlas-app.va-architecture .hub-small .hub-tile-arrow{
+ display:block;position:absolute;inset:auto 12px 12px auto;width:18px;height:18px;opacity:.85;transform:none;color:var(--home-cream);z-index:3;
+}
+.atlas-app.va-architecture .hub-small .hub-tile-caption{padding-right:34px}
+.atlas-app.va-architecture .gallery-section{
+ padding-inline:var(--home-inset);background:linear-gradient(180deg,#1b1c31,#141526);
+}
+.atlas-app.va-architecture .gallery-section .section-heading{
+ border-bottom:1px solid #d5c7e321;padding-bottom:24px;margin-bottom:20px;
+}
+.atlas-app.va-architecture .gallery-section .filter-row{margin-bottom:20px}
+.atlas-app.va-architecture .gallery-section .gallery-overlay{
+ padding:clamp(16px,2.4vw,32px);align-items:end;background:linear-gradient(0deg,#101121ec,transparent 70%);
+}
+.atlas-app.va-architecture .gallery-section .gallery-overlay>span:first-child{flex:1;min-width:0;gap:6px}
+.atlas-app.va-architecture .gallery-section .gallery-overlay strong{
+ max-width:none;width:100%;font:800 clamp(24px,3vw,42px)/1.04 var(--va-display);color:var(--home-cream);
+ text-wrap:pretty;overflow-wrap:normal;
+}
+.atlas-app.va-architecture .gallery-section .gallery-overlay small{font:700 12px/1 var(--va-display);color:var(--home-pink);letter-spacing:.09em}
+.atlas-app.va-architecture .gallery-section .gallery-expand{
+ flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #fff0d680;background:#15152680;color:var(--home-cream);
+}
+.atlas-app.va-architecture .gallery-card button:hover .gallery-expand{background:var(--home-cream);color:#141526}
+.atlas-app.va-architecture .gallery-section .section-footnote>a{min-height:44px;display:inline-flex;align-items:center;color:var(--home-pink)}
+.atlas-app.va-architecture .town-floating-nav .town-bottom-bar{background:linear-gradient(145deg,#30314d,#25263e);border-color:#d8c8ed30}
+.atlas-app.va-architecture .town-bottom-item.nav-active{background:#fff0d61a}
+.atlas-app.va-architecture .town-bottom-item:focus-visible{outline-offset:-3px}
+@media(min-width:1050px){
+ .atlas-app.va-architecture .town-hub-grid .hub-missions-tile{grid-column:span 2}
+ .atlas-app.va-architecture .town-hub-grid .hub-tile{min-height:330px}
+ .atlas-app.va-architecture .gallery-grid>.gallery-card:nth-child(6n+3){grid-column:span 4}
+}
+@media(max-width:650px){
+ .atlas-app.va-architecture .pause-home .pause-art{aspect-ratio:1.28;margin-top:18px}
+ .atlas-app.va-architecture .pause-art .night-map{height:142%;max-width:none;transform:translateY(-13%);width:auto}
+ .atlas-app.va-architecture .pause-art .county-label{font-size:clamp(9px,2.7vw,12px)}
+ .atlas-app.va-architecture .pause-map-caption{padding:38px 16px 16px}
+ .atlas-app.va-architecture .pause-map-caption strong{font-size:34px}
+ .atlas-app.va-architecture .pause-home .pause-row{min-height:80px;grid-template-columns:24px minmax(0,1fr) 64px;gap:12px}
+ .atlas-app.va-architecture .pause-home .pause-row-copy>strong{font-size:32px}
+ .atlas-app.va-architecture .pause-home .pause-row-copy>span{font-size:13px}
+ .atlas-app.va-architecture .town-destinations{padding-top:6px;padding-bottom:26px}
+ .atlas-app.va-architecture .town-destinations nav>a{min-height:54px;font-size:12px;padding:10px}
+ .atlas-app.va-architecture .town-banner{grid-template-columns:minmax(0,1fr);gap:0}
+ .atlas-app.va-architecture .town-banner>.hub-banner-art{grid-row:auto;aspect-ratio:16/7}
+ .atlas-app.va-architecture .hub-banner-art>img{min-height:0;object-fit:cover}
+ .atlas-app.va-architecture .hub-banner-art:after{background:linear-gradient(0deg,#28273e90,transparent 50%)}
+ .atlas-app.va-architecture .town-banner>.hub-banner-copy{padding:18px 18px 16px}
+ .atlas-app.va-architecture .town-banner h2{font-size:clamp(32px,9vw,46px)}
+ .atlas-app.va-architecture .town-banner h2>span{display:inline}
+ .atlas-app.va-architecture .town-banner>button{grid-column:1;justify-self:stretch;width:auto;min-width:0;max-width:none;margin:0 18px 18px}
+ .atlas-app.va-architecture .town-section-title{font-size:clamp(36px,9vw,52px);margin-bottom:20px}
+ .atlas-app.va-architecture .town-hub-grid .hub-tile{min-height:234px}
+ .atlas-app.va-architecture .town-hub-grid .hub-tile-caption{padding:14px}
+ .atlas-app.va-architecture .town-hub-grid .hub-tile-caption h3{font-size:clamp(23px,6.3vw,32px);overflow-wrap:anywhere}
+ .atlas-app.va-architecture .town-hub-grid .hub-small .hub-tile-caption{padding-right:27px}
+ .atlas-app.va-architecture .hub-editorial-label{font-size:10px}
+ .atlas-app.va-architecture .hub-small .hub-tile-arrow{right:10px;bottom:15px;width:14px}
+ .atlas-app.va-architecture .gallery-section .section-title{font-size:clamp(40px,11vw,68px)}
+ .atlas-app.va-architecture .gallery-section .gallery-overlay strong{font-size:clamp(25px,6.5vw,36px)}
+ .atlas-app.va-architecture .gallery-section .gallery-card{aspect-ratio:16/10}
+ .atlas-app.va-architecture .gallery-section .gallery-expand{width:38px;height:38px}
+ .atlas-app.va-architecture .town-bottom-item{min-height:53px;gap:4px}
+ .atlas-app.va-architecture .town-bottom-item>span{font-size:10px}
+}
+@media(max-width:359px){
+ .atlas-app.va-architecture .town-hub-grid .hub-tile{min-height:225px}
+ .atlas-app.va-architecture .town-hub-grid .hub-tile-caption h3{font-size:28px}
+ .atlas-app.va-architecture .pause-home .pause-row-copy>strong{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){.atlas-app.va-architecture .pause-home .pause-row{transition:none!important}}
+@media(forced-colors:active){.atlas-app.va-architecture .pause-home .pause-row.selected .pause-row-copy>strong{color:HighlightText!important;-webkit-text-fill-color:HighlightText!important}.atlas-app.va-architecture .pause-home .pause-row.selected{background:Highlight!important;color:HighlightText!important}}
