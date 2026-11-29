@@ -190,7 +190,7 @@
   .va-architecture .world-panorama{min-height:460px}
   .va-architecture .world-panorama-copy h2{font-size:clamp(42px,11vw,62px)}
   .va-architecture .region-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(300px,auto)}
-  .va-architecture .region-grid>.region-card,.va-architecture .region-grid.is-filtered>.region-card{grid-column:1!important;grid-row:auto!important}
+  .va-architecture .region-grid>.region-card,.va-architecture .region-grid.is-filtered>.region-card{grid-column:auto;grid-row:auto}
   .va-architecture .region-grid>.region-vice-city{min-height:350px}
   .va-architecture .region-card h3{font-size:clamp(36px,9vw,54px)}
   .va-architecture .character-cards{display:grid;grid-template-columns:1fr;gap:18px}
