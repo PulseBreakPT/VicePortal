@@ -502,12 +502,13 @@ function vehicleMatches(e,id){
 }
 export function sectionMedia(section,vehicles=[],used=new Set()){
  const id=section.id;
- const reviewed=reviewedCovers[id];
- if(reviewed){const {local,...media}=reviewed;return {...media,imageFallback:local?'/images/'+local+'.webp':neutralArtwork(id),imageEvidence:'representative',imageSource:'GTA VI · credited editorial screenshot'};}
  if(/^(?:archive\/)?vehicles\/[^/]+$/.test(id)){
   const candidate=vehicles.filter(e=>e.kind==='Vehicle'&&exactRef(e)&&vehicleMatches(e,id)&&!used.has(e.image)).sort((a,b)=>a.id.localeCompare(b.id))[0];
   if(candidate){used.add(candidate.image);return {image:candidate.image,imageFallback:neutralArtwork(id),imageEvidence:'representative',imageSource:candidate.imageSource,imageSourceUrl:candidate.relatedSources?.find(r=>r.label==='Vehicle image reference')?.url||candidate.source,imageSubject:candidate.title};}
  }
+ // An exact catalog vehicle takes precedence; curated category covers are the fallback.
+ const reviewed=reviewedCovers[id];
+ if(reviewed){const {local,...media}=reviewed;return {...media,imageFallback:local?'/images/'+local+'.webp':neutralArtwork(id),imageEvidence:'representative',imageSource:'GTA VI · credited editorial screenshot'};}
  const photo=photos[id];
  return photo?{image:'/images/'+photo+'.webp',imageFallback:neutralArtwork(id),imageEvidence:'representative',imageSource:'Existing credited GTA VI imagery'}:{image:neutralArtwork(id),imageFallback:neutralArtwork(id),imageEvidence:'illustration',imageSource:'Vice Atlas · illustrative artwork, not a game screenshot'};
 }
