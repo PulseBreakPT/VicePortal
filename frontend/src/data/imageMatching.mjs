@@ -1,3 +1,4 @@
+import {curatedSection,curatedRecord} from './curatedPhotography.mjs';
 // Image evidence is independent of factual record data. Never present
 // illustrative artwork as an entity screenshot.
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -75,6 +76,8 @@ function vehicleMatches(e,id){
 }
 export function sectionMedia(section,vehicles=[],used=new Set()){
  const id=section.id;
+ const curated=curatedSection(id);
+ if(curated){const [image,imageSubject,imageSourceUrl,local]=curated;return {image,imageFallback:local?'/images/'+local+'.webp':neutralArtwork(id),imageEvidence:'representative',imageSource:'Rockstar Games · curated GTA VI imagery',imageSourceUrl,imageSubject};}
  if(/^(?:archive\/)?vehicles\/[^/]+$/.test(id)){
   const candidate=vehicles.filter(e=>e.kind==='Vehicle'&&exactRef(e)&&vehicleMatches(e,id)&&!used.has(e.image)).sort((a,b)=>a.id.localeCompare(b.id))[0];
   if(candidate){used.add(candidate.image);return {image:candidate.image,imageFallback:neutralArtwork(id),imageEvidence:'representative',imageSource:candidate.imageSource,imageSourceUrl:candidate.relatedSources?.find(r=>r.label==='Vehicle image reference')?.url||candidate.source,imageSubject:candidate.title};}
@@ -100,7 +103,7 @@ export function resolveRecordImages(entries){
  const duplicates=new Set();
  for(const group of groups.values())if(new Set(group.map(e=>e.kind+'|'+norm(e.title))).size>1)for(const e of group)duplicates.add(e.id);
  return entries.map(e=>{
-  if(isPlaceholder(e))return safeRecord(e,'No verified individual image');
+  if(isPlaceholder(e)){const curated=curatedRecord(e);if(curated){const [image,imageSubject,imageSourceUrl]=curated;return {...e,image,imageFallback:recordPlaceholder(e),placeholderImage:false,imageEvidence:'reference',imageSource:'Rockstar Games · curated GTA VI imagery',imageSourceUrl,imageSubject};}return safeRecord(e,'No verified individual image');}
   if(duplicates.has(e.id))return safeRecord(e,'Conflicting image identity; review required');
   if(['source-guide','atlas-privacy','trailer-1'].includes(e.id))return safeRecord(e,'Unrelated or wrong-trailer illustration removed');
   return {...e,imageFallback:recordPlaceholder(e),imageEvidence:e.sharedPortrait||e.contextualImage?'contextual':'reference'};

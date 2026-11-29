@@ -20,10 +20,13 @@ const mainDestinations=['map','story','progress','garage','guides','news'];
 for(const id of mainDestinations){
  const media=sectionMedia({id});
  assert.equal(media.imageEvidence,'representative',id+' must have a photographic navigation cover');
- assert.match(media.image,/^\/images\/[a-z0-9_-]+\.webp$/i);
- const bytes=await readFile(new URL('../public'+media.image,import.meta.url));
+ const local=media.image.startsWith('/images/')?media.image:media.imageFallback;
+ assert.match(local,/^\/images\/[a-z0-9_-]+\.webp$/i);
+ const bytes=await readFile(new URL('../public'+local,import.meta.url));
  assert.equal(bytes.subarray(0,4).toString(),'RIFF',id+' missing WebP');
  assert.equal(bytes.subarray(8,12).toString(),'WEBP',id+' invalid image file');
 }
 assert.equal(new Set(mainDestinations.map(id=>sectionMedia({id}).image)).size,6,'Main navigation photographs should be distinct');
+for(const [id,subject] of [['garage','Rideout'],['activities','Kayaking'],['animals','Alligator'],['mechanics/wanted','Police'],['vehicles/boats','Squalo'],['vehicles/aircraft','Seaplane'],['guides/fits','Stock 305']]){const media=sectionMedia({id});assert.match(media.image,/^https:\/\//);assert.ok(media.imageSubject.includes(subject));assert.ok(media.imageSourceUrl);assert.ok(media.imageFallback);}
+assert.equal(resolveRecordImages([{id:'fake',title:'Unrelated character',kind:'Character',placeholderImage:true}])[0].placeholderImage,true);
 console.log('Universal image matching checks passed.');
