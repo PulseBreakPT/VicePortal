@@ -39,6 +39,7 @@ import './Catalogue.css';
 import './SiteUI.css';
 import './Performance.css';
 import './TownFidelity.css';
+import './LocationThemes.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
