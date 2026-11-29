@@ -8,7 +8,7 @@ for(const token of ['--va-display','--va-chapter','--va-gap','--va-radius','--va
 for(const selector of ['.va-opening-scene','.pause-home','.portal-hero','.record-stage','.record-section-title','.gallery-grid','.region-grid','.character-cards','.portal-grid:not(.is-list)','.town-experience-teaser','.record-specifications'])assert.ok(css.includes(selector),selector);
 for(const marker of ['@media(max-width:650px)','@media(max-width:359px)','@media(prefers-reduced-motion:reduce)','@media(forced-colors:active)','@media print','focus-visible'])assert.ok(css.includes(marker),marker);
 assert.equal((hero.match(/<h1 /g)||[]).length,1);
-assert.ok(hero.includes('id="atlas-tools"')&&hero.includes('href="#atlas-tools"')&&hero.includes('id="home"'));
+assert.ok(hero.includes('id="atlas-tools"')&&hero.includes('href="#start-here"')&&hero.includes('id="home"'));
 assert.ok(hero.includes('rs-launch-mobile')&&hero.includes('fetchPriority="high"')&&hero.includes('reduced?{}:{y:sceneY}'));
 for(const marker of ['pauseItems.map','onKeyDown','region-preview-photo','pause-jump-down','hero-hud','open({ type:'])assert.ok(hero.includes(marker),marker);
 for(const marker of ['data-media-evidence','placeholderImage','captureCardFlight','SaveButton','setMediaState','visibleItems(items,atlas.spoilers)'])assert.ok(card.includes(marker),marker);

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {quickDestinations,hubDestinations} from '../src/components/homeContent.mjs';
+import {quickDestinations,hubDestinations,homeLinkGroups} from '../src/components/homeContent.mjs';
 import {cardSubtitle} from '../src/components/portal/catalogueModel.mjs';
 import {splitDossier} from '../src/components/portal/dossier/dossierModel.mjs';
 const mainNav=['/map','/story','/progress','/garage','/guides','/news'];
 const editorial=['/experience','/videos/trailer-2','/regions','/characters','/screenshots'];
-const homepagePaths=[...quickDestinations.map(x=>x[1]),...hubDestinations.map(x=>x[4])];
+const homepagePaths=[...quickDestinations.map(x=>x[1]),...hubDestinations.map(x=>x[4]),...homeLinkGroups.flatMap(g=>g.links.map(x=>x[1]))];
 const retainedPaths=[...mainNav,...editorial,...homepagePaths];
 assert.equal(new Set(homepagePaths).size,homepagePaths.length,'Repeated homepage destination ownership');
 assert.equal(quickDestinations.length,6);

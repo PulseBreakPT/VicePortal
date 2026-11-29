@@ -102,12 +102,12 @@ const routes=[
       const compact=await page.evaluate(()=>{
        const grid=sel=>{const el=document.querySelector(sel);return getComputedStyle(el).gridTemplateColumns.split(' ').length;};
        const shelf=document.querySelector('[data-testid="home-carousel-track-destinations"]');
-       return {gallery:grid('.gallery-grid'),regions:grid('.region-grid'),characters:grid('.character-cards'),hub:shelf.children.length,hubOverflow:shelf.scrollWidth>shelf.clientWidth+2};
+       return {gallery:grid('.gallery-grid'),regions:grid('.region-grid'),characters:grid('.character-cards'),hub:shelf.children.length,hubColumns:grid('.home-destination-grid'),hubOverflow:shelf.scrollWidth>shelf.clientWidth+2};
       });
       assert.equal(compact.hub,6,'secondary navigation must remain focused');
       const hubCards=page.locator('[data-testid="home-carousel-track-destinations"] .hub-tile');
       assert.equal(await hubCards.count(),6,'all six secondary destination cards must exist');
-      const expectedHubCovers=['guides-preview','garage-preview','grassrivers_03','mount_kalaga_national_park_01','vice_city_12','vice_city_09'];
+      const expectedHubCovers=['vice_city_12','guides-preview','grassrivers_03','garage-preview','mount_kalaga_national_park_01','vice_city_09'];
       const renderedHubCovers=[];
       for(let i=0;i<6;i++){
         const card=hubCards.nth(i);
@@ -121,12 +121,8 @@ const routes=[
       assert.deepEqual(renderedHubCovers,expectedHubCovers,'destination covers must match their subjects');
       assert.equal(new Set(renderedHubCovers).size,6,'destination covers must be distinct');
       assert.equal(compact.characters,2,'character portraits side by side');
-      if(size==='mobile'){assert.equal(compact.gallery,2,'mobile screenshot grid');assert.equal(compact.regions,2,'mobile region grid');assert.ok(compact.hubOverflow,'mobile destination carousel must scroll horizontally');}
+      if(size==='mobile'){assert.equal(compact.gallery,2,'mobile screenshot grid');assert.equal(compact.regions,2,'mobile region grid');assert.equal(compact.hubColumns,2,'mobile destination grid must have two columns');assert.equal(compact.hubOverflow,false,'secondary navigation must not scroll horizontally');}
       if(size==='mobile'){
-        const shelf=page.getByTestId('home-carousel-track-destinations');
-        await page.getByRole('button',{name:'Next destinations'}).click();
-        await page.waitForFunction(()=>document.querySelector('[data-testid="home-carousel-track-destinations"]').scrollLeft>20);
-        await shelf.evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
         await page.getByRole('button',{name:'Next features'}).click();
         await page.waitForFunction(()=>document.querySelector('[data-testid="home-carousel-track-features"]').scrollLeft>20);
         await page.getByTestId('home-carousel-track-features').evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
@@ -150,7 +146,7 @@ const routes=[
         quickSources.push(info.src);
       }
       assert.equal(new Set(quickSources).size,6,'Explore More photographs must be distinct');
-      const priorityOrder=await page.evaluate(()=>['.town-destinations','#world','#characters','#jump-in','.town-experience-teaser','.wire-section','.gallery-section'].map(selector=>{const el=document.querySelector(selector);return [selector,el?el.getBoundingClientRect().top+window.scrollY:null];}));
+      const priorityOrder=await page.evaluate(()=>['.town-destinations','#jump-in','#atlas-tools','#world','#characters','.town-experience-teaser','.wire-section','.gallery-section'].map(selector=>{const el=document.querySelector(selector);return [selector,el?el.getBoundingClientRect().top+window.scrollY:null];}));
       assert.ok(priorityOrder.every((entry,index)=>index===0||entry[1]>priorityOrder[index-1][1]),'homepage sections must follow priority order');
       for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','start-here'],['.town-banner','game-information'],['.town-hub-grid','secondary-navigation'],['.gallery-section','gallery']]){
         const target=page.locator(selector).first();

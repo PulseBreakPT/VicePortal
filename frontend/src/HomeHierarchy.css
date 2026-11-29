@@ -1,0 +1,30 @@
+/* Homepage-only navigation hierarchy. */
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here{padding-top:clamp(24px,4vw,48px);scroll-margin-top:76px}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here>div h2{margin:0!important;font-size:clamp(26px,3vw,40px);letter-spacing:normal}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here nav,.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-destination-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-flow:row!important;grid-auto-rows:auto!important;gap:var(--compact-gap);overflow:visible!important;width:100%;min-width:0}
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here nav>a{min-width:0;margin:0;grid-column:auto!important;grid-row:auto!important}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in{padding-top:clamp(18px,3vw,32px);scroll-margin-top:76px}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-destination-grid>.hub-tile{grid-column:auto!important;grid-row:auto!important;min-width:0;width:100%;height:auto!important;min-height:0!important;aspect-ratio:16/10;margin:0!important;border-radius:var(--compact-card-radius)}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile-caption h3{font-size:clamp(20px,2.4vw,34px);line-height:1.04;overflow-wrap:anywhere}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--compact-gap);margin:clamp(20px,3vw,36px) 0}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group{min-width:0;padding:16px;border:1px solid #d5c7e42e;border-radius:var(--compact-card-radius);background:#ffffff05}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group h3{margin:0 0 8px;font-size:clamp(20px,2.3vw,28px);line-height:1.1;color:var(--home-cream);text-align:left}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group ul{list-style:none;padding:0;margin:0}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group li+li{border-top:1px solid #d5c7e41c}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;font-size:14px;line-height:1.25}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group a svg{flex-shrink:0;opacity:.65}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group a:hover{color:var(--home-cream);text-decoration:underline}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-link-group a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .town-banner{margin-bottom:0}
+@media(max-width:650px){
+ .atlas-app.va-architecture[data-atlas-area="home"] #start-here nav,.atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .atlas-app.va-architecture[data-atlas-area="home"] #jump-in .home-destination-grid>.hub-tile{aspect-ratio:4/3}
+ .atlas-app.va-architecture[data-atlas-area="home"] #jump-in .hub-tile-caption h3{font-size:clamp(18px,5.1vw,27px)}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-link-groups{grid-template-columns:1fr;gap:10px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-link-group{padding:10px 14px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-link-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-link-group li+li{border-top:0}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-link-group li{border-bottom:1px solid #d5c7e41c}
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-link-group a{font-size:12px;overflow-wrap:anywhere}
+}
