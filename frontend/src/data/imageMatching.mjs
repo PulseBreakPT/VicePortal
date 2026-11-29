@@ -15,6 +15,318 @@ const photos={
  'archive/world/regions':'rs-leonida','archive/world/cities':'vice_city_11','archive/world/islands':'leonida_keys_01','archive/world/wetlands':'grassrivers_03','archive/world/beaches':'vice_city_05','archive/world/mountains':'mount_kalaga_national_park_postcard',
  'archive/characters/protagonists':'jason_and_lucia_01','archive/characters/supporting-characters':'cal_hampton_01','archive/weapons/pistols':'weapon-1922','archive/weapons/revolvers':'weapon-38','archive/weapons/assault-rifles':'weapon-556','archive/weapons/shotguns':'weapon-az1200','archive/weapons/melee':'weapon-bat'
 };
+// Reviewed editorial category covers, with per-image provenance. Aliases share only a related subject.
+const reviewedCovers={
+  "activities": {
+    "image": "https://leonidaexplorer.com/assets/images/screenshots/Places/Mount%20Kalaga%20National%20Park/Mount_Kalaga_National_Park_06.jpg",
+    "imageSubject": "Kayaking in Mount Kalaga",
+    "imageSourceUrl": "https://leonidaexplorer.com/",
+    "local": "mount_kalaga_national_park_01"
+  },
+  "archive/activities": {
+    "image": "https://leonidaexplorer.com/assets/images/screenshots/Places/Mount%20Kalaga%20National%20Park/Mount_Kalaga_National_Park_06.jpg",
+    "imageSubject": "Kayaking in Mount Kalaga",
+    "imageSourceUrl": "https://leonidaexplorer.com/",
+    "local": "mount_kalaga_national_park_01"
+  },
+  "animals": {
+    "image": "https://images.cgames.de/images/gamestar/290/gta-6-alligatoren-in-vice-city_6397982.jpg",
+    "imageSubject": "GTA VI alligator",
+    "imageSourceUrl": "https://www.gamestar.de/artikel/gta-6-alle-tiere%2C3446455.html"
+  },
+  "archive/wildlife": {
+    "image": "https://images.cgames.de/images/gamestar/290/gta-6-alligatoren-in-vice-city_6397982.jpg",
+    "imageSubject": "GTA VI alligator",
+    "imageSourceUrl": "https://www.gamestar.de/artikel/gta-6-alle-tiere%2C3446455.html"
+  },
+  "archive/wildlife/reptiles": {
+    "image": "https://images.cgames.de/images/gamestar/290/gta-6-alligatoren-in-vice-city_6397982.jpg",
+    "imageSubject": "GTA VI alligator",
+    "imageSourceUrl": "https://www.gamestar.de/artikel/gta-6-alle-tiere%2C3446455.html"
+  },
+  "radio": {
+    "image": "https://media.gtaboom.com/media/images/e1/07/Real-Dimez-2.jpg",
+    "imageSubject": "Real Dimez recording music (editorial music cover)",
+    "imageSourceUrl": "https://www.gtaboom.com/real-dimez-6616",
+    "local": "real_dimez_01"
+  },
+  "characters/media-radio": {
+    "image": "https://media.gtaboom.com/media/images/e1/07/Real-Dimez-2.jpg",
+    "imageSubject": "Real Dimez recording music (editorial music cover)",
+    "imageSourceUrl": "https://www.gtaboom.com/real-dimez-6616",
+    "local": "real_dimez_01"
+  },
+  "archive/music": {
+    "image": "https://media.gtaboom.com/media/images/e1/07/Real-Dimez-2.jpg",
+    "imageSubject": "Real Dimez recording music (editorial music cover)",
+    "imageSourceUrl": "https://www.gtaboom.com/real-dimez-6616",
+    "local": "real_dimez_01"
+  },
+  "mechanics/wanted": {
+    "image": "https://images.gamersyde.com/image_grand_theft_auto_vi-45515-5436_0009.jpg",
+    "imageSubject": "Police pursuit in Grassrivers",
+    "imageSourceUrl": "https://www.gamersyde.com/news_new_gta_vi_trailer-23967_en.html"
+  },
+  "archive/organizations/police-departments": {
+    "image": "https://images.gamersyde.com/image_grand_theft_auto_vi-45515-5436_0009.jpg",
+    "imageSubject": "Police pursuit in Grassrivers",
+    "imageSourceUrl": "https://www.gamersyde.com/news_new_gta_vi_trailer-23967_en.html"
+  },
+  "vehicles/customisation": {
+    "image": "https://www.igrandtheftauto.com/content/images/ultimate-edition-rideout-customs-03.jpg?etag=6a3e6caa",
+    "imageSubject": "Rideout Customs workshop",
+    "imageSourceUrl": "https://www.igrandtheftauto.com/gta6/images/ultimate-edition-rideout-customs-03",
+    "local": "garage-preview"
+  },
+  "archive/vehicles/customization": {
+    "image": "https://www.igrandtheftauto.com/content/images/ultimate-edition-rideout-customs-03.jpg?etag=6a3e6caa",
+    "imageSubject": "Rideout Customs workshop",
+    "imageSourceUrl": "https://www.igrandtheftauto.com/gta6/images/ultimate-edition-rideout-customs-03",
+    "local": "garage-preview"
+  },
+  "archive/stores-services/mod-shops": {
+    "image": "https://www.igrandtheftauto.com/content/images/ultimate-edition-rideout-customs-03.jpg?etag=6a3e6caa",
+    "imageSubject": "Rideout Customs workshop",
+    "imageSourceUrl": "https://www.igrandtheftauto.com/gta6/images/ultimate-edition-rideout-customs-03",
+    "local": "garage-preview"
+  },
+  "vehicles/boats": {
+    "image": "https://pbs.twimg.com/media/HMPBpfoWgAAG4lc.jpg",
+    "imageSubject": "Shitzu Squalo speedboat",
+    "imageSourceUrl": "https://x.com/GTAWikiOfficial/status/2072713175242256544",
+    "local": "leonida_keys_01"
+  },
+  "archive/vehicles/watercraft": {
+    "image": "https://pbs.twimg.com/media/HMPBpfoWgAAG4lc.jpg",
+    "imageSubject": "Shitzu Squalo speedboat",
+    "imageSourceUrl": "https://x.com/GTAWikiOfficial/status/2072713175242256544",
+    "local": "leonida_keys_01"
+  },
+  "vehicles/aircraft": {
+    "image": "https://resizer.ladbiblegroup.com/unsafe/rs%3Afit%3A3840%3A0%3A0%3A0/g%3Asm/q%3A70/aHR0cHM6Ly9ldS1pbWFnZXMuY29udGVudHN0YWNrLmNvbS92My9hc3NldHMvYmx0YjVkOTI3NTdhYzFlZTA0NS9ibHRkNWQ2MmRiMDQ4NzhiYmE0LzY4MjIwMGY3NWEyMWRhODEzZjdlYWNkNi9ndGEtNi1sZW9uaWRhLWtleXMuanBlZw.webp",
+    "imageSubject": "Seaplane above Leonida Keys",
+    "imageSourceUrl": "https://www.uniladtech.com/gaming/gta-6-fans-spot-game-changing-upgrade-475174-20250512",
+    "local": "leonida_keys_01"
+  },
+  "archive/vehicles/aircraft": {
+    "image": "https://resizer.ladbiblegroup.com/unsafe/rs%3Afit%3A3840%3A0%3A0%3A0/g%3Asm/q%3A70/aHR0cHM6Ly9ldS1pbWFnZXMuY29udGVudHN0YWNrLmNvbS92My9hc3NldHMvYmx0YjVkOTI3NTdhYzFlZTA0NS9ibHRkNWQ2MmRiMDQ4NzhiYmE0LzY4MjIwMGY3NWEyMWRhODEzZjdlYWNkNi9ndGEtNi1sZW9uaWRhLWtleXMuanBlZw.webp",
+    "imageSubject": "Seaplane above Leonida Keys",
+    "imageSourceUrl": "https://www.uniladtech.com/gaming/gta-6-fans-spot-game-changing-upgrade-475174-20250512",
+    "local": "leonida_keys_01"
+  },
+  "properties": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg",
+    "imageSubject": "Jason's safehouse vehicles",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/real-estate": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg",
+    "imageSubject": "Jason's safehouse vehicles",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/real-estate/safehouses": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg",
+    "imageSubject": "Jason's safehouse vehicles",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/real-estate/garages": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_RIDEOUT_CUSTOMS_02.0u9jg4xxbm_yd.jpg",
+    "imageSubject": "Rideout Customs garage (workshop editorial cover)",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/activities/leisure": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_06.166ouq5pjd7h0.jpg",
+    "imageSubject": "Mount Kalaga kayak activity",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "weapons/customisation": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_WEAPON_VARIANTS_01.12licq0_o7mb5.jpg",
+    "imageSubject": "Personalized weapon variants",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/weapons/weapon-variants": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_WEAPON_VARIANTS_01.12licq0_o7mb5.jpg",
+    "imageSubject": "Personalized weapon variants",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/weapons/weapon-skins": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_WEAPON_VARIANTS_01.12licq0_o7mb5.jpg",
+    "imageSubject": "Personalized weapon variants",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "guides/fits": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_STOCK_305_01.0vuq0m5_1j-17.jpg",
+    "imageSubject": "Stock 305 clothing store",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "lucia_caminos_01"
+  },
+  "archive/fashion": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_STOCK_305_01.0vuq0m5_1j-17.jpg",
+    "imageSubject": "Stock 305 clothing store",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "lucia_caminos_01"
+  },
+  "archive/stores-services/clothing-stores": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_STOCK_305_01.0vuq0m5_1j-17.jpg",
+    "imageSubject": "Stock 305 clothing store",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "lucia_caminos_01"
+  },
+  "guides/clothing": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SARAS_SALON_01.0gn7dwlvcgz17.jpg",
+    "imageSubject": "Sara's Unisex Salon",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "lucia_caminos_01"
+  },
+  "archive/appearance": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SARAS_SALON_01.0gn7dwlvcgz17.jpg",
+    "imageSubject": "Sara's Unisex Salon",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "lucia_caminos_01"
+  },
+  "archive/stores-services/beauty-salons": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SARAS_SALON_01.0gn7dwlvcgz17.jpg",
+    "imageSubject": "Sara's Unisex Salon",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "lucia_caminos_01"
+  },
+  "archive/appearance/tattoos": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_ELECTRIC_FANG_01.04tsytu7qp2b-.jpg",
+    "imageSubject": "Electric Fang Tattoo",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/stores-services/tattoo-studios": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_ELECTRIC_FANG_01.04tsytu7qp2b-.jpg",
+    "imageSubject": "Electric Fang Tattoo",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "vehicles/off-road": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_VAPID_BUGGY_01.0jxfiql~371ik.jpg",
+    "imageSubject": "Vapid Dominator Buggy",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "garage-preview"
+  },
+  "archive/vehicles/off-road": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_VAPID_BUGGY_01.0jxfiql~371ik.jpg",
+    "imageSubject": "Vapid Dominator Buggy",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots",
+    "local": "garage-preview"
+  },
+  "archive/equipment": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_GOODTIME_GEAR_01.0t7de8dow381q.jpg",
+    "imageSubject": "Goodtime Gear",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/stores-services": {
+    "image": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_PTT_STORE_01.0seuocb~7b1-q.jpg",
+    "imageSubject": "PTT YOUNGIN$ store",
+    "imageSourceUrl": "https://www.rockstargames.com/VI/media/screenshots"
+  },
+  "archive/activities/diving": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Leonida_Keys_07.0z9tb69ssp4rq-768x432.avif",
+    "imageSubject": "Reef diving in Leonida Keys",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/world/underwater-locations": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Leonida_Keys_07.0z9tb69ssp4rq-768x432.avif",
+    "imageSubject": "Reef diving in Leonida Keys",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/wildlife/marine-wildlife": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Leonida_Keys_07.0z9tb69ssp4rq-768x432.avif",
+    "imageSubject": "Reef diving in Leonida Keys",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/activities/gyms": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_Duval_15.0oze53sounjp2-768x432.avif",
+    "imageSubject": "Jason lifting weights",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/criminal-underworld/store-robberies": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_and_Lucia_15.0m-_zbmcy2zr-768x432.avif",
+    "imageSubject": "Convenience store robbery",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/story/heists": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_and_Lucia_15.0m-_zbmcy2zr-768x432.avif",
+    "imageSubject": "Convenience store robbery",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/stores-services/gas-stations": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_22.0-9jlb822ng-768x432.avif",
+    "imageSubject": "Vice City gas station",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/wildlife/dogs": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_19.01ow62.xq_.64i-768x432.avif",
+    "imageSubject": "Pit bull in Vice City",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "guides/money": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_18.001ebutl6h-9w-768x432.avif",
+    "imageSubject": "Vice City character with cash",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/economy": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_18.001ebutl6h-9w-768x432.avif",
+    "imageSubject": "Vice City character with cash",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/economy/cash": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_18.001ebutl6h-9w-768x432.avif",
+    "imageSubject": "Vice City character with cash",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "gangs": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_21.0m5vh15h178-e-768x432.avif",
+    "imageSubject": "Vice City gang crew",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/organizations/gangs": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_21.0m5vh15h178-e-768x432.avif",
+    "imageSubject": "Vice City gang crew",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/criminal-underworld": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_21.0m5vh15h178-e-768x432.avif",
+    "imageSubject": "Vice City gang crew",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "nightlife": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_13.0iq8ff474tsdx-768x432.avif",
+    "imageSubject": "Vice City nightclub",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "local": "vice_city_06"
+  },
+  "archive/nightlife-food": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_13.0iq8ff474tsdx-768x432.avif",
+    "imageSubject": "Vice City nightclub",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "local": "vice_city_06"
+  },
+  "archive/nightlife-food/nightclubs": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_13.0iq8ff474tsdx-768x432.avif",
+    "imageSubject": "Vice City nightclub",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "local": "vice_city_06"
+  },
+  "mechanics/driving": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Jason_Duval_19.0r7a1q04n5.7m-768x432.avif",
+    "imageSubject": "Jason behind the wheel",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/",
+    "local": "vice_city_24"
+  },
+  "vehicles/service": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_17.0er79m2u3nygs-768x432.avif",
+    "imageSubject": "Vice City police canal pursuit",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  },
+  "archive/vehicles/emergency": {
+    "image": "https://gtapoint.com/wp-content/uploads/2026/11/Vice_City_17.0er79m2u3nygs-768x432.avif",
+    "imageSubject": "Vice City police canal pursuit",
+    "imageSourceUrl": "https://gtapoint.com/gta-6-screenshots/"
+  }
+};
 const icons={
  vehicle:'M-70 15h140l-12-38-25-15h-66l-25 15z M-48 15v20m96-20v20 M-45-4h90',
  cycle:'M-52 28a25 25 0 1 0 0-50a25 25 0 1 0 0 50 M52 28a25 25 0 1 0 0-50a25 25 0 1 0 0 50 M-52 3l29-48 30 48h-59l25-38 79 38-23-50h18',
@@ -75,6 +387,8 @@ function vehicleMatches(e,id){
 }
 export function sectionMedia(section,vehicles=[],used=new Set()){
  const id=section.id;
+ const reviewed=reviewedCovers[id];
+ if(reviewed){const {local,...media}=reviewed;return {...media,imageFallback:local?'/images/'+local+'.webp':neutralArtwork(id),imageEvidence:'representative',imageSource:'GTA VI · credited editorial screenshot'};}
  if(/^(?:archive\/)?vehicles\/[^/]+$/.test(id)){
   const candidate=vehicles.filter(e=>e.kind==='Vehicle'&&exactRef(e)&&vehicleMatches(e,id)&&!used.has(e.image)).sort((a,b)=>a.id.localeCompare(b.id))[0];
   if(candidate){used.add(candidate.image);return {image:candidate.image,imageFallback:neutralArtwork(id),imageEvidence:'representative',imageSource:candidate.imageSource,imageSourceUrl:candidate.relatedSources?.find(r=>r.label==='Vehicle image reference')?.url||candidate.source,imageSubject:candidate.title};}

@@ -27,3 +27,9 @@ for(const id of mainDestinations){
 }
 assert.equal(new Set(mainDestinations.map(id=>sectionMedia({id}).image)).size,6,'Main navigation photographs should be distinct');
 console.log('Universal image matching checks passed.');
+
+// Reviewed editorial covers must be photographic references with specific subjects and provenance.
+const reviewedIds=['activities','animals','radio','mechanics/wanted','vehicles/customisation','vehicles/boats','vehicles/aircraft','properties','guides/fits','guides/money','gangs','nightlife','archive/activities/gyms','archive/appearance/tattoos'];
+const reviewedMedia=reviewedIds.map(id=>sectionMedia({id}));
+for(const item of reviewedMedia){assert.equal(item.imageEvidence,'representative');assert.match(item.image,/^https:\/\//);assert.match(item.imageSourceUrl,/^https:\/\//);assert.ok(item.imageSubject&&item.imageFallback);}
+assert.equal(new Set(reviewedMedia.map(item=>item.image)).size,reviewedIds.length,'Unrelated reviewed categories cannot share photos');
