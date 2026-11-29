@@ -1,0 +1,284 @@
+/* Rockstar Games GTA VI-inspired card and control language.
+   Structure stays VicePortal-owned; proportions and interaction rhythm mirror
+   the large image cards and pill actions used by the official GTA VI site. */
+:root {
+  --rs-card-radius:clamp(20px,2vw,28px);
+  --rs-card-radius-compact:clamp(14px,1.25vw,18px);
+  --rs-control:#ffb2c6;
+  --rs-control-hover:#fed6e3;
+  --rs-control-ink:#0c0d1b;
+  --rs-control-shadow:0 2px 52px rgba(255,179,199,.18);
+  --rs-ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* Primary actions: soft-pink, borderless capsules, compact editorial type. */
+.atlas-app :is(.portal-button,.atlas-button,.rs-pill,.town-banner>button,.town-experience-copy a:first-child,.town-all-pages) {
+  min-height:48px;
+  padding:0 24px;
+  gap:10px;
+  border:0;
+  border-radius:1000px;
+  background:var(--rs-control);
+  background-image:none;
+  color:var(--rs-control-ink);
+  box-shadow:var(--rs-control-shadow);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:-.015em;
+  line-height:1;
+  text-transform:none;
+  touch-action:manipulation;
+  cursor:pointer;
+  transition:transform .22s var(--rs-ease),background-color .22s ease,box-shadow .22s ease,color .22s ease;
+}
+.atlas-app :is(.portal-button,.atlas-button,.rs-pill,.town-banner>button,.town-experience-copy a:first-child,.town-all-pages):hover {
+  background:var(--rs-control-hover);
+  background-image:none;
+  color:var(--rs-control-ink);
+  transform:translateY(-2px);
+  box-shadow:0 9px 30px rgba(255,179,199,.23);
+}
+.atlas-app :is(.portal-button,.atlas-button,.rs-pill,.town-banner>button,.town-experience-copy a:first-child,.town-all-pages):active {
+  transform:scale(.97);
+  box-shadow:0 3px 14px rgba(255,179,199,.16);
+}
+.atlas-app :is(.portal-button,.atlas-button).secondary {
+  background:rgba(17,17,29,.44);
+  color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);
+  backdrop-filter:blur(10px);
+}
+.atlas-app :is(.portal-button,.atlas-button).secondary:hover {
+  background:#fff;
+  color:var(--rs-control-ink);
+  box-shadow:none;
+}
+.atlas-app .portal-button.completed {
+  background:#cae2b5;
+  color:#101414;
+  box-shadow:0 2px 38px rgba(202,226,181,.16);
+}
+.atlas-app :is(.portal-button,.atlas-button,.rs-pill,.town-banner>button,.town-experience-copy a:first-child,.town-all-pages):disabled {
+  opacity:.46;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+/* Circular controls use the same bold, quiet silhouette as the official play controls. */
+.atlas-app :is(.portal-icon-button,.icon-button,.save-button,.town-icon,.round-arrow) {
+  min-width:44px;
+  min-height:44px;
+  border-color:rgba(255,255,255,.34);
+  border-radius:9999px;
+  background:rgba(15,16,29,.34);
+  color:#fff;
+  backdrop-filter:blur(10px);
+  transition:transform .22s var(--rs-ease),background-color .22s ease,color .22s ease,border-color .22s ease;
+}
+.atlas-app :is(.portal-icon-button,.icon-button,.save-button,.town-icon,.round-arrow):hover {
+  background:#fff;
+  border-color:#fff;
+  color:var(--rs-control-ink);
+  transform:scale(1.05);
+}
+.atlas-app :is(.portal-icon-button,.icon-button,.save-button,.town-icon,.round-arrow):active { transform:scale(.94) }
+
+/* Full-bleed catalogue cards follow the official trailer-card composition. */
+.atlas-app .portal-grid:not(.is-list)>.portal-card {
+  display:grid;
+  grid-template-rows:1fr;
+  min-height:clamp(350px,32vw,480px);
+  border:0;
+  border-radius:var(--rs-card-radius);
+  background:#252644;
+  background-image:none;
+  isolation:isolate;
+  overflow:hidden;
+  box-shadow:none;
+  transform:translateZ(0);
+  transition:transform .42s var(--rs-ease),box-shadow .42s var(--rs-ease);
+}
+.atlas-app .portal-grid:not(.is-list)>.portal-card:hover,
+.atlas-app .portal-grid:not(.is-list)>.portal-card:focus-within {
+  background-image:none;
+  transform:translateY(-6px);
+  box-shadow:0 24px 62px rgba(3,5,15,.44);
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-image {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  background:#20213a;
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-image::before {
+  content:'';
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,11,24,.03) 28%,rgba(10,11,24,.36) 61%,rgba(10,11,24,.96) 100%);
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-image img {
+  transition:transform .8s var(--rs-ease),filter .5s ease;
+}
+.atlas-app .portal-grid:not(.is-list)>.portal-card:hover .portal-card-image img,
+.atlas-app .portal-grid:not(.is-list)>.portal-card:focus-within .portal-card-image img {
+  transform:scale(1.055);
+  filter:saturate(1.06);
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-copy {
+  position:relative;
+  z-index:2;
+  align-self:end;
+  padding:clamp(22px,2.4vw,34px);
+  color:#fff;
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-copy>small {
+  margin-bottom:10px;
+  color:rgba(255,255,255,.78);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.045em;
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-copy>a { color:#fff }
+.atlas-app .portal-grid:not(.is-list) .portal-card-copy h3 {
+  color:#fff;
+  font-size:clamp(30px,3vw,48px);
+  line-height:.98;
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+  text-wrap:balance;
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-copy p {
+  min-height:0;
+  max-width:42ch;
+  margin-top:12px;
+  color:rgba(255,255,255,.8);
+  font-size:12px;
+  line-height:1.65;
+}
+.atlas-app .portal-grid:not(.is-list) .portal-card-copy>a>svg {
+  width:22px;
+  height:22px;
+  color:#fff;
+  transition:transform .3s var(--rs-ease);
+}
+.atlas-app .portal-grid:not(.is-list)>.portal-card:hover .portal-card-copy>a>svg { transform:translate(3px,-3px) }
+.atlas-app .portal-grid:not(.is-list) .portal-card>.save-button { top:18px;right:18px;z-index:4 }
+.atlas-app .portal-grid:not(.is-list) .portal-card-image>span {
+  top:18px;
+  bottom:auto;
+  left:18px;
+  z-index:3;
+  padding:8px 12px;
+  border:0;
+  background:rgba(12,13,27,.56);
+  color:#fff;
+  backdrop-filter:blur(10px);
+  font-weight:700;
+}
+.atlas-app .portal-grid:not(.is-list) .object-card .portal-card-image img {
+  padding:clamp(26px,4vw,54px);
+  background:radial-gradient(circle at 50% 38%,#3a3b625c,transparent 56%),#20213a;
+}
+.atlas-app .portal-grid:not(.is-list) .person-card { min-height:clamp(450px,42vw,620px) }
+
+/* Landing/editorial cards share the same radius, crop and restrained lift. */
+.atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature) {
+  border-radius:var(--rs-card-radius);
+  border:0;
+  overflow:hidden;
+  box-shadow:none;
+  transform:translateZ(0);
+  transition:transform .42s var(--rs-ease),box-shadow .42s var(--rs-ease);
+}
+.atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature):hover,
+.atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature):focus-within {
+  transform:translateY(-6px);
+  box-shadow:0 24px 62px rgba(3,5,15,.4);
+}
+.atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature) :is(img,picture img) {
+  transition:transform .8s var(--rs-ease),filter .5s ease;
+}
+.atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature):hover :is(img,picture img),
+.atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature):focus-within :is(img,picture img) {
+  transform:scale(1.045);
+  filter:saturate(1.06);
+}
+.atlas-app :is(.hub-tile,.region-card,.character-card) .card-click-target { border-radius:inherit }
+.atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card) :focus-visible { outline-offset:-5px }
+
+/* News cards on the official site use a tighter radius than hero cards. */
+.atlas-app .article-card {
+  border:0;
+  border-radius:var(--rs-card-radius-compact);
+  background:#202138;
+  background-image:none;
+  overflow:hidden;
+  box-shadow:none;
+  transition:transform .35s var(--rs-ease),box-shadow .35s var(--rs-ease),background-color .25s ease;
+}
+.atlas-app .article-card:hover,.atlas-app .article-card:focus-within {
+  background:#282943;
+  background-image:none;
+  transform:translateY(-5px);
+  box-shadow:0 20px 48px rgba(3,5,15,.35);
+}
+.atlas-app .article-photo { overflow:hidden }
+.atlas-app .article-photo img { transition:transform .7s var(--rs-ease),filter .4s ease }
+.atlas-app .article-card:hover .article-photo img { transform:scale(1.045);filter:saturate(1.06) }
+
+/* Secondary grouped cards remain information-dense, but inherit the official softness. */
+.atlas-app :is(.directory-area-card,.portal-subsections>a,.town-fresh button,.fits-card,.fits-builder) {
+  border-radius:var(--rs-card-radius-compact);
+  border-color:rgba(255,255,255,.1);
+}
+
+.atlas-app :is(a,button,[role='button']):focus-visible {
+  outline:3px solid #fff;
+  outline-offset:3px;
+}
+
+@media(max-width:650px) {
+  .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.town-banner>button,.town-experience-copy a:first-child,.town-all-pages) {
+    min-height:46px;
+    padding-inline:19px;
+    font-size:11px;
+  }
+  .atlas-app .portal-grid:not(.is-list)>.portal-card { min-height:310px;border-radius:20px }
+  .atlas-app .portal-grid:not(.is-list) .person-card { min-height:390px }
+  .atlas-app .portal-grid:not(.is-list) .portal-card-copy { padding:17px }
+  .atlas-app .portal-grid:not(.is-list) .portal-card-copy h3 { font-size:clamp(25px,8vw,34px) }
+  .atlas-app .portal-grid:not(.is-list) .portal-card-copy p { font-size:10px;line-height:1.55;-webkit-line-clamp:2 }
+  .atlas-app .portal-grid:not(.is-list) .portal-card>.save-button { top:12px;right:12px }
+  .atlas-app .portal-grid:not(.is-list) .portal-card-image>span { top:12px;left:12px;padding:7px 9px }
+  .atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature) { border-radius:20px }
+  .atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature):hover,
+  .atlas-app :is(.hub-tile,.region-card,.character-card,.gallery-card,.rs-feature):focus-within,
+  .atlas-app .portal-grid:not(.is-list)>.portal-card:hover,
+  .atlas-app .portal-grid:not(.is-list)>.portal-card:focus-within { transform:none }
+}
+
+@media(max-width:420px) {
+  .atlas-app .cinematic-catalogue .portal-grid:not(.is-list) { grid-template-columns:1fr }
+  .atlas-app .portal-grid:not(.is-list)>.portal-card,
+  .atlas-app .portal-grid:not(.is-list) .person-card { min-height:430px }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.portal-card,.hub-tile,.region-card,.character-card,.gallery-card,.article-card,.rs-feature),
+  .atlas-app :is(.portal-card-image img,.article-photo img,.hub-tile img,.region-card img,.character-card img,.gallery-card img,.rs-feature img) { transition:none!important }
+  .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.portal-card,.hub-tile,.region-card,.character-card,.gallery-card,.article-card,.rs-feature):hover { transform:none }
+}
+
+@media(forced-colors:active) {
+  .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.portal-card,.hub-tile,.region-card,.character-card,.gallery-card,.article-card,.rs-feature) {
+    border:1px solid ButtonText;
+    box-shadow:none;
+  }
+}
