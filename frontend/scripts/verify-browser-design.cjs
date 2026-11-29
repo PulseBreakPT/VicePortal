@@ -48,6 +48,16 @@ const routes=[
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
     if(name==='experience')assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
+    assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--uc-night').trim()),'#15131b',name+' universal art direction token');
+    const chapter=page.locator('[data-testid="page-hero"]');
+    if(await chapter.count())assert.match(await chapter.getAttribute('data-chapter-layout'),/^(feature|collection|utility)$/);
+    if(['characters','vehicles','weapons','regions'].includes(name)){
+      const sample=page.locator('.portal-grid:not(.is-list) .portal-card').first();
+      if(await sample.count()){
+        const cardGeometry=await sample.evaluate(el=>{const img=el.querySelector('.portal-card-image').getBoundingClientRect(),copy=el.querySelector('.portal-card-copy').getBoundingClientRect();return {imageHeight:img.height,copyTop:copy.top,imageBottom:img.bottom};});
+        assert.ok(cardGeometry.imageHeight>50&&cardGeometry.copyTop>=cardGeometry.imageBottom-2,name+' editorial image and caption order');
+      }
+    }
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
     assert.equal(await page.locator('main h1').evaluate(el=>getComputedStyle(el).textAlign),'center',name+' heading alignment');
     assert.equal(await page.locator('img[src*="leonida-night"],img[src*="hub-map"],.night-map').count(),0,name+' obsolete purple map');

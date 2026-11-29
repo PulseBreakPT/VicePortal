@@ -52,6 +52,7 @@ import './TitleOnly.css';
 import './HomeHierarchy.css';
 import './LaunchHome.css';
 import './CinematicHomeV2.css';
+import './UniversalCinematic.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
@@ -80,7 +81,7 @@ function AtlasApp() {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true, autoRaf: true, prevent: node => node.hasAttribute('data-lenis-prevent') });
     return () => lenis.destroy();
   }, [reduced]);
-  return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={area?.id || 'home'}>
+  return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={area?.id || 'home'} data-route-layout={home?'home':experience?'experience':section?'collection':item?'record':path==='/directory'?'directory':'state'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
     {home && <RockstarRibbon/>}
     <Navigation {...atlas}/>
