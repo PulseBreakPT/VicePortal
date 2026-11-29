@@ -69,6 +69,23 @@ const routes=[
       const selectedPaint=await page.getByTestId('pause-map').locator('strong').evaluate(el=>({color:getComputedStyle(el).color,fill:getComputedStyle(el).webkitTextFillColor}));
       assert.equal(selectedPaint.color,'rgb(20, 21, 38)','selected map title must be dark on cream');
       assert.equal(selectedPaint.fill,selectedPaint.color,'selected map text fill must match color');
+      const compact=await page.evaluate(()=>{
+       const grid=sel=>{const el=document.querySelector(sel);return getComputedStyle(el).gridTemplateColumns.split(' ').length;};
+       const shelf=document.querySelector('[data-testid="home-carousel-track-destinations"]');
+       return {gallery:grid('.gallery-grid'),regions:grid('.region-grid'),characters:grid('.character-cards'),hub:shelf.children.length,hubOverflow:shelf.scrollWidth>shelf.clientWidth+2};
+      });
+      assert.equal(compact.hub,9,'all hub destinations retained');
+      assert.equal(compact.characters,2,'character portraits side by side');
+      if(size==='mobile'){assert.equal(compact.gallery,2,'mobile screenshot grid');assert.equal(compact.regions,2,'mobile region grid');assert.ok(compact.hubOverflow,'mobile destination carousel must scroll horizontally');}
+      if(size==='mobile'){
+        const shelf=page.getByTestId('home-carousel-track-destinations');
+        await page.getByRole('button',{name:'Next destinations'}).click();
+        await page.waitForFunction(()=>document.querySelector('[data-testid="home-carousel-track-destinations"]').scrollLeft>20);
+        await shelf.evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
+        await page.getByRole('button',{name:'Next features'}).click();
+        await page.waitForFunction(()=>document.querySelector('[data-testid="home-carousel-track-features"]').scrollLeft>20);
+        await page.getByTestId('home-carousel-track-features').evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
+      }
       const galleryTitle=await page.locator('.gallery-overlay strong').first().evaluate(el=>getComputedStyle(el).maxWidth);
       assert.equal(galleryTitle,'none','gallery title must use available width');
       for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','quick-destinations'],['.town-banner','game-information'],['.hub-field-notes','cheats'],['.gallery-section','gallery']]){

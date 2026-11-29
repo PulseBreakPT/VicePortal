@@ -47,6 +47,7 @@ import './EditorialPolish.css';
 import './CinematicChapters.css';
 import './ArtDirection.css';
 import './HomeRefinement.css';
+import './CompactHome.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
