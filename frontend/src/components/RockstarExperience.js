@@ -13,11 +13,11 @@ const OfficialPoster = () => {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const scale = useTransform(scrollYProgress, [0, .5, 1], [.91, 1, 1.035]);
   const y = useTransform(scrollYProgress, [0, 1], [35, -35]);
-  return <div className="rs-poster-section" ref={ref}>
+  return <div className="rs-poster-section" id="rs-key-art" ref={ref}>
     <Reveal className="rs-chapter-mark"><span data-testid="rs-chapter-label">STEP INTO</span><h2 data-testid="rs-chapter-title">THE KEY ART</h2><span className="rs-chapter-line"/></Reveal>
     <motion.div className="rs-poster-frame" style={reduced ? {} : { scale, y }}><img src={image('rs-poster-2')} alt="Official Grand Theft Auto VI poster featuring Jason, Lucia and the people of Leonida" loading="lazy" data-testid="rs-official-poster"/></motion.div>
     <div className="rs-poster-info"><div><span data-testid="rs-poster-subtitle">OFFICIAL PROMOTIONAL ARTWORK</span></div></div>
-    <a className="rs-down" href="#rs-trailer" aria-label="Explore the cinematic trailer section" data-testid="rs-poster-down"><ChevronDown size={35}/></a>
+    <a className="rs-down" href="#rs-only-in-leonida" aria-label="Explore the regions section" data-testid="rs-poster-down"><ChevronDown size={35}/></a>
   </div>;
 };
 
@@ -31,7 +31,7 @@ const TrailerScene = ({ open }) => {
     <div className="rs-trailer-shade"/>
     <Reveal className="rs-trailer-heading"><p data-testid="rs-trailer-watch-label">WATCH</p><h2 data-testid="rs-trailer-heading">TRAILER 2</h2></Reveal>
     <button className="rs-cinema-play" data-testid="rs-trailer-play" aria-label="Watch official Grand Theft Auto VI Trailer 2" onClick={() => open({ type: 'trailer' })}><Play size={37} fill="currentColor" strokeWidth={1}/></button>
-    <div className="rs-scene-bottom"><span data-testid="rs-trailer-credit">ARTWORK © ROCKSTAR GAMES</span><span data-testid="rs-trailer-caption">JASON DUVAL & LUCIA CAMINOS</span><a href="#rs-only-in-leonida" data-testid="rs-trailer-next" aria-label="View the regions section"><ArrowDown size={19}/></a></div>
+    <div className="rs-scene-bottom"><span data-testid="rs-trailer-credit">ARTWORK © ROCKSTAR GAMES</span><span data-testid="rs-trailer-caption">JASON DUVAL & LUCIA CAMINOS</span><a href="#rs-key-art" data-testid="rs-trailer-next" aria-label="View the key art"><ArrowDown size={19}/></a></div>
   </section>;
 };
 
@@ -42,4 +42,4 @@ const WorldFeature = ({ open }) => <section className="rs-editorial" id="rs-only
   <div className="rs-editorial-end"><span data-testid="rs-editorial-source">OFFICIAL ARTWORK & SCREENSHOTS © ROCKSTAR GAMES</span><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="rs-visit-official">Visit the official GTA VI website <ArrowUpRight size={15}/></a></div>
 </section>;
 
-export const RockstarExperience = ({ open }) => <section className="rockstar-experience" id="experience" data-testid="rockstar-experience"><OfficialPoster/><TrailerScene open={open}/><WorldFeature open={open}/></section>;
+export const RockstarExperience = ({ open }) => <section className="rockstar-experience" id="experience" data-testid="rockstar-experience"><TrailerScene open={open}/><OfficialPoster/><WorldFeature open={open}/></section>;

@@ -1,0 +1,252 @@
+
+/* Rockstar-inspired cinematic chapters. The original Vice Atlas brand, data,
+   editorial copy and source-backed media remain intact. */
+.atlas-app.va-architecture{
+ --va-cream:#fff0d6;--va-lavender:#d8b8ec;--va-sunset:#f6b6c8;
+ --va-chapter-dark:#10101c;--va-hero-type:clamp(72px,11vw,168px);
+ --va-hero-padding:clamp(24px,6vw,104px);
+}
+.atlas-app.va-architecture .va-opening-scene{
+ min-height:calc(100svh - 30px);padding-inline:var(--va-hero-padding);
+ background:#261d32;
+}
+.atlas-app.va-architecture .va-opening-copy .pause-title{
+ font-size:var(--va-hero-type);color:var(--va-cream);letter-spacing:-.025em;
+}
+.atlas-app.va-architecture .va-opening-copy>p{color:#f4dfea}
+.atlas-app.va-architecture .va-opening-shade{
+ background:linear-gradient(0deg,#111222 0%,#111222d6 13%,#11122230 54%,transparent 80%),linear-gradient(90deg,#141123ad,transparent 85%),linear-gradient(180deg,#14112380,transparent 23%);
+}
+/* A genuine full-bleed chapter opening, not a card floating inside a dashboard. */
+.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero){
+ margin-inline:calc(-1 * var(--va-page-inset));width:calc(100% + 2 * var(--va-page-inset));max-width:none;
+ min-height:clamp(540px,82svh,980px);border-radius:0;box-shadow:none;
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero) .portal-hero-copy{
+ padding:var(--va-hero-padding);width:min(100%,1250px);
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero) .portal-hero-copy h1{
+ font-size:var(--va-hero-type);color:var(--va-cream);line-height:.86;letter-spacing:-.025em;
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-scrim{
+ background:linear-gradient(0deg,#111222 0%,#111222c4 15%,#11122226 58%,transparent 83%),linear-gradient(90deg,#141123c0,transparent 88%);
+}
+.atlas-app.va-architecture .va-page-scene.object-hero .portal-hero-scrim{
+ background:linear-gradient(90deg,#111222f2 0%,#111222ab 37%,transparent 86%),linear-gradient(0deg,#111222,transparent 55%);
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-copy p{color:#f5e8f0;max-width:45ch}
+.va-page-scene .va-scene-next{
+ position:absolute;bottom:clamp(20px,4vw,54px);right:clamp(20px,4vw,54px);z-index:5;
+ display:grid;place-items:center;min-width:52px;min-height:52px;border:1px solid #fff3d4a0;border-radius:50%;
+ color:var(--va-cream);background:#11122270;transition:background .22s,color .22s,transform .25s;
+}
+.va-page-scene .va-scene-next:hover{background:var(--va-cream);color:#111222;transform:translateY(3px)}
+.va-page-scene .portal-hero-index{font-weight:800;letter-spacing:.04em}
+.va-editorial-page .portal-breadcrumbs{font-family:var(--va-body);font-size:12px}
+.va-editorial-page .portal-kicker,.va-architecture .eyebrow{letter-spacing:.095em}
+.va-architecture .section-title,.va-architecture .characters-intro h2,.va-architecture .world-panorama-copy h2,
+.va-architecture .town-experience-copy h2,.va-architecture .rs-editorial-intro h2{
+ color:var(--va-cream);letter-spacing:-.025em;
+}
+.va-architecture .town-experience-teaser{min-height:clamp(550px,84svh,1000px)}
+.va-architecture .world-panorama{min-height:clamp(440px,70svh,850px)}
+.va-architecture .characters-section{background:radial-gradient(ellipse at 70% 8%,#62436370,transparent 54%),linear-gradient(145deg,#322038,#141b2f 80%)}
+.va-architecture .character-cards{align-items:center}
+.va-architecture .character-card .card-scrim{background:linear-gradient(0deg,color-mix(in srgb,var(--location-surface,#17152e) 95%,transparent),transparent 80%)}
+.va-architecture .gallery-section{background:linear-gradient(170deg,#28283f,#111222 75%)}
+.va-architecture .wire-section{background:linear-gradient(160deg,#33233b80,transparent 70%)}
+.va-architecture .rs-trailer-scene{min-height:clamp(500px,80svh,950px)}
+.va-architecture .rs-trailer-heading>h2{font:800 clamp(66px,10vw,148px)/.87 var(--va-display);letter-spacing:-.02em;color:var(--va-cream)}
+.va-architecture .rs-trailer-heading>p{font-size:clamp(14px,1.8vw,22px)}
+.va-architecture .rs-chapter-mark>h2{font:800 clamp(42px,6vw,92px)/.96 var(--va-display);letter-spacing:-.015em}
+.va-architecture .rs-poster-section{padding-block:var(--va-chapter);scroll-margin-top:24px}
+.va-architecture .rs-editorial-intro{padding-block:clamp(34px,6vw,92px)}
+.va-architecture .rs-feature{min-height:clamp(500px,76svh,900px)}
+.va-architecture .rs-feature-copy>h3{font:800 clamp(54px,7vw,100px)/.9 var(--va-display);letter-spacing:-.025em;color:var(--va-cream)}
+.va-architecture .rs-feature-copy>p{font-size:clamp(14px,1.2vw,18px);line-height:1.55}
+.va-architecture .rs-editorial-intro em{color:var(--va-sunset)}
+/* Character and region profiles use a poster-style split scene. Real imagery
+   retains its aspect ratio; expanded media and placeholders use the normal layout. */
+.va-editorial-page .va-profile-scene{
+ background:radial-gradient(ellipse at 75% 30%,color-mix(in srgb,var(--location-glow,var(--va-accent)) 18%,transparent),transparent 65%);
+}
+.atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-heading h1{
+ color:var(--location-accent,var(--va-cream));font-size:clamp(58px,8vw,128px);
+}
+.atlas-app.va-architecture .va-profile-scene .record-media-panel[data-image-evidence="reference"] .record-image{
+ background:radial-gradient(ellipse at 50% 25%,var(--location-surface-alt,#2c2841),var(--location-surface,#151526));
+}
+@media(min-width:1050px){
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,4vw,70px);align-items:center;padding-block:clamp(44px,6vw,100px);
+ }
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-stage{display:contents}
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-heading{display:block;grid-column:1;padding:0;min-width:0}
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-heading-actions{margin-top:24px}
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-media-panel{grid-column:2;min-width:0}
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-meta{grid-column:1/-1}
+ .atlas-app.va-architecture .va-editorial-page .record-person .va-profile-scene .record-image{aspect-ratio:4/5}
+ .atlas-app.va-architecture .va-editorial-page .record-landscape .va-profile-scene .record-image{aspect-ratio:5/4}
+}
+.va-architecture .va-footer-signoff{
+ position:relative;display:grid;gap:12px;padding:clamp(36px,7vw,116px) var(--va-page-inset);
+ background:radial-gradient(ellipse at 18% 0%,#70466b70,transparent 64%),linear-gradient(160deg,#27213a,#111222);
+ color:var(--va-cream);
+}
+.va-footer-signoff>span{font-size:11px;letter-spacing:.14em;color:var(--va-lavender)}
+.va-footer-signoff>strong{font:800 clamp(54px,12vw,180px)/.85 var(--va-display);letter-spacing:-.025em;overflow-wrap:anywhere;padding-right:60px}
+.va-footer-signoff>strong>span{color:var(--va-sunset)}
+.va-footer-up{position:absolute;right:var(--va-page-inset);bottom:clamp(36px,7vw,116px);display:grid;place-items:center;border:1px solid #fff0d680;border-radius:50%;width:52px;height:52px}
+.va-footer-up:hover{background:var(--va-cream);color:#111222}
+@media(max-width:650px){
+ .atlas-app.va-architecture{--va-hero-type:clamp(53px,13vw,94px);--va-hero-padding:24px}
+ .atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero){min-height:clamp(480px,76svh,740px)}
+ .atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero) .portal-hero-copy{padding-bottom:86px}
+ .atlas-app.va-architecture .va-page-scene.portal-hero .portal-hero-scrim{background:linear-gradient(0deg,#111222 0%,#111222bd 26%,#11122226 67%,transparent 92%)}
+ .va-page-scene .va-scene-next{min-width:46px;min-height:46px;right:24px;bottom:22px}
+ .va-architecture .town-experience-teaser{min-height:clamp(480px,76svh,730px)}
+ .va-architecture .world-panorama{min-height:480px}
+ .va-architecture .rs-trailer-scene{min-height:clamp(460px,70svh,680px)}
+ .va-architecture .rs-trailer-heading>h2{font-size:clamp(58px,13vw,92px)}
+ .va-architecture .rs-feature{min-height:clamp(440px,68svh,660px)}
+ .va-architecture .rs-feature-copy>h3{font-size:clamp(40px,10vw,64px)}
+ .atlas-app.va-architecture .va-editorial-page .va-profile-scene .record-heading h1{font-size:clamp(54px,13vw,84px)}
+ .va-footer-signoff>strong{font-size:clamp(50px,12vw,86px)}
+}
+@media(prefers-reduced-motion:reduce){.va-scene-next{transition:none!important;transform:none!important}}
+@media(forced-colors:active){.va-scene-next,.va-footer-up{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}}
+@media print{.va-scene-next,.va-footer-signoff{display:none!important}.atlas-app.va-architecture .va-page-scene.portal-hero:not(.tool-hero){min-height:0;margin-inline:0;width:100%}}
+
+/* Universal art direction: shared twilight palette and soft editorial controls.
+   Route and entity accents remain independent. Fonts and imagery already in
+   the project are reused; no Rockstar brand font or logo is downloaded. */
+:root{
+ --va-twilight:#1f1f38;
+ --va-midnight:#18182d;
+ --va-ink-dark:#111222;
+ --va-abyss:#0c0d1b;
+ --va-cream-light:#fff1dc;
+ --va-petal:#f3b6cf;
+ --va-panel-light:#38365d;
+ --va-panel-dark:#252644;
+ --va-night-gradient:linear-gradient(189deg,var(--va-twilight),var(--va-midnight) 30%,var(--va-ink-dark) 65%,var(--va-abyss));
+ --va-panel-gradient:linear-gradient(155deg,var(--va-panel-light),var(--va-panel-dark) 68%,var(--va-twilight));
+ --va-sunset-gradient:linear-gradient(110deg,#8c87ce,#edacc6 55%,#f2c79e);
+ --va-control-light:#fff1dc;
+ --va-control-dark:#111222;
+}
+.atlas-app.va-architecture{
+ --va-night:var(--va-ink-dark);
+ --va-ink:var(--va-cream-light);
+ --va-cream:var(--va-cream-light);
+ --va-muted:#ddd0e7;
+ --va-panel:color-mix(in srgb,var(--va-scene) 36%,var(--va-panel-dark));
+ --va-border:color-mix(in srgb,var(--va-accent) 18%,#ffffff18);
+ --rs-control:var(--va-petal);
+ --rs-control-hover:var(--va-control-light);
+ background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--va-accent) 10%,transparent),transparent 40rem),var(--va-night-gradient);
+}
+.atlas-app.va-architecture .rockstar-ribbon{
+ background:var(--va-sunset-gradient);color:var(--va-ink-dark);border:0;
+ font-weight:700;letter-spacing:.08em;
+}
+.atlas-app.va-architecture .town-header.vice-rs-header,
+.atlas-app.va-architecture.portal-mode .town-header.vice-rs-header.portal-header{
+ background:transparent;border:0;box-shadow:none;
+}
+.atlas-app.va-architecture .vice-rs-header .town-brand{color:var(--va-cream-light)}
+.atlas-app.va-architecture .vice-rs-cta{background:var(--va-control-light);color:var(--va-control-dark)}
+.atlas-app.va-architecture .vice-rs-cta:hover{background:var(--va-petal)}
+.atlas-app.va-architecture .reading-progress{background:var(--va-sunset-gradient)}
+.atlas-app.va-architecture .town-floating-nav .town-bottom-bar{background:color-mix(in srgb,var(--va-midnight) 94%,transparent);border-color:#e4cbe34a}
+.atlas-app.va-architecture .town-bottom-item.nav-active{color:var(--va-cream-light)}
+.vice-rs-drawer{background:var(--va-night-gradient)}
+.vice-rs-nav-list>a:first-child:not([aria-current="page"]){color:#cfc0ed}
+.vice-rs-nav-list [aria-current="page"],.vice-rs-nav-list>a:first-child:not([aria-current="page"]):hover{color:var(--va-cream-light)}
+.vice-rs-drawer .vice-rs-close{border-color:var(--va-petal);color:var(--va-petal)}
+.vice-rs-drawer .vice-rs-close:hover{background:var(--va-petal);color:var(--va-ink-dark)}
+/* All primary actions share one pill silhouette; secondary actions keep
+   outlined surfaces. Never override disabled or saved/complete semantics. */
+.atlas-app.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta,.town-experience-copy a:first-child,.town-all-pages):not(.secondary):not(.completed):not(:disabled){
+ border-radius:999px;background:var(--va-petal);color:var(--va-control-dark);
+ font-weight:700;box-shadow:none;min-height:48px;
+}
+.atlas-app.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta,.town-experience-copy a:first-child,.town-all-pages):not(.secondary):not(.completed):not(:disabled):hover{
+ background:var(--va-control-light);color:var(--va-control-dark);
+}
+.atlas-app.va-architecture :is(.filter-button,.portal-tabs button,.fits-tabs button){
+ border-radius:999px;min-height:44px;font-weight:600;
+}
+.atlas-app.va-architecture :is(.filter-button.active,.portal-tabs button.active,.fits-tabs button[aria-pressed=true]){
+ background:var(--location-accent,var(--va-petal));color:var(--va-ink-dark);border-color:transparent;
+}
+.atlas-app.va-architecture :is(.filter-button:not(.active),.portal-tabs button:not(.active),.fits-tabs button[aria-pressed=false]){
+ color:var(--va-cream-light);border:1px solid var(--va-border);background:transparent;
+}
+.atlas-app.va-architecture :is(.portal-input,.site-select-trigger,.site-filter-trigger,.site-destinations-trigger,.site-mobile-trigger){
+ border-color:var(--va-border);background:color-mix(in srgb,var(--va-midnight) 86%,var(--va-panel-light));color:var(--va-cream-light);
+}
+.atlas-app.va-architecture :is(.record-share,.map-zoom-controls button,.record-media-toolbar button,.record-media-toolbar a){
+ border-radius:999px;min-height:44px;min-width:44px;
+}
+.atlas-app.va-architecture :is(.record-share,.map-zoom-controls button,.record-media-toolbar button,.record-media-toolbar a):hover{
+ color:var(--va-cream-light);border-color:var(--va-petal);
+}
+.site-ui-surface.va-editorial-sheet,.site-ui-surface.site-filter-popover,.site-ui-surface.site-destinations-menu,.site-ui-surface.site-select-content,.site-ui-surface.site-command-popover,.atlas-modal.va-editorial-search{
+ background:var(--va-panel-gradient)!important;color:var(--va-cream-light)!important;
+}
+.site-ui-surface :is(.site-select-item,.site-command-item,[role="menuitem"])[data-highlighted],
+.site-ui-surface .site-command-item[data-selected=true]{background:#ffffff15!important;color:var(--va-cream-light)!important}
+.atlas-app.va-architecture .va-editorial-page :is(.record-meta,.record-source,.comparison-column,.directory-area-card,.fits-card,.fits-builder,.fits-intro,.progress-stats,.coverage-section,.faq-list details){
+ background-image:linear-gradient(155deg,color-mix(in srgb,var(--location-surface-alt,var(--va-panel-light)) 72%,var(--va-midnight)),var(--location-surface,var(--va-panel-dark)) 78%);
+}
+.atlas-app.va-architecture .va-editorial-page .record-heading h1{
+ -webkit-text-fill-color:currentColor;background-image:none;filter:none;color:var(--location-accent,var(--va-cream-light));
+}
+.atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{
+ font:700 clamp(25px,3vw,46px)/1.14 var(--va-display);letter-spacing:-.012em;
+ color:var(--location-secondary,var(--va-petal));max-width:38ch;text-wrap:pretty;
+}
+.atlas-app.va-architecture .va-editorial-page .record-section-title>span{
+ color:var(--location-secondary,var(--va-petal));font:700 18px/1 var(--va-display);
+}
+.atlas-app.va-architecture .va-editorial-page .record-image-caption{background:var(--location-surface,var(--va-midnight))}
+.atlas-app.va-architecture .va-editorial-page .record-media-toolbar{background:var(--location-surface,var(--va-midnight))}
+.atlas-app.va-architecture .va-editorial-page .record-source-button{background:var(--va-petal);color:var(--va-ink-dark)}
+.atlas-app.va-architecture .va-editorial-page .record-source-button:hover{background:var(--va-cream-light)}
+/* Related cards were wrapped for scroll reveal. Give them the same image
+   geometry as the main catalogue instead of letting absolutely positioned
+   artwork collapse the card's natural height. */
+.atlas-app.va-architecture .record-related .portal-grid{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:var(--va-gap)}
+.atlas-app.va-architecture .record-related .portal-grid>div{min-width:0}
+.atlas-app.va-architecture .record-related .portal-grid>div>.portal-card{
+ display:grid;grid-template-rows:1fr;min-height:clamp(340px,30vw,460px);height:100%;
+ border:0;border-radius:var(--va-radius);background:var(--location-surface,var(--va-panel));box-shadow:none;isolation:isolate;
+}
+.atlas-app.va-architecture .record-related .portal-grid>div>.person-card{min-height:clamp(410px,36vw,570px)}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card{grid-template-rows:auto 1fr;min-height:0}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-image{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:16/10;background:radial-gradient(ellipse,var(--va-panel-light),var(--va-midnight))}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-image img{object-fit:contain;padding:22px;background:transparent}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-image::before{background:linear-gradient(0deg,#11122238,transparent)}
+.atlas-app.va-architecture .record-related .portal-grid>div>.object-card .portal-card-copy{align-self:stretch}
+.atlas-app.va-architecture .record-related .portal-grid>div>.portal-card[data-media-evidence="placeholder"] img{object-fit:contain;padding:24px}
+.atlas-app.va-architecture .record-related .portal-grid>div>.portal-card .portal-card-copy h3{color:var(--location-accent,var(--va-cream-light))}
+.atlas-app.va-architecture .article-card{background:var(--va-panel-gradient)}
+.atlas-app.va-architecture .article-card>p{color:var(--va-muted)}
+.atlas-app.va-architecture .atlas-footer-index,.atlas-app.va-architecture .va-footer-signoff{
+ background:radial-gradient(ellipse at 18% 0%,#8d62a326,transparent 65%),var(--va-night-gradient);
+}
+@media(max-width:650px){
+ .atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{font-size:clamp(24px,6.8vw,33px)}
+ .atlas-app.va-architecture .record-related .portal-grid{grid-template-columns:1fr}
+ .atlas-app.va-architecture .record-related .portal-grid>div>.portal-card{min-height:360px}
+ .atlas-app.va-architecture .record-related .portal-grid>div>.object-card{min-height:0}
+}
+@media(forced-colors:active){
+ .atlas-app.va-architecture .va-editorial-page .record-heading h1{-webkit-text-fill-color:CanvasText;color:CanvasText}
+ .atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{color:CanvasText}
+}
+@media print{
+ .atlas-app.va-architecture .va-editorial-page .record-heading h1,.atlas-app.va-architecture .va-editorial-page .record-prose>p.record-lead{color:black}
+ .atlas-app.va-architecture .va-editorial-page :is(.record-meta,.record-source){background-image:none!important}
+}

@@ -39,6 +39,10 @@ const routes=[
     await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
     await page.getByTestId(marker).first().waitFor({state:'visible',timeout:30000});
     await page.locator('.atlas-app.va-architecture').waitFor();
+    if(['characters','vehicles','weapons','regions'].includes(name)){const hero=page.getByTestId('page-hero');assert.equal(await hero.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),'0px',name+' must use full-bleed chapter');}
+    if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
+    if(name==='experience')assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
     const metrics=await page.evaluate(()=>{
      const root=document.documentElement;
