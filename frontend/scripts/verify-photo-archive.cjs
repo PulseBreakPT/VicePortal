@@ -36,11 +36,34 @@ async function verifyPhotoArchive(browser,url,out){
    await check(filtered);
    await page.getByTestId('gallery-filter-all-frames').click();
    await check(6);
-   results.push({width,columns,layout});
+   const regions=page.getByTestId('region-grid');
+   await regions.scrollIntoViewIfNeeded();
+   const checkRegions=async expected=>{
+    const data=await regions.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,items:[...el.children].map(c=>({x:c.offsetLeft,y:c.offsetTop,w:c.offsetWidth,h:c.offsetHeight,column:getComputedStyle(c).gridColumnStart}))}));
+    assert.equal(data.items.length,expected);
+    assert.ok(data.scrollWidth<=data.width+2,'region grid overflows at '+width);
+    data.items.forEach((card,i)=>{
+      const first=data.items[Math.floor(i/columns)*columns];
+      assert.ok(card.w>0&&card.h>0,'empty region card');
+      assert.ok(Math.abs(first.y-card.y)<=2,'region cards must share a row at '+width);
+      if(i%columns)assert.ok(card.x>data.items[i-1].x+data.items[i-1].w,'region cards are not side by side at '+width);
+      if(i>=columns&&i%columns===0)assert.ok(card.y>data.items[i-columns].y+data.items[i-columns].h,'region rows overlap at '+width);
+    });
+    return data;
+   };
+   const regionLayout=await checkRegions(6);
+   await regions.screenshot({path:out+'/region-archive-'+width+'.png',animations:'disabled',timeout:30000});
+   await page.getByTestId('regions-filter-city-life').click();
+   await checkRegions(3);
+   await page.getByTestId('regions-filter-the-wilds').click();
+   await checkRegions(2);
+   await page.getByTestId('regions-filter-all-regions').click();
+   await checkRegions(6);
+   results.push({width,columns,layout,regionLayout});
   }finally{await context.close();}
  }
  await fs.writeFile(out+'/photo-archive-report.json',JSON.stringify(results,null,2));
- console.log('Photo archive positions verified at 320, 390, 430, 768 and 1440px');
+ console.log('Photo and region archive positions verified at 320, 390, 430, 768 and 1440px');
 }
 module.exports={verifyPhotoArchive};
 if(require.main===module){

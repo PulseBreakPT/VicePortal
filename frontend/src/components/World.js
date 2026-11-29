@@ -24,7 +24,7 @@ export const World = ({ open, saved, toggleSave }) => {
   return <section id="world" className="section world-section" data-testid="world-section">
     <WorldPanorama/>
     <div className="filter-row"><Filters options={['All regions', 'City life', 'Coast', 'The wilds']} value={filter} setValue={setFilter} prefix="regions"/>{filter!=='All regions'&&<span className="result-label" data-testid="region-result-count">{String(items.length).padStart(2, '0')} MATCHES</span>}</div>
-    <div className={`region-grid ${filter !== 'All regions' ? 'is-filtered' : ''}`} data-testid="region-grid">
+    <div className={`region-grid region-archive-grid ${filter !== 'All regions' ? 'is-filtered' : ''}`} data-testid="region-grid">
       {items.map((item, i) => <Reveal data-card="feature" data-card-action key={item.id} className={`region-card region-${item.id} location-showcase-theme`} data-entry-theme={item.id} style={locationThemeStyle(item)} delay={i * .055}>
         <img src={item.image} alt={item.title === 'Mount Kalaga' ? 'Official Mount Kalaga National Park postcard' : `${item.title} in Grand Theft Auto VI`} loading="lazy"/>
         <div className="card-scrim"/>
