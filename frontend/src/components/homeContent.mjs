@@ -1,14 +1,13 @@
-// Editorial destinations are distinct from the main navigation and feature sections.
+// Ordered by expected visitor demand, not claimed analytics.
 export const quickDestinations=[
- ['Weapons','/weapons','Crosshair'],['Radio','/radio','Radio'],['Television','/television','Tv'],
- ['Fictional brands','/brands','Tag'],['Nightlife','/nightlife','Music'],['Wildlife','/animals','PawPrint'],
+ ['Map','/map','Map'],['Missions','/missions','Film'],['Characters','/characters','Users'],
+ ['Vehicles','/vehicles','CarFront'],['Weapons','/weapons','Crosshair'],['Cheats','/guides/cheats','Gamepad2'],
 ];
 export const hubDestinations=[
- ['activities','Activities','Things to do','vice_city_05','/activities','Compass'],
- ['properties','Properties','Places to call your own','vice_city_09','/properties','House'],
- ['collectibles','Collectibles','Keep an eye out','grassrivers_03','/collectibles','Search'],
- ['trophies','Trophies','Achievement reference','vice_city_06','/trophies','Trophy'],
- ['online','GTA VI Online','Multiplayer references','vice_city_11','/online','Users'],
+ ['guides','Guides','Help for every part of Leonida','guides-preview','/guides','BookOpen'],
  ['mechanics','Gameplay mechanics','Systems on record','garage-preview','/mechanics','Gamepad2'],
+ ['collectibles','Collectibles','Keep an eye out','grassrivers_03','/collectibles','Search'],
+ ['activities','Activities','Things to do','mount_kalaga_national_park_01','/activities','Compass'],
+ ['online','GTA VI Online','Multiplayer references','vice_city_12','/online','Users'],
+ ['properties','Properties','Places to call your own','vice_city_09','/properties','House'],
 ];
-export const primaryHubPaths=['/game','/missions','/saved','/guides/cheats'];
