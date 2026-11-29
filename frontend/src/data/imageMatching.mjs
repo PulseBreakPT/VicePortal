@@ -5,6 +5,9 @@ const photos={
  experience:'rs-launch',explore:'vice_city_11',map:'vice_city_11',regions:'rs-leonida',locations:'vice_city_11',activities:'vice_city_05',
  story:'jason_and_lucia_01',characters:'jason_and_lucia_02','characters/protagonists':'jason_and_lucia_01','characters/supporting':'cal_hampton_01',
  missions:'story-preview','missions/main':'jason_and_lucia_01','story/timeline':'jason_and_lucia_01',
+ // Navigation covers are editorial GTA VI scenes, not evidence of achievements,
+ // guides or news events. Keep photographic covers on all six main destinations.
+ progress:'vice_city_12',guides:'guides-preview',news:'news-preview',
  garage:'garage-preview',vehicles:'vice_city_24','vehicles/off-road':'garage-preview','vehicles/super':'car-thrax','vehicles/sports':'car-comet','vehicles/muscle':'car-gauntlet','vehicles/motorcycles':'bike-carbon',
  weapons:'weapon-556','weapons/handguns':'weapon-38','weapons/assault-rifles':'weapon-556','weapons/shotguns':'weapon-az1200','weapons/melee':'weapon-bat',
  'guides/fits':'lucia_caminos_01','guides/clothing':'lucia_caminos_01','mechanics/driving':'vice_city_24',

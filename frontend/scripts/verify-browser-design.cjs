@@ -74,6 +74,14 @@ const routes=[
       assert.equal(paint.visibility,'visible',name+' invisible title');
     }
     if(name==='home'){
+      for(const id of ['map','story','progress','garage','guides','news']){
+        const photo=page.getByTestId('pause-'+id).locator('.pause-thumbnail');
+        await photo.scrollIntoViewIfNeeded();
+        await photo.evaluate(img=>img.decode());
+        const info=await photo.evaluate(img=>({src:img.currentSrc,w:img.naturalWidth,h:img.naturalHeight}));
+        assert.match(info.src,/\.webp(?:\?|$)/i,id+' must render a photographic cover');
+        assert.ok(info.w>0&&info.h>0,id+' missing thumbnail');
+      }
       const headings=await page.locator('main h2').allTextContents();
       for(const selector of ['.world-panorama-top','.characters-intro>.eyebrow','.section-heading .eyebrow','.pause-overline','.wire-label-row>.eyebrow']){
        const el=page.locator(selector).first();if(await el.count())assert.equal(await el.evaluate(n=>getComputedStyle(n).display),'none',selector+' decorative label');

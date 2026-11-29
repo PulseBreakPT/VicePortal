@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {sectionMedia,resolveSectionImages,resolveRecordImages,neutralArtwork,imageAudit} from '../src/data/imageMatching.mjs';
 import {masterSections} from '../src/data/masterArchive.mjs';
 const seed={id:'a',title:'Example',kind:'Vehicle',type:'bicycle',category:'Bikes',image:'https://example.com/a.webp',source:'https://example.com/a',imageSource:'Reviewed reference',collections:['vehicles/motorcycles']};
@@ -15,4 +16,14 @@ assert.ok(records.every(e=>e.placeholderImage));
 assert.equal(resolveRecordImages([seed])[0].image,seed.image);
 assert.notEqual(neutralArtwork('television'),neutralArtwork('properties'));
 assert.equal(imageAudit(result,records).recordEvidence.placeholder,4);
+const mainDestinations=['map','story','progress','garage','guides','news'];
+for(const id of mainDestinations){
+ const media=sectionMedia({id});
+ assert.equal(media.imageEvidence,'representative',id+' must have a photographic navigation cover');
+ assert.match(media.image,/^\/images\/[a-z0-9_-]+\.webp$/i);
+ const bytes=await readFile(new URL('../public'+media.image,import.meta.url));
+ assert.equal(bytes.subarray(0,4).toString(),'RIFF',id+' missing WebP');
+ assert.equal(bytes.subarray(8,12).toString(),'WEBP',id+' invalid image file');
+}
+assert.equal(new Set(mainDestinations.map(id=>sectionMedia({id}).image)).size,6,'Main navigation photographs should be distinct');
 console.log('Universal image matching checks passed.');
