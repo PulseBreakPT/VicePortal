@@ -75,3 +75,23 @@
  .atlas-app.va-architecture .record-heading-copy h1{overflow-wrap:anywhere}
  .atlas-app.va-architecture .va-footer-signoff>strong{padding-inline:24px}
 }
+
+/* Clean editorial headings: remove decorative overlines and chapter labels.
+   Actual route names, counts, filters, data provenance and detail actions stay. */
+.atlas-app :is(.world-panorama-top,.characters-intro>.eyebrow,.section-heading .eyebrow,.wire-label-row>.eyebrow,.pause-overline,.footer-callout-top,.portal-hero-copy>.portal-kicker,.portal-hero-index,.rs-chapter-mark>[data-testid="rs-chapter-label"],.rs-editorial-intro>[data-testid="rs-editorial-eyebrow"],.rs-trailer-heading>[data-testid="rs-trailer-watch-label"],.record-related-heading .portal-kicker,.world-panorama-description>[data-testid="world-image-location"],.duo-note,.fits-intro .portal-kicker,.fits-builder>.portal-kicker){
+ display:none!important;
+}
+.atlas-app .portal-hero-meta>span:last-child{display:none!important}
+.atlas-app .portal-hero-meta:has(>span:only-child){display:none!important}
+.atlas-app :is(.region-card .card-top,.character-card .character-card-top){display:none!important}
+.atlas-app .section-heading .section-title{margin-top:0}
+.atlas-app .wire-label-row{justify-content:flex-end}
+.atlas-app .world-panorama-copy h2{margin-top:0}
+.atlas-app .characters-intro h2{margin-top:0}
+.atlas-app .portal-hero-copy h1{margin-top:0}
+.atlas-app .footer-headline-row{margin-top:0}
+.atlas-app .rs-chapter-mark h2{margin-top:0}
+.atlas-app .rs-trailer-heading h2{margin-top:0}
+.atlas-app .rs-editorial-intro h2{margin-top:0}
+/* Defensive rule for any image-card save control rendered by future modules. */
+.atlas-app :is(.region-card,.character-card,.gallery-card,.portal-card,.article-card,.hub-tile,.directory-area-card) .save-button{display:none!important}
