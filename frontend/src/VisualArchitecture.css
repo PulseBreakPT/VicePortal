@@ -62,7 +62,7 @@
 .va-architecture .pause-home{min-height:0;padding:clamp(35px,6vw,90px) var(--va-space) clamp(54px,7vw,110px);grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);gap:clamp(24px,5vw,90px);background:radial-gradient(ellipse at 90% 30%,#2b2c4b90,transparent 70%)}
 .va-architecture .pause-home .pause-title-area{padding:0 0 18px}
 .va-architecture .va-tools-heading{font:800 var(--va-subtitle)/.95 var(--va-display);color:var(--va-ink);margin:0 0 20px;letter-spacing:-.02em}
-.va-architecture .pause-home .pause-art{height:100%;min-height:480px;max-height:720px;top:auto;align-self:stretch}
+.va-architecture .pause-home .pause-art{position:relative;height:clamp(480px,52vw,720px);top:auto;align-self:center}
 .va-architecture .pause-home .pause-menu{margin-top:20px}
 .va-architecture .pause-home .pause-row{min-height:clamp(72px,6.6vw,98px)}
 /* 2/3 — Image-led composition; preserve utility grids and list views. */
@@ -161,7 +161,7 @@
 }
 @media(max-width:950px){
   .va-architecture .pause-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .va-architecture .pause-home .pause-art{min-height:350px}
+  .va-architecture .pause-home .pause-art{height:clamp(350px,60vw,590px)}
   .va-architecture .region-grid{grid-auto-rows:clamp(220px,32vw,340px)}
   .va-architecture .characters-inner{gap:26px}
   .va-architecture .portal-hero:not(.tool-hero){min-height:clamp(340px,50svh,550px)}
@@ -189,7 +189,7 @@
   .va-architecture .town-experience-copy{padding-bottom:60px}
   .va-architecture .world-panorama{min-height:460px}
   .va-architecture .world-panorama-copy h2{font-size:clamp(42px,11vw,62px)}
-  .va-architecture .region-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:300px}
+  .va-architecture .region-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(300px,auto)}
   .va-architecture .region-grid>.region-card,.va-architecture .region-grid.is-filtered>.region-card{grid-column:1!important;grid-row:auto!important}
   .va-architecture .region-grid>.region-vice-city{min-height:350px}
   .va-architecture .region-card h3{font-size:clamp(36px,9vw,54px)}
