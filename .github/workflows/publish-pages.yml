@@ -118,6 +118,19 @@ jobs:
         run: yarn build
       - name: Prepare project-relative assets and route fallback
         run: node scripts/prepare-pages.mjs
+      - name: Install isolated browser QA tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vice-visual-qa" --no-save playwright@1.58.2
+          "$RUNNER_TEMP/vice-visual-qa/node_modules/.bin/playwright" install chromium --only-shell
+      - name: Verify responsive design in Chromium
+        run: NODE_PATH="$RUNNER_TEMP/vice-visual-qa/node_modules" node scripts/verify-browser-design.cjs
+      - name: Upload visual QA screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-qa
+          path: frontend/visual-qa/
+          if-no-files-found: warn
       - name: Stamp and validate deployable artifact
         run: node scripts/stamp-pages-build.mjs
       - uses: actions/upload-pages-artifact@v3

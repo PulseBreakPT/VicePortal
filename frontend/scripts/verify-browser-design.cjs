@@ -1,0 +1,73 @@
+const assert=require('node:assert/strict');
+const http=require('node:http');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'../build');
+const out=path.resolve(__dirname,'../visual-qa');
+const base='/VicePortal/';
+const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2'};
+const server=http.createServer(async(req,res)=>{
+ try{
+  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  if(!pathname.startsWith(base)){res.writeHead(404);res.end();return;}
+  let file=path.resolve(root,pathname.slice(base.length)||'index.html');
+  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+  try{if((await fs.stat(file)).isDirectory())file=path.join(file,'index.html');await fs.access(file);}
+  catch{if(path.extname(file)){res.writeHead(404);res.end();return;}file=path.join(root,'404.html');}
+  const bytes=await fs.readFile(file);res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes);
+ }catch(e){res.writeHead(500);res.end(String(e));}
+});
+const routes=[
+ ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
+ ['vehicles','page-title','vehicles'],['weapons','page-title','weapons'],['regions','page-title','regions'],
+ ['map','region-map','map'],['compare','compare-select-0','compare'],['progress','progress-summary','progress'],
+ ['saved','page-title','saved'],['directory','directory-filter','directory'],['guides/fits','vice-fits','fits'],
+ ['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
+];
+(async()=>{
+ await fs.mkdir(out,{recursive:true});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;const report=[];
+ try{
+  browser=await chromium.launch({headless:true});
+  for(const [size,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
+   const context=await browser.newContext({viewport,reducedMotion:'reduce',isMobile:size==='mobile',hasTouch:size==='mobile',deviceScaleFactor:1});
+   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   for(const [route,marker,name] of routes){
+    errors.length=0;
+    await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
+    await page.getByTestId(marker).first().waitFor({state:'visible',timeout:30000});
+    await page.locator('.atlas-app.va-architecture').waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    const metrics=await page.evaluate(()=>{
+     const root=document.documentElement;
+     const h=document.querySelector('main h1');
+     const box=h?.getBoundingClientRect();
+     return {width:root.clientWidth,scrollWidth:root.scrollWidth,h1:document.querySelectorAll('main h1').length,headingWidth:box?.width||0,headingFont:h?getComputedStyle(h).fontFamily:'',architecture:!!document.querySelector('.va-architecture')};
+    });
+    await page.screenshot({path:path.join(out,size+'-'+name+'.png'),animations:'disabled',timeout:30000});
+    const result={size,route:route||'/',...metrics,errors:[...errors]};
+    report.push(result);await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
+    assert.equal(metrics.architecture,true,name+' missing root architecture');
+    assert.ok(metrics.scrollWidth<=metrics.width+2,name+' horizontal overflow');
+    assert.equal(metrics.h1,1,name+' must have exactly one main heading');
+    assert.ok(metrics.headingWidth>0,name+' heading not laid out');
+    assert.equal(errors.length,0,name+' runtime error: '+errors.join('; '));
+   }
+   await page.goto('http://127.0.0.1:'+server.address().port+base+'vehicles');
+   await page.getByTestId('mobile-atlas-toggle').click();
+   await page.getByRole('dialog').waitFor({state:'visible'});
+   await page.keyboard.press('Escape');
+   await page.getByRole('dialog').waitFor({state:'hidden'});
+   await page.getByTestId('catalog-filter').fill('zzzz-visual-qa-no-match');
+   await page.getByTestId('catalog-empty').waitFor({state:'visible'});
+   await page.getByTestId('catalog-clear').click();
+   await page.getByTestId('open-search').click();
+   await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
+   await page.keyboard.press('Escape');
+   await context.close();
+  }
+  console.log('Browser visual QA passed:',report.length,'route/viewport combinations and navigation/search smoke checks');
+ }finally{if(browser)await browser.close();server.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
