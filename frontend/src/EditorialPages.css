@@ -1,0 +1,221 @@
+
+/* Universal editorial page language. Intentional last cascade:
+   home and every route use the same display, scene, light and spacing tokens.
+   Tool layouts stay functional, while their surfaces use the editorial system. */
+.atlas-app.va-architecture{
+ --va-page-inset:clamp(22px,5vw,88px);
+ --va-page-max:1800px;
+ --va-panel:color-mix(in srgb,var(--va-scene) 64%,#171827);
+ --va-border:color-mix(in srgb,var(--va-accent) 15%,#ffffff15);
+ --va-pill:999px;
+}
+.atlas-app.va-architecture .portal-layout.va-editorial-layout{
+ display:block;width:100%;max-width:var(--va-page-max);margin-inline:auto;
+ padding:clamp(96px,10vw,148px) var(--va-page-inset) var(--va-chapter);
+}
+.va-editorial-layout .portal-main{width:100%;min-width:0}
+.va-editorial-layout .va-context-nav{display:flex;justify-content:flex-end;margin-bottom:clamp(12px,2vw,24px)}
+.va-editorial-layout .va-context-browse{display:block;width:min(100%,360px);margin:0;border:0;background:transparent}
+.va-editorial-layout .va-context-browse .site-mobile-trigger{border:1px solid var(--va-border);border-radius:var(--va-pill);padding:10px 18px;font-size:13px;background:#17182780;min-height:48px}
+.va-editorial-layout .mobile-browse-label{margin-left:auto;color:var(--va-muted)}
+.va-editorial-page{min-width:0}
+.va-editorial-page .portal-breadcrumbs{font-size:12px;line-height:1.55;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,36px);color:var(--va-muted)}
+.va-editorial-page .portal-breadcrumbs a:hover{color:var(--va-accent)}
+/* All registered sections, including deep archive routes, use one opening. */
+.atlas-app.va-architecture .va-page-scene.portal-hero{
+ min-height:clamp(480px,76svh,900px);max-width:none;
+ margin:0 0 clamp(44px,7vw,100px);border:0;border-radius:var(--va-radius);box-shadow:none;
+ background:var(--va-scene);align-items:flex-end;isolation:isolate;
+}
+.atlas-app.va-architecture .va-page-scene.portal-hero.tool-hero{min-height:clamp(360px,53svh,620px)}
+.atlas-app.va-architecture .va-page-scene .portal-hero-image{
+ inset:-7% 0 0;width:100%;height:114%;object-fit:cover;object-position:center 45%;filter:saturate(1.05);opacity:1;
+}
+.atlas-app.va-architecture .va-page-scene .portal-hero-scrim{
+ background:linear-gradient(0deg,#111222f5 0%,#111222a0 24%,#11122218 72%,transparent),linear-gradient(90deg,#111222b5,transparent 83%);
+}
+.atlas-app.va-architecture .va-page-scene.object-hero .portal-hero-image{inset:0;height:100%;object-fit:contain;object-position:right center;padding:clamp(12px,5vw,68px);opacity:.85}
+.atlas-app.va-architecture .va-page-scene.object-hero .portal-hero-scrim{background:linear-gradient(90deg,#111222ef 0%,#1112229c 40%,transparent 90%),linear-gradient(0deg,#111222d6,transparent 60%)}
+.atlas-app.va-architecture .va-page-scene .portal-hero-copy{width:min(100%,1050px);max-width:100%;padding:clamp(28px,6vw,100px)}
+.atlas-app.va-architecture .va-page-scene .portal-hero-copy h1{font:800 clamp(66px,10vw,156px)/.87 var(--va-display);letter-spacing:-.02em;color:var(--va-ink);text-wrap:balance;overflow-wrap:anywhere;margin:20px 0 28px}
+.atlas-app.va-architecture .va-page-scene.tool-hero h1{font-size:clamp(56px,8vw,112px)}
+.atlas-app.va-architecture .va-page-scene .portal-hero-copy p{font-size:clamp(16px,1.7vw,22px);max-width:46ch;line-height:1.65;color:#f5edf6}
+.va-editorial-page .portal-hero-meta{font-size:13px;letter-spacing:.08em;margin-top:24px;color:#e5d7e9}
+.va-editorial-page .portal-hero-index{top:clamp(20px,3vw,44px);right:clamp(20px,3vw,44px);color:#fff4d3;font-size:15px}
+.va-editorial-page .portal-hero-index>span{font-size:38px;color:var(--va-accent)}
+/* The home page chapter rhythm carries into each catalogue and utility. */
+.atlas-app.va-architecture .va-editorial-page :is(.portal-section-heading h2,.catalogue-group-heading h3,.directory-group h2,.record-section-title h2,.record-related-heading h2,.fits-intro h2,.fits-builder h2,.portal-empty h2,.coverage-section h2){
+ font-family:var(--va-display);font-weight:800;line-height:.98;letter-spacing:-.015em;text-wrap:balance;color:var(--location-accent,var(--va-ink))
+}
+.va-editorial-page .portal-section-heading{gap:20px;align-items:end;border-bottom:1px solid var(--va-border);padding-bottom:clamp(18px,2.5vw,36px);margin-bottom:clamp(20px,3vw,46px)}
+.atlas-app.va-architecture .va-editorial-page .portal-section-heading h2{font-size:clamp(42px,5.5vw,84px)}
+.va-editorial-page .portal-section-heading>span{font-size:13px;color:var(--va-muted)}
+.va-editorial-page .catalogue-destinations{margin-bottom:clamp(28px,4vw,56px);max-width:480px}
+.va-editorial-page :is(.portal-input,.site-filter-trigger,.site-destinations-trigger,.site-select-trigger,.fits-field input){
+ border:1px solid var(--va-border);background:var(--va-panel);border-radius:var(--va-pill);min-height:48px;box-shadow:none;color:var(--va-ink)
+}
+.va-editorial-page .site-destinations-trigger{padding-inline:20px}
+.va-editorial-page .portal-input input{font-size:14px}
+.va-editorial-page .catalogue-toolbar{gap:12px}
+.va-editorial-page .catalogue-group{margin-bottom:clamp(36px,6vw,90px)}
+.atlas-app.va-architecture .va-editorial-page .catalogue-group-heading h3{font-size:clamp(30px,3.8vw,62px)}
+.va-editorial-page .catalogue-group-heading{border-color:var(--va-border);margin-bottom:20px}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list){grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:var(--va-gap)}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list)>.portal-card{border:0;border-radius:var(--va-radius);min-height:clamp(350px,30vw,510px);background:var(--location-surface,var(--va-panel));box-shadow:none}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list)>.person-card{min-height:clamp(420px,36vw,610px)}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list) .portal-card-copy{padding:clamp(18px,2.5vw,36px)}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list) .portal-card-copy h3{font:800 clamp(29px,3vw,46px)/.95 var(--va-display);color:var(--location-accent,#fff);overflow-wrap:anywhere}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list) .portal-card-image::before{background:linear-gradient(0deg,#111222f5, #11122286 32%,transparent 75%)}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list) .portal-card-copy p{font-size:13px;line-height:1.6;color:#eee6f0}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list) .portal-card-copy>small{font-size:12px;color:var(--location-accent,#f1c4d6)}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list) .portal-card-image>span{bottom:auto;top:18px;left:18px}
+.atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list) .portal-card[data-media-evidence="placeholder"] .portal-card-image img{object-fit:contain;padding:22px;opacity:.65}
+.atlas-app.va-architecture .va-editorial-page .portal-grid.is-list .portal-card{border-radius:16px;background:var(--location-surface,var(--va-panel));border:1px solid var(--va-border)}
+.va-editorial-page .portal-grid.is-list .portal-card-copy h3{font-family:var(--va-display);font-size:clamp(24px,2.6vw,38px)}
+/* A wide, image-first dossier with an editorial heading and separate facts. */
+.va-editorial-page .va-dossier-opening{position:relative;isolation:isolate;padding:clamp(18px,4vw,62px) 0 clamp(32px,5vw,72px);border-bottom:1px solid var(--record-border,var(--va-border))}
+.va-editorial-page .va-dossier-opening::before{content:'';position:absolute;inset:0 calc(-1 * var(--va-page-inset));z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 0%,color-mix(in srgb,var(--location-glow,var(--va-accent)) 14%,transparent),transparent 65%)}
+.atlas-app.va-architecture .va-editorial-page .record-heading{align-items:flex-end;gap:var(--va-gap);padding:0 0 clamp(26px,4vw,62px)}
+.atlas-app.va-architecture .va-editorial-page .record-heading h1{font-size:clamp(68px,10vw,152px);line-height:.88;letter-spacing:-.02em;color:var(--location-accent,var(--va-ink));margin:20px 0;overflow-wrap:anywhere}
+.va-editorial-page .record-heading p{font-size:clamp(16px,1.7vw,22px);max-width:55ch}
+.atlas-app.va-architecture .va-editorial-page .record-stage:not(.is-expanded){grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+.atlas-app.va-architecture .va-editorial-page .record-media-panel{border:0;border-radius:var(--va-radius);box-shadow:none}
+.atlas-app.va-architecture .va-editorial-page .record-image:not(.record-video){aspect-ratio:16/9;min-height:0}
+.atlas-app.va-architecture .va-editorial-page .record-image>img{max-height:none;object-fit:contain}
+.atlas-app.va-architecture .va-editorial-page .record-radio .record-image{aspect-ratio:16/7}
+.atlas-app.va-architecture .va-editorial-page .record-stage.is-expanded .record-image{aspect-ratio:auto}
+.atlas-app.va-architecture .va-editorial-page .record-stage.is-expanded .record-image>img{height:auto;max-height:none}
+.va-editorial-page .record-media-toolbar,.va-editorial-page .record-image-caption{font-size:12px;padding-inline:20px}
+.va-editorial-page .record-media-toolbar>span{font-size:12px}
+.va-editorial-page .record-image-caption>span{overflow-wrap:anywhere}
+.atlas-app.va-architecture .va-editorial-page .record-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;padding:clamp(18px,3vw,42px);border-radius:var(--va-radius);background:color-mix(in srgb,var(--location-surface,var(--va-panel)) 86%,transparent);border:1px solid var(--record-border,var(--va-border))}
+.atlas-app.va-architecture .va-editorial-page .record-meta-heading{grid-column:1/-1;margin:0;font-size:13px;padding:0 0 16px}
+.atlas-app.va-architecture .va-editorial-page .record-quick-facts{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px 24px}
+.va-editorial-page .record-quick-facts dt{font-size:12px}
+.va-editorial-page .record-quick-facts dd{font:800 clamp(24px,3vw,40px)/1.07 var(--va-display);overflow-wrap:anywhere;color:var(--location-ink,var(--va-ink))}
+.va-editorial-page .record-primary-link,.va-editorial-page .record-checklist,.va-editorial-page .record-collection-link{min-height:48px;align-self:start}
+.va-editorial-page .record-section-nav{border-color:var(--record-border,var(--va-border));gap:28px}
+.va-editorial-page .record-section-nav>a{font-size:14px}
+.atlas-app.va-architecture .va-editorial-page .record-reading-grid{grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:clamp(30px,6vw,100px)}
+.va-editorial-page .record-reading-section{border-bottom-color:var(--record-border,var(--va-border))}
+.va-editorial-page .record-source{border-radius:var(--va-radius);padding:24px;background:var(--location-surface,var(--va-panel));overflow-wrap:anywhere}
+.va-editorial-page .record-source h2{font:800 30px/1 var(--va-display)}
+.va-editorial-page .record-source>p{font-size:13px}
+.va-editorial-page .performance-instrument{border-radius:18px;padding:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--va-panel) 92%,var(--stat-accent)),#151625)}
+/* All remaining route-specific components, using the same shell and tokens. */
+.va-editorial-page :is(.portal-map,.progress-stats,.comparison-column,.directory-area-card,.fits-intro,.fits-builder,.fits-card,.coverage-section,.portal-empty,.faq-list details){
+ border-radius:var(--va-radius);border:1px solid var(--va-border);background:var(--va-panel);box-shadow:none;min-width:0
+}
+.va-editorial-page .portal-map.entity-theme-map{background:linear-gradient(145deg,var(--location-surface-alt),var(--location-surface));border-color:color-mix(in srgb,var(--location-accent) 28%,transparent);overflow:hidden}
+.va-editorial-page .portal-map-stage{min-height:clamp(480px,60svh,760px)}
+.va-editorial-page .portal-map-regions button{min-height:70px}
+.va-editorial-page .portal-map-regions strong{font:800 clamp(24px,2.5vw,36px)/1 var(--va-display)}
+.va-editorial-page .map-zoom-controls button{min-width:44px;min-height:44px}
+.va-editorial-page .portal-map-preview{border-radius:18px}
+.va-editorial-page .progress-stats{padding:clamp(16px,3vw,44px);gap:16px}
+.va-editorial-page .progress-stats strong{font-family:var(--va-display);font-weight:800}
+.va-editorial-page .checklist-section{margin-block:var(--va-chapter)}
+.va-editorial-page .checklist-row{padding:14px 0;min-height:66px;border-color:var(--va-border)}
+.va-editorial-page .checklist-row>button,.va-editorial-page .checklist-row>a{min-width:44px;min-height:44px}
+.va-editorial-page .checklist-row strong{font-size:15px}
+.va-editorial-page :is(.portal-tabs,.fits-tabs) button{border-radius:var(--va-pill);min-height:44px;padding-inline:18px}
+.va-editorial-page .comparison-grid,.va-editorial-page .directory-grid{gap:var(--va-gap)}
+.va-editorial-page .comparison-column{padding:clamp(14px,2vw,28px)}
+.va-editorial-page .comparison-column>img{border-radius:16px;object-fit:contain}
+.va-editorial-page .comparison-column :is(dt,dd){font-size:13px;overflow-wrap:anywhere}
+.va-editorial-page .directory-group{min-height:clamp(200px,24vw,310px);border-radius:calc(var(--va-radius) - 2px);overflow:hidden}
+.va-editorial-page .directory-group h2{font-size:clamp(34px,4vw,56px)}
+.va-editorial-page .directory-area-links>a{min-height:44px;font-size:13px;padding-block:12px}
+.va-editorial-page .fits-intro,.va-editorial-page .fits-builder{padding:clamp(20px,3vw,42px)}
+.va-editorial-page .fits-intro h2,.va-editorial-page .fits-builder h2{font-size:clamp(38px,4vw,64px)}
+.va-editorial-page .fits-grid{gap:var(--va-gap)}
+.va-editorial-page .fits-card{padding:16px}
+.va-editorial-page .fits-card h3{font:800 27px/1 var(--va-display)}
+.va-editorial-page .fits-media{border-radius:16px}
+.va-editorial-page .fits-links a,.va-editorial-page .fits-actions button{border-radius:var(--va-pill);min-height:44px}
+.va-editorial-page .faq-list details{padding:clamp(16px,2vw,26px);margin-bottom:14px}
+.va-editorial-page .faq-list summary{font-family:var(--va-display);font-size:clamp(24px,3vw,36px);line-height:1.15}
+.va-editorial-page .faq-list p,.va-editorial-page .portal-muted{font-size:14px;line-height:1.7;color:var(--va-muted)}
+.va-editorial-page :is(.portal-empty,.coverage-section,.portal-not-found){padding:clamp(24px,6vw,90px)}
+.va-editorial-page :is(.portal-empty h1,.portal-not-found h1){font:800 clamp(50px,8vw,100px)/.95 var(--va-display);overflow-wrap:anywhere}
+.va-editorial-page .experience-page-heading{padding:clamp(30px,6vw,100px) var(--va-page-inset)}
+.va-editorial-page .experience-page-heading h1{font-size:clamp(52px,9vw,140px)}
+.atlas-app.va-architecture .atlas-footer-index{padding:clamp(42px,7vw,110px) var(--va-page-inset);background:radial-gradient(ellipse at 70% 0%,#3b2b4a70,transparent 65%),#171827}
+.atlas-app.va-architecture .atlas-footer-index-heading h2{font:800 clamp(46px,6vw,96px)/.93 var(--va-display)}
+.atlas-app.va-architecture .atlas-footer-columns a{font-size:13px;line-height:1.55}
+.atlas-app.va-architecture .portal-footer{padding:24px var(--va-page-inset)}
+/* Radix portals sit outside .atlas-app; explicitly bridge shared visuals. */
+.site-ui-surface.va-editorial-sheet,.site-ui-surface.site-filter-popover,.site-ui-surface.site-destinations-menu,.site-ui-surface.site-select-content,.site-ui-surface.site-command-popover{
+ background:linear-gradient(155deg,#29263e,#171827 80%)!important;color:#fff4d3!important;border-color:#d7c9f23b!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif
+}
+.site-ui-surface.va-editorial-sheet{width:min(100%,560px)!important;padding:clamp(22px,4vw,48px)!important}
+.va-editorial-sheet h2,.va-editorial-search .list-modal h2{font:800 clamp(36px,5vw,64px)/.96 'Barlow Condensed','Arial Narrow',sans-serif;color:#fff4d3}
+.va-editorial-sheet .atlas-tree summary,.va-editorial-sheet .atlas-tree-single{min-height:48px;font-size:14px}
+.va-editorial-sheet .atlas-tree-children a{min-height:44px;display:flex;align-items:center;font-size:13px}
+.atlas-modal.va-editorial-search{background:linear-gradient(155deg,#29263e,#171827 80%)!important;border:1px solid #d7c9f23b!important;border-radius:24px!important}
+.va-editorial-search .search-field{border-radius:999px;padding-inline:20px}
+.va-editorial-search .portal-search-result{min-height:64px;border-radius:14px;padding:10px 12px}
+.va-editorial-search .portal-search-result strong{font:700 22px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--location-accent,#fff4d3)}
+@media(min-width:1200px){
+ .atlas-app.va-architecture .va-editorial-page .catalogue-media .portal-grid:not(.is-list),.atlas-app.va-architecture .va-editorial-page .catalogue-world .portal-grid:not(.is-list){grid-template-columns:repeat(12,minmax(0,1fr))}
+ .atlas-app.va-architecture .va-editorial-page :is(.catalogue-media,.catalogue-world) .portal-grid:not(.is-list)>.portal-card{grid-column:span 4;min-height:360px}
+ .atlas-app.va-architecture .va-editorial-page :is(.catalogue-media,.catalogue-world) .portal-grid:not(.is-list)>.portal-card:nth-child(6n+1),.atlas-app.va-architecture .va-editorial-page :is(.catalogue-media,.catalogue-world) .portal-grid:not(.is-list)>.portal-card:nth-child(6n+2){grid-column:span 6;min-height:420px}
+}
+@media(max-width:950px){
+ .atlas-app.va-architecture .va-editorial-page .record-reading-grid{display:flex;flex-direction:column}
+ .va-editorial-page .record-source{position:static;width:100%}
+ .va-editorial-page .portal-map-stage{min-height:420px}
+}
+@media(max-width:650px){
+ .atlas-app.va-architecture{--va-page-inset:18px}
+ .atlas-app.va-architecture .portal-layout.va-editorial-layout{padding-top:96px}
+ .va-editorial-layout .va-context-nav{margin-bottom:16px}
+ .va-editorial-layout .va-context-browse{width:100%}
+ .va-editorial-page .portal-breadcrumbs{font-size:11px;margin-bottom:14px}
+ .atlas-app.va-architecture .va-page-scene.portal-hero{min-height:clamp(450px,70svh,660px);margin:0 0 48px}
+ .atlas-app.va-architecture .va-page-scene.portal-hero.tool-hero{min-height:360px}
+ .atlas-app.va-architecture .va-page-scene .portal-hero-copy{padding:24px}
+ .atlas-app.va-architecture .va-page-scene .portal-hero-copy h1{font-size:clamp(50px,13vw,82px);margin:18px 0;line-height:.91}
+ .atlas-app.va-architecture .va-page-scene .portal-hero-copy p{font-size:15px}
+ .atlas-app.va-architecture .va-page-scene .portal-hero-scrim{background:linear-gradient(0deg,#111222fa,#11122280 42%,transparent 90%)}
+ .atlas-app.va-architecture .va-page-scene.object-hero .portal-hero-image{object-position:center top;padding:20px 0 150px}
+ .va-editorial-page .portal-hero-meta{font-size:10px;gap:10px}
+ .va-editorial-page .portal-hero-index{top:18px;right:18px;font-size:11px}
+ .va-editorial-page .portal-hero-index>span{font-size:25px}
+ .atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list){grid-template-columns:1fr}
+ .atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list)>.portal-card{min-height:360px}
+ .atlas-app.va-architecture .va-editorial-page .portal-grid:not(.is-list)>.person-card{min-height:460px}
+ .atlas-app.va-architecture .va-editorial-page .record-heading{display:block}
+ .atlas-app.va-architecture .va-editorial-page .record-heading h1{font-size:clamp(50px,13vw,83px)}
+ .va-editorial-page .record-heading-actions{margin-top:22px}
+ .atlas-app.va-architecture .va-editorial-page .record-image:not(.record-video){aspect-ratio:4/3}
+ .atlas-app.va-architecture .va-editorial-page .record-stage.is-expanded .record-image{aspect-ratio:auto}
+ .atlas-app.va-architecture .va-editorial-page .record-meta{grid-template-columns:1fr;padding:20px;gap:15px}
+ .atlas-app.va-architecture .va-editorial-page .record-quick-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .va-editorial-page .record-media-toolbar{padding-inline:12px}
+ .va-editorial-page .portal-map-stage{min-height:350px}
+ .va-editorial-page .portal-map-regions button{min-height:58px}
+ .va-editorial-page .portal-map-regions strong{font-size:22px}
+ .va-editorial-page .comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .va-editorial-page .comparison-grid.columns-3{grid-template-columns:1fr}
+ .va-editorial-page .comparison-column{padding:10px}
+ .va-editorial-page .comparison-column :is(dt,dd){font-size:12px}
+ .va-editorial-page .fits-card h3{font-size:24px}
+ .va-editorial-page .progress-stats{padding:16px}
+ .va-editorial-page .directory-grid{grid-template-columns:1fr}
+}
+@media(max-width:359px){
+ .atlas-app.va-architecture .va-page-scene .portal-hero-copy{padding:18px}
+ .atlas-app.va-architecture .va-editorial-page .record-quick-facts{grid-template-columns:1fr}
+ .va-editorial-page .comparison-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.va-editorial-page .portal-hero-image{transform:none!important}}
+@media(forced-colors:active){.va-editorial-page :is(.portal-hero,.record-meta,.record-source,.portal-map,.directory-area-card,.comparison-column,.fits-card){border:1px solid CanvasText!important}}
+@media print{
+ .atlas-app.va-architecture .portal-layout.va-editorial-layout{padding:0}
+ .va-context-nav,.va-editorial-page .portal-hero-image,.va-editorial-page .portal-hero-scrim,.va-editorial-page .portal-hero-index{display:none!important}
+ .atlas-app.va-architecture .va-page-scene.portal-hero{min-height:0;background:none;margin:0}
+ .atlas-app.va-architecture .va-page-scene .portal-hero-copy{padding:12px}
+ .atlas-app.va-architecture .va-page-scene .portal-hero-copy :is(h1,p){color:black}
+ .va-editorial-page .record-meta,.va-editorial-page .record-source{background:none!important;color:black!important}
+}

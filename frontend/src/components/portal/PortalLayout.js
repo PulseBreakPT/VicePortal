@@ -1,5 +1,7 @@
 import { NeonCipher } from '../NeonCipher';
 import { Link } from 'react-router-dom';
+import {useRef} from 'react';
+import {motion,useReducedMotion,useScroll,useTransform} from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ChevronRight, ChevronDown, Compass } from 'lucide-react';
 import { childrenOf, rootSections, sectionById } from '../../data/sections';
 import { entriesFor } from '../../data/portal';
@@ -13,12 +15,16 @@ export const Breadcrumbs = ({section,item}) => {
   return <nav className="portal-breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs"><Link to="/" data-testid="breadcrumb-home">Vice Atlas</Link>{parents.map(p=><span key={p.id}><ChevronRight size={11}/><Link to={p.path} data-testid={`breadcrumb-${tid(p.id)}`} aria-current={!item&&p.id===section?.id?'page':undefined}>{p.title}</Link></span>)}{item&&<span data-testid="breadcrumb-current"><ChevronRight size={11}/>{item.title}</span>}</nav>;
 };
 export const Sidebar = () => <aside className="portal-sidebar" data-testid="portal-sidebar" data-lenis-prevent><Link className="sidebar-home" to="/directory" data-testid="sidebar-directory"><Compass size={17}/><span>FULL INDEX</span><ArrowUpRight size={15}/></Link><AtlasTree prefix="sidebar"/></aside>;
-export const PortalLayout = ({children}) => <div className="portal-layout"><Sidebar/><div className="portal-main"><MobileAtlasNavigation/>{children}</div></div>;
+export const PortalLayout = ({children}) => <div className="portal-layout va-editorial-layout"><div className="portal-main"><div className="va-context-nav"><MobileAtlasNavigation/></div>{children}</div></div>;
 
 export const PageHero = ({section,eyebrow,children,compact=false}) => {
+  const scene=useRef(null);
+  const reduced=useReducedMotion();
+  const {scrollYProgress}=useScroll({target:scene,offset:['start start','end start']});
+  const y=useTransform(scrollYProgress,[0,1],[0,32]);
   const records=entriesFor(section.id).length;
   const root=rootOf(section);const tool=['map','compare','weapons/compare','progress','progress/checklist','saved'].includes(section.id);
-  return <section className={`portal-hero ${compact?'catalogue-hero':''} ${tool?'tool-hero':''} ${section.id==='weapons'||section.id.startsWith('weapons/')?'object-hero':''}`} data-testid="page-hero"><img src={section.image} alt="" className="portal-hero-image"/><div className="portal-hero-scrim"/><Reveal className="portal-hero-copy"><span className="portal-kicker" data-testid="page-kicker">{eyebrow||`VICE ATLAS / ${root?.title?.toUpperCase()||'LEONIDA'}`}</span><h1 data-testid="page-title"><NeonCipher value={section.title} block/></h1><p data-testid="page-description">{section.description}</p><div className="portal-hero-meta" data-testid="page-meta">{records>0&&<span><NeonCipher value={String(records).padStart(2,'0')} variant="number"/> entries</span>}<span>LEONIDA / FIELD GUIDE</span></div>{children}</Reveal><span className="portal-hero-index" aria-hidden="true">VICE<br/>ATLAS<span>VI</span></span></section>;
+  return <section ref={scene} className={`portal-hero va-page-scene ${compact?'catalogue-hero':''} ${tool?'tool-hero':''} ${section.id==='weapons'||section.id.startsWith('weapons/')?'object-hero':''}`} data-testid="page-hero"><motion.img src={section.image} alt="" className="portal-hero-image" decoding="async" fetchPriority="high" style={reduced||tool?{}:{y}}/><div className="portal-hero-scrim"/><Reveal className="portal-hero-copy"><span className="portal-kicker" data-testid="page-kicker">{eyebrow||`VICE ATLAS / ${root?.title?.toUpperCase()||'LEONIDA'}`}</span><h1 data-testid="page-title"><NeonCipher value={section.title} block/></h1><p data-testid="page-description">{section.description}</p><div className="portal-hero-meta" data-testid="page-meta">{records>0&&<span><NeonCipher value={String(records).padStart(2,'0')} variant="number"/> entries</span>}<span>LEONIDA / FIELD GUIDE</span></div>{children}</Reveal><span className="portal-hero-index" aria-hidden="true">VICE<br/>ATLAS<span>VI</span></span></section>;
 };
 
 export const Subsections = ({section}) => {
