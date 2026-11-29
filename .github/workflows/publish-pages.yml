@@ -17,7 +17,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pin a Playwright-supported runner instead of the moving ubuntu-latest alias.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       PUBLIC_URL: /VicePortal
@@ -121,7 +122,7 @@ jobs:
       - name: Install isolated browser QA tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/vice-visual-qa" --no-save playwright@1.58.2
-          "$RUNNER_TEMP/vice-visual-qa/node_modules/.bin/playwright" install chromium --only-shell
+          "$RUNNER_TEMP/vice-visual-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
       - name: Verify responsive design in Chromium
         run: NODE_PATH="$RUNNER_TEMP/vice-visual-qa/node_modules" node scripts/verify-browser-design.cjs
       - name: Upload visual QA screenshots and report
