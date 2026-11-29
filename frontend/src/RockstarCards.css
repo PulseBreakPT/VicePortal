@@ -4,12 +4,65 @@
 :root {
   --rs-card-radius:clamp(20px,2vw,28px);
   --rs-card-radius-compact:clamp(14px,1.25vw,18px);
+  --vp-card-radius-xl:clamp(20px,2vw,28px);
+  --vp-card-radius-lg:clamp(17px,1.55vw,22px);
+  --vp-card-radius-md:clamp(14px,1.25vw,18px);
+  --vp-card-surface:#252644;
+  --vp-card-surface-raised:#2c2d4a;
+  --vp-card-border:rgba(255,255,255,.1);
+  --vp-card-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 28px rgba(3,5,15,.14);
+  --vp-card-shadow-hover:0 24px 62px rgba(3,5,15,.42);
+  --vp-card-lift:-6px;
+  --vp-card-scale:1.008;
+  --vp-card-motion:320ms cubic-bezier(.16,1,.3,1);
   --rs-control:#ffb2c6;
   --rs-control-hover:#fed6e3;
   --rs-control-ink:#0c0d1b;
   --rs-control-shadow:0 2px 52px rgba(255,179,199,.18);
   --rs-ease:cubic-bezier(.16,1,.3,1);
 }
+
+/* Root card contract. Every visual card opts into this once through data-card;
+   variants only change tokens, so the complete interaction system cascades. */
+.atlas-app [data-card] {
+  --card-radius:var(--vp-card-radius-lg);
+  --card-surface:var(--vp-card-surface);
+  --card-border:var(--vp-card-border);
+  --card-shadow:var(--vp-card-shadow);
+  --card-shadow-active:var(--vp-card-shadow-hover);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid var(--card-border);
+  border-radius:var(--card-radius);
+  background:var(--card-surface);
+  box-shadow:var(--card-shadow);
+  translate:0 0;
+  scale:1;
+  transform:translateZ(0);
+  transition:translate var(--vp-card-motion),scale var(--vp-card-motion),box-shadow var(--vp-card-motion),border-color 220ms ease,background-color 220ms ease;
+}
+.atlas-app [data-card="catalog"],
+.atlas-app [data-card="feature"],
+.atlas-app [data-card="media"] {
+  --card-radius:var(--vp-card-radius-xl);
+  --card-border:transparent;
+  --card-shadow:none;
+}
+.atlas-app [data-card="news"],
+.atlas-app [data-card="compact"],
+.atlas-app [data-card="directory"] { --card-radius:var(--vp-card-radius-md) }
+.atlas-app [data-card="banner"],
+.atlas-app [data-card="panel"] { --vp-card-lift:0px;--vp-card-scale:1 }
+.atlas-app [data-card-action] { cursor:pointer;touch-action:manipulation }
+.atlas-app [data-card-action]:is(:hover,:focus-within) {
+  border-color:color-mix(in srgb,var(--section-accent,var(--rs-control)) 34%,transparent);
+  box-shadow:var(--card-shadow-active);
+  translate:0 var(--vp-card-lift);
+  scale:var(--vp-card-scale);
+}
+.atlas-app [data-card-action]:active { translate:0 0;scale:.985 }
+.atlas-app [data-card]:has(:focus-visible) { outline:3px solid #fff;outline-offset:3px }
 
 /* Primary actions: soft-pink, borderless capsules, compact editorial type. */
 .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.town-banner>button,.town-experience-copy a:first-child,.town-all-pages) {
@@ -244,12 +297,39 @@
   border-color:rgba(255,255,255,.1);
 }
 
+/* Cascade authority: old component rules may still size or arrange a card,
+   but motion, elevation and interaction always come from the root contract. */
+.atlas-app [data-card] {
+  transform:translateZ(0);
+  transition:translate var(--vp-card-motion),scale var(--vp-card-motion),box-shadow var(--vp-card-motion),border-color 220ms ease,background-color 220ms ease;
+}
+.atlas-app [data-card-action]:is(:hover,:focus-within) {
+  transform:translateZ(0);
+  box-shadow:var(--card-shadow-active);
+  translate:0 var(--vp-card-lift);
+  scale:var(--vp-card-scale);
+}
+.atlas-app .portal-grid:not(.is-list)>[data-card="catalog"] {
+  border:1px solid var(--card-border);
+  border-radius:var(--card-radius);
+  box-shadow:var(--card-shadow);
+  transform:translateZ(0);
+  transition:translate var(--vp-card-motion),scale var(--vp-card-motion),box-shadow var(--vp-card-motion),border-color 220ms ease,background-color 220ms ease;
+}
+.atlas-app .portal-grid:not(.is-list)>[data-card="catalog"]:is(:hover,:focus-within) {
+  transform:translateZ(0);
+  box-shadow:var(--card-shadow-active);
+  translate:0 var(--vp-card-lift);
+  scale:var(--vp-card-scale);
+}
+
 .atlas-app :is(a,button,[role='button']):focus-visible {
   outline:3px solid #fff;
   outline-offset:3px;
 }
 
 @media(max-width:650px) {
+  :root { --vp-card-lift:0px;--vp-card-scale:1;--vp-card-radius-xl:20px }
   .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.town-banner>button,.town-experience-copy a:first-child,.town-all-pages) {
     min-height:46px;
     padding-inline:19px;
@@ -280,12 +360,18 @@
 }
 
 @media(prefers-reduced-motion:reduce) {
+  .atlas-app [data-card],.atlas-app [data-card-action]:is(:hover,:focus-within,:active) {
+    translate:0 0!important;
+    scale:1!important;
+    transition:none!important;
+  }
   .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.portal-card,.hub-tile,.region-card,.character-card,.gallery-card,.article-card,.rs-feature),
   .atlas-app :is(.portal-card-image img,.article-photo img,.hub-tile img,.region-card img,.character-card img,.gallery-card img,.rs-feature img) { transition:none!important }
   .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.portal-card,.hub-tile,.region-card,.character-card,.gallery-card,.article-card,.rs-feature):hover { transform:none }
 }
 
 @media(forced-colors:active) {
+  .atlas-app [data-card] { background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important }
   .atlas-app :is(.portal-button,.atlas-button,.rs-pill,.portal-card,.hub-tile,.region-card,.character-card,.gallery-card,.article-card,.rs-feature) {
     border:1px solid ButtonText;
     box-shadow:none;

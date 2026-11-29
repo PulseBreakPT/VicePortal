@@ -31,22 +31,22 @@ export default function ViceFitsPage({atlas}){
  const share=async()=>{const url=new URL(window.location.href);url.search=shareQuery({...look,ids});url.hash='';setShareLink(url.href);try{await navigator.clipboard.writeText(url.href);setNotice('Share link copied.');}catch{setNotice('Copy the link below to share this look.');}};
  const changeView=v=>{setView(v);setCategory('All');setLimit(24);};
  return <section className="vice-fits" data-testid="vice-fits">
-  <div className="fits-intro"><div><span className="portal-kicker">THE WARDROBE</span><h2>Make the city your runway.</h2><p>Browse source-listed clothes and looks, track down the shops, and build a wardrobe without leaving the atlas.</p></div><div className="fits-count"><Shirt size={24}/><strong>{index.items.length.toLocaleString('en-US')}</strong><span>catalog entries</span></div></div>
+  <div data-card="panel" className="fits-intro"><div><span className="portal-kicker">THE WARDROBE</span><h2>Make the city your runway.</h2><p>Browse source-listed clothes and looks, track down the shops, and build a wardrobe without leaving the atlas.</p></div><div className="fits-count"><Shirt size={24}/><strong>{index.items.length.toLocaleString('en-US')}</strong><span>catalog entries</span></div></div>
   <div className="fits-links"><Link to="/archive/fashion">Fashion archive <ArrowUpRight size={14}/></Link><Link to="/archive/stores-services/clothing-stores">Clothing stores <ArrowUpRight size={14}/></Link><Link to="/archive/stores-services/beauty-salons">Beauty salons <ArrowUpRight size={14}/></Link><Link to="/archive/stores-services/tattoo-studios">Tattoo studios <ArrowUpRight size={14}/></Link></div>
   <div className="fits-layout">
    <div className="fits-library">
     <div className="fits-tabs" role="group" aria-label="Catalog view">{['Pieces','Outfits','Stores'].map(v=><button type="button" key={v} aria-pressed={view===v} onClick={()=>changeView(v)}>{v}</button>)}</div>
     <label className="portal-input fits-search"><Search size={18}/><input aria-label="Search fashion" placeholder="Find your next piece..." value={query} onChange={e=>{setQuery(e.target.value);setLimit(24);}}/></label>
     {view!=='Stores'&&<div className="fits-filters"><SiteSelect label="Clothing category" value={category} options={categories} onChange={v=>{setCategory(v);setLimit(24);}}/><SiteSelect label="Store" value={store} options={availableStores} searchable onChange={v=>{setStore(v);setLimit(24);}}/></div>}
-    {view==='Stores'?<div className="fits-grid">{index.stores.filter(s=>s.title.toLowerCase().includes(query.toLowerCase())).map(s=><article key={s.id} className="fits-card"><MapPin size={22}/><Link to={s.path}><h3>{s.title}</h3></Link><small>{s.category}</small><button type="button" className="portal-button" onClick={()=>{changeView('Pieces');setQuery('');setStore(s.id);}}>Browse linked pieces</button></article>)}</div>:<>
-    <p className="portal-muted" aria-live="polite">{visible.length.toLocaleString('en-US')} results</p><div className="fits-grid">{visible.slice(0,limit).map(e=><article key={e.id} className="fits-card">
+    {view==='Stores'?<div className="fits-grid">{index.stores.filter(s=>s.title.toLowerCase().includes(query.toLowerCase())).map(s=><article data-card="compact" data-card-action key={s.id} className="fits-card"><MapPin size={22}/><Link to={s.path}><h3>{s.title}</h3></Link><small>{s.category}</small><button type="button" className="portal-button" onClick={()=>{changeView('Pieces');setQuery('');setStore(s.id);}}>Browse linked pieces</button></article>)}</div>:<>
+    <p className="portal-muted" aria-live="polite">{visible.length.toLocaleString('en-US')} results</p><div className="fits-grid">{visible.slice(0,limit).map(e=><article data-card="compact" data-card-action key={e.id} className="fits-card">
      <Link to={e.path} className="fits-media">{e.image&&!e.placeholderImage?<img src={e.image} alt="" loading="lazy"/>:<Shirt size={34} aria-hidden="true"/>}</Link>
      <small>{classification(e)}</small><Link to={e.path}><h3>{e.title}</h3></Link><strong>{priceLabel(priceRange(e))}</strong>
      {index.matches.get(e.id)?.length?<div className="fits-shops">{index.matches.get(e.id).map(s=><Link key={s.id} to={s.path}><MapPin size={13}/>{s.title}</Link>)}</div>:<small>Store match not verified</small>}
      <button className="portal-button" type="button" disabled={ids.includes(e.id)||ids.length>=30} onClick={()=>add(e.id)}><Plus size={16}/>{ids.includes(e.id)?'Added':'Add to look'}</button>
     </article>)}</div>{!visible.length&&<p>No matching entries. Try a different filter.</p>}{visible.length>limit&&<button className="portal-button fits-more" type="button" onClick={()=>setLimit(n=>n+24)}>Load more</button>}</>}
    </div>
-   <aside className="fits-builder" aria-label="Outfit planner">
+   <aside data-card="panel" className="fits-builder" aria-label="Outfit planner">
     <span className="portal-kicker">OUTFIT PLANNER</span><h2>Your look</h2>
     <label className="fits-field">Look name<input value={look.name} maxLength={80} onChange={e=>update('name',e.target.value)}/></label>
     <div className="fits-field"><span>Character</span><SiteSelect label="Character" value={look.character} options={['Unspecified','Jason','Lucia']} onChange={v=>update('character',v)}/></div>
