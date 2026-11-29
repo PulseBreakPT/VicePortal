@@ -10,6 +10,9 @@
 /* The source link is not a decorative caption; retain it as attribution. */
 .atlas-app .portal-card-copy>a[target="_blank"]{display:block;text-align:center}
 .atlas-app .town-hub-grid :is(.hub-progress-preview,.hub-field-preview){display:none!important}
+.atlas-app .town-hub-grid .hub-tile>img.hub-cover-photo{
+ display:block!important;opacity:1!important;visibility:visible!important;filter:none;
+}
 .atlas-app.va-architecture[data-atlas-area="home"] .home-carousel-destinations .hub-tile{min-height:clamp(150px,18vw,260px)}
 .atlas-app :is(.region-card-copy,.character-card-copy,.hub-tile-caption,.gallery-overlay,.pause-map-caption,.pause-photo-caption){text-align:center}
 .atlas-app .region-card-copy>div{width:100%;min-width:0}
