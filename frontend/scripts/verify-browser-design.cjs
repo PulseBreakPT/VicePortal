@@ -50,6 +50,18 @@ const routes=[
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
     assert.equal(await page.locator('main h1').evaluate(el=>getComputedStyle(el).textAlign),'center',name+' heading alignment');
+    assert.equal(await page.locator('img[src*="leonida-night"],img[src*="hub-map"],.night-map').count(),0,name+' obsolete purple map');
+    if(name==='map'){
+      const cards=page.locator('.region-explorer-card');
+      assert.equal(await cards.count(),6);
+      const positions=await cards.evaluateAll(els=>els.map(e=>({x:e.offsetLeft,y:e.offsetTop})));
+      assert.ok(positions[1].x>positions[0].x&&positions[1].y===positions[0].y,'region choices must be side by side');
+      await page.getByTestId('map-select-leonida-keys').click();
+      assert.equal(await page.getByTestId('map-selected-region').textContent(),'Leonida Keys');
+      assert.equal(await page.getByTestId('map-select-leonida-keys').getAttribute('aria-pressed'),'true');
+      assert.match(await page.getByTestId('map-region-explore').getAttribute('href'),/regions\/leonida-keys$/);
+      await page.getByTestId('map-select-vice-city').click();
+    }
     const titlePaint=await page.locator('main h1').evaluate(el=>{
       const leaves=[...el.querySelectorAll('.neon-cipher-original')];
       const nodes=leaves.length?leaves:[el];

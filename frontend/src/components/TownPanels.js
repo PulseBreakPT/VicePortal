@@ -1,14 +1,11 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, MapPin, Minus, Plus, RotateCcw } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { DialogDescription, DialogTitle } from './ui/dialog';
-import { NightMap, pauseItems } from './Hero';
-import { image, regions } from '../data/catalog';
+import { pauseItems } from './Hero';
+import { RegionExplorer } from './RegionExplorer';
+import { image } from '../data/catalog';
 
-export const MapPanel = ({ open }) => {
-  const [selected, setSelected] = useState(regions[0]);
-  const [zoom, setZoom] = useState(1);
-  return <div className="map-panel"><div className="map-panel-heading"><span className="eyebrow">LEONIDA / FIELD MAP</span><DialogTitle data-testid="map-title">Get your bearings.</DialogTitle><DialogDescription data-testid="map-description">Six regions to get to know. Pick one and take a closer look.</DialogDescription></div><div className="map-panel-layout"><div className="map-region-list">{regions.map(region => <button className={selected.id === region.id ? 'active' : ''} key={region.id} data-testid={`map-select-${region.id}`} aria-pressed={selected.id === region.id} onClick={() => setSelected(region)}><span>{region.number}</span><div><strong>{region.title}</strong><small>{region.category}</small></div><ArrowUpRight size={17}/></button>)}<p className="map-overview-note" data-testid="map-overview-note">Visual region overview, not a navigable gameplay map. Cartography sourced from GTA Town.</p></div><div className="map-panel-stage"><div className="map-zoom-viewport" data-testid="map-viewport" data-lenis-prevent><div className="map-zoom-content" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}><NightMap/></div></div><div className="map-zoom-controls"><button data-testid="map-zoom-in" aria-label="Zoom in" onClick={() => setZoom(Math.min(2, zoom + .25))} disabled={zoom >= 2}><Plus size={17}/></button><button data-testid="map-zoom-out" aria-label="Zoom out" onClick={() => setZoom(Math.max(1, zoom - .25))} disabled={zoom <= 1}><Minus size={17}/></button><button data-testid="map-zoom-reset" aria-label="Reset map zoom" onClick={() => setZoom(1)}><RotateCcw size={15}/></button></div><button className="map-place-preview" data-testid="map-region-explore" onClick={() => open({ type: 'detail', item: selected })}><img src={selected.image} alt={selected.title}/><span><small><MapPin size={11}/>{selected.category}</small><strong data-testid="map-selected-region">{selected.title}</strong><span>Open region file <ArrowRight size={13}/></span></span></button></div></div></div>;
-};
+export const MapPanel = ({ open }) => <div className="map-panel"><div className="map-panel-heading"><DialogTitle data-testid="map-title">Regions of Leonida</DialogTitle><DialogDescription data-testid="map-description">Select a region to view its profile.</DialogDescription></div><RegionExplorer onExplore={item=>open({type:'detail',item})}/></div>;
 
 export const MenuPanel = ({ open, setModal, saved }) => {
   const [selected, setSelected] = useState(pauseItems[0]);

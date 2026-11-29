@@ -5,7 +5,7 @@ import { image, officialUrl } from './catalog';
 const rows = [
   ['experience','The experience',null,'The camera never tells the whole story. See Leonida through Rockstar’s trailers, artwork and location reveals.','rs-launch'],
   ['explore','Leonida',null,'The postcard only gets you so far. From Vice City to the Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga.','vice_city_11'],
-  ['map','Map','explore','Every road leads somewhere. Get your bearings across six introduced regions. Illustrated reference, not an in-game map.','hub-map'],
+  ['map','Map','explore','Explore the six regions of Leonida.','vice_city_11'],
   ['regions','Regions','explore','Six regions. Plenty of different scenery. Six corners of Leonida, with official imagery and traceable sources.','leonida_keys_01'],
   ['locations','Locations','explore','The view changes when you leave the main road. From downtown streets to island roads and the wild interior.','vice_city_06'],
   ['activities','Activities','explore','There is more to life than the main story. Things to do, where to find them and what they require.','vice_city_05'],
