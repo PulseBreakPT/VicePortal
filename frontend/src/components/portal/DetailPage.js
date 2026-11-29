@@ -14,6 +14,7 @@ import { DossierMeta, typeLabel } from './dossier/DossierMeta';
 import { DossierContent } from './dossier/DossierContent';
 import { DossierPager } from './dossier/DossierPager';
 import { buildDossier } from './dossier/universalDossier.mjs';
+import { entryThemeFor, entryThemeStyle } from '../../data/locationThemes';
 
 export default function DetailPage({item,atlas}) {
   const [expanded,setExpanded]=useState(false);
@@ -30,7 +31,8 @@ export default function DetailPage({item,atlas}) {
   const {subtitle}=view;
   const meta={...item,attributes:Object.fromEntries(view.facts.map(({name,value})=>[name,value])),description:'',paragraphs:view.sections.flatMap(s=>s.paragraphs||[])};
   const mode=item.kind==='Radio station'?'radio':item.kind==='Character'?'person':item.kind==='Weapon'?'weapon':item.kind==='Vehicle'?'object':['Image','Artwork'].includes(item.kind)?'gallery':item.kind==='Video'?'video':'landscape';
-  return <article className={`dossier-v2 record-${mode}`} data-testid="dossier-page"><Breadcrumbs section={section} item={item}/>
+  const entryTheme=entryThemeFor(item);
+  return <article className={`dossier-v2 record-${mode} ${entryTheme?`${entryTheme.kind}-detail-theme`:''}`} data-entry-theme={entryTheme?.label} style={entryThemeStyle(item)} data-testid="dossier-page"><Breadcrumbs section={section} item={item}/>
     <header className="record-heading"><div className="record-heading-copy"><div className="record-heading-kicker"><span data-testid="detail-kind">{typeLabel(item)}</span><span className={`record-status-label ${item.status==='Official source'?'is-official':''}`} data-testid="detail-status">{item.status}</span></div><h1 data-testid="detail-title"><NeonCipher value={item.title} block/></h1>{subtitle&&<p data-testid="detail-subtitle">{subtitle}</p>}</div><div className="record-heading-actions"><SaveButton item={item} saved={atlas.saved} toggleSave={atlas.toggleSave} prefix="detail-save" text compact/><button type="button" className="record-share" title="Copy page link" aria-label="Copy page link" onClick={share} data-testid="detail-share"><Share2 size={17}/></button></div></header>
     <div className={`record-stage ${expanded?'is-expanded':''}`} data-testid="detail-stage"><DossierMedia key={item.id} item={item} expanded={expanded} setExpanded={setExpanded} onDimensions={setDimensions}/><DossierMeta item={meta} section={section} atlas={atlas} task={task} dimensions={dimensions}/></div>
     <DossierContent item={item} atlas={atlas} view={view} related={related}/>
