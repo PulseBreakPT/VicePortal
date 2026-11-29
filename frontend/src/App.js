@@ -43,6 +43,7 @@ import './RockstarCards.css';
 import './LocationThemes.css';
 import './VisualArchitecture.css';
 import './EditorialPages.css';
+import './EditorialPolish.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
