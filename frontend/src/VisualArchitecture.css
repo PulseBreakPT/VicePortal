@@ -1,0 +1,232 @@
+
+/* Vice Atlas / Visual Architecture.
+   Shared editorial tokens. Loaded after the existing entity palettes.
+   Keep the data and interaction layers untouched. */
+.atlas-app.va-architecture {
+  --va-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --va-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --va-ink: var(--gta-cream,#fff4d3);
+  --va-muted: #d3cbdf;
+  --va-night: #111222;
+  --va-scene: #24213b;
+  --va-accent: var(--section-accent,#ffb2c6);
+  --va-space: clamp(24px,5vw,88px);
+  --va-chapter: clamp(64px,9vw,152px);
+  --va-gap: clamp(14px,2vw,32px);
+  --va-radius: clamp(16px,2vw,30px);
+  --va-ease: cubic-bezier(.16,1,.3,1);
+  --va-title: clamp(48px,7vw,112px);
+  --va-subtitle: clamp(34px,4.2vw,76px);
+  --va-small: clamp(15px,1.3vw,19px);
+  font-family: var(--va-body);
+  background: radial-gradient(ellipse at 86% 0%, color-mix(in srgb,var(--va-accent) 9%,transparent),transparent 38rem),linear-gradient(180deg,var(--va-scene),var(--va-night) 48rem,#141526);
+}
+.va-architecture[data-atlas-area="explore"]{--va-scene:#172d39}
+.va-architecture[data-atlas-area="story"]{--va-scene:#322139}
+.va-architecture[data-atlas-area="garage"]{--va-scene:#302636}
+.va-architecture[data-atlas-area="weapons"]{--va-scene:#35282c}
+.va-architecture[data-atlas-area="media"]{--va-scene:#24253d}
+.va-architecture[data-atlas-area="universe"]{--va-scene:#2c2342}
+.va-architecture[data-atlas-area="progress"]{--va-scene:#1b3035}
+.va-architecture[data-atlas-area="news"]{--va-scene:#332538}
+.va-architecture[data-atlas-area="guides"]{--va-scene:#302b37}
+.va-architecture :is(.pause-title,.section-title,.world-panorama-copy h2,.characters-intro h2,.portal-hero h1,.record-heading h1,.record-related-heading h2,.portal-section-heading h2,.town-section-title,.rs-editorial-intro h2,.town-experience-copy h2,.experience-page-heading h1,.footer-headline-row h2){
+  font-family:var(--va-display);font-weight:800;letter-spacing:-.018em;line-height:.96;text-wrap:balance;
+}
+.va-architecture :is(.section-title,.world-panorama-copy h2,.characters-intro h2,.town-experience-copy h2,.rs-editorial-intro h2){font-size:var(--va-title)}
+.va-architecture :is(.section-description p,.characters-intro>p,.world-panorama-description>p,.portal-hero p,.record-heading p,.record-prose>p,.rs-editorial-intro>p){font-size:var(--va-small);line-height:1.75;color:var(--va-muted)}
+.va-architecture :is(.eyebrow,.portal-kicker,.record-heading-kicker){font-weight:700;letter-spacing:.085em}
+.va-architecture .section-title{margin-bottom:0}
+.va-architecture .section-heading{gap:var(--va-gap);align-items:end;margin-bottom:clamp(28px,5vw,78px)}
+.va-architecture .section-description{max-width:38ch}
+.va-architecture .section{padding-block:var(--va-chapter)}
+/* 1 — The full-viewport opening. The existing pause interface lives just below. */
+.va-architecture .va-home-opening{position:relative}
+.va-architecture .va-opening-scene{
+  position:relative;isolation:isolate;min-height:clamp(580px,calc(100svh - 30px),1100px);
+  overflow:hidden;display:flex;align-items:flex-end;padding:clamp(108px,15vh,190px) var(--va-space) clamp(44px,9vh,112px);
+  background:#262139;
+}
+.va-architecture .va-opening-art{position:absolute;inset:-8% 0;z-index:-3;display:block;width:100%;height:116%}
+.va-architecture .va-opening-art img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+.va-architecture .va-opening-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(0deg,#111222 0%,#111222d6 13%,#11122225 57%,transparent 80%),linear-gradient(90deg,#121222b3 0%,#12122240 53%,transparent 78%),linear-gradient(180deg,#1212228c,transparent 23%)}
+.va-architecture .va-opening-copy{position:relative;width:min(900px,100%);color:var(--va-ink)}
+.va-architecture .va-opening-copy .pause-overline{font:700 12px/1.5 var(--va-body);letter-spacing:.15em;color:#ffe1ed}
+.va-architecture .va-opening-copy .pause-title{font-size:clamp(68px,11vw,168px);line-height:.85;margin:18px 0 24px;color:var(--va-ink);filter:none;text-shadow:0 6px 40px #11122255}
+.va-architecture .va-opening-copy .pause-mask{display:block;overflow:hidden;padding:.05em 0}
+.va-architecture .va-opening-copy .pause-mask>span{display:block}
+.va-architecture .va-opening-copy>p{font-size:clamp(15px,1.6vw,22px);max-width:36ch;line-height:1.55;color:#faf0f5;margin:0 0 26px}
+.va-architecture .va-opening-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 26px;background:#ffb2c6;color:#111222;border-radius:999px;font-weight:800;font-size:14px;transition:background .22s,transform .28s var(--va-ease)}
+.va-architecture .va-opening-cta:hover{background:#ffdfdb;transform:translateY(-2px)}
+.va-architecture .va-opening-credit{position:absolute;bottom:22px;right:var(--va-space);font-size:10px;color:#e1d9e7}
+.va-architecture .pause-home{min-height:0;padding:clamp(35px,6vw,90px) var(--va-space) clamp(54px,7vw,110px);grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);gap:clamp(24px,5vw,90px);background:radial-gradient(ellipse at 90% 30%,#2b2c4b90,transparent 70%)}
+.va-architecture .pause-home .pause-title-area{padding:0 0 18px}
+.va-architecture .va-tools-heading{font:800 var(--va-subtitle)/.95 var(--va-display);color:var(--va-ink);margin:0 0 20px;letter-spacing:-.02em}
+.va-architecture .pause-home .pause-art{height:100%;min-height:480px;max-height:720px;top:auto;align-self:stretch}
+.va-architecture .pause-home .pause-menu{margin-top:20px}
+.va-architecture .pause-home .pause-row{min-height:clamp(72px,6.6vw,98px)}
+/* 2/3 — Image-led composition; preserve utility grids and list views. */
+.va-architecture .town-hub{padding-inline:var(--va-space);padding-block:clamp(42px,6vw,90px)}
+.va-architecture .town-section-title{font-size:var(--va-subtitle);margin-bottom:clamp(24px,4vw,48px)}
+.va-architecture .town-hub-grid{gap:var(--va-gap);grid-auto-rows:clamp(240px,25vw,390px)}
+.va-architecture .hub-tile-caption{left:clamp(18px,2.4vw,36px);right:clamp(18px,2.4vw,36px);bottom:clamp(18px,2.4vw,36px)}
+.va-architecture .hub-tile-caption h3{font:800 clamp(30px,3.8vw,60px)/.95 var(--va-display)}
+.va-architecture .hub-tile-caption p{font-size:13px;line-height:1.5}
+.va-architecture .hub-small{height:auto}
+.va-architecture .town-experience-teaser{aspect-ratio:auto;min-height:clamp(480px,76svh,900px);margin-top:0}
+.va-architecture .town-experience-copy{padding:var(--va-space);max-width:70ch}
+.va-architecture .town-experience-copy h2{margin-block:18px 30px}
+.va-architecture .world-panorama{min-height:clamp(380px,60svh,750px);aspect-ratio:auto;max-height:none;border-radius:var(--va-radius);margin-bottom:var(--va-gap)}
+.va-architecture .world-panorama-copy h2{font-size:clamp(46px,7vw,112px)}
+.va-architecture .region-grid{grid-auto-rows:clamp(230px,23vw,370px);gap:var(--va-gap)}
+.va-architecture .region-grid:not(.is-filtered) .region-vice-city{grid-row:span 2}
+.va-architecture .region-card h3{font-size:clamp(32px,3.7vw,68px);line-height:.95}
+.va-architecture .region-card p{font-size:13px;line-height:1.5}
+.va-architecture .region-card-copy{left:clamp(18px,2.2vw,34px);right:clamp(18px,2.2vw,34px);bottom:clamp(18px,2.2vw,34px)}
+.va-architecture .characters-section{padding:var(--va-chapter) var(--va-space);background:linear-gradient(155deg,#302139,#182937 70%,#111222)}
+.va-architecture .characters-inner{max-width:1600px;margin:auto;gap:clamp(32px,5vw,100px)}
+.va-architecture .character-cards{gap:var(--va-gap)}
+.va-architecture .character-card{aspect-ratio:3/4}
+.va-architecture .character-firstname{font-size:clamp(40px,5vw,84px)}
+.va-architecture .character-firstname>span{font-size:.68em}
+.va-architecture .article-grid{gap:var(--va-gap)}
+.va-architecture .article-title h3{font:800 clamp(25px,2.3vw,42px)/1.07 var(--va-display)}
+.va-architecture .article-card>p{font-size:13px;line-height:1.6}
+.va-architecture .gallery-grid{gap:var(--va-gap)}
+.va-architecture .gallery-card{aspect-ratio:16/10}
+.va-architecture .gallery-overlay strong{font:700 clamp(20px,2vw,34px)/1.1 var(--va-display)}
+/* 4 — Chapter light and ambient gradients, inheriting per-entity palettes. */
+.va-architecture .world-section{background:radial-gradient(ellipse at 24% 0%,#243c48a8,transparent 55%),linear-gradient(180deg,#171c30,#111222)}
+.va-architecture .wire-section{background:radial-gradient(ellipse at 90% 20%,#3b284969,transparent 55%)}
+.va-architecture .gallery-section{background:radial-gradient(ellipse at 75% 4%,#35415a70,transparent 60%);border-top:0}
+.va-architecture .rockstar-experience{background:radial-gradient(ellipse at 50% 0%,#41284e85,transparent 45%),#111222}
+.va-architecture .rs-feature{min-height:clamp(420px,65svh,760px)}
+.va-architecture .footer-callout{padding-block:clamp(42px,7vw,110px);background:radial-gradient(ellipse at 18% 0%,#452d4c55,transparent 60%)}
+.va-architecture .portal-layout{gap:clamp(20px,3vw,48px);padding-inline:clamp(20px,3vw,56px);max-width:1920px}
+.va-architecture .portal-sidebar{border-color:#ffffff20}
+.va-architecture .atlas-tree summary,.va-architecture .atlas-tree-single{min-height:44px;font-size:13px}
+.va-architecture .portal-main{min-width:0}
+.va-architecture .portal-hero:not(.tool-hero){min-height:clamp(380px,56svh,690px);border-radius:var(--va-radius);margin-bottom:clamp(30px,5vw,72px)}
+.va-architecture .portal-hero-copy{padding:clamp(26px,4vw,66px);max-width:90%}
+.va-architecture .portal-hero h1{font-size:clamp(48px,6.4vw,100px);color:var(--va-ink)}
+.va-architecture .portal-hero.tool-hero h1{font-size:clamp(40px,5vw,72px)}
+.va-architecture .portal-hero-scrim{background:linear-gradient(0deg,#111222f2,transparent 80%),linear-gradient(90deg,#111222bd,transparent 85%)}
+.va-architecture .object-hero .portal-hero-scrim{background:linear-gradient(90deg,#111222e8,#11122242 70%,transparent),linear-gradient(0deg,#111222b0,transparent 62%)}
+.va-architecture .portal-section-heading h2{font-size:var(--va-subtitle)}
+.va-architecture .catalogue-toolbar{margin-block:clamp(20px,3vw,40px)}
+.va-architecture .catalogue-group-heading{margin-top:clamp(28px,4vw,58px)}
+.va-architecture .portal-grid:not(.is-list){gap:var(--va-gap)}
+.va-architecture .cinematic-catalogue .portal-grid:not(.is-list)>.portal-card{min-height:clamp(320px,29vw,480px)}
+.va-architecture .cinematic-catalogue .portal-grid:not(.is-list)>.person-card{min-height:clamp(430px,39vw,620px)}
+.va-architecture .cinematic-catalogue.catalogue-media .portal-grid:not(.is-list)>.portal-card,
+.va-architecture .cinematic-catalogue.catalogue-world .portal-grid:not(.is-list)>.portal-card:not(.person-card){min-height:clamp(300px,26vw,420px)}
+.va-architecture .portal-grid:not(.is-list) .portal-card-copy h3{font-size:clamp(28px,2.6vw,43px);line-height:.98;color:var(--location-accent,#fff)}
+.va-architecture .portal-grid:not(.is-list) .portal-card-copy p{font-size:13px}
+.va-architecture .portal-grid:not(.is-list) .portal-card[data-media-evidence="placeholder"] .portal-card-image img{object-fit:contain;opacity:.65;padding:clamp(12px,2vw,28px)}
+/* 5 — Editorial dossiers. Keep the data table, sources and expanded-media mode. */
+.va-architecture .dossier-v2{--record-border:color-mix(in srgb,var(--location-accent,var(--va-accent)) 25%,#292a40)}
+.va-architecture .record-heading{padding-block:clamp(14px,3vw,42px);gap:var(--va-gap)}
+.va-architecture .record-heading h1{font-size:clamp(54px,7.3vw,118px);line-height:.94;margin-block:20px;filter:none;-webkit-text-stroke:0}
+.va-architecture .record-media-panel{border-radius:var(--va-radius);box-shadow:none}
+.va-architecture .record-media-toolbar{min-height:52px;padding-inline:clamp(14px,2vw,24px)}
+.va-architecture .record-media-toolbar :is(button,a){min-height:44px;min-width:44px}
+.va-architecture .record-stage{gap:var(--va-gap)}
+.va-architecture .record-reading-grid{gap:clamp(24px,5vw,80px);padding-block:clamp(36px,6vw,96px)}
+.va-architecture .record-reading-section{padding-bottom:clamp(30px,5vw,68px)}
+.va-architecture .record-section-title{align-items:baseline;gap:16px;margin-bottom:clamp(20px,3vw,40px)}
+.va-architecture .record-section-title h2{font:800 clamp(30px,3.4vw,56px)/1 var(--va-display);color:var(--location-accent,var(--va-ink))}
+.va-architecture .record-section-title>span{background:transparent;border:0;color:var(--location-accent,var(--va-accent));font-size:13px}
+.va-architecture .record-prose>p{max-width:68ch}
+.va-architecture .record-prose>p.record-lead{font-size:clamp(19px,2vw,29px);line-height:1.55;color:var(--va-ink)}
+.va-architecture .record-specifications dt,.va-architecture .record-specifications dd{font-size:clamp(13px,1.2vw,16px);line-height:1.5}
+.va-architecture .record-section-nav{gap:clamp(18px,2.5vw,34px);overflow-x:auto;scrollbar-width:thin;padding-block:20px}
+.va-architecture .record-section-nav>a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.va-architecture .record-related-heading h2{font-size:var(--va-subtitle)}
+/* 6 — Motion follows the scene, not each component independently. */
+.va-architecture .va-opening-art{transform-origin:50% 45%}
+.va-architecture :is(.portal-hero,.world-panorama,.town-experience-teaser) img{transform-origin:center}
+.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.filter-button,.site-filter-trigger,.site-destinations-trigger){min-height:44px}
+.va-architecture :is(.portal-button,.atlas-button,.rs-pill){font-size:14px}
+.va-architecture :is(.portal-button,.atlas-button,.rs-pill,.va-opening-cta):active{transform:scale(.97)}
+.va-architecture :is(a,button,summary,input,select):focus-visible{outline:2px solid var(--location-accent,var(--va-accent));outline-offset:4px}
+@media(min-width:1050px){
+  .va-architecture .gallery-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .va-architecture .gallery-grid>.gallery-card{grid-column:span 4}
+  .va-architecture .gallery-grid>.gallery-card:nth-child(6n+1),.va-architecture .gallery-grid>.gallery-card:nth-child(6n+2){grid-column:span 6}
+  .va-architecture .gallery-grid>.gallery-card:nth-child(6n+3){grid-column:span 8}
+  .va-architecture :is(.record-person,.record-landscape,.record-gallery) .record-stage:not(.is-expanded){grid-template-columns:minmax(0,1fr)}
+  .va-architecture :is(.record-person,.record-landscape,.record-gallery) .record-stage:not(.is-expanded) .record-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+  .va-architecture :is(.record-person,.record-landscape,.record-gallery) .record-stage:not(.is-expanded) .record-meta-heading{grid-column:1/-1}
+  .va-architecture :is(.record-person,.record-landscape,.record-gallery) .record-stage:not(.is-expanded) .record-quick-facts{grid-row:span 3}
+}
+@media(max-width:950px){
+  .va-architecture .pause-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .va-architecture .pause-home .pause-art{min-height:350px}
+  .va-architecture .region-grid{grid-auto-rows:clamp(220px,32vw,340px)}
+  .va-architecture .characters-inner{gap:26px}
+  .va-architecture .portal-hero:not(.tool-hero){min-height:clamp(340px,50svh,550px)}
+}
+@media(max-width:650px){
+  .atlas-app.va-architecture{--va-space:20px;--va-chapter:58px;--va-gap:14px;--va-radius:18px}
+  .va-architecture .va-opening-scene{min-height:calc(100svh - 30px);padding-top:110px;padding-bottom:72px}
+  .va-architecture .va-opening-art img{object-position:center 35%}
+  .va-architecture .va-opening-shade{background:linear-gradient(0deg,#111222 0%,#111222da 15%,#1112221c 67%,transparent 83%),linear-gradient(180deg,#1112229c,transparent 25%)}
+  .va-architecture .va-opening-copy .pause-title{font-size:clamp(60px,14vw,94px)}
+  .va-architecture .va-opening-copy .pause-overline{font-size:10px}
+  .va-architecture .va-opening-credit{font-size:9px}
+  .va-architecture .pause-home{grid-template-columns:1fr;padding-block:36px 64px;gap:0}
+  .va-architecture .pause-home .pause-title-area{grid-row:1}
+  .va-architecture .pause-home .pause-art{grid-row:2;min-height:0;height:clamp(240px,72vw,390px);margin:12px 0;width:100%;top:auto}
+  .va-architecture .pause-home .pause-menu{grid-row:3;margin-top:12px}
+  .va-architecture .pause-home .pause-row{min-height:74px}
+  .va-architecture .section-heading{display:block}
+  .va-architecture .section-description{margin-top:20px}
+  .va-architecture .town-hub-grid{grid-auto-rows:250px;gap:12px}
+  .va-architecture .hub-tile-caption{left:15px;right:15px;bottom:17px}
+  .va-architecture .hub-tile-caption h3{font-size:clamp(28px,7vw,38px)}
+  .va-architecture .hub-tile-caption p{font-size:11px}
+  .va-architecture .town-experience-teaser{min-height:clamp(440px,72svh,660px);align-items:end}
+  .va-architecture .town-experience-copy{padding-bottom:60px}
+  .va-architecture .world-panorama{min-height:460px}
+  .va-architecture .world-panorama-copy h2{font-size:clamp(42px,11vw,62px)}
+  .va-architecture .region-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:300px}
+  .va-architecture .region-grid>.region-card,.va-architecture .region-grid.is-filtered>.region-card{grid-column:1!important;grid-row:auto!important}
+  .va-architecture .region-grid>.region-vice-city{min-height:350px}
+  .va-architecture .region-card h3{font-size:clamp(36px,9vw,54px)}
+  .va-architecture .character-cards{display:grid;grid-template-columns:1fr;gap:18px}
+  .va-architecture .character-card{aspect-ratio:4/5;max-height:580px;transform:none}
+  .va-architecture .character-firstname{font-size:clamp(54px,13vw,78px)}
+  .va-architecture .gallery-grid{grid-template-columns:1fr}
+  .va-architecture .gallery-card{aspect-ratio:16/10}
+  .va-architecture .rs-feature{min-height:440px}
+  .va-architecture .portal-layout{padding-inline:18px}
+  .va-architecture .portal-hero:not(.tool-hero){margin-inline:0;min-height:370px}
+  .va-architecture .portal-hero-copy{max-width:100%;padding:24px}
+  .va-architecture .portal-hero h1{font-size:clamp(44px,11vw,65px)}
+  .va-architecture .portal-hero-index{font-size:11px}
+  .va-architecture .portal-hero p{font-size:14px}
+  .va-architecture .record-heading h1{font-size:clamp(46px,12vw,72px);overflow-wrap:anywhere}
+  .va-architecture .record-heading-actions{margin-top:18px}
+  .va-architecture .record-meta{gap:16px}
+  .va-architecture .record-prose>p{font-size:15px}
+  .va-architecture .record-section-title h2{font-size:clamp(28px,7vw,40px)}
+  .va-architecture .record-specifications dd{overflow-wrap:anywhere}
+}
+@media(max-width:359px){
+  .va-architecture .va-opening-copy .pause-title{font-size:15vw}
+  .va-architecture .town-hub-grid{grid-template-columns:1fr}
+  .va-architecture .town-hub-grid>.hub-tile{grid-column:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .va-architecture .va-opening-art{transform:none!important}
+  .va-architecture .va-opening-cta{transition:none!important;transform:none!important}
+}
+@media(forced-colors:active){
+  .va-architecture .va-opening-copy,.va-architecture .va-opening-copy .pause-title{color:CanvasText;text-shadow:none}
+  .va-architecture .va-opening-cta{color:ButtonText;background:ButtonFace;border:1px solid ButtonText}
+  .va-architecture .record-media-panel,.va-architecture .portal-hero{border:1px solid CanvasText}
+}
+@media print{
+  .va-architecture .va-opening-scene{min-height:0;padding:20px;background:none;color:black}
+  .va-architecture .va-opening-art,.va-architecture .va-opening-shade,.va-architecture .va-opening-cta{display:none}
+}

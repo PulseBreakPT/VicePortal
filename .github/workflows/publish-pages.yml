@@ -68,6 +68,8 @@ jobs:
         run: node scripts/verify-neon-cipher.mjs
       - name: Verify smooth motion system
         run: node scripts/verify-smooth.mjs
+      - name: Verify global visual architecture integration
+        run: node scripts/verify-visual-architecture.mjs
       - name: Verify cinematic catalogue organization
         run: node scripts/verify-catalogue.mjs
       - name: Verify Vice Fits wardrobe model
