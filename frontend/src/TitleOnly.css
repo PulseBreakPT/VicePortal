@@ -1,0 +1,77 @@
+/* User preference: title-only image cards and centred editorial headlines.
+   Preserve record data, full descriptions on detail pages, source attribution,
+   accessible link names, map labels, interactive controls and filters. */
+.atlas-app :is(.region-card .region-label,.region-card .card-eyebrow,.region-card-copy p,.character-card .character-read,.gallery-card .gallery-overlay small,.hub-tile-caption p,.hub-tile-caption .hub-editorial-label,.hub-map-chip,.article-photo .article-category,.article-card .article-meta,.article-card>p,.pause-row-copy>span,.pause-row-index,.pause-map-caption small,.pause-photo-caption small,.hub-banner-copy .hub-editorial-label,.hub-banner-copy>p,.town-experience-copy>.portal-kicker,.rs-feature-copy>span,.rs-feature-copy>p,.directory-group small,.portal-map-preview small,.portal-map-preview>span>span,.map-place-preview small,.map-place-preview>span>span,.town-menu-art>div>span,.town-menu-art p,.portal-search-result small,.fits-card:has(.fits-media)>small,.record-pager>a:has(img) small){
+ display:none!important;
+}
+.atlas-app .portal-card .portal-card-image>span,
+.atlas-app .portal-card .portal-card-copy>.record-status,
+.atlas-app .portal-card .portal-card-copy>p{display:none!important}
+/* The source link is not a decorative caption; retain it as attribution. */
+.atlas-app .portal-card-copy>a[target="_blank"]{display:block;text-align:center}
+.atlas-app .town-hub-grid :is(.hub-progress-preview,.hub-field-preview){display:none!important}
+.atlas-app.va-architecture[data-atlas-area="home"] .home-carousel-destinations .hub-tile{min-height:clamp(150px,18vw,260px)}
+.atlas-app :is(.region-card-copy,.character-card-copy,.hub-tile-caption,.gallery-overlay,.pause-map-caption,.pause-photo-caption){text-align:center}
+.atlas-app .region-card-copy>div{width:100%;min-width:0}
+.atlas-app .region-card-copy .round-arrow{display:none!important}
+.atlas-app .gallery-overlay>span:first-child{text-align:center;width:100%;min-width:0}
+.atlas-app .gallery-overlay .gallery-expand{position:absolute;right:9px;top:9px}
+.atlas-app .gallery-overlay strong{width:100%;max-width:none;text-align:center}
+.atlas-app .character-firstname{display:block;text-align:center}
+.atlas-app .hub-tile-caption h3{text-align:center}
+.atlas-app .hub-small .hub-tile-caption{padding-inline:14px!important}
+.atlas-app .article-title{position:relative;justify-content:center;text-align:center;min-height:44px}
+.atlas-app .article-title h3{text-align:center;width:100%;padding-inline:20px}
+.atlas-app .article-title>svg{position:absolute;right:0;width:16px}
+.atlas-app .portal-card-copy{text-align:center}
+.atlas-app .portal-card-copy>a:not([target="_blank"]){position:relative;justify-content:center}
+.atlas-app .portal-card-copy h3{text-align:center;width:100%;padding-inline:12px}
+.atlas-app .portal-card-copy>a:not([target="_blank"])>svg{flex-shrink:0;width:16px}
+.atlas-app .pause-map-caption>span:first-child{width:100%;text-align:center}
+.atlas-app .pause-map-caption .pause-map-cta{position:absolute;right:12px;bottom:12px}
+.atlas-app .pause-photo-caption strong{flex:1;text-align:center}
+.atlas-app .fits-card:has(.fits-media) h3{text-align:center}
+/* Major titles are centred independently from the body text and utility controls. */
+.atlas-app.va-architecture :is(main h1,main h2,.footer-headline-row h2,.atlas-footer-index-heading h2,.va-footer-signoff>strong,.rs-feature-copy h3,.directory-group h2){
+ text-align:center!important;text-wrap:balance;
+}
+.atlas-app.va-architecture :is(main h1,main h2,.rs-feature-copy h3){margin-inline:auto}
+.atlas-app.va-architecture .va-opening-copy{margin-inline:auto;text-align:center}
+.atlas-app.va-architecture .va-opening-copy>p{margin-inline:auto}
+.atlas-app.va-architecture .va-opening-copy .pause-title{width:100%}
+.atlas-app.va-architecture .portal-hero .portal-hero-copy{margin-inline:auto;text-align:center;align-self:flex-end}
+.atlas-app.va-architecture .portal-hero .portal-hero-copy p{margin-inline:auto}
+.atlas-app.va-architecture .portal-hero-meta{justify-content:center}
+.atlas-app.va-architecture .section-heading{display:flex;flex-direction:column;align-items:center;text-align:center}
+.atlas-app.va-architecture .section-heading>div{width:100%;text-align:center}
+.atlas-app.va-architecture .section-heading .section-description{max-width:60ch;margin-inline:auto}
+.atlas-app.va-architecture .section-heading .section-description p{margin-inline:auto}
+.atlas-app.va-architecture .world-panorama-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.atlas-app.va-architecture .world-panorama-copy>div{width:100%;text-align:center}
+.atlas-app.va-architecture .world-panorama-description{align-items:center;text-align:center}
+.atlas-app.va-architecture .characters-intro{text-align:center}
+.atlas-app.va-architecture .characters-intro>p{margin-inline:auto}
+.atlas-app.va-architecture .characters-intro .text-link{justify-content:center}
+.atlas-app.va-architecture .town-section-title{max-width:none}
+.atlas-app.va-architecture .town-experience-copy{width:100%;max-width:none;text-align:center;align-items:center}
+.atlas-app.va-architecture .town-experience-copy>div{justify-content:center}
+.atlas-app.va-architecture .rs-feature-copy{width:100%;text-align:center;align-items:center}
+.atlas-app.va-architecture .rs-feature-copy>.rs-pill{margin-inline:auto}
+.atlas-app.va-architecture .record-heading-copy{width:100%;min-width:0;text-align:center}
+.atlas-app.va-architecture .record-heading-copy>p{margin-inline:auto}
+.atlas-app.va-architecture .record-heading-kicker{justify-content:center}
+.atlas-app.va-architecture .record-heading{flex-direction:column;align-items:center}
+.atlas-app.va-architecture .record-heading-actions{justify-content:center}
+.atlas-app.va-architecture .portal-section-heading,.atlas-app.va-architecture .record-related-heading,.atlas-app.va-architecture .atlas-footer-index-heading{flex-direction:column;align-items:center;text-align:center}
+.atlas-app.va-architecture .record-section-title{justify-content:center;text-align:center}
+.atlas-app.va-architecture .record-section-title h2{flex:0 1 auto}
+.atlas-app.va-architecture .catalogue-group-heading h3{text-align:center;flex:1}
+.atlas-app.va-architecture .footer-headline-row{justify-content:center;text-align:center}
+.atlas-app.va-architecture .va-footer-signoff>strong{padding-inline:52px}
+@media(max-width:650px){
+ .atlas-app.va-architecture[data-atlas-area="home"] .home-carousel-destinations .hub-tile{min-height:150px}
+ .atlas-app.va-architecture .section-heading .section-description{margin-top:0}
+ .atlas-app.va-architecture .portal-hero .portal-hero-copy h1{overflow-wrap:anywhere}
+ .atlas-app.va-architecture .record-heading-copy h1{overflow-wrap:anywhere}
+ .atlas-app.va-architecture .va-footer-signoff>strong{padding-inline:24px}
+}
