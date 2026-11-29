@@ -4,14 +4,15 @@ import { Link } from 'react-router-dom';
 import { gallery } from '../data/catalog';
 import { Filters, Logo, Reveal, SectionHeading } from './AtlasUI';
 import { AtlasFooterLinks } from './portal/PortalLayout';
+import './PhotoArchive.css';
 
 export const Gallery = ({ open }) => {
   const [filter, setFilter] = useState('All frames');
   const items = filter === 'All frames' ? gallery : gallery.filter(item => item.category === filter);
   return <section id="gallery" className="section gallery-section" data-testid="gallery-section">
-    <SectionHeading number="04" eyebrow="THE PHOTO ARCHIVE" title={<>OFFICIAL<br/><span className="soft-pink">SCREENSHOTS.</span></>} description="Paradise, caught in the act. Open a shot for the full image and source." id="gallery"/>
+    <SectionHeading number="04" eyebrow="THE PHOTO ARCHIVE" title="Official screenshots." description="Paradise, caught in the act. Open a shot for the full image and source." id="gallery"/>
     <div className="filter-row"><Filters options={['All frames', 'The city', 'The people', 'The wilds']} value={filter} setValue={setFilter} prefix="gallery"/><span className="result-label" data-testid="gallery-result-count">{String(items.length).padStart(2, '0')} FRAMES</span></div>
-    <div className="gallery-grid">{items.map((item, i) => <Reveal data-card="media" data-card-action className="gallery-card" key={item.id} delay={i * .06}><button data-testid={`gallery-open-${item.id}`} aria-label={`View ${item.title}`} onClick={() => open({ type: 'image', item })}><img src={item.image} alt={item.title} loading="lazy" decoding="async"/><span className="gallery-overlay"><span><small data-testid={`gallery-number-${item.id}`}>FRAME {String(gallery.indexOf(item) + 1).padStart(2, '0')}</small><strong data-testid={`gallery-title-${item.id}`}>{item.title}</strong></span><span className="gallery-expand" aria-hidden="true"><Expand size={19}/></span></span></button></Reveal>)}</div>
+    <div className="gallery-grid photo-archive-grid" data-testid="photo-archive-grid" style={{display:"grid",gridTemplateColumns:"repeat(var(--photo-columns, 2), minmax(0, 1fr))",gridAutoFlow:"row",gridTemplateRows:"none",gap:"10px"}}>{items.map(item => <div data-card="media" data-card-action className="gallery-card photo-archive-card" key={item.id} style={{gridColumn:"auto",gridRow:"auto",minWidth:0,width:"100%",height:"auto",aspectRatio:"4 / 3"}}><button data-testid={`gallery-open-${item.id}`} aria-label={`View ${item.title}`} onClick={() => open({ type: 'image', item })}><img src={item.image} alt={item.title} loading="lazy" decoding="async"/><span className="gallery-overlay"><span><small data-testid={`gallery-number-${item.id}`}>FRAME {String(gallery.indexOf(item) + 1).padStart(2, '0')}</small><strong data-testid={`gallery-title-${item.id}`}>{item.title}</strong></span><span className="gallery-expand" aria-hidden="true"><Expand size={19}/></span></span></button></div>)}</div>
     <div className="section-footnote" data-testid="gallery-credit"><Link to="/screenshots">Browse all screenshots <ArrowUpRight size={14}/></Link><span>All images © Rockstar Games</span></div>
   </section>;
 };
