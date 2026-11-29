@@ -37,6 +37,13 @@ jobs:
         run: yarn install --non-interactive --network-timeout 120000
       - name: Download and validate GTA Town creator datasets
         run: node scripts/import-creator-data.mjs
+      - name: Restore last validated licensed data snapshot
+        id: licensed-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: frontend/src/data/openDataV2.json
+          key: licensed-open-v2-${{ hashFiles('frontend/src/data/openDataV2.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: licensed-open-v2-${{ hashFiles('frontend/src/data/openDataV2.mjs') }}-
       - name: Import licensed GTA Atlas and GTA6Gang data
         run: node scripts/import-open-data-v2.mjs
       - name: Import licensed pinned GitHub datasets V3
@@ -45,6 +52,12 @@ jobs:
         run: node scripts/verify-github-data-v3.mjs
       - name: Verify open data V2 import and merge rules
         run: node scripts/verify-open-data-v2.mjs
+      - name: Cache validated licensed data snapshot
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: frontend/src/data/openDataV2.json
+          key: ${{ steps.licensed-cache.outputs.cache-primary-key }}
       - name: Verify Universal Data Engine
         run: node scripts/verify-universal-data.mjs
       - name: Verify creator dataset integration
