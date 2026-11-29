@@ -113,7 +113,6 @@ const routes=[
       const renderedHubCovers=[];
       for(let i=0;i<9;i++){
         const card=hubCards.nth(i);
-        await card.scrollIntoViewIfNeeded();
         const img=card.locator('img.hub-cover-photo');
         assert.equal(await img.count(),1,'destination card '+i+' requires a bundled cover');
         await img.evaluate(el=>el.decode());
