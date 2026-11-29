@@ -33,3 +33,11 @@ const reviewedIds=['activities','animals','radio','mechanics/wanted','vehicles/c
 const reviewedMedia=reviewedIds.map(id=>sectionMedia({id}));
 for(const item of reviewedMedia){assert.equal(item.imageEvidence,'representative');assert.match(item.image,/^https:\/\//);assert.match(item.imageSourceUrl,/^https:\/\//);assert.ok(item.imageSubject&&item.imageFallback);}
 assert.equal(new Set(reviewedMedia.map(item=>item.image)).size,reviewedIds.length,'Unrelated reviewed categories cannot share photos');
+
+// Regression: a curated bicycle cover is only used when no exact vehicle is available.
+const bikeCover=sectionMedia({id:'vehicles/bicycles'});
+assert.equal(bikeCover.imageEvidence,'representative');
+assert.ok(bikeCover.imageSubject&&bikeCover.imageSourceUrl);
+assert.notEqual(bikeCover.image,seed.image);
+assert.equal(sectionMedia({id:'vehicles/bicycles'},[seed]).image,seed.image);
+assert.equal(sectionMedia({id:'archive/vehicles/bicycles'},[seed]).image,seed.image);
