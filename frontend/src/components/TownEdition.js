@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Map, Film, Users, CarFront, Crosshair, Gamepad2, Trophy, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Map, Film, Users, CarFront, Crosshair, Gamepad2, Trophy, Play, ChevronDown, ChevronRight, ListChecks, ScanEye, Wallet, Newspaper, PlayCircle } from 'lucide-react';
 import { image } from '../data/catalog';
 import { Reveal } from './AtlasUI';
-import { quickDestinations, mapDestination } from './homeContent.mjs';
+import { quickDestinations, mapDestination, popularDestinations, compactGroups, compactNewsMedia } from './homeContent.mjs';
 const quickIcons={Map,Film,Users,CarFront,Crosshair,Gamepad2,Trophy};
 
 // Bundled editorial covers are independent of external hosts; media and brands are representative.
@@ -20,3 +20,10 @@ export const ExperienceTeaser = () => <section id="home-film" className="town-ex
 
 // The sole Map destination in the homepage content, directly before the footer.
 export const HomeMapCard=()=> <section className="home-map-section" aria-label="Interactive map" data-testid="home-map-section"><Link to={mapDestination} className="home-map-card" data-card="feature" data-card-action data-testid="home-map-card"><img src={image('vice_city_11')} alt="" loading="lazy" decoding="async"/><span className="home-map-shade"/><span className="home-map-copy"><small>EXPLORE LEONIDA</small><strong>Map</strong></span><span className="home-map-arrow" aria-hidden="true"><ArrowUpRight size={24}/></span></Link></section>;
+
+const compactIcons={Gamepad2,CarFront,ListChecks,ScanEye,Users,Wallet,Newspaper,PlayCircle};
+export const CompactDirectory=()=> <section id="start-here" className="ultra-directory" data-testid="compact-directory">
+ <section aria-labelledby="popular-heading"><h2 id="popular-heading" className="ultra-heading">Popular</h2><nav className="ultra-popular" aria-label="Popular destinations" data-testid="quick-destinations">{popularDestinations.map(([title,path,icon])=>{const Icon=compactIcons[icon];return <Link key={path} to={path} className="ultra-quick-link" data-testid={'quick-'+path.slice(1).replaceAll('/','-')}><Icon size={20} aria-hidden="true"/><span>{title}</span></Link>;})}</nav></section>
+ <section aria-labelledby="database-heading"><h2 id="database-heading" className="ultra-heading">Database</h2><div className="ultra-groups" data-testid="compact-groups">{compactGroups.map((group,i)=><details key={group.title} name="atlas-home-directory" data-testid={'compact-group-'+i}><summary><span>{group.title}</span><small>{group.links.length}</small><ChevronDown size={18} aria-hidden="true"/></summary><ul>{group.links.map(([title,path])=><li key={path}><Link to={path}><span>{title}</span><ChevronRight size={15} aria-hidden="true"/></Link></li>)}</ul></details>)}</div></section>
+ </section>;
+export const CompactNewsMedia=()=> <section id="home-film" className="ultra-news" data-testid="compact-news-media" aria-labelledby="news-media-heading"><h2 id="news-media-heading" className="ultra-heading">News &amp; Media</h2><nav aria-label="News and media">{compactNewsMedia.map(([title,path,icon])=>{const Icon=compactIcons[icon];return <Link key={path} to={path}><Icon size={20} aria-hidden="true"/><span>{title}</span><ChevronRight size={18} aria-hidden="true"/></Link>;})}</nav></section>;
