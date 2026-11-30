@@ -3,7 +3,7 @@ import { Link,useLocation } from 'react-router-dom';
 import { Search, Copy, Check } from 'lucide-react';
 import { cheatCount,cheatPlatform,groupsForCheatRoute } from './cheatsData.mjs';
 import {InlineRecord} from './InlineRecord';
-import {inlineTarget} from '../../data/inlineCatalogue.mjs';
+import {inlineTarget,coalesceInlineItems} from '../../data/inlineCatalogue.mjs';
 import {hideSpoiler} from '../../data/creatorRecords';
 import './CheatsPage.css';
 const normalize=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -18,7 +18,7 @@ export default function CheatsPage({section,items=[],atlas}){
  const groups=groupsForCheatRoute(section.id);
  const {hash}=useLocation();const target=inlineTarget(hash);
  useEffect(()=>{if(target){setQuery('');setCategory('all');}},[target]);
- const visible=items.filter(item=>!hideSpoiler(item,atlas.spoilers));
+ const visible=coalesceInlineItems(items.filter(item=>!hideSpoiler(item,atlas.spoilers)||item.id===target),target,atlas.saved);
  const rows=groups.flatMap(g=>g.records);
  const assigned=new Map(visible.map(e=>[e.id,rows.find(r=>e.source?.replace(/\/$/,'').split('/').pop()===r.id)||rows.find(r=>match(e,r))]));
  const unmatched=visible.filter(item=>!assigned.get(item.id)||initial==='pc');
