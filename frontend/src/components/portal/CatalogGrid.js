@@ -7,7 +7,7 @@ import { SaveButton } from '../AtlasUI';
 import { SiteSelect } from '../ui/site-select';
 import { Popover,PopoverTrigger,PopoverContent } from '../ui/popover';
 import { Checkbox } from '../ui/checkbox';
-import { PAGE_SIZE,initialFilters,visibleItems,layoutFor,groupFor,filterItems,makeGroups,takeGroups,cardSubtitle } from './catalogueModel.mjs';
+import { PAGE_SIZE,collectionDefaults,visibleItems,layoutFor,groupFor,filterItems,makeGroups,takeGroups,cardSubtitle } from './catalogueModel.mjs';
 import { entryThemeFor, entryThemeStyle } from '../../data/locationThemes';
 
 export const CatalogCard = ({item,atlas,prefix='catalog',order=0,groupLabel='',showKind=true,collectionCredit=false}) => {
@@ -22,8 +22,9 @@ const unique=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCo
 const FilterSelect=({label,value,onChange,options,testId})=><div className="catalogue-field"><span>{label}</span><SiteSelect label={label} value={value} onChange={onChange} options={options} testId={testId}/></div>;
 
 export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file',hideCount=false}) => {
- const [filters,setFilters]=useState(initialFilters);
- const [limit,setLimit]=useState(PAGE_SIZE);
+ const defaults=collectionDefaults(section);
+ const [filters,setFilters]=useState(()=>defaults.filters);
+ const [limit,setLimit]=useState(()=>defaults.limit);
  const layout=layoutFor(section);
  const visible=useMemo(()=>visibleItems(items,atlas.spoilers),[items,atlas.spoilers]);
  const vehicleCollection=visible.some(e=>e.kind==='Vehicle');
@@ -36,9 +37,9 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
  const grouped=filters.grouped&&filters.sort==='featured'&&filters.group==='All';
  const ordered=useMemo(()=>makeGroups(found,layout,grouped),[found,layout,grouped]);
  const shown=takeGroups(ordered,limit);
- const active=['kind','maker','vehicleClass','coverage','group','sort'].filter(key=>filters[key]!==initialFilters[key]).length;
- const update=(key,value)=>{setFilters(old=>({...old,[key]:value}));setLimit(PAGE_SIZE);};
- const reset=()=>{setFilters(initialFilters);setLimit(PAGE_SIZE);};
+ const active=['kind','maker','vehicleClass','coverage','group','sort','grouped'].filter(key=>filters[key]!==defaults.filters[key]).length;
+ const update=(key,value)=>{setFilters(old=>({...old,[key]:value}));setLimit(defaults.limit);};
+ const reset=()=>{setFilters(defaults.filters);setLimit(defaults.limit);};
  return <section className={'catalog-section cinematic-catalogue catalogue-'+layout} data-testid={prefix+'-section'}>
    <div className="portal-section-heading"><h2 data-testid={prefix+'-heading'}>{title}</h2>{(!hideCount||found.length!==visible.length)&&<span data-testid={prefix+'-count'} aria-live="polite"><NeonCipher value={String(found.length).padStart(2,'0')} variant="number"/> {found.length===1?'entry':'entries'}</span>}</div>
    <div className="catalogue-toolbar">
@@ -58,7 +59,7 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
      <div className="catalog-view-toggle" role="group" aria-label="Collection layout">{[['grid',LayoutGrid],['list',List]].map(([mode,Icon])=><button type="button" key={mode} aria-label={mode+' view'} title={mode+' view'} aria-pressed={filters.view===mode} onClick={()=>update('view',mode)} data-testid={prefix+'-view-'+mode}><Icon size={17}/></button>)}</div>
    </div>
    <div className="catalogue-result-meta"><span aria-live="polite">Showing {Math.min(limit,found.length)} of {found.length}</span>{(active>0||filters.query)&&<button type="button" onClick={reset}>Clear all <X size={13}/></button>}</div>
-   <div data-testid={prefix+'-results'} className="catalogue-results">{shown.map((group,index)=><section className="catalogue-group" key={group.label} aria-labelledby={prefix+'-group-heading-'+index}>{grouped&&ordered.length>1&&<header className="catalogue-group-heading"><h3 id={prefix+'-group-heading-'+index}>{group.label}</h3><span>{group.total}</span></header>} {(!grouped||ordered.length===1)&&<h3 className="catalogue-sr-only" id={prefix+'-group-heading-'+index}>{group.label}</h3>}<div className={'portal-grid '+(filters.view==='list'?'is-list':'')}>{group.items.map((item,order)=><CatalogCard order={order} item={item} atlas={atlas} key={item.id} prefix={prefix} groupLabel={grouped&&ordered.length>1?group.label:''} showKind={kinds.length>1&&group.label!==item.kind} collectionCredit={Boolean(section&&(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&item.kind==='Vehicle')}/>)}</div></section>)}</div>
+   <div data-testid={prefix+'-results'} className="catalogue-results" data-result-count={found.length}>{shown.map((group,index)=><section className="catalogue-group" key={group.label} aria-labelledby={prefix+'-group-heading-'+index}>{grouped&&ordered.length>1&&<header className="catalogue-group-heading"><h3 id={prefix+'-group-heading-'+index}>{group.label}</h3><span>{group.total}</span></header>} {(!grouped||ordered.length===1)&&<h3 className="catalogue-sr-only" id={prefix+'-group-heading-'+index}>{group.label}</h3>}<div className={'portal-grid '+(filters.view==='list'?'is-list':'')}>{group.items.map((item,order)=><CatalogCard order={order} item={item} atlas={atlas} key={item.id} prefix={prefix} groupLabel={grouped&&ordered.length>1?group.label:''} showKind={kinds.length>1&&group.label!==item.kind} collectionCredit={Boolean(section&&(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&item.kind==='Vehicle')}/>)}</div></section>)}</div>
    {!found.length&&<div className="portal-empty" data-testid={prefix+'-empty'}><Search size={30}/><h2>No matches on file.</h2><p>Try another name or category.</p><button className="portal-button" onClick={reset}>Reset filters</button></div>}
    {found.length>limit&&<div className="catalogue-more"><button type="button" className="portal-button" data-testid={prefix+'-load-more'} onClick={()=>setLimit(old=>old+PAGE_SIZE)}>Load {Math.min(PAGE_SIZE,found.length-limit)} more <ChevronDown size={17}/></button></div>}
  </section>;

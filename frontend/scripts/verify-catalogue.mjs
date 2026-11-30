@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {PAGE_SIZE,initialFilters,visibleItems,layoutFor,groupFor,filterItems,makeGroups,takeGroups} from '../src/components/portal/catalogueModel.mjs';
+import {PAGE_SIZE,initialFilters,collectionDefaults,visibleItems,layoutFor,groupFor,filterItems,makeGroups,takeGroups} from '../src/components/portal/catalogueModel.mjs';
 let checks=0;const check=(condition,message)=>{checks++;assert.ok(condition,message);};
 const vehicle=(id,title,category,group,extra={})=>({id,title,category,kind:'Vehicle',collections:['vehicles/'+group],attributes:{Manufacturer:'Progen'},...extra});
 const rows=[vehicle('a','Emerus','Supercars','super',{vehicleStats:{speed:9}}),vehicle('b','Black Widow Emerus','Street Racer','standout',{placeholderImage:true,vehicleStats:{speed:8}}),vehicle('c','Secret car','Supercars','super',{spoiler:true}),vehicle('d','Tempesta','Supercars','super',{vehicleStats:{speed:7}})];
@@ -17,6 +17,8 @@ check(makeGroups(people.reverse(),'characters')[0].label==='Protagonists','Featu
 check(groupFor({kind:'Character',collections:['characters/supporting','characters/side-contacts']},'characters')==='Side contacts','Specific classification wins');
 for(const [id,layout] of Object.entries({garage:'vehicles','vehicles/super':'vehicles',weapons:'weapons',characters:'characters',regions:'world',missions:'missions',radio:'radio',screenshots:'media',guides:'editorial',progress:'general'}))check(layoutFor({id})===layout,'Layout '+id);
 for(const [id,layout] of Object.entries({'archive/vehicles/supercars':'vehicles','archive/weapons/pistols':'weapons','archive/characters/protagonists':'characters','archive/world/cities':'world','archive/architecture/buildings':'world','archive/story/main-missions':'missions','archive/media/screenshots':'media'}))check(layoutFor({id})===layout,'Archive layout '+id);
+for(const id of ['regions','radio']){const defaults=collectionDefaults({id});check(defaults.filters.grouped===false&&defaults.filters.view==='grid'&&defaults.limit===Infinity,'Complete ungrouped grid '+id);check(makeGroups(rows,'general',defaults.filters.grouped).length===1,'One grid '+id);check(takeGroups(makeGroups(rows,'general',false),defaults.limit)[0].items.length===rows.length,'All entries '+id);}
+check(collectionDefaults({id:'vehicles'}).filters.grouped&&collectionDefaults({id:'vehicles'}).limit===PAGE_SIZE,'Other collections unchanged');
 const many=Array.from({length:559},(_,i)=>vehicle(String(i),'Model '+i,'Supercars',i%2?'super':'standout'));
 const groups=makeGroups(many,'vehicles');
 for(let n=0;n<600;n+=PAGE_SIZE){

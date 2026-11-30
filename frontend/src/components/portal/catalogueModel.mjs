@@ -2,6 +2,9 @@
 import {hideSpoiler} from '../../data/creatorDataModel.mjs';
 export const PAGE_SIZE=24;
 export const initialFilters={query:'',kind:'All',sort:'featured',maker:'All',vehicleClass:'All',coverage:'all',group:'All',view:'grid',grouped:true};
+// These compact collections start with every entry in one grid; the user can still group or sort.
+const flatCollections=new Set(['regions','radio']);
+export const collectionDefaults=section=>{const id=typeof section==='string'?section:section?.id;const flat=flatCollections.has(id);return {filters:{...initialFilters,grouped:!flat},limit:flat?Infinity:PAGE_SIZE};};
 const norm=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const compareText=(a,b)=>String(a).localeCompare(String(b),'en',{numeric:true,sensitivity:'base'});
 export const visibleItems=(items,spoilers)=>items.filter(e=>!hideSpoiler(e,spoilers));

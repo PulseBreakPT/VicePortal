@@ -21,7 +21,7 @@ const server=http.createServer(async(req,res)=>{
 });
 const routes=[
  ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
- ['vehicles','page-title','vehicles'],['weapons','page-title','weapons'],['regions','page-title','regions'],
+ ['vehicles','page-title','vehicles'],['weapons','page-title','weapons'],['regions','page-title','regions'],['radio','page-title','radio'],
  ['map','region-map','map'],['compare','compare-select-0','compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['directory','directory-filter','directory'],['guides/fits','vice-fits','fits'],
  ['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
@@ -73,6 +73,21 @@ const routes=[
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
     assert.equal(await page.locator('main h1').evaluate(el=>getComputedStyle(el).textAlign),'center',name+' heading alignment');
     assert.equal(await page.locator('img[src*="leonida-night"],img[src*="hub-map"],.night-map').count(),0,name+' obsolete purple map');
+    if(['regions','radio'].includes(name)){
+      const results=page.getByTestId('catalog-results');
+      assert.equal(await results.locator('.portal-grid').count(),1,name+' starts with one grid');
+      assert.equal(await results.locator('.catalogue-group-heading').count(),0,name+' has no default category headings');
+      assert.equal(await results.locator('.portal-card').count(),Number(await results.getAttribute('data-result-count')),name+' shows every visible card');
+      assert.equal(await page.getByTestId('catalog-load-more').count(),0,name+' must not paginate');
+      await page.getByTestId('catalog-filter-panel').locator('button').first().click();
+      const grouping=page.getByRole('checkbox',{name:'Group by category'});
+      assert.equal(await grouping.getAttribute('aria-checked'),'false');
+      await grouping.click();
+      assert.ok(await results.locator('.portal-grid').count()>1,name+' can be grouped by the user');
+      await page.getByTestId('catalog-reset-filters').click();
+      assert.equal(await results.locator('.portal-grid').count(),1,name+' reset restores flat grid');
+      await page.keyboard.press('Escape');
+    }
     if(name==='map'){
       const cards=page.locator('.region-explorer-card');
       assert.equal(await cards.count(),6);
