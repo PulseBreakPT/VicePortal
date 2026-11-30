@@ -1,22 +1,13 @@
 import {useMemo} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {sections,sectionById} from '../../data/sections';
-import {entries} from '../../data/portal';
-import {inlineSection} from '../../data/inlineCatalogue.mjs';
+import {catalogueIndex} from '../../data/catalogueIndex';
 import {scopesFor,routePlan,legacyDestination} from '../../data/canonicalNavigation.mjs';
 import {SiteSelect} from '../ui/site-select';
 
-// Build coverage from immutable record membership once. Counts include descendants.
-const covered=new Set();
-for(const entry of entries){
- for(const id of [...(entry.collections||[]),inlineSection(entry)].filter(Boolean)){
-  let section=sectionById[id];
-  while(section&&!covered.has(section.id)){covered.add(section.id);section=sectionById[section.parent];}
- }
-}
 export default function CanonicalScopes({path,selected}){
  const {search}=useLocation();const navigate=useNavigate();
- const options=useMemo(()=>scopesFor(path,sections).filter(s=>covered.has(s.id)||s.id===selected?.id||routePlan(s.id)?.view!=='catalogue'||s.id.startsWith('guides/cheats/')||s.id.startsWith('archive/cheats/')), [path,selected?.id]);
+ const options=useMemo(()=>scopesFor(path,sections).filter(s=>catalogueIndex.scope(path,s.id).length>0||s.id===selected?.id||routePlan(s.id)?.view!=='catalogue'||s.id.startsWith('guides/cheats/')||s.id.startsWith('archive/cheats/')), [path,selected?.id]);
  if(!options.length)return null;
  const choices=[['','Overview / all entries'],...options.map(s=>[s.id,s.title+(s.id.startsWith('archive/')?' · '+(sectionById[s.parent]?.title||'Archive'):'')])];
  const update=id=>{

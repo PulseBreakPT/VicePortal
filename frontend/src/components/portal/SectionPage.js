@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, FileSearch, ArrowRight, HelpCircle, ChevronDown } from 'lucide-react';
 import { entriesFor } from '../../data/portal';
 import { vehicleFeedInfo } from '../../data/vehicleRecords';
-import { sectionById,sections,descendantIds } from '../../data/sections';
-import { entries } from '../../data/portal';
+import { sectionById } from '../../data/sections';
+import { catalogueIndex } from '../../data/catalogueIndex';
 import CreditsPanel from './CreditsPanel';
-import { scopesFor,routePlan } from '../../data/canonicalNavigation.mjs';
+import { routePlan } from '../../data/canonicalNavigation.mjs';
 import { Breadcrumbs, PageHero, Subsections } from './PortalLayout';
 import { CatalogGrid } from './CatalogGrid';
 import {cataloguePresentation} from './cataloguePresentation.mjs';
@@ -29,16 +29,10 @@ const faq=[
 ];
 const Coverage = () => <section data-card="panel" className="coverage-section" data-testid="coverage-status"><div><span className="editorial-state-icon" aria-hidden="true"><FileSearch size={30}/></span><span className="editorial-kicker">ARCHIVE / COVERAGE</span><h2 data-testid="coverage-heading">Nothing on file yet.</h2></div><div><span className="coverage-status" data-testid="coverage-label">PENDING SOURCE CHECK</span><p data-testid="coverage-description">An empty catalogue is not evidence that the feature is missing from GTA VI.</p><p data-testid="coverage-policy">We do not fill gaps with data from other GTA games.</p><div><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="coverage-official-source">Official GTA VI site <ArrowUpRight size={16}/></a><Link to="/guides/getting-started/source-guide" data-testid="coverage-source-policy">Sources and verification <ArrowRight size={16}/></Link></div></div></section>;
 
-// The unfiltered canonical catalogue includes every mapped taxonomy, without cloning records.
-const custom=new Set(['map','progress','radio','guides/fits','compare','weapons/compare','trophies','guides/cheats']);
-const canonicalItems=new Map();
+// Every catalogue uses the same subject ownership policy, including legacy scoped views.
 function collectionItems(section,path){
- if(!path||custom.has(section.id))return entriesFor(section.id);
- if(!canonicalItems.has(path)){
-  const ids=new Set([section.id,...scopesFor(path,sections).filter(s=>routePlan(s.id)?.view!=='overview').map(s=>s.id)].flatMap(descendantIds));
-  canonicalItems.set(path,entries.filter(e=>e.collections.some(c=>ids.has(c))||ids.has(inlineSection(e))));
- }
- return canonicalItems.get(path);
+ const destination=path||routePlan(section.id)?.path;
+ return path?catalogueIndex.root(path):catalogueIndex.scope(destination,section.id);
 }
 export default function SectionPage({section,atlas,canonicalPath}) {
   if(cheatRoute(section.id))return <><Breadcrumbs section={section}/><CheatsPage section={section} items={entriesFor('guides/cheats').filter(e=>inlineSection(e)==='guides/cheats')} atlas={atlas}/></>;
@@ -54,7 +48,7 @@ export default function SectionPage({section,atlas,canonicalPath}) {
     {(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&<p className="portal-muted" data-testid="vehicle-catalogue-source">{vehicleFeedInfo.complete?'Vehicle catalogue.':`${vehicleFeedInfo.count} of ${vehicleFeedInfo.publicListCount} listed vehicles indexed; ${vehicleFeedInfo.hiddenCount} hidden by the source. Enable spoilers to view story-sensitive entries.`}</p>}
     {section.id==='guides/faq'&&<section className="faq-list" data-testid="faq-list"><header className="editorial-faq-intro"><span className="editorial-state-icon" aria-hidden="true"><HelpCircle size={28}/></span><div><span className="editorial-kicker">FIELD GUIDE / HELP</span><h2>Frequently asked questions</h2><p>Find out how the atlas, records and personal progress work.</p></div></header>{faq.map(([q,a],i)=><details key={q}><summary data-testid={`faq-question-${i}`}><span className="faq-number">{String(i+1).padStart(2,'0')}</span><span className="faq-question-text">{q}</span><span className="faq-indicator"><ChevronDown size={20}/></span></summary><p data-testid={`faq-answer-${i}`}>{a}</p></details>)}<a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" className="portal-source-link" data-testid="faq-source">Official GTA VI site <ArrowUpRight size={16}/></a></section>}
     {section.id==='guides/faq'&&items.some(inlineSection)&&<CatalogGrid items={items.filter(inlineSection)} atlas={atlas} section={section}/>}
-    {section.id==='about'&&<CreditsPanel/>}{!progress&&!compare&&section.id!=='guides/faq'&&(items.length?<CatalogGrid items={items} atlas={atlas} section={section} title={section.id==='story'?'The faces behind the story':section.id==='media'?'Straight from the official archive':'The files'}/>:!['map','about'].includes(section.id)&&<Coverage/>)}
+    {section.id==='about'&&<CreditsPanel/>}{!progress&&!compare&&section.id!=='guides/faq'&&(items.length?<CatalogGrid items={items} atlas={atlas} section={section} title={section.id==='gangs'?'Gangs & criminal factions':section.id==='story'?'The faces behind the story':section.id==='media'?'Straight from the official archive':'The files'}/>:!['map','about'].includes(section.id)&&<Coverage/>)}
     {!items.length&&!progress&&!compare&&section.id!=='map'&&section.parent&&<div className="portal-return"><Link to={sectionById[section.parent].path} data-testid="return-parent">Explore {sectionById[section.parent].title}<ArrowRight size={17}/></Link></div>}
   </>;
 }

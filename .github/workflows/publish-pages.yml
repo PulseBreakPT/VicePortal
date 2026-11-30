@@ -181,6 +181,8 @@ jobs:
             frontend/src/data/githubDataV3ImportReport.json
             frontend/public/open-data
           key: ${{ steps.data-snapshot.outputs.cache-primary-key }}
+      - name: Audit semantic ownership of every catalogue record
+        run: node scripts/verify-catalogue-ownership.mjs
       - name: Fingerprint dossier audit inputs
         id: dossier-key
         run: |

@@ -24,7 +24,7 @@ import {hideSpoiler} from './data/creatorRecords';
 import { CompactFooter, PortalLayout } from './components/portal/PortalLayout';
 import SectionPage from './components/portal/SectionPage';
 import CanonicalScopes from './components/portal/CanonicalScopes';
-import {legacyDestination,scopeFor} from './data/canonicalNavigation.mjs';
+import {legacyDestination,scopeFor,routePlan,canonicalPaths} from './data/canonicalNavigation.mjs';
 import {RadioStationDetail} from './components/portal/RadioDirectory';
 import {radioForPath} from './components/portal/radioDirectory.mjs';
 import DetailPage from './components/portal/DetailPage';
@@ -98,6 +98,9 @@ function AtlasApp() {
   if(redirect)return <Navigate replace to={redirect.includes('#')?redirect.split('#')[0]+search+'#'+redirect.split('#')[1]:redirect+search+hash}/>;
   const migration=path==='/directory'?legacyDestination('directory',search,hash):legacySection&&legacyDestination(legacySection.id,search,hash);
   if(migration)return <Navigate replace to={migration}/>;
+  const previousScope=new URLSearchParams(search).get('scope');
+  const currentPlan=previousScope&&routePlan(previousScope);
+  if(canonicalPaths.includes(path)&&previousScope&&sectionById[previousScope]&&currentPlan?.view&&currentPlan.path!==path)return <Navigate replace to={legacyDestination(previousScope,search,hash)}/>;
   return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={home?'home':area?.id||(experience?'experience':'general')} data-route-layout={home?'home':experience?'experience':section?'collection':(item||radioStation)?'record':'state'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
     {home && <RockstarRibbon/>}

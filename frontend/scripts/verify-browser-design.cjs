@@ -27,6 +27,8 @@ const routes=[
  ['saved','page-title','saved'],['guides/fits','vice-fits','fits'],
  ['guides/cheats','cheats-index','cheats'],['guides/cheats/xbox','cheats-index','cheats-xbox'],['guides/cheats/playstation','cheats-index','cheats-ps5'],['archive/cheats','cheats-index','archive-cheats'],['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
 ];
+// Cover all forty canonical pages, in addition to legacy scopes and dossiers.
+for(const [route,marker] of [['gangs','page-title'],['properties','page-title'],['animals','page-title'],['archive/secrets','page-title'],['story/timeline','page-title'],['vehicles/rankings','page-title'],['archive/equipment','page-title'],['archive/items','page-title'],['guides/clothing','page-title'],['brands','page-title'],['archive/stores-services','page-title'],['nightlife','page-title'],['television','page-title'],['archive/digital-world','page-title'],['guides','page-title'],['guides/money','page-title'],['mechanics','page-title'],['media','page-title'],['game','page-title'],['game/prices','page-title'],['online','page-title'],['about','page-title']])if(!routes.some(r=>r[0]===route))routes.push([route,marker,route.replaceAll('/','-')]);
 const requestedRoutes=process.env.VICE_QA_ROUTES||'full';
 const routeNames=requestedRoutes.split(',');
 const selective=requestedRoutes!=='full'&&routeNames.every(name=>routes.some(route=>route[2]===name));
@@ -96,6 +98,12 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await page.keyboard.press('Escape');
     }
     if(['collectibles','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row,.inline-record').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
+    if(name==='gangs'){
+      const records=page.getByTestId('catalog-results');await records.waitFor();
+      const kinds=await records.locator('[data-record-kind]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('data-record-kind')));
+      assert.ok(kinds.length>=10&&kinds.every(k=>['Organization','Faction','Gang'].includes(k)),'Only factions in gangs');
+      assert.ok(!(await records.innerText()).includes('Other Criminals'),'Independent activity excluded');
+    }
     if(name==='trophies'){
       const index=page.getByTestId('trophies-index'),rows=index.getByTestId('trophy-row');
       assert.equal(await rows.count(),55,'all trophy records');assert.equal(await index.locator('select').count(),0,'site-only filters');
