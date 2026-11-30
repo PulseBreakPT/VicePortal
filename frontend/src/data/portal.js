@@ -1,3 +1,4 @@
+import {inlineSection,inlinePath} from './inlineCatalogue.mjs';
 import {enrichTrophies} from './trophyResearch.mjs';
 import {enrichFactionDossiers} from './factionResearch.mjs';
 import {resolveRecordImages} from './imageMatching.mjs';
@@ -116,8 +117,8 @@ export const factionResearchReport=enrichFactionDossiers(githubDataV3Report.entr
 export const trophyResearchReport=enrichTrophies(factionResearchReport.entries);
 export const entries=resolveRecordImages(trophyResearchReport.entries);
 export const entryById = Object.fromEntries(entries.map(x=>[x.id,x]));
-export const entriesFor = id => {const ids=descendantIds(id);return entries.filter(e=>e.collections.some(c=>ids.includes(c)));};
-export const getItemPath = item => entryById[item.id]?.path || '/explore';
+export const entriesFor = id => {const ids=descendantIds(id);return entries.filter(e=>e.collections.some(c=>ids.includes(c))||inlineSection(e)===id);};
+export const getItemPath = item => inlinePath(entryById[item.id]) || entryById[item.id]?.path || '/explore';
 export const checklist = [
   ...regions.map(r=>({id:`visit-${r.id}`,title:`Explore ${r.title}`,group:'Regions',path:`/regions/${r.id}`})),
   {id:'meet-jason',title:'Read Jason’s dossier',group:'People',path:'/characters/jason-duval'},

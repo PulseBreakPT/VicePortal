@@ -18,6 +18,7 @@ import { ExperienceTeaser, QuickDestinations } from './components/TownEdition';
 import { Overlays } from './components/Overlays';
 import { sections, sectionById } from './data/sections';
 import { entries, trophyResearchReport } from './data/portal';
+import {inlinePath} from './data/inlineCatalogue.mjs';
 import {trophyRedirect} from './data/trophyResearch.mjs';
 import {hideSpoiler} from './data/creatorRecords';
 import { CompactFooter, PortalLayout } from './components/portal/PortalLayout';
@@ -88,8 +89,8 @@ function AtlasApp() {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true, autoRaf: true, prevent: node => node.hasAttribute('data-lenis-prevent') });
     return () => lenis.destroy();
   }, [reduced]);
-  const redirect=trophyRedirect(path,trophyResearchReport.aliases);
-  if(redirect)return <Navigate replace to={redirect+search+hash}/>;
+  const redirect=trophyRedirect(path,trophyResearchReport.aliases)||inlinePath(item);
+  if(redirect)return <Navigate replace to={redirect.includes('#')?redirect.split('#')[0]+search+'#'+redirect.split('#')[1]:redirect+search+hash}/>;
   return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={home?'home':area?.id||(experience?'experience':path==='/directory'?'directory':'general')} data-route-layout={home?'home':experience?'experience':section?'collection':(item||radioStation)?'record':path==='/directory'?'directory':'state'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
     {home && <RockstarRibbon/>}

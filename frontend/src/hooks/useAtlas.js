@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
-import { checklist, entryById, getItemPath } from '../data/portal';
+import { checklist, entryById, getItemPath, trophyResearchReport } from '../data/portal';
 
 const readIds = key => { try { const value = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string'))] : []; } catch { return []; } };
 
 export const useAtlas = () => {
   const navigate = useNavigate();
-  const [saved, setSaved] = useState(() => readIds('vice-atlas-saved').filter(id => entryById[id]));
+  const [saved, setSaved] = useState(() => [...new Set(readIds('vice-atlas-saved').map(id=>trophyResearchReport.aliases['id:'+id]||id).filter(id=>entryById[id]))]);
   const [completed, setCompleted] = useState(() => readIds('vice-atlas-completed').filter(id => checklist.some(task => task.id === id)));
   const [modal, setModal] = useState(null);
   const [query, setQuery] = useState('');
@@ -18,7 +18,7 @@ export const useAtlas = () => {
     if (value.type === 'search') { triggerRef.current = document.activeElement; setQuery(''); setModal({type:'search'}); return; }
     setModal(null);
     const paths = { map:'/map', world:'/regions', story:'/story', characters:'/characters', progress:'/progress', saved:'/saved', garage:'/garage', guides:'/guides', stories:'/news', gallery:'/screenshots', menu:'/directory', about:'/about', trailer:'/videos/trailer-2' };
-    navigate(value.item ? value.item.path || getItemPath(value.item) : paths[value.type] || '/directory');
+    navigate(value.item ? entryById[value.item.id] ? getItemPath(value.item) : value.item.path || getItemPath(value.item) : paths[value.type] || '/directory');
   }, [navigate]);
   const toggleSave = useCallback((id) => {
     setSaved(previous => {
@@ -33,7 +33,7 @@ export const useAtlas = () => {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('item');
     const item = entryById[id];
-    if (item) navigate(item.path, {replace:true});
+    if (item) navigate(getItemPath(item), {replace:true});
   }, [navigate]);
   useEffect(() => {
     const keyDown = event => {

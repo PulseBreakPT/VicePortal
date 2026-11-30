@@ -28,10 +28,10 @@ const targets=[
 const aliases={'archive/progression/trophies':'trophies','archive/progression/achievements':'trophies','archive/progression/challenges':'challenges','archive/cheats':'guides/cheats'};
 export function inlineSection(item){
  if(!item)return null;
- if(exactKinds[item.kind])return exactKinds[item.kind];
+ if(Object.hasOwn(exactKinds,item.kind))return exactKinds[item.kind];
  const memberships=item.collections||[];
- if(protectedKinds.has(item.kind))return null;
  const explicit=targets.find(s=>memberships.includes(s));
+ if(protectedKinds.has(item.kind)&&!(item.kind==='Equipment'&&explicit?.startsWith('archive/weapons/')))return null;
  if(explicit)return explicit;
  for(const s of memberships)if(aliases[s])return aliases[s];
  return null;

@@ -84,7 +84,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       const results=page.getByTestId('catalog-results');
       assert.equal(await results.locator('.portal-grid').count(),1,name+' starts with one grid');
       assert.equal(await results.locator('.catalogue-group-heading').count(),0,name+' has no default category headings');
-      assert.equal(await results.locator('.portal-card,.adaptive-catalogue-row').count(),Number(await results.getAttribute('data-result-count')),name+' shows every visible entry');
+      assert.equal(await results.locator('.portal-card,.adaptive-catalogue-row,.inline-record').count(),Number(await results.getAttribute('data-result-count')),name+' shows every visible entry');
       assert.equal(await page.getByTestId('catalog-load-more').count(),0,name+' must not paginate');
       await page.getByTestId('catalog-filter-panel').locator('button').first().click();
       const grouping=page.getByRole('checkbox',{name:'Group by category'});
@@ -95,13 +95,14 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await results.locator('.portal-grid').count(),1,name+' reset restores flat grid');
       await page.keyboard.press('Escape');
     }
-    if(['collectibles','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
+    if(['collectibles','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row,.inline-record').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
     if(name==='trophies'){
       const index=page.getByTestId('trophies-index'),rows=index.getByTestId('trophy-row');
       assert.equal(await rows.count(),55,'all trophy records');assert.equal(await index.locator('select').count(),0,'site-only filters');
       assert.equal(await page.getByTestId('page-hero').count(),0);
-      assert.equal(await index.getByRole('link',{name:'Just Like Paradise',exact:true}).count(),0,'hidden title protected');
+      assert.equal(await index.getByRole('heading',{name:'Just Like Paradise',exact:true}).count(),0,'hidden title protected');
       await index.getByRole('button',{name:'Reveal hidden trophies'}).click();assert.equal(await index.getByRole('link',{name:'Just Like Paradise',exact:true}).count(),1);
+      const expanded=rows.first().locator('.inline-record');await expanded.locator('summary').click();assert.equal(await expanded.getAttribute('open'),'');await expanded.locator('summary').click();
       const search=index.getByRole('textbox',{name:'Search trophies'});await search.fill('Cunning Stunts');assert.equal(await rows.count(),1);
       await rows.first().getByRole('button',{name:'Mark complete: Cunning Stunts'}).click();assert.equal(await rows.first().getByRole('button',{name:'Mark incomplete: Cunning Stunts'}).getAttribute('aria-pressed'),'true');
       await index.getByTestId('trophies-platform-xbox').click();assert.equal(await rows.first().getByRole('button',{name:'Mark complete: Cunning Stunts'}).getAttribute('aria-pressed'),'false');assert.ok((await rows.first().innerText()).includes('40G'));
