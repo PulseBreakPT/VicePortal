@@ -20,22 +20,23 @@ export const trophySummary={count:trophyResearch.length,gamerscore:trophyResearc
 const same=(title,row)=>normalize(title)===row.key||(row.number===4&&/^t.*s ass drug money$/i.test(title));
 export function enrichTrophies(existing){
  const previous=existing.filter(e=>e.kind==='Trophy'||e.kind==='Achievement');
- const entries=existing.filter(e=>!previous.includes(e));const aliases={};const unresolved=[];const used=new Set();
+ const entries=existing.filter(e=>e.kind!=='Trophy'&&e.kind!=='Achievement');const aliases={};const unresolved=[];const used=new Set();let added=0;
  const sources=Object.entries(trophySources).filter(([k])=>['ps5','xbox','rarity','guide','roadmap'].includes(k)).map(([k,url])=>({label:({ps5:'TrueTrophies — PS5 platform list',xbox:'TrueAchievements — Xbox platform list',rarity:'Exophase — dated community sample',guide:'GTA Base — unlock guide',roadmap:'PowerPyx — roadmap'})[k],url}));
  for(const row of trophyResearch){
   const matches=previous.filter(e=>same(e.title,row));
   const old=matches.find(e=>e.creatorDataset==='trophies')||matches[0];
   matches.forEach(e=>used.add(e.id));
+  if(!old)added++;
   const id=old?.id||'trophy-'+row.key;
   const path=old?.path?.startsWith('/trophies/')?old.path:'/trophies/'+id;
   for(const match of matches){if(match.path!==path)aliases[match.path]=path;if(match.id!==id)aliases['id:'+match.id]=id;}
   const attributes={...old?.attributes,Grade:row.tier,Platform:'PS5 / Xbox Series X|S',Gamerscore:row.gamerscore,Requirements:row.requirement,'Hidden trophy':row.hidden?'Yes':'No','Game mode':'Story mode','Exophase rarity (PS5)':row.rarity.toFixed(2)+'%','Rarity snapshot':trophySnapshotDate,...(row.guide?{'Guide notes':row.guide,'Guide verification':row.verification}:{})};
   const linkList=[...(old?.relatedSources||[]),...sources];const seen=new Set();
-  entries.push({...old,id,path,title:old?.title||row.title,kind:'Trophy',category:row.tier,collections:['trophies','archive','archive/progression'],status:'Community reference',source:old?.source||trophySources.ps5,relatedSources:linkList.filter(x=>x.url&&!seen.has(x.url)&&seen.add(x.url)),description:row.requirement,attributes,details:[],paragraphs:[],spoiler:row.hidden,trophy:row,verifiedOn:trophySnapshotDate,image:old?.image||'/images/creator-data-placeholder.svg',imageFallback:old?.imageFallback||'/images/creator-data-placeholder.svg',placeholderImage:old?.placeholderImage??true});
+  entries.push({...old,id,path,title:old?.title||row.title,kind:'Trophy',creatorDataset:old?.creatorDataset==='trophies'?'trophies':'trophy-research',category:row.tier,collections:['trophies','archive','archive/progression'],status:'Community reference',source:old?.source||trophySources.ps5,relatedSources:linkList.filter(x=>x.url&&!seen.has(x.url)&&seen.add(x.url)),description:row.requirement,attributes,details:[],paragraphs:[],spoiler:row.hidden,trophy:row,verifiedOn:trophySnapshotDate,image:old?.image||'/images/creator-data-placeholder.svg',imageFallback:old?.imageFallback||'/images/creator-data-placeholder.svg',placeholderImage:old?.placeholderImage??true});
  }
  // Preserve unmatched source records for review, not as extra published achievements.
- for(const e of previous){if(!used.has(e.id))unresolved.push({id:e.id,title:e.title,path:e.path,source:e.source});}
- return {entries,aliases,unresolved,originalCount:previous.length,added:trophyResearch.length-previous.filter(e=>trophyResearch.some(r=>same(e.title,r))).length};
+ for(const e of previous){if(!used.has(e.id)){unresolved.push(e);aliases[e.path]='/trophies';}}
+ return {entries,aliases,unresolved,originalCount:previous.length,added};
 }
 export function trophyRedirect(path,aliases={}){
  return trophySectionAliases.includes(path)?'/trophies':aliases[path]||null;
