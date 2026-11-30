@@ -26,9 +26,9 @@ export function InlineRecordBody({item,atlas}){
  <div className="inline-actions"><SaveButton item={item} saved={atlas.saved} toggleSave={atlas.toggleSave} text compact prefix="inline-save"/><Link to={inlinePath(item)||item.path}>Permalink</Link></div>
  </div>;
 }
-export function InlineRecord({item,atlas,prefix='catalog'}){
- const {hash}=useLocation();const ref=useRef(null);const anchor=inlineAnchor(item.id);
- useEffect(()=>{if(hash==='#'+anchor&&ref.current){ref.current.open=true;ref.current.scrollIntoView({block:'start'});}},[hash,anchor]);
+export function InlineRecord({item,atlas,prefix='catalog',label}){
+ const {hash}=useLocation();const ref=useRef(null);const anchor=inlineAnchor(item.id);const [opened,setOpened]=useState(false);
+ useEffect(()=>{if(hash==='#'+anchor&&ref.current){ref.current.open=true;setOpened(true);ref.current.scrollIntoView?.({block:'start'});}},[hash,anchor]);
  const locked=item.spoiler&&!atlas.spoilers;
- return <details ref={ref} id={anchor} className="inline-record" data-testid={prefix+'-inline-'+item.id}><summary><span><strong>{locked?'Hidden entry':item.title}</strong><small>{locked?'Spoiler-protected':item.category||item.kind} · {item.status}</small></span><span aria-hidden="true" className="inline-chevron">+</span></summary><InlineRecordBody item={item} atlas={atlas}/></details>;
+ return <details ref={ref} onToggle={e=>setOpened(e.currentTarget.open)} id={anchor} className="inline-record" data-testid={prefix+'-inline-'+item.id}><summary><span><strong>{label||(locked?'Hidden entry':item.title)}</strong><small>{locked?'Spoiler-protected':item.category||item.kind} · {item.status}</small></span><span aria-hidden="true" className="inline-chevron">+</span></summary>{opened&&<InlineRecordBody item={item} atlas={atlas}/>}</details>;
 }
