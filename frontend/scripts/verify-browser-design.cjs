@@ -320,7 +320,10 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    await page.getByTestId('atlas-modal').waitFor({state:'hidden'});
    await page.goto('http://127.0.0.1:'+server.address().port+base+'directory');
    await page.getByTestId('hero-heading').waitFor({state:'visible'});
-   assert.equal(new URL(page.url()).pathname,base,'Old directory route redirects home');
+   const redirected=new URL(page.url());
+   assert.equal(redirected.pathname.replace(/\/+$/,''),base.replace(/\/+$/,''),'Old directory route redirects home');
+   assert.equal(redirected.searchParams.get('scope'),'directory','Legacy scope retained');
+   assert.equal(redirected.hash,'#start-here','Legacy directory opens homepage destinations');
    return viewportReport;
    }finally{await context.close();}
   };
