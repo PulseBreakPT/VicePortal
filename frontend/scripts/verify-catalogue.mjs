@@ -35,8 +35,8 @@ for(let n=0;n<600;n+=PAGE_SIZE){
 check(takeGroups(groups,1000).flatMap(x=>x.items).length===559,'Full catalogue reachable');
 check(makeGroups(rows,'vehicles',false).length===1,'Ungrouped sort');
 const read=p=>readFile(new URL(p,import.meta.url),'utf8');
-const [grid,layout,section,css,app]=await Promise.all(['../src/components/portal/CatalogGrid.js','../src/components/portal/PortalLayout.js','../src/components/portal/SectionPage.js','../src/Catalogue.css','../src/App.js'].map(read));
-check(layout.includes('catalogue-destinations')&&!layout.includes('className="portal-subsections"'),'Remove category tile grid');
+const [grid,layout,section,css,app,scopes]=await Promise.all(['../src/components/portal/CatalogGrid.js','../src/components/portal/PortalLayout.js','../src/components/portal/SectionPage.js','../src/Catalogue.css','../src/App.js','../src/components/portal/CanonicalScopes.js'].map(read));
+check(scopes.includes('catalogue-destinations')&&!layout.includes('className="portal-subsections"'),'Remove category tile grid');
 check(grid.includes('catalogue-filter-panel')&&grid.includes('catalogue-more')&&!grid.includes('portal-pagination'),'Compact filters and progressive loading');
 check(section.includes('section={section}')&&section.includes('<MapPage/>')&&section.includes('<ComparePage')&&section.includes('<ProgressPage'),'Preserve specialised routes');
 check(css.includes('prefers-reduced-motion:reduce')&&css.includes('max-width:600px')&&css.includes('position:sticky'),'Responsive and reduced motion');

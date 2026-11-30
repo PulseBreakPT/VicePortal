@@ -3,23 +3,17 @@ import { Link, useLocation } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Eye, EyeOff, Search, Bookmark, ArrowUpRight, ArrowLeft, ChevronRight, X, Map as MapIcon, BookOpen, ListChecks, CarFront, Ellipsis } from 'lucide-react';
-import { sectionById, rootSections, childrenOf } from '../data/sections';
+import { sectionById } from '../data/sections';
+import { navigationGroups,navigationTitle } from '../data/canonicalNavigation.mjs';
 import { entries } from '../data/portal';
 import '../RockstarNavigation.css';
 
-const navItems = [
-  { title:'Map', path:'/map', area:'explore', image:'vice_city_09', stat:'Leonida, pinned down', links:[['Regions','/regions'],['Locations','/locations'],['Activities','/activities'],['Properties','/properties']] },
-  { title:'Story', path:'/story', area:'story', image:'story-preview', stat:'People, jobs and trouble', links:[['Characters','/characters'],['Missions','/missions'],['Gangs','/gangs'],['Timeline','/story/timeline']] },
-  { title:'Progress', path:'/progress', area:'progress', image:'vice_city_12', stat:'Make every stop count', links:[['Checklist','/progress/checklist'],['100% completion','/progress/100-percent'],['Collectibles','/collectibles'],['Trophies','/trophies']] },
-  { title:'Garage', path:'/garage', area:'garage', image:'garage-preview', stat:'Rides, hardware and stats', links:[['Vehicles','/vehicles'],['Compare vehicles','/compare'],['Weapons','/weapons'],['Rankings','/vehicles/rankings']] },
-  { title:'Guides', path:'/guides', area:'guides', image:'guides-preview', stat:'Know the territory', links:[['Getting started','/guides/getting-started'],['Cheats','/guides/cheats'],['Controls','/guides/controls'],['Vice Fits','/guides/fits']] },
-  { title:'News', path:'/news', area:'news', image:'news-preview', stat:'The latest word from Leonida', links:[['Announcements','/news/announcements'],['Updates','/news/updates'],['Features','/news/features'],['Media','/media']] },
-];
+
 const bottomNavItems = [
   { title:'Map', path:'/map', area:'explore', Icon:MapIcon },
-  { title:'Story', path:'/story', area:'story', Icon:BookOpen },
+  { title:'Story', path:'/missions', area:'story', Icon:BookOpen },
   { title:'Progress', path:'/progress', area:'progress', Icon:ListChecks },
-  { title:'Garage', path:'/garage', area:'garage', Icon:CarFront },
+  { title:'Garage', path:'/vehicles', area:'garage', Icon:CarFront },
 ];
 
 export const TownMark = () => <svg width="30" height="34" viewBox="0 0 38 44" fill="currentColor" aria-hidden="true"><path d="M0 1h7l5 12L17 1h7l-9 21H9L0 1Zm26 0h7v21h-7V1ZM1 27l5-3h10v6H8l-1 1v6l1 1h8v6H6l-5-3V27Zm19-3h15v6h-8v2h7v5h-7v2h8v5H20V24Z"/></svg>;
@@ -42,8 +36,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   while(current?.parent)current=sectionById[current.parent];
   const root=current?.id;
   const moreActive=['guides','news'].includes(root)||['/directory','/saved'].includes(pathname);
-  const extraGroups=rootSections.filter(section=>!navItems.some(item=>item.area===section.id||item.path===section.path)).map(section=>({title:section.title,path:section.path,area:section.id,links:childrenOf(section.id).map(child=>[child.title,child.path])}));
-  const groups=[...navItems,...extraGroups];
+  const groups=navigationGroups.slice(1).map(([title,paths])=>({title,path:paths[0],area:sectionById[paths[0].slice(1)]?.id,links:paths.slice(1).map(path=>[navigationTitle(path,sectionById),path])}));
   useEffect(()=>{
     const handler=()=>{setScrolled(window.scrollY>40);setScrolling(true);window.clearTimeout(scrollTimer.current);scrollTimer.current=window.setTimeout(()=>setScrolling(false),220);};
     setScrolled(window.scrollY>40);window.addEventListener('scroll',handler,{passive:true});
@@ -89,7 +82,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
           <div className="vice-rs-drawer-body" data-lenis-prevent>
             {group?<><button ref={groupHeading} type="button" className="vice-rs-back" onClick={()=>setGroup(null)}><ArrowLeft size={17}/>Back<span>{group.title}</span></button>
               <nav className="vice-rs-nav-list" aria-label={group.title+' sections'}>
-                <Link to={group.path} onClick={closeMenu}>Explore all<ArrowUpRight/></Link>
+                <Link to={group.path} onClick={closeMenu}>{navigationTitle(group.path,sectionById)}<ArrowUpRight/></Link>
                 {group.links.map(([label,path])=><Link key={path} to={path} aria-current={pathname===path?'page':undefined} onClick={closeMenu}>{label}<ChevronRight/></Link>)}
               </nav></>:<nav className="vice-rs-nav-list" aria-label="Main navigation">
               <Link to="/" onClick={closeMenu} aria-current={pathname==='/'?'page':undefined}>Home</Link>
@@ -99,7 +92,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
           </div>
           <div className="vice-rs-utilities">
             <button type="button" onClick={searchFromMenu}><Search size={17}/>Search</button>
-            <Link to="/saved" data-testid="open-saved" onClick={closeMenu}><Bookmark size={17}/>Saved {saved.length>0&&<span data-testid="saved-count">({saved.length})</span>}</Link>
+            <Link to="/progress?view=tab&scope=saved" data-testid="open-saved" onClick={closeMenu}><Bookmark size={17}/>Saved {saved.length>0&&<span data-testid="saved-count">({saved.length})</span>}</Link>
             <button type="button" data-testid="spoiler-toggle" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={17}/>:<EyeOff size={17}/>}Spoilers {spoilers?'on':'off'}</button>
           </div>
         </Dialog.Content>

@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, FileSearch, ArrowRight } from 'lucide-react';
 import { entriesFor } from '../../data/portal';
 import { vehicleFeedInfo } from '../../data/vehicleRecords';
-import { sectionById } from '../../data/sections';
+import { sectionById,sections,descendantIds } from '../../data/sections';
+import { entries } from '../../data/portal';
+import { scopesFor,routePlan } from '../../data/canonicalNavigation.mjs';
 import { Breadcrumbs, PageHero, Subsections } from './PortalLayout';
 import { CatalogGrid } from './CatalogGrid';
 import {cataloguePresentation} from './cataloguePresentation.mjs';
@@ -26,9 +28,20 @@ const faq=[
 ];
 const Coverage = () => <section data-card="panel" className="coverage-section" data-testid="coverage-status"><div><FileSearch size={26}/><h2 data-testid="coverage-heading">Nothing on file yet.</h2></div><div><span className="coverage-status" data-testid="coverage-label">PENDING SOURCE CHECK</span><p data-testid="coverage-description">An empty catalogue is not evidence that the feature is missing from GTA VI.</p><p data-testid="coverage-policy">We do not fill gaps with data from other GTA games.</p><div><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="coverage-official-source">Official GTA VI site <ArrowUpRight size={16}/></a><Link to="/guides/getting-started/source-guide" data-testid="coverage-source-policy">Sources and verification <ArrowRight size={16}/></Link></div></div></section>;
 
-export default function SectionPage({section,atlas}) {
+// The unfiltered canonical catalogue includes every mapped taxonomy, without cloning records.
+const custom=new Set(['map','progress','radio','guides/fits','compare','weapons/compare','trophies','guides/cheats']);
+const canonicalItems=new Map();
+function collectionItems(section,path){
+ if(!path||custom.has(section.id))return entriesFor(section.id);
+ if(!canonicalItems.has(path)){
+  const ids=new Set([section.id,...scopesFor(path,sections).filter(s=>routePlan(s.id)?.view!=='overview').map(s=>s.id)].flatMap(descendantIds));
+  canonicalItems.set(path,entries.filter(e=>e.collections.some(c=>ids.has(c))||ids.has(inlineSection(e))));
+ }
+ return canonicalItems.get(path);
+}
+export default function SectionPage({section,atlas,canonicalPath}) {
   if(cheatRoute(section.id))return <><Breadcrumbs section={section}/><CheatsPage section={section} items={entriesFor('guides/cheats').filter(e=>inlineSection(e)==='guides/cheats')} atlas={atlas}/></>;
-  const items=entriesFor(section.id);
+  const items=collectionItems(section,canonicalPath);
   if(section.id==='trophies')return <><Breadcrumbs section={section}/><TrophiesPage items={items} atlas={atlas}/></>;
   if(section.id==='radio')return <><Breadcrumbs section={section}/><RadioDirectory items={items} atlas={atlas}/></>;
   if(section.id==='guides/fits')return <><Breadcrumbs section={section}/><PageHero section={section} eyebrow="VICE FITS / LEONIDA STYLE" compact/><ViceFitsPage atlas={atlas}/></>;

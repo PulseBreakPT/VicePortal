@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify all canonical route migrations
+        run: node scripts/verify-canonical-navigation.mjs
       - name: Determine affected route validation
         id: qa-scope
         env:
