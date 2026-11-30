@@ -9,6 +9,7 @@ import { MapPage } from './MapPage';
 import { ProgressPage } from './ProgressPage';
 import { ComparePage } from './ComparePage';
 import ViceFitsPage from './ViceFitsPage';
+import RadioDirectory from './RadioDirectory';
 
 const faq=[
   ['Is Vice Atlas an official Rockstar website?','No. Vice Atlas is an independent fan companion. It is not affiliated with Rockstar Games or Take-Two Interactive.'],
@@ -22,6 +23,7 @@ const Coverage = () => <section data-card="panel" className="coverage-section" d
 
 export default function SectionPage({section,atlas}) {
   const items=entriesFor(section.id);
+  if(section.id==='radio')return <><Breadcrumbs section={section}/><RadioDirectory items={items} atlas={atlas}/></>;
   if(section.id==='guides/fits')return <><Breadcrumbs section={section}/><PageHero section={section} eyebrow="VICE FITS / LEONIDA STYLE" compact/><ViceFitsPage atlas={atlas}/></>;
   const progress=['progress','progress/checklist','saved'].includes(section.id);
   const compare=['compare','weapons/compare'].includes(section.id);

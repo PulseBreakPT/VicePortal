@@ -80,7 +80,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
     assert.equal(await page.locator('main h1').evaluate(el=>getComputedStyle(el).textAlign),'center',name+' heading alignment');
     assert.equal(await page.locator('img[src*="leonida-night"],img[src*="hub-map"],.night-map').count(),0,name+' obsolete purple map');
-    if(['regions','radio','archive-appearance','news','news-features','archive-gameplay','archive-world-regions','archive-collections-1010-murals'].includes(name)){
+    if(['regions','archive-appearance','news','news-features','archive-gameplay','archive-world-regions','archive-collections-1010-murals'].includes(name)){
       const results=page.getByTestId('catalog-results');
       assert.equal(await results.locator('.portal-grid').count(),1,name+' starts with one grid');
       assert.equal(await results.locator('.catalogue-group-heading').count(),0,name+' has no default category headings');
@@ -95,6 +95,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await results.locator('.portal-grid').count(),1,name+' reset restores flat grid');
       await page.keyboard.press('Escape');
     }
+    if(name==='radio'){const directory=page.getByTestId('radio-directory');assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);assert.equal(await directory.locator('.radio-block').count()>=5,true);await directory.getByTestId('radio-genre-country').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),1);await directory.getByTestId('radio-genre-all').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);}
     if(name==='map'){
       const cards=page.locator('.region-explorer-card');
       assert.equal(await cards.count(),6);
