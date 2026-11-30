@@ -53,7 +53,7 @@ const routes=[
       assert.equal(await page.getByTestId('page-kicker').evaluate(el=>getComputedStyle(el).display),'none','decorative hero overline');
     }
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
-    if(name==='experience')assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    if(name==='experience'){assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));const grid=page.getByTestId('experience-editorial-grid');assert.equal(await grid.locator('.rs-feature').count(),2);assert.equal(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),size==='desktop'?2:1,'experience photo layout');}
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--uc-night').trim()),'#15131b',name+' universal art direction token');
     const chapter=page.locator('[data-testid="page-hero"]');
@@ -241,6 +241,7 @@ const routes=[
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.getByTestId('open-search').click();
    await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
+   assert.ok(await page.getByTestId('search-results').locator('button').count()>0,'search must display destinations');
    await page.keyboard.press('Escape');
    return viewportReport;
    }finally{await context.close();}

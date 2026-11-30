@@ -1,0 +1,114 @@
+/* Editorial experience & interactive tools: distinct photographic chapters,
+   calm functional surfaces and retained controls, sources and state. */
+.atlas-app.va-architecture .rockstar-experience{
+ background:var(--uc-night);margin-top:0;font-family:var(--va-body);
+}
+.atlas-app.va-architecture .rs-poster-section{
+ padding:clamp(34px,6vw,92px) var(--uc-edge);
+ background:#eac1c1;color:#291c29;
+}
+.atlas-app.va-architecture .rs-poster-section:before{display:none}
+.atlas-app.va-architecture .rs-poster-section .rs-chapter-mark h2{
+ color:#291c29;font:800 clamp(42px,6vw,92px)/.95 var(--va-display);letter-spacing:-.025em;
+}
+.atlas-app.va-architecture .rs-poster-frame>img{border-radius:8px;box-shadow:none}
+.atlas-app.va-architecture .rs-poster-info{
+ display:flex;justify-content:center;text-align:center;color:#49343b;font:500 13px/1.5 var(--va-body);margin-top:18px;
+}
+.atlas-app.va-architecture .rs-poster-section .rs-down{color:#291c29}
+.atlas-app.va-architecture .rs-editorial{background:var(--uc-night);padding:0 var(--uc-edge) clamp(36px,6vw,90px)}
+.atlas-app.va-architecture .rs-editorial-intro{padding:clamp(36px,7vw,100px) 0}
+.atlas-app.va-architecture .rs-editorial-intro h2{color:var(--uc-paper)}
+.atlas-app.va-architecture .experience-editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--uc-gap)}
+.atlas-app.va-architecture .experience-editorial-grid .rs-feature{
+ display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:auto;min-height:clamp(420px,47vw,720px);
+ margin:0;border-radius:8px;max-width:none;
+}
+.atlas-app.va-architecture .experience-editorial-grid .rs-feature-copy{
+ position:relative;inset:auto;transform:none;width:100%;max-width:none;padding:clamp(22px,4vw,48px);text-align:center;
+}
+.atlas-app.va-architecture .experience-editorial-grid .rs-feature-copy h3{
+ font:800 clamp(42px,5.5vw,86px)/.9 var(--va-display);margin:0 0 24px;color:var(--uc-paper);
+}
+.atlas-app.va-architecture .experience-editorial-grid .rs-feature-shade{
+ background:linear-gradient(0deg,#15131bf5,#15131b8c 27%,transparent 80%);
+}
+.atlas-app.va-architecture .rs-editorial-end{font-family:var(--va-body);border-top:1px solid var(--uc-line);padding-top:20px}
+/* Search overlays live outside the atlas root in a Radix portal. */
+.va-editorial-search .list-modal>.eyebrow{display:none}
+.va-editorial-search .list-modal>[data-testid="list-title"]{
+ font:800 clamp(48px,8vw,82px)/.94 'Barlow Condensed',sans-serif;color:#fff1dc;letter-spacing:-.025em;text-align:center;
+}
+.va-editorial-search .list-modal>[data-testid="list-description"]{color:#e0d4da;text-align:center;font-size:14px;line-height:1.55}
+.va-editorial-search .search-field{border:1px solid #fff1dc42;border-radius:12px;background:#15131b;min-height:54px}
+.va-editorial-search .search-field input{font-size:16px;color:#fff1dc}
+.va-editorial-search .search-field input::placeholder{color:#c4b8c0}
+.va-editorial-search .search-index-bar .portal-tabs button{min-height:44px}
+.va-editorial-search .search-index-bar .portal-tabs button.active{background:#fff1dc;color:#15131b}
+.va-editorial-search .editorial-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.va-editorial-search .portal-search-result{
+ padding:8px;gap:12px;border:1px solid #fff1dc22;border-radius:8px;background:var(--location-surface,#2b2430);min-width:0;
+}
+.va-editorial-search .portal-search-result img{width:76px;height:60px;border-radius:4px;object-fit:cover}
+.va-editorial-search .portal-search-result strong{
+ font:700 clamp(19px,2.4vw,26px)/1.08 'Barlow Condensed',sans-serif;color:var(--location-accent,#fff1dc);
+}
+.va-editorial-search .portal-search-result small{display:none}
+.va-editorial-search .portal-search-result>svg{width:16px;color:#ffc1d1}
+.va-editorial-search .portal-search-result:hover,.va-editorial-search .portal-search-result:focus-visible{border-color:#ffc1d1}
+.va-editorial-search .search-count{color:#e0d4da}
+/* Comparison data remains fully readable and source-labelled. */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .comparison-column{
+ display:flex;flex-direction:column;gap:12px;padding:clamp(14px,2vw,24px);overflow:hidden;
+}
+.atlas-app.va-architecture.portal-mode .comparison-column>img{
+ background:var(--uc-raised);border-radius:8px;padding:clamp(12px,2vw,24px);margin-top:0;aspect-ratio:16/10;max-height:300px;object-fit:contain;
+}
+.atlas-app.va-architecture.portal-mode .comparison-column>a.comparison-entry-title{
+ justify-content:center;min-height:52px;color:var(--uc-paper);gap:10px;text-align:center;
+}
+.atlas-app.va-architecture.portal-mode .comparison-column>a.comparison-entry-title h3{
+ font:800 clamp(26px,3vw,42px)/1.02 var(--va-display);margin:0;overflow-wrap:anywhere;min-width:0;
+}
+.atlas-app.va-architecture.portal-mode .comparison-column dl{margin:0}
+.atlas-app.va-architecture.portal-mode .comparison-column dl>div{border-color:var(--uc-line);min-height:78px;padding-block:12px;gap:6px}
+.atlas-app.va-architecture.portal-mode .comparison-column dt{color:var(--uc-muted);font-size:12px}
+.atlas-app.va-architecture.portal-mode .comparison-column dd{color:var(--uc-paper);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.atlas-app.va-architecture.portal-mode .comparison-column>a[target="_blank"]{margin-top:auto;min-height:44px;font-size:12px;color:var(--uc-rose)}
+/* Progress is a personal checklist, never an inferred game-save percentage. */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .progress-stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;padding:0;border:0;background:transparent;
+}
+.atlas-app.va-architecture.portal-mode .progress-stats>div{
+ background:var(--uc-surface);border:1px solid var(--uc-line);border-radius:8px;padding:clamp(18px,3vw,34px);min-width:0;min-height:140px;
+}
+.atlas-app.va-architecture.portal-mode .progress-stats>div:last-child{grid-column:auto}
+.atlas-app.va-architecture.portal-mode .progress-stats strong{font-size:clamp(42px,5vw,76px)}
+.atlas-app.va-architecture.portal-mode .progress-stats strong.device-label{font-size:clamp(28px,3vw,42px);margin:14px 0 0}
+.atlas-app.va-architecture.portal-mode .progress-stats .device-dot{top:18px}
+.atlas-app.va-architecture.portal-mode .progress-stats>div>span:not(.device-dot){font-size:13px;color:var(--uc-muted)}
+.atlas-app.va-architecture.portal-mode .checklist-row{gap:16px;border-color:var(--uc-line)}
+.atlas-app.va-architecture.portal-mode .checklist-row strong{font-size:15px}
+.atlas-app.va-architecture.portal-mode .checklist-row small{color:var(--uc-muted)}
+.atlas-app.va-architecture.portal-mode .checklist-meter>span{background:linear-gradient(90deg,#fa967b,#ffc1d1)}
+/* Keep region identity and selection behavior. */
+.atlas-app.va-architecture.portal-mode .region-explorer-feature{border-radius:8px;overflow:hidden}
+.atlas-app.va-architecture.portal-mode .region-explorer-card{border-radius:8px}
+.atlas-app.va-architecture.portal-mode .region-explorer-card:focus-visible{outline:2px solid var(--uc-rose);outline-offset:3px}
+.atlas-app.va-architecture.portal-mode .region-explorer-credit{font-size:12px;line-height:1.6}
+.atlas-app.va-architecture.portal-mode .fits-card h3{font:700 clamp(20px,2.2vw,30px)/1.08 var(--va-display)}
+.atlas-app.va-architecture.portal-mode .fits-card .fits-media{background:var(--uc-raised)}
+.atlas-app.va-architecture.portal-mode .fits-total{background:var(--uc-raised);border:1px solid var(--uc-line)}
+.atlas-app.va-architecture.portal-mode .fits-total strong{font:800 36px/1 var(--va-display)}
+@media(max-width:650px){
+ .atlas-app.va-architecture .experience-editorial-grid{grid-template-columns:1fr}
+ .atlas-app.va-architecture .experience-editorial-grid .rs-feature{min-height:clamp(380px,65svh,560px)}
+ .atlas-app.va-architecture .experience-editorial-grid .rs-feature-copy h3{font-size:clamp(42px,11vw,62px)}
+ .va-editorial-search .editorial-search-results{grid-template-columns:1fr}
+ .atlas-app.va-architecture.portal-mode .progress-stats>div{min-height:110px}
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .progress-stats{grid-template-columns:1fr}
+ .atlas-app.va-architecture.portal-mode .comparison-column dl>div{min-height:78px}
+}
+@media(prefers-reduced-motion:reduce){.atlas-app.va-architecture .experience-editorial-grid .rs-feature img{transition:none!important;transform:none!important}}
+@media(forced-colors:active){.atlas-app.va-architecture .rs-poster-section{background:Canvas;color:CanvasText}.atlas-app.va-architecture .rs-poster-section .rs-chapter-mark h2{color:CanvasText}.va-editorial-search .portal-search-result{border:1px solid ButtonText}}
+@media print{.atlas-app.va-architecture .experience-editorial-grid{display:block}.atlas-app.va-architecture .experience-editorial-grid .rs-feature{break-inside:avoid}}
