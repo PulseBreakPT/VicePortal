@@ -5,7 +5,7 @@ import { image } from '../data/catalog';
 import { Reveal } from './AtlasUI';
 import { Link } from 'react-router-dom';
 
-export const RockstarRibbon = () => <Link className="rockstar-ribbon" to="/experience" data-testid="rockstar-ribbon"><span>GRAND THEFT AUTO VI</span><i>•</i><span>THE WORLD IN FRAME</span><ArrowRight size={14}/></Link>;
+export const RockstarRibbon = () => <div className="rockstar-ribbon" data-testid="rockstar-ribbon"><span>GRAND THEFT AUTO VI</span><i>•</i><span>THE WORLD IN FRAME</span></div>;
 
 const OfficialPoster = () => {
   const ref = useRef(null);
