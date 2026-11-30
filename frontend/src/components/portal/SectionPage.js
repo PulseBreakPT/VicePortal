@@ -20,8 +20,8 @@ import {inlineSection} from '../../data/inlineCatalogue.mjs';
 import {cheatRoute} from './cheatsData.mjs';
 
 const faq=[
-  ['Is Vice Atlas an official Rockstar website?','No. Vice Atlas is an independent fan companion. It is not affiliated with Rockstar Games or Take-Two Interactive.'],
-  ['Which platforms does Rockstar list?','The official GTA VI site lists PlayStation 5 and Xbox Series X|S. Check Rockstar’s current announcements for availability. No PC release is inferred here.'],
+  ['Is Vice Atlas an official website?','No. Vice Atlas is an independent fan companion.'],
+  ['Which platforms are listed?','The official GTA VI site lists PlayStation 5 and Xbox Series X|S. Check current announcements for availability. No PC release is inferred here.'],
   ['Does this track my game save?','No. The checklist records your exploration of this atlas. It is not connected to GTA VI and does not calculate an in-game completion percentage.'],
   ['Where are my bookmarks stored?','In this browser’s local storage on this device. Another browser or device has a separate collection. Clearing site storage removes your saved entries and checklist.'],
   ['Why are some catalogs empty?','They have not yet received source-checked entries. An empty index is not a claim that the feature is absent from the game.'],
@@ -54,7 +54,7 @@ export default function SectionPage({section,atlas,canonicalPath}) {
     {(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&<p className="portal-muted" data-testid="vehicle-catalogue-source">{vehicleFeedInfo.complete?'Vehicle catalogue.':`${vehicleFeedInfo.count} of ${vehicleFeedInfo.publicListCount} listed vehicles indexed; ${vehicleFeedInfo.hiddenCount} hidden by the source. Enable spoilers to view story-sensitive entries.`}</p>}
     {section.id==='guides/faq'&&<section className="faq-list" data-testid="faq-list">{faq.map(([q,a],i)=><details key={q}><summary data-testid={`faq-question-${i}`}>{q}<span>+</span></summary><p data-testid={`faq-answer-${i}`}>{a}</p></details>)}<a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" className="portal-source-link" data-testid="faq-source">Official GTA VI site <ArrowUpRight size={16}/></a></section>}
     {section.id==='guides/faq'&&items.some(inlineSection)&&<CatalogGrid items={items.filter(inlineSection)} atlas={atlas} section={section}/>}
-    {section.id==='about'&&<CreditsPanel/>}{!progress&&!compare&&section.id!=='guides/faq'&&section.id!=='about'&&(items.length?<CatalogGrid items={items} atlas={atlas} section={section} title={section.id==='story'?'The faces behind the story':section.id==='media'?'Straight from the official archive':'The files'}/>:section.id!=='map'&&<Coverage/>)}
+    {section.id==='about'&&<CreditsPanel/>}{!progress&&!compare&&section.id!=='guides/faq'&&(items.length?<CatalogGrid items={items} atlas={atlas} section={section} title={section.id==='story'?'The faces behind the story':section.id==='media'?'Straight from the official archive':'The files'}/>:!['map','about'].includes(section.id)&&<Coverage/>)}
     {!items.length&&!progress&&!compare&&section.id!=='map'&&section.parent&&<div className="portal-return"><Link to={sectionById[section.parent].path} data-testid="return-parent">Explore {sectionById[section.parent].title}<ArrowRight size={17}/></Link></div>}
   </>;
 }
