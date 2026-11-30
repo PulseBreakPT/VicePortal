@@ -28,4 +28,21 @@ export const atlasTools=[
 ];
 export const mapDestination='/map';
 export const editorialDestinations=['/game','/news','/screenshots','/experience','/videos/trailer-2'];
-export const homepageDestinations=[...quickDestinations.map(x=>x[1]),...hubDestinations.map(x=>x[4]),...homeLinkGroups.flatMap(g=>g.links.map(x=>x[1])),...atlasTools.map(x=>x.path),mapDestination,...editorialDestinations];
+export const legacyHomepageDestinations=[...quickDestinations.map(x=>x[1]),...hubDestinations.map(x=>x[4]),...homeLinkGroups.flatMap(g=>g.links.map(x=>x[1])),...atlasTools.map(x=>x.path),mapDestination,...editorialDestinations];
+
+ // Editorial order reflects expected search intent, not measured VicePortal traffic.
+export const popularDestinations=[
+ ['Cheats','/guides/cheats','Gamepad2'],['Vehicles','/vehicles','CarFront'],['Missions','/missions','ListChecks'],
+ ['Secrets','/archive/secrets','ScanEye'],['Characters','/characters','Users'],['Money','/guides/money','Wallet'],
+];
+export const compactGroups=[
+ {title:'Story & Characters',links:[['Gangs & factions','/gangs'],['Story timeline','/story/timeline']]},
+ {title:'Vehicles & Weapons',links:[['Weapons','/weapons'],['Vehicle rankings','/vehicles/rankings'],['Compare vehicles','/compare'],['Compare weapons','/weapons/compare'],['Equipment','/archive/equipment'],['Items','/archive/items']]},
+ {title:'Progress & Collectibles',links:[['100% completion','/progress/100-percent'],['Collectibles','/collectibles'],['Trophies & achievements','/trophies'],['Challenges','/challenges'],['Your progress','/progress'],['Saved atlas','/saved']]},
+ {title:'World & Locations',links:[['Locations','/locations'],['Properties','/properties'],['Activities','/activities'],['Animals & wildlife','/animals']]},
+ {title:'Guides & Gameplay',links:[['Guides','/guides'],['Gameplay mechanics','/mechanics'],['Controls & settings','/guides/controls'],['Police & wanted system','/mechanics/wanted'],['Combat','/mechanics/combat'],['Driving','/mechanics/driving'],['FAQ','/guides/faq']]},
+ {title:'Life in Leonida',links:[['Radio stations','/radio'],['Clothing & appearance','/guides/clothing'],['Vice Fits','/guides/fits'],['Fictional brands','/brands'],['Stores & services','/archive/stores-services'],['Clubs & nightlife','/nightlife'],['Television','/television'],['Digital world','/archive/digital-world']]},
+ {title:'Game & Online',links:[['GTA VI Online','/online'],['Game information','/game'],['Editions & platforms','/game/editions'],['Global price index','/game/prices'],['About & credits','/about']]},
+];
+export const compactNewsMedia=[['Latest news & updates','/news','Newspaper'],['Trailers, screenshots & artwork','/media','PlayCircle']];
+export const homepageDestinations=[...popularDestinations.map(x=>x[1]),...compactGroups.flatMap(g=>g.links.map(x=>x[1])),...compactNewsMedia.map(x=>x[1]),mapDestination];
