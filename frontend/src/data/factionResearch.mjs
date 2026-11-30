@@ -50,7 +50,7 @@ export const factionResearch = [
     "description": "A family-run criminal enterprise with a foothold along Leonida’s Gulf Coast.",
     "facts": {
       "Founder": "Barbara Kolt",
-      "Members": "Drew, Kasy and Ethan Kolt (reported management; surnames not independently checked)",
+      "Members": "Drew, Kasy and Ethan (reported management)",
       "Locations": "Kingpin Bowling; June Warehouse; La Cascara Motel; Brooks Boatworks",
       "Rivals": "Dunk and Vicki (story conflict)"
     },
