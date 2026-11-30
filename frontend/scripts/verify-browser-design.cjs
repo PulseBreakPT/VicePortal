@@ -24,7 +24,7 @@ const routes=[
  ['vehicles','page-title','vehicles'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
  ["radio","page-title","radio"],["radio/station/afrobank-fm","radio-station-detail","radio-station"],["radio/station/vcrr","radio-station-detail","radio-vcrr"],["radio/station/the-album","radio-station-detail","radio-album"],["archive/appearance","page-title","archive-appearance"],["news","page-title","news"],["news/features","page-title","news-features"],["archive/gameplay","page-title","archive-gameplay"],["archive/world/regions","page-title","archive-world-regions"],["archive/collections/1010-murals","page-title","archive-collections-1010-murals"],
  ['map','region-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
- ['saved','page-title','saved'],['directory','directory-filter','directory'],['guides/fits','vice-fits','fits'],
+ ['saved','page-title','saved'],['guides/fits','vice-fits','fits'],
  ['guides/cheats','cheats-index','cheats'],['guides/cheats/xbox','cheats-index','cheats-xbox'],['guides/cheats/playstation','cheats-index','cheats-ps5'],['archive/cheats','cheats-index','archive-cheats'],['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
 ];
 const requestedRoutes=process.env.VICE_QA_ROUTES||'full';
@@ -294,7 +294,9 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     assert.equal(errors.length,0,name+' runtime error: '+errors.join('; '));
    }
    await page.goto('http://127.0.0.1:'+server.address().port+base+'vehicles');
-   await page.getByTestId('mobile-atlas-toggle').click();
+   assert.equal(await page.getByTestId('mobile-atlas-toggle').count(),0,'Browse menu removed');
+   assert.equal(await page.getByRole('link',{name:'Full index',exact:true}).count(),0);
+   await page.getByTestId('open-menu').click();
    await page.getByRole('dialog').waitFor({state:'visible'});
    await page.keyboard.press('Escape');
    await page.getByRole('dialog').waitFor({state:'hidden'});
@@ -310,7 +312,15 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    await page.getByTestId('open-search').click();
    await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
    assert.ok(await page.getByTestId('search-results').locator('button').count()>0,'search must display destinations');
+   await page.getByTestId('catalog-search-input').fill('Jason');
+   assert.ok(await page.getByTestId('search-results').locator('button').count()>0);
+   const searchPanel=page.getByTestId('atlas-modal');
+   assert.ok(await searchPanel.evaluate(el=>el.getBoundingClientRect().width<=window.innerWidth),'Search modal fits viewport');
    await page.keyboard.press('Escape');
+   await page.getByTestId('atlas-modal').waitFor({state:'hidden'});
+   await page.goto('http://127.0.0.1:'+server.address().port+base+'directory');
+   await page.getByTestId('hero-heading').waitFor({state:'visible'});
+   assert.equal(new URL(page.url()).pathname,base,'Old directory route redirects home');
    return viewportReport;
    }finally{await context.close();}
   };

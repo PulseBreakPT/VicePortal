@@ -17,8 +17,8 @@ export const useAtlas = () => {
   const open = useCallback((value) => {
     if (value.type === 'search') { triggerRef.current = document.activeElement; setQuery(''); setModal({type:'search'}); return; }
     setModal(null);
-    const paths = { map:'/map', world:'/regions', story:'/story', characters:'/characters', progress:'/progress', saved:'/saved', garage:'/garage', guides:'/guides', stories:'/news', gallery:'/screenshots', menu:'/directory', about:'/about', trailer:'/videos/trailer-2' };
-    navigate(value.item ? entryById[value.item.id] ? getItemPath(value.item) : value.item.path || getItemPath(value.item) : paths[value.type] || '/directory');
+    const paths = { map:'/map', world:'/regions', story:'/story', characters:'/characters', progress:'/progress', saved:'/saved', garage:'/garage', guides:'/guides', stories:'/news', gallery:'/screenshots', menu:'/', about:'/about', trailer:'/videos/trailer-2' };
+    navigate(value.item ? entryById[value.item.id] ? getItemPath(value.item) : value.item.path || getItemPath(value.item) : paths[value.type] || '/');
   }, [navigate]);
   const toggleSave = useCallback((id) => {
     setSaved(previous => {

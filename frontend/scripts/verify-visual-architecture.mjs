@@ -13,7 +13,7 @@ assert.ok(hero.includes('rs-launch-mobile')&&hero.includes('fetchPriority="high"
 for(const marker of ['pauseItems.map','onKeyDown','region-preview-photo','pause-jump-down','hero-hud','open({ type:'])assert.ok(hero.includes(marker),marker);
 for(const marker of ['data-media-evidence','placeholderImage','captureCardFlight','SaveButton','setMediaState','visibleItems(items,atlas.spoilers)'])assert.ok(card.includes(marker),marker);
 for(const marker of ['DossierMedia','DossierMeta','DossierContent','DossierPager','entryThemeStyle(item)'])assert.ok(detail.includes(marker),marker);
-assert.ok(layout.includes('<MobileAtlasNavigation/>')&&layout.includes('va-editorial-layout')&&!layout.includes('<Sidebar/>'));
+assert.ok(!layout.includes('MobileAtlasNavigation')&&layout.includes('va-editorial-layout')&&!layout.includes('<Sidebar/>'));
 assert.ok(nav.includes('rockstar-navigation-drawer')&&nav.includes('setSpoilers(!spoilers)'));
 assert.ok(world.includes('locationThemeStyle(item)')&&edition.includes('home-experience-trailer'));
 console.log('Visual architecture integration checks passed (source-level; browser QA separate).');

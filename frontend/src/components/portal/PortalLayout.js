@@ -3,20 +3,19 @@ import { NeonCipher } from '../NeonCipher';
 import { Link } from 'react-router-dom';
 import {useRef} from 'react';
 import {motion,useReducedMotion,useScroll,useTransform} from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ArrowDown, ChevronRight, ChevronDown, Compass } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ChevronRight } from 'lucide-react';
 import { sectionById } from '../../data/sections';
 import { navigationGroups,navigationTitle,legacyDestination } from '../../data/canonicalNavigation.mjs';
 import { entriesFor } from '../../data/portal';
 import { Reveal } from '../AtlasUI';
-import { AtlasTree, MobileAtlasNavigation, rootOf } from './AtlasNavigation';
+import { rootOf } from './AtlasNavigation';
 
 const tid=id=>id.replaceAll('/','-');
 export const Breadcrumbs = ({section,item}) => {
   const parents=[];let current=section;while(current){parents.unshift(current);current=sectionById[current.parent];}
   return <nav className="portal-breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs"><Link to="/" data-testid="breadcrumb-home">Vice Atlas</Link>{parents.map(p=><span key={p.id}><ChevronRight size={11}/><Link to={legacyDestination(p.id)||p.path} data-testid={`breadcrumb-${tid(p.id)}`} aria-current={!item&&p.id===section?.id?'page':undefined}>{p.title}</Link></span>)}{item&&<span data-testid="breadcrumb-current"><ChevronRight size={11}/>{item.title}</span>}</nav>;
 };
-export const Sidebar = () => <aside className="portal-sidebar" data-testid="portal-sidebar" data-lenis-prevent><Link className="sidebar-home" to="/directory" data-testid="sidebar-directory"><Compass size={17}/><span>FULL INDEX</span><ArrowUpRight size={15}/></Link><AtlasTree prefix="sidebar"/></aside>;
-export const PortalLayout = ({children}) => <div className="portal-layout va-editorial-layout"><div className="portal-main"><div className="va-context-nav"><MobileAtlasNavigation/></div>{children}</div></div>;
+export const PortalLayout = ({children}) => <div className="portal-layout va-editorial-layout"><div className="portal-main">{children}</div></div>;
 
 export const PageHero = ({section,eyebrow,children,compact=false}) => {
   const scene=useRef(null);
@@ -32,5 +31,5 @@ export const PageHero = ({section,eyebrow,children,compact=false}) => {
 
 // The canonical scope selector replaces standalone category links.
 export const Subsections=()=>null;
-export const AtlasFooterLinks=({prefix='footer-index'})=><section className="atlas-footer-index"><div className="atlas-footer-index-heading"><h2 data-testid={prefix+'-heading'}>Your next stop</h2><Link to="/directory" data-testid={prefix+'-all'}>Full index <ArrowUpRight size={17}/></Link></div><div className="atlas-footer-columns">{navigationGroups.slice(1).map(([title,paths])=><nav key={title} aria-label={'Footer '+title}><span className="footer-area-title">{title}</span>{paths.map(path=><Link key={path} to={path} data-testid={prefix+'-'+tid(path.slice(1))}>{navigationTitle(path,sectionById)}</Link>)}</nav>)}</div></section>;
-export const CompactFooter = ({hideLegal=false}) => <footer data-testid="portal-footer"><AtlasFooterLinks/><div className="va-footer-signoff"><span aria-hidden="true">LEONIDA / FIELD GUIDE</span><strong aria-hidden="true">VICE<span> ATLAS.</span></strong><button type="button" className="va-footer-up" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}><ArrowUpRight size={24}/></button></div><div className="portal-footer"><Link to="/" data-testid="portal-footer-home">VICE ATLAS</Link>{!hideLegal&&<p data-testid="portal-footer-disclaimer">Independent GTA VI field guide.<br/>Not affiliated with Rockstar Games or Take-Two Interactive.</p>}<div><Link to="/media?view=overview&scope=experience" data-testid="portal-footer-experience">The experience</Link><Link to="/about" data-testid="portal-footer-about">About & credits</Link></div></div></footer>;
+export const AtlasFooterLinks=({prefix='footer-index'})=><section className="atlas-footer-index"><div className="atlas-footer-index-heading"><h2 data-testid={prefix+'-heading'}>Your next stop</h2></div><div className="atlas-footer-columns">{navigationGroups.slice(1).map(([title,paths])=><nav key={title} aria-label={'Footer '+title}><span className="footer-area-title">{title}</span>{paths.map(path=><Link key={path} to={path} data-testid={prefix+'-'+tid(path.slice(1))}>{navigationTitle(path,sectionById)}</Link>)}</nav>)}</div></section>;
+export const CompactFooter = ({hideLegal=false}) => <footer data-testid="portal-footer"><AtlasFooterLinks/><div className="va-footer-signoff"><span aria-hidden="true">LEONIDA / FIELD GUIDE</span><strong aria-hidden="true">VICE<span> ATLAS.</span></strong><button type="button" className="va-footer-up" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}><ArrowUpRight size={24}/></button></div><div className="portal-footer"><Link to="/" data-testid="portal-footer-home">VICE ATLAS</Link>{!hideLegal&&<p data-testid="portal-footer-disclaimer">Independent GTA VI field guide.<br/>Not affiliated with the game’s publisher.</p>}<div><Link to="/media?view=overview&scope=experience" data-testid="portal-footer-experience">The experience</Link><Link to="/about" data-testid="portal-footer-about">About & credits</Link></div></div></footer>;
