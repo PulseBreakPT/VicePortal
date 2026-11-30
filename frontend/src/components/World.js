@@ -33,7 +33,7 @@ export const World = ({ open, saved, toggleSave }) => {
         <div className="region-card-copy"><div><span className="card-eyebrow" data-testid={`region-number-${item.id}`}>REGION / {item.number}</span><h3 className="display" data-testid={`region-title-${item.id}`}>{item.title}</h3><p data-testid={`region-subtitle-${item.id}`}>{item.subtitle}</p></div><span className="round-arrow" aria-hidden="true"><ArrowUpRight size={23}/></span></div>
       </Reveal>)}
     </div>
-    <div className="section-footnote" data-testid="world-footnote"><span>REGION FILES</span><span>Source: Rockstar Games · Independent summaries</span></div>
+    <div className="section-footnote" data-testid="world-footnote"><span>REGION FILES</span></div>
   </section>;
 };
 

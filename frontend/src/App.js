@@ -28,7 +28,6 @@ import {legacyDestination,scopeFor} from './data/canonicalNavigation.mjs';
 import {RadioStationDetail} from './components/portal/RadioDirectory';
 import {radioForPath} from './components/portal/radioDirectory.mjs';
 import DetailPage from './components/portal/DetailPage';
-import DirectoryPage from './components/portal/DirectoryPage';
 import 'lenis/dist/lenis.css';
 import './App.css';
 import './Town.css';
@@ -62,6 +61,7 @@ import './UniversalCinematic.css';
 import './EditorialChaptersV2.css';
 import './EditorialV3.css';
 import './ExperienceTools.css';
+import './SearchEditorial.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
@@ -86,7 +86,7 @@ function AtlasApp() {
     if(hash) requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView());
   }, [pathname, hash, search]);
   useEffect(() => {
-    document.title = `${(hiddenVehicle?'Hidden entry':item?.title) || radioStation?.title || section?.title || (path === '/directory' ? 'Full index' : 'Leonida Unfiltered')} — Vice Atlas`;
+    document.title = `${(hiddenVehicle?'Hidden entry':item?.title) || radioStation?.title || section?.title || 'Leonida Unfiltered'} — Vice Atlas`;
   }, [item, section, path, hiddenVehicle, radioStation]);
   useEffect(() => {
     if (reduced) return;
@@ -95,13 +95,13 @@ function AtlasApp() {
   }, [reduced]);
   const redirect=trophyRedirect(path,trophyResearchReport.aliases)||inlinePath(item);
   if(redirect)return <Navigate replace to={redirect.includes('#')?redirect.split('#')[0]+search+'#'+redirect.split('#')[1]:redirect+search+hash}/>;
-  const migration=legacySection&&legacyDestination(legacySection.id,search,hash);
+  const migration=path==='/directory'?legacyDestination('directory',search,hash):legacySection&&legacyDestination(legacySection.id,search,hash);
   if(migration)return <Navigate replace to={migration}/>;
-  return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={home?'home':area?.id||(experience?'experience':path==='/directory'?'directory':'general')} data-route-layout={home?'home':experience?'experience':section?'collection':(item||radioStation)?'record':path==='/directory'?'directory':'state'}>
+  return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={home?'home':area?.id||(experience?'experience':'general')} data-route-layout={home?'home':experience?'experience':section?'collection':(item||radioStation)?'record':'state'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
     {home && <RockstarRibbon/>}
     <Navigation {...atlas}/>
-    <main id="main-content" tabIndex={-1} data-testid="main-content">{home?<><Hero {...atlas}><QuickDestinations/><TownHub/></Hero><World {...atlas}/><Characters {...atlas}/><Marquee/><ExperienceTeaser/><Wire {...atlas}/><Gallery {...atlas}/></>:experience?<div className="experience-page va-editorial-page"><CanonicalScopes path={path} selected={scopedSection}/><header className="experience-page-heading"><Link to="/directory" data-testid="experience-back">← Full index</Link><h1 data-testid="experience-title"><KineticTitle value="THE GTA VI EXPERIENCE"/></h1></header><RockstarExperience {...atlas}/></div>:<PortalLayout><div key={path+search} className="cinema-route va-editorial-page"><CanonicalScopes path={path} selected={scopedSection}/>{radioStation?<RadioStationDetail row={radioStation} atlas={atlas}/>:path==='/directory'&&!scopedSection?<DirectoryPage/>:section?<SectionPage section={section} atlas={atlas} canonicalPath={scopedSection?null:path}/>:hiddenVehicle?<div className="portal-empty va-route-state"><h1>Spoiler-protected entry</h1><p>This file contains story-sensitive information.</p><button className="portal-button" onClick={()=>atlas.setSpoilers(true)}>Show spoilers</button><Link to={sectionById[item?.collections[0]]?.path||"/directory"}>Browse collection</Link></div>:item?<DetailPage item={item} atlas={atlas}/>:path==='/directory'?<DirectoryPage/>:<div className="portal-not-found" data-testid="not-found"><span className="portal-kicker">404</span><h1 data-testid="not-found-title">Wrong turn, pal.</h1><p>Check the address or head back to the full index.</p><Link to="/directory" className="portal-button" data-testid="not-found-directory">Full index</Link></div>}</div></PortalLayout>}</main>
+    <main id="main-content" tabIndex={-1} data-testid="main-content">{home?<><Hero {...atlas}><QuickDestinations/><TownHub/></Hero><World {...atlas}/><Characters {...atlas}/><Marquee/><ExperienceTeaser/><Wire {...atlas}/><Gallery {...atlas}/></>:experience?<div className="experience-page va-editorial-page"><CanonicalScopes path={path} selected={scopedSection}/><header className="experience-page-heading"><Link to="/media" data-testid="experience-back">← Media</Link><h1 data-testid="experience-title"><KineticTitle value="THE GTA VI EXPERIENCE"/></h1></header><RockstarExperience {...atlas}/></div>:<PortalLayout><div key={path+search} className="cinema-route va-editorial-page"><CanonicalScopes path={path} selected={scopedSection}/>{radioStation?<RadioStationDetail row={radioStation} atlas={atlas}/>:section?<SectionPage section={section} atlas={atlas} canonicalPath={scopedSection?null:path}/>:hiddenVehicle?<div className="portal-empty va-route-state"><h1>Spoiler-protected entry</h1><p>This file contains story-sensitive information.</p><button className="portal-button" onClick={()=>atlas.setSpoilers(true)}>Show spoilers</button><Link to={sectionById[item?.collections[0]]?.path||"/"}>Browse collection</Link></div>:item?<DetailPage item={item} atlas={atlas}/>:<div className="portal-not-found" data-testid="not-found"><span className="portal-kicker">404</span><h1 data-testid="not-found-title">Wrong turn, pal.</h1><p>Check the address or head back to Leonida.</p><Link to="/" className="portal-button" data-testid="not-found-directory">Back home</Link></div>}</div></PortalLayout>}</main>
     {home?<Footer {...atlas}/>:<CompactFooter hideLegal={path==='/guides/faq'}/>}<Overlays {...atlas}/>
     <Toaster theme="dark" position="bottom-right" richColors/>
   </div></MotionConfig>;

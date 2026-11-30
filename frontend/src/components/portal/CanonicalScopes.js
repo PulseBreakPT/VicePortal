@@ -23,5 +23,5 @@ export default function CanonicalScopes({path,selected}){
   const params=new URLSearchParams(search);params.delete('view');params.delete('scope');
   const rest=params.toString();navigate(id?legacyDestination(id,rest):path+(rest?'?'+rest:''));
  };
- return <div className="catalogue-destinations" data-testid="canonical-scopes"><div className="catalogue-field"><span>Browse this collection</span><SiteSelect searchable={options.length>12} label="Collection filter" testId="canonical-scope-select" value={selected?.id||'__all__'} options={choices.map(([id,label])=>[id||'__all__',label])} onChange={id=>update(id==='__all__'?'':id)}/></div></div>;
+ return <div className="catalogue-destinations" data-testid="canonical-scopes"><div className="catalogue-field"><span>Filter this collection</span><SiteSelect searchable={options.length>12} label="Collection filter" testId="canonical-scope-select" value={selected?.id||'__all__'} options={choices.map(([id,label])=>[id||'__all__',label])} onChange={id=>update(id==='__all__'?'':id)}/></div></div>;
 }

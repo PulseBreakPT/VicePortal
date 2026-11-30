@@ -10,8 +10,8 @@ const ids=['','directory',...legacy,...archive];
 const sections=ids.map(id=>({id,path:'/'+id}));
 assert.equal(ids.length,623);
 assert.equal(new Set(ids).size,623);
-assert.equal(canonicalPaths.length,41);
-assert.equal(new Set(canonicalPaths).size,41);
+assert.equal(canonicalPaths.length,40);
+assert.equal(new Set(canonicalPaths).size,40);
 assert.equal(navigationGroups.length,10);
 let redirects=0;
 for(const id of ids){
@@ -27,10 +27,10 @@ for(const id of ids){
  assert.equal(scopeFor(url.pathname,url.search,sections)?.id,id);
  assert.ok(scopesFor(url.pathname,sections).some(s=>s.id===id));
 }
-assert.equal(redirects,582);
+assert.equal(redirects,583);
 assert.equal(scopeFor('/vehicles','?scope=archive/weapons/pistols',sections),null);
 assert.equal(routePlan('archive/criminal-underworld/safes').path,'/archive/secrets');
 assert.equal(routePlan('archive/environment/weather').path,'/mechanics');
 assert.equal(routePlan('archive/progression/challenges').path,'/challenges');
 assert.equal(routePlan('archive/story/timeline').path,'/story/timeline');
-console.log('Canonical route verification passed: 623 unique routes; 41 destinations; 582 legacy redirects; query and anchor preservation.');
+console.log('Canonical route verification passed: 623 unique routes; 40 destinations; 583 legacy redirects; query and anchor preservation.');

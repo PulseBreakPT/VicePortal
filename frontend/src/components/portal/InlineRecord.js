@@ -16,13 +16,11 @@ export function InlineRecordBody({item,atlas}){
  const sources=[{url:item.source,label:'Data source'},...(item.relatedSources||[])].filter(s=>validLink(s.url));
  const links=[...new Map(sources.map(s=>[s.url,s])).values()];
  return <div className="inline-record-body">
- {item.image&&!item.placeholderImage&&!failed&&<figure><img src={fallback?item.imageFallback:item.image} alt={item.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>{if(item.imageFallback&&!fallback)setFallback(true);else setFailed(true);}}/><figcaption>{fallback?'Fallback image':item.imageSource||'Image reference · respective rights holders'}</figcaption></figure>}
+ {item.image&&!item.placeholderImage&&!failed&&<figure><img src={fallback?item.imageFallback:item.image} alt={item.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>{if(item.imageFallback&&!fallback)setFallback(true);else setFailed(true);}}/><figcaption>{fallback?'Fallback image':'Image reference'}</figcaption></figure>}
  {texts.map((v,i)=><p key={i}>{display(v)}</p>)}
  {Object.keys(item.attributes||{}).length>0&&<dl>{Object.entries(item.attributes).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{display(v)}</dd></div>)}</dl>}
  {item.contextImage&&typeof item.contextImage==='string'&&<figure><img src={item.contextImage} alt="Contextual reference" loading="lazy" referrerPolicy="no-referrer"/><figcaption>Contextual image · not an individual portrait</figcaption></figure>}
- {item.dataCredit&&<p>Data: {item.dataCredit}</p>}
- {item.verifiedOn&&<p>Sources checked: {item.verifiedOn}</p>}
- {links.length>0&&<ul className="inline-sources">{links.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label||s.url}</a></li>)}</ul>}
+ {(links.length>0||item.dataCredit||item.imageSource||item.verifiedOn)&&<details className="record-provenance"><summary>References & licensing</summary>{item.dataCredit&&<p>Data: {item.dataCredit}</p>}{item.imageSource&&<p>Image: {item.imageSource}</p>}{item.verifiedOn&&<p>Sources checked: {item.verifiedOn}</p>}{links.length>0&&<ul className="inline-sources">{links.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label||s.url}</a></li>)}</ul>}</details>}
  <div className="inline-actions"><SaveButton item={item} saved={atlas.saved} toggleSave={atlas.toggleSave} text compact prefix="inline-save"/><Link to={inlinePath(item)||item.path}>Permalink</Link></div>
  </div>;
 }

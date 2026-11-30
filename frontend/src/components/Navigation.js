@@ -35,7 +35,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   let current=sectionById[pathname.slice(1)] || sectionById[entries.find(e=>e.path===pathname)?.collections[0]];
   while(current?.parent)current=sectionById[current.parent];
   const root=current?.id;
-  const moreActive=['guides','news'].includes(root)||['/directory','/saved'].includes(pathname);
+  const moreActive=['guides','news'].includes(root)||pathname==='/saved';
   const groups=navigationGroups.slice(1).map(([title,paths])=>({title,path:paths[0],area:sectionById[paths[0].slice(1)]?.id,links:paths.slice(1).map(path=>[navigationTitle(path,sectionById),path])}));
   useEffect(()=>{
     const handler=()=>{setScrolled(window.scrollY>40);setScrolling(true);window.clearTimeout(scrollTimer.current);scrollTimer.current=window.setTimeout(()=>setScrolling(false),220);};
@@ -59,7 +59,6 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
       <div className="town-header-actions">
         <button type="button" className="vice-rs-spoilers" aria-label="Toggle story spoilers" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={19}/>:<EyeOff size={19}/>}<span>{spoilers?'On':'Off'}</span></button>
         <button type="button" className="vice-rs-search" data-testid="open-search" aria-label="Search Vice Atlas" onClick={()=>open({type:'search'})}><Search size={20}/></button>
-        <Link to="/directory" className="vice-rs-cta">Explore Atlas</Link>
         <button ref={headerTrigger} type="button" className="vice-rs-trigger" data-testid="open-menu" aria-label="Expand navigation menu" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={()=>showMenu()}><span className="vice-rs-lines" aria-hidden="true"><i/><i/></span></button>
       </div>
       <motion.div className="reading-progress" style={{scaleX:progress}} aria-hidden="true"/>
@@ -87,7 +86,6 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
               </nav></>:<nav className="vice-rs-nav-list" aria-label="Main navigation">
               <Link to="/" onClick={closeMenu} aria-current={pathname==='/'?'page':undefined}>Home</Link>
               {groups.map(item=>item.links.length?<button type="button" key={item.path} data-testid={`nav-${item.title.toLowerCase()}`} aria-current={root===item.area?'page':undefined} onClick={()=>setGroup(item)}>{item.title}<ChevronRight/></button>:<Link key={item.path} to={item.path} onClick={closeMenu}>{item.title}<ArrowUpRight/></Link>)}
-              <Link to="/directory" onClick={closeMenu}>Full index<ArrowUpRight/></Link>
             </nav>}
           </div>
           <div className="vice-rs-utilities">
