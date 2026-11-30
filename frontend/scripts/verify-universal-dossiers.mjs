@@ -17,13 +17,30 @@ try{
   const esm=source.replace(/(from\s+['"]\.\/)([\w-]+)(['"])/g,'$1$2.mjs$3').replace(/(from\s+['"]\.\/)([\w-]+\.json)(['"])/g,'$1$2.mjs$3');
   await writeFile(join(dir,name.replace(/\.js$/,'.mjs')),esm);
  }
- const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report,factionResearchReport,trophyResearchReport}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
+ const {inlineSection,inlinePath,inlineTarget,coalesceInlineItems}=await import(pathToFileURL(join(dir,'inlineCatalogue.mjs')).href);
+ const {sectionById}=await import(pathToFileURL(join(dir,'sections.mjs')).href);
+ const {entries,entriesFor,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report,factionResearchReport,trophyResearchReport}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
  const openAudit={counts:openDataV2Report.counts,review:openDataV2Report.review,conflicts:openDataV2Report.conflicts};
  assert.equal(openDataV2Report.entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
  assert.equal(githubDataV3Report.entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
  assert.equal(factionResearchReport.entries.length,githubDataV3Report.entries.length+factionResearchReport.added,'Faction canonical count');
  assert.equal(entries.length,trophyResearchReport.entries.length,'Image resolution must preserve canonical count');
  assert.equal(entries.length,factionResearchReport.entries.length-trophyResearchReport.originalCount+55,'Unified trophy count');
+ const inline=entries.filter(inlineSection);
+ const counts={};
+ for(const e of inline){
+  const section=inlineSection(e);
+  assert.ok(sectionById[section],e.id+' missing canonical catalogue '+section);
+  assert.equal(inlineTarget('#'+inlinePath(e).split('#')[1]),e.id);
+  counts[section]=(counts[section]||0)+1;
+ }
+ for(const section of Object.keys(counts)){
+  const all=entriesFor(section);const ids=new Set(all.map(e=>e.id));
+  assert.ok(inline.filter(e=>inlineSection(e)===section).every(e=>ids.has(e.id)),'Unreachable inline record: '+section);
+  const reduced=coalesceInlineItems(all,null,[]);
+  assert.equal(new Set(reduced.map(e=>e.id)).size,reduced.length,'Duplicate IDs in '+section);
+ }
+ console.log('INLINE_CATALOGUE_AUDIT '+JSON.stringify({entries:inline.length,counts,exactDuplicateRecords:inline.length-coalesceInlineItems(inline).length}));
  const trophies=entries.filter(e=>e.kind==='Trophy');
  assert.equal(trophies.length,55);assert.equal(new Set(trophies.map(e=>e.trophy.key)).size,55);
  assert.equal(trophies.reduce((n,e)=>n+e.trophy.gamerscore,0),1000);

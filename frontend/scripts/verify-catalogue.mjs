@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PAGE_SIZE,initialFilters,collectionDefaults,visibleItems,layoutFor,groupFor,filterItems,makeGroups,takeGroups} from '../src/components/portal/catalogueModel.mjs';
 import {cataloguePresentation,catalogueFacts} from '../src/components/portal/cataloguePresentation.mjs';
+import {inlinePath,inlineSection,inlineTarget,prioritizeInline,coalesceInlineItems} from '../src/data/inlineCatalogue.mjs';
 let checks=0;const check=(condition,message)=>{checks++;assert.ok(condition,message);};
 const vehicle=(id,title,category,group,extra={})=>({id,title,category,kind:'Vehicle',collections:['vehicles/'+group],attributes:{Manufacturer:'Progen'},...extra});
 const rows=[vehicle('a','Emerus','Supercars','super',{vehicleStats:{speed:9}}),vehicle('b','Black Widow Emerus','Street Racer','standout',{placeholderImage:true,vehicleStats:{speed:8}}),vehicle('c','Secret car','Supercars','super',{spoiler:true}),vehicle('d','Tempesta','Supercars','super',{vehicleStats:{speed:7}})];
@@ -40,4 +41,15 @@ check(grid.includes('catalogue-filter-panel')&&grid.includes('catalogue-more')&&
 check(section.includes('section={section}')&&section.includes('<MapPage/>')&&section.includes('<ComparePage')&&section.includes('<ProgressPage'),'Preserve specialised routes');
 check(css.includes('prefers-reduced-motion:reduce')&&css.includes('max-width:600px')&&css.includes('position:sticky'),'Responsive and reduced motion');
 check(app.includes("import './Catalogue.css'"),'Styles integrated');
+const canonical={Cheat:'guides/cheats',Trophy:'trophies',Achievement:'trophies',Challenge:'challenges',Collectible:'collectibles',Song:'archive/music/songs',Clothing:'guides/clothing',Outfit:'archive/fashion/outfits',Tattoo:'archive/appearance/tattoos','Completion requirement':'progress/100-percent'};
+for(const [kind,target] of Object.entries(canonical)){const e={id:'legacy-'+kind,kind,path:'/old/'+kind};check(inlineSection(e)===target,'Canonical inline target: '+kind);check(inlineTarget(inlinePath(e).split('#').map((x,i)=>i?'#'+x:x)[1])===e.id,'Stable inline ID: '+kind);}
+for(const kind of ['Vehicle','Weapon','Character','Mission','Region','Radio station','Animal','Property','Brand','Equipment'])check(inlineSection({kind,collections:['archive']})===null,'Preserve full dossier: '+kind);
+const pinned=prioritizeInline([{label:'A',items:[{id:'a'}]},{label:'B',items:[{id:'b'},{id:'deep'}]}],'deep');check(pinned[0].items[0].id==='deep','Deep link precedes pagination');
+check(app.includes('inlinePath(item)')&&grid.includes('<InlineRecord'),'Legacy redirect and expanded catalogue integration');
+const first={kind:'Collectible',title:'Card',source:'https://example.com/card',attributes:{Latitude:1,Longitude:2},id:'first',path:'/old/first',collections:['collectibles']};
+const duplicate={...first,id:'duplicate',path:'/old/duplicate'};
+const distinct={...first,id:'distinct',attributes:{Latitude:3,Longitude:4}};
+check(coalesceInlineItems([first,duplicate,distinct]).length===2,'Exact duplicate suppressed without merging different pins');
+check(coalesceInlineItems([first,duplicate],'duplicate')[0].id==='duplicate','Legacy duplicate anchor remains reachable');
+check(coalesceInlineItems([first,duplicate],null,['duplicate'])[0].id==='duplicate','Saved duplicate ID remains reachable');
 console.log('Cinematic catalogue checks passed:',checks);
