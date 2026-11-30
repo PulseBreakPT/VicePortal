@@ -33,7 +33,7 @@ const requirements=[
  [scroll,['velocityShift','clearTimeout(velocityTimer)','--smooth-velocity','requestAnimationFrame(update)']],
  [nav,['useSpring(scrollYProgress','<Dialog.Root','<Dialog.Content','<Dialog.Close','onCloseAutoFocus={afterClose}','clearTimeout(scrollTimer.current)','setGroup(item)','scrolled&&!scrolling&&!menuOpen']],
  [navCss,['@keyframes vice-rs-enter','@keyframes vice-rs-exit','prefers-reduced-motion:reduce','overscroll-behavior:contain','focus-visible','forced-colors:active']],
- [hero,['AnimatePresence mode="sync"',"filter:'blur(2px)'","filter:'blur(0px)'"]],
+ [hero,['useScroll','useTransform','useReducedMotion','sceneY','<NeonCipher']],
  [reveal,["className === 'section-description'","filter:'blur(3px)'"]],
  [kinetic,['smooth-kinetic-letter','aria-hidden="true"','useReducedMotion']],
  [odo,['previousVisual','aria-hidden="true"','clearTimeout(timer)','before===text']],

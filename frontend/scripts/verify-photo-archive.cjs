@@ -2,88 +2,52 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const {chromium}=require('playwright');
 const {availableParallelism}=require('node:os');
-// Check rendered card positions rather than CSS track counts alone.
+// The former homepage photo/region shelves are now dedicated destinations.
+// Audit the compact homepage geometry and retained photographs at the same five widths.
 async function verifyPhotoArchive(browser,url,out){
  const results=[];
  const widths=[320,390,430,768,1440];
  const verifyWidth=async width=>{
-  const columns=width>=768?3:2;
-  const context=await browser.newContext({viewport:{width,height:900},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1,reducedMotion:'no-preference'});
+  const context=await browser.newContext({viewport:{width,height:900},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1,reducedMotion:'reduce'});
   try{
    const page=await context.newPage();
    await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
-   const explore=page.getByTestId('quick-destinations');
-   await explore.waitFor({state:'visible',timeout:30000});
-   const cards=explore.locator('a.quick-photo-card');
-   assert.equal(await cards.count(),6,'Explore More must contain six photo cards');
-   const exploreImages=[];
-   for(let i=0;i<6;i++){
-    const card=cards.nth(i);
-    await card.scrollIntoViewIfNeeded();
-    const img=card.locator('img.quick-card-photo');
-    await img.evaluate(el=>el.decode());
-    const info=await img.evaluate(el=>{
-     const r=el.getBoundingClientRect(),style=getComputedStyle(el);
-     return {src:el.currentSrc,naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,width:r.width,height:r.height,visible:style.visibility==='visible'&&style.display!=='none'&&Number(style.opacity)>0,title:el.parentElement.textContent.trim()};
-    });
-    assert.ok(info.naturalWidth>0&&info.naturalHeight>0&&info.width>0&&info.height>0&&info.visible,'Missing Explore More image at '+width+': '+info.title);
-    const asset=new URL(info.src);
-    assert.equal(asset.origin,new URL(url).origin,'Explore More must use same-origin images');
-    assert.ok(asset.pathname.includes('/images/')&&asset.pathname.endsWith('.webp'));
-    exploreImages.push(info);
+   const directory=page.getByTestId('compact-directory');
+   await directory.waitFor({state:'visible',timeout:30000});
+   const quick=directory.locator('.ultra-quick-link');
+   assert.deepEqual(await quick.allTextContents(),['Cheats','Vehicles','Missions','Secrets','Characters','Money']);
+   const group=page.getByTestId('compact-groups');
+   assert.equal(await group.locator('details').count(),7);
+   assert.equal(await group.locator('details[open]').count(),0);
+   for(let i=0;i<7;i++){
+    const details=page.getByTestId('compact-group-'+i);
+    await details.locator('summary').click();
+    assert.equal(await group.locator('details[open]').count(),1);
+    assert.ok(await details.locator('a').first().isVisible());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'Expanded directory overflow '+width);
    }
-   assert.equal(new Set(exploreImages.map(i=>i.src)).size,6,'Explore More image duplication');
-   await explore.screenshot({path:out+'/explore-more-'+width+'.png',animations:'disabled',timeout:30000});
-   const grid=page.getByTestId('photo-archive-grid');
-   await grid.waitFor({state:'visible',timeout:30000});
-   await grid.scrollIntoViewIfNeeded();
-   const check=async expected=>{
-    const layout=await grid.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,display:getComputedStyle(el).display,items:[...el.children].map(c=>({x:c.offsetLeft,y:c.offsetTop,w:c.offsetWidth,h:c.offsetHeight,opacity:getComputedStyle(c).opacity}))}));
-    assert.equal(layout.display,'grid');
-    assert.equal(layout.items.length,expected);
-    assert.ok(layout.scrollWidth<=layout.width+2,'gallery overflows at '+width);
-    layout.items.forEach((card,i)=>{
-      assert.ok(card.w>0&&card.h>0&&card.opacity==='1','hidden card');
-      const first=layout.items[Math.floor(i/columns)*columns];
-      assert.ok(Math.abs(first.y-card.y)<=2,'cards must share a row at '+width);
-      if(i%columns)assert.ok(card.x>layout.items[i-1].x+layout.items[i-1].w,'cards not side by side at '+width);
-      if(i>=columns&&i%columns===0)assert.ok(card.y>layout.items[i-columns].y+layout.items[i-columns].h,'next row overlaps at '+width);
-    });
-    return layout;
-   };
-   const layout=await check(6);
-   assert.match(await page.getByTestId('gallery-heading').textContent(),/official screenshots/i);
-   await grid.screenshot({path:out+'/photo-archive-'+width+'.png',animations:'disabled',timeout:30000});
-   await page.getByTestId('gallery-filter-the-city').click();
-   const filtered=await grid.locator(':scope > *').count();
-   assert.ok(filtered>0&&filtered<6,'filter did not change results');
-   await check(filtered);
-   await page.getByTestId('gallery-filter-all-frames').click();
-   await check(6);
-   const regions=page.getByTestId('region-grid');
-   await regions.scrollIntoViewIfNeeded();
-   const checkRegions=async expected=>{
-    const data=await regions.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,items:[...el.children].map(c=>({x:c.offsetLeft,y:c.offsetTop,w:c.offsetWidth,h:c.offsetHeight,column:getComputedStyle(c).gridColumnStart}))}));
-    assert.equal(data.items.length,expected);
-    assert.ok(data.scrollWidth<=data.width+2,'region grid overflows at '+width);
-    data.items.forEach((card,i)=>{
-      const first=data.items[Math.floor(i/columns)*columns];
-      assert.ok(card.w>0&&card.h>0,'empty region card');
-      assert.ok(Math.abs(first.y-card.y)<=2,'region cards must share a row at '+width);
-      if(i%columns)assert.ok(card.x>data.items[i-1].x+data.items[i-1].w,'region cards are not side by side at '+width);
-      if(i>=columns&&i%columns===0)assert.ok(card.y>data.items[i-columns].y+data.items[i-columns].h,'region rows overlap at '+width);
-    });
-    return data;
-   };
-   const regionLayout=await checkRegions(6);
-   await regions.screenshot({path:out+'/region-archive-'+width+'.png',animations:'disabled',timeout:30000});
-   await page.getByTestId('regions-filter-city-life').click();
-   await checkRegions(3);
-   await page.getByTestId('regions-filter-the-wilds').click();
-   await checkRegions(2);
-   await page.getByTestId('regions-filter-all-regions').click();
-   await checkRegions(6);
-   return {width,columns,layout,regionLayout,exploreImages};
+   await page.getByTestId('compact-group-6').locator('summary').click();
+   await directory.screenshot({path:out+'/compact-directory-'+width+'.png',animations:'disabled',timeout:30000});
+   const portraits=page.locator('main .character-card');
+   assert.equal(await portraits.count(),2);
+   const portraitGeometry=[];
+   for(let i=0;i<2;i++){
+    const card=portraits.nth(i);await card.scrollIntoViewIfNeeded();
+    const img=card.locator('img');await img.evaluate(el=>el.decode());
+    const info=await card.evaluate(el=>{const r=el.getBoundingClientRect();const im=el.querySelector('img');return {x:r.x,y:r.y,w:r.width,h:r.height,src:im.currentSrc,loaded:im.naturalWidth>0}});
+    assert.ok(info.loaded&&info.w>0&&info.h>0&&info.x>=-2&&info.x+info.w<=width+2,'Portrait geometry '+width);
+    portraitGeometry.push(info);
+   }
+   assert.ok(portraitGeometry[1].x>portraitGeometry[0].x&&Math.abs(portraitGeometry[1].y-portraitGeometry[0].y)<3,'Portraits side by side');
+   assert.equal(new Set(portraitGeometry.map(x=>x.src)).size,2,'Distinct protagonists');
+   await page.getByTestId('characters-section').screenshot({path:out+'/protagonists-'+width+'.png',animations:'disabled',timeout:30000});
+   const map=page.getByTestId('home-map-card');await map.scrollIntoViewIfNeeded();await map.locator('img').evaluate(im=>im.decode());
+   assert.equal(await page.locator('main a[href$="/map"]').count(),1);
+   assert.equal(await page.locator('footer a[href$="/map"]').count(),1);
+   assert.equal(await page.locator('main').evaluate(el=>el.lastElementChild.dataset.testid),'home-map-section');
+   assert.equal(await page.locator('main [data-card="feature"]').count(),3);
+   await map.screenshot({path:out+'/map-'+width+'.png',animations:'disabled',timeout:30000});
+   return {width,portraitGeometry,quickLinks:6,groups:7,mapCount:1};
   }finally{await context.close();}
  };
  const workers=availableParallelism()>=4&&process.env.VICE_QA_SERIAL!=='1'?2:1;
@@ -92,12 +56,11 @@ async function verifyPhotoArchive(browser,url,out){
   for(const result of batch)if(result.status==='fulfilled')results.push(result.value);
   await fs.writeFile(out+'/photo-archive-report.json',JSON.stringify(results,null,2));
   const failures=batch.filter(result=>result.status==='rejected');
-  if(failures.length)throw new AggregateError(failures.map(result=>result.reason),'Photo archive QA failed');
+  if(failures.length)throw new AggregateError(failures.map(result=>result.reason),'Compact homepage QA failed');
  }
- await fs.writeFile(out+'/photo-archive-report.json',JSON.stringify(results,null,2));
- console.log('Photo and region archive positions verified at 320, 390, 430, 768 and 1440px');
+ console.log('Compact directory, protagonists and Map verified at 320, 390, 430, 768 and 1440px');
 }
 module.exports={verifyPhotoArchive};
 if(require.main===module){
- (async()=>{const out=process.env.QA_OUTPUT||'visual-qa';await fs.mkdir(out,{recursive:true});const browser=await chromium.launch({headless:true});try{await verifyPhotoArchive(browser,process.env.PAGES_URL,out)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+ (async()=>{const out=process.env.QA_OUTPUT||'visual-qa';await fs.mkdir(out,{recursive:true});const browser=await chromium.launch({headless:true});try{await verifyPhotoArchive(browser,process.env.PAGES_URL,out)}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});
 }
