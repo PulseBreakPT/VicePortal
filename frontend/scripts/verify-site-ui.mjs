@@ -13,13 +13,13 @@ async function scan(dir){
 }
 await scan(root);
 const read=p=>readFile(new URL(p,root),'utf8');
-const [select,grid,compare,directory,layout,nav,css,app]=await Promise.all(['components/ui/site-select.jsx','components/portal/CatalogGrid.js','components/portal/ComparePage.js','components/portal/DirectoryPage.js','components/portal/PortalLayout.js','components/portal/AtlasNavigation.js','SiteUI.css','App.js'].map(read));
+const [select,grid,compare,directory,layout,nav,css,app,scopes]=await Promise.all(['components/ui/site-select.jsx','components/portal/CatalogGrid.js','components/portal/ComparePage.js','components/portal/DirectoryPage.js','components/portal/PortalLayout.js','components/portal/AtlasNavigation.js','SiteUI.css','App.js','components/portal/CanonicalScopes.js'].map(read));
 check(select.includes('<SelectTrigger')&&select.includes('<SelectContent')&&select.includes('onValueChange'),'Radix Select is connected');
 check(select.includes('<CommandInput')&&select.includes('<CommandList')&&select.includes('onSelect'),'Searchable comparator connected');
 check(grid.includes('<SiteSelect')&&grid.includes('<PopoverContent')&&grid.includes('<Checkbox'),'Catalogue controls migrated');
 check(compare.includes('<SiteSelect')&&compare.includes('searchable={!weapons}')&&compare.includes('disabled:selected.some'),'Comparison selection and duplicate protection');
 check(directory.includes('<SiteSelect'),'Directory migrated');
-check(layout.includes('<DropdownMenuContent')&&layout.includes('to={s.path}'),'Subcategory navigation migrated');
+check(scopes.includes('<SiteSelect')&&scopes.includes('legacyDestination')&&layout.includes('Subsections=()=>null'),'Subcategory navigation migrated to canonical scopes');
 check(nav.includes('<SheetContent')&&nav.includes('setOpen(false)'),'Mobile site sheet and navigation closure');
 check(css.includes('prefers-reduced-motion:reduce')&&css.includes('100dvh')&&css.includes('44px'),'Mobile and accessibility styles');
 check(app.includes("import './SiteUI.css'"),'Site theme loaded');
