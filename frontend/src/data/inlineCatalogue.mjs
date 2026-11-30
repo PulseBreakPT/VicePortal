@@ -46,3 +46,24 @@ export function prioritizeInline(groups,id){
  const selected=groups[index];
  return [{...selected,items:[...selected.items.filter(e=>e.id===id),...selected.items.filter(e=>e.id!==id)]},...groups.filter((_,i)=>i!==index)];
 }
+
+// Coalesce only byte-equivalent source records, never same-name map pins or variants.
+// Exclude route identity and membership, but retain every other field as evidence.
+const stable=value=>Array.isArray(value)?value.map(stable):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,stable(value[k])])):value;
+export function inlineDuplicateKey(item){
+ if(!inlineSection(item))return null;
+ const {id,path,collections,...evidence}=item;
+ return JSON.stringify(stable(evidence));
+}
+export function coalesceInlineItems(items,target,saved=[]){
+ const seen=new Map(),out=[];
+ for(const item of items){
+  const key=inlineDuplicateKey(item);
+  if(!key){out.push(item);continue;}
+  if(!seen.has(key)){seen.set(key,out.length);out.push(item);continue;}
+  const index=seen.get(key),previous=out[index];
+  // Keep the requested or bookmarked record reachable, without deleting any stored IDs.
+  if(item.id===target||(previous.id!==target&&saved.includes(item.id)&&!saved.includes(previous.id)))out[index]=item;
+ }
+ return out;
+}
