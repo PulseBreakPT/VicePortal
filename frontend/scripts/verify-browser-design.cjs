@@ -96,7 +96,24 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await page.keyboard.press('Escape');
     }
     if(['collectibles','trophies','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
-    if(['locations','activities'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'hybrid');assert.ok(await result.locator('.adaptive-hybrid-row').count()>0);}
+    if(['locations','activities'].includes(name)){
+      const result=page.getByTestId('catalog-results');
+      const coverage=page.getByTestId('coverage-status');
+      // Activities can legitimately have no source-checked records. Locations
+      // has seeded region records and must never silently become empty.
+      if(name==='activities'&&await coverage.count()){
+        assert.equal(await result.count(),0,name+' empty coverage must not also render a catalogue');
+        assert.equal(await coverage.count(),1,name+' must show one explicit coverage state');
+        assert.equal(await coverage.getByTestId('coverage-label').textContent(),'PENDING SOURCE CHECK');
+        assert.ok(await coverage.getByTestId('coverage-description').isVisible(),name+' must explain missing coverage');
+        assert.ok(await coverage.getByTestId('coverage-official-source').isVisible(),name+' must link to the official source');
+      }else{
+        assert.equal(await result.count(),1,name+' hybrid catalogue is missing');
+        assert.equal(await coverage.count(),0,name+' must not show empty coverage alongside results');
+        assert.equal(await result.getAttribute('data-catalogue-mode'),'hybrid',name+' default catalogue mode');
+        assert.ok(await result.locator('.adaptive-hybrid-row').count()>0,name+' must render hybrid rows');
+      }
+    }
     if(['cheats','cheats-xbox','cheats-ps5','archive-cheats'].includes(name)){const index=page.getByTestId('cheats-index');assert.equal(await index.locator('img').count(),0);assert.equal(await index.getByTestId('cheat-row').count(),61);assert.equal(await index.locator('.cheats-category').count(),5);assert.equal(await page.getByTestId('page-hero').count(),0);await index.getByTestId('cheats-platform-xbox').click();assert.ok((await index.locator('.cheat-code-label').first().innerText()).includes('LB + RB'));await index.getByRole('textbox',{name:'Search cheats'}).fill('Body Armor');assert.equal(await index.getByTestId('cheat-row').count(),1);await index.getByRole('textbox',{name:'Search cheats'}).fill('');}
     if(name==='radio'){const directory=page.getByTestId('radio-directory');assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);assert.equal(await directory.locator('.radio-block').count()>=5,true);await directory.getByTestId('radio-genre-country').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),1);await directory.getByTestId('radio-genre-all').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);}
     if(['radio-station','radio-vcrr'].includes(name)){const detail=page.getByTestId('radio-station-detail');assert.ok(Number(await detail.getByTestId('radio-local-tracks').innerText())>0,name+' licensed tracklist');assert.ok(await detail.locator('.radio-detail-tracks li').count()>0);}
