@@ -179,7 +179,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.ok(editorial.imageBottom<=editorial.captionTop+2,'secondary navigation caption must follow photography');
       assert.equal(await page.getByTestId('home-film-jump').getAttribute('href'),'#home-film');
       assert.ok((await page.getByTestId('home-experience-trailer').getAttribute('href')).endsWith('/videos/trailer-2'),'trailer route must remain available');
-      for(const id of ['map','story','progress','garage','guides','news']){
+      for(const id of ['progress','timeline','rankings','prices','compare','weapon-compare']){
         const photo=page.getByTestId('pause-'+id).locator('.pause-thumbnail');
         await photo.scrollIntoViewIfNeeded();
         await photo.evaluate(img=>img.decode());
@@ -201,7 +201,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
         return {titleBottom:title.bottom,mapTop:map.top,mapBottom:map.bottom,menuTop:menu.top};
       });
       if(size==='mobile'){assert.ok(geometry.titleBottom<=geometry.mapTop+2,'pause map must follow introduction');assert.ok(geometry.mapBottom<=geometry.menuTop+2,'pause map overlaps menu');}
-      const selectedPaint=await page.getByTestId('pause-map').locator('strong').evaluate(el=>({color:getComputedStyle(el).color,fill:getComputedStyle(el).webkitTextFillColor}));
+      const selectedPaint=await page.getByTestId('pause-progress').locator('strong').evaluate(el=>({color:getComputedStyle(el).color,fill:getComputedStyle(el).webkitTextFillColor}));
       assert.equal(selectedPaint.color,'rgb(20, 21, 38)','selected map title must be dark on cream');
       assert.equal(selectedPaint.fill,selectedPaint.color,'selected map text fill must match color');
       const compact=await page.evaluate(()=>{
@@ -238,7 +238,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       // Verify the primary navigation contains the six highest-demand lookup tasks.
       const quickCards=page.locator('.explore-more .quick-photo-card');
       assert.equal(await quickCards.count(),6,'all six primary navigation cards must exist');
-      assert.deepEqual(await quickCards.allTextContents(),['Map','Missions','Characters','Vehicles','Weapons','Cheats']);
+      assert.deepEqual(await quickCards.allTextContents(),['Missions','Characters','Vehicles','Weapons','Cheats','Trophies']);
       const quickSources=[];
       for(let i=0;i<6;i++){
         const card=quickCards.nth(i);
@@ -252,9 +252,23 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
         quickSources.push(info.src);
       }
       assert.equal(new Set(quickSources).size,6,'Explore More photographs must be distinct');
-      const priorityOrder=await page.evaluate(()=>['.town-destinations','#jump-in','#atlas-tools','#world','#characters','.town-experience-teaser','.wire-section','.gallery-section'].map(selector=>{const el=document.querySelector(selector);return [selector,el?el.getBoundingClientRect().top+window.scrollY:null];}));
+      // Check real rendered destination controls at each desktop/mobile viewport.
+      const destinations=await page.locator('main').evaluate(main=>[...main.querySelectorAll('a[href],button[data-home-destination]')].map(el=>{
+        const target=el.getAttribute('data-home-destination')||el.getAttribute('href');
+        if(!target||target.startsWith('#'))return null;
+        const url=new URL(target,location.origin);
+        return url.pathname.replace(/^\/VicePortal(?=\/|$)/,'').replace(/\/+$/,'')+url.search;
+      }).filter(Boolean));
+      assert.equal(new Set(destinations).size,destinations.length,'Duplicate homepage destination: '+destinations.filter((p,i)=>destinations.indexOf(p)!==i).join(', '));
+      assert.equal(destinations.filter(p=>p==='/map').length,1,'Single Map card outside footer/navigation');
+      assert.equal(await page.locator('footer a[href$="/map"]').count(),1,'One Map footer link');
+      assert.equal(await page.locator('.pause-art button,.pause-art a').count(),0,'Preview cannot duplicate destinations');
+      assert.ok(await page.getByTestId('home-map-card').evaluate(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.right<=document.documentElement.clientWidth+2;}),'Map card must fit viewport');
+      await page.getByTestId('home-map-card').locator('img').evaluate(img=>img.decode());
+      assert.equal(await page.locator('main').evaluate(main=>main.lastElementChild?.dataset.testid),'home-map-section','Map immediately before footer');
+      const priorityOrder=await page.evaluate(()=>['.town-destinations','#jump-in','#atlas-tools','#world','#characters','.town-experience-teaser','.wire-section','.gallery-section','.home-map-section'].map(selector=>{const el=document.querySelector(selector);return [selector,el?el.getBoundingClientRect().top+window.scrollY:null];}));
       assert.ok(priorityOrder.every((entry,index)=>index===0||entry[1]>priorityOrder[index-1][1]),'homepage sections must follow priority order');
-      for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','start-here'],['.town-banner','game-information'],['.town-hub-grid','secondary-navigation'],['.gallery-section','gallery']]){
+      for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','start-here'],['.town-banner','game-information'],['.town-hub-grid','secondary-navigation'],['.gallery-section','gallery'],['.home-map-section','map']]){
         const target=page.locator(selector).first();
         await target.scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(out,size+'-home-'+label+'.png'),animations:'disabled',timeout:30000});

@@ -168,3 +168,17 @@
 @media(max-width:359px){.town-header,.portal-mode .town-header.portal-header{padding-inline:14px;gap:9px}.town-header-actions{gap:4px}.town-all-pages{padding-inline:10px;font-size:9px;gap:5px}.town-icon,.spoiler-toggle,.portal-mode .town-header .spoiler-toggle{width:31px;height:34px;min-height:34px}.town-brand svg{width:23px}.pause-title{font-size:57px}.pause-hud{gap:8px}.hud-place{display:none}.pause-row-copy>span{font-size:10px}.pause-row-copy>strong{font-size:29px}.town-destinations nav>a{font-size:10px;padding-inline:10px}.world-panorama-copy h2{font-size:39px}.town-experience-copy h2{font-size:43px}.character-firstname{font-size:35px}.character-firstname>span{font-size:25px}.portal-footer p{max-width:164px}}
 @media(prefers-reduced-motion:reduce){.atlas-app *{scroll-behavior:auto!important}.portal-card:hover,.portal-subsections>a:hover,.town-destinations nav>a:hover,.town-all-pages:hover{transform:none}.portal-card-image img,.directory-group>img{transition:none}.portal-card:hover .portal-card-image img,.directory-group:hover>img{transform:none}}
 @media(max-width:950px){.town-mega-menu{display:none}}
+
+/* Single homepage Map card and a non-interactive Atlas Tools preview. */
+.atlas-app[data-atlas-area="home"] .pause-art .home-tool-preview{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:default;pointer-events:none;overflow:hidden;border-radius:inherit}
+.atlas-app[data-atlas-area="home"] .home-tool-preview>img{display:block;width:100%;height:100%;object-fit:cover}
+.atlas-app[data-atlas-area="home"] .home-map-section{padding:0 var(--launch-gutter, var(--gutter, 18px)) var(--launch-space, 42px);background:var(--launch-ink,#15131b)}
+.atlas-app[data-atlas-area="home"] .home-map-card{display:block;position:relative;isolation:isolate;overflow:hidden;min-height:clamp(240px,32vw,460px);border-radius:8px;color:var(--launch-paper,#fff0d6);text-decoration:none}
+.home-map-card>img,.home-map-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-map-shade{background:linear-gradient(0deg,#15131bf2, #15131b33 55%,transparent);pointer-events:none}
+.home-map-copy{position:absolute;inset:auto 60px 24px 24px;display:grid;gap:6px;pointer-events:none}
+.home-map-copy small{font-size:12px;letter-spacing:.13em}
+.home-map-copy strong{font:800 clamp(40px,6vw,82px)/1 var(--va-display, sans-serif);text-transform:uppercase}
+.home-map-arrow{position:absolute;right:24px;bottom:24px;display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%}
+.home-map-card:focus-visible{outline:2px solid var(--launch-pink,#ffb4c8);outline-offset:3px}
+@media(max-width:650px){.home-map-card{min-height:220px}.home-map-copy{left:18px;bottom:18px}.home-map-arrow{right:18px;bottom:18px}}
