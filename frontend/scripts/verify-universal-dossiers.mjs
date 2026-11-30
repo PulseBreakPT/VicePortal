@@ -17,10 +17,20 @@ try{
   const esm=source.replace(/(from\s+['"]\.\/)([\w-]+)(['"])/g,'$1$2.mjs$3').replace(/(from\s+['"]\.\/)([\w-]+\.json)(['"])/g,'$1$2.mjs$3');
   await writeFile(join(dir,name.replace(/\.js$/,'.mjs')),esm);
  }
- const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
+ const {entries,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report,factionResearchReport}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
  const openAudit={counts:openDataV2Report.counts,review:openDataV2Report.review,conflicts:openDataV2Report.conflicts};
  assert.equal(openDataV2Report.entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
- assert.equal(entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
+ assert.equal(githubDataV3Report.entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
+ assert.equal(factionResearchReport.entries.length,githubDataV3Report.entries.length+factionResearchReport.added,'Faction canonical count');
+ assert.equal(entries.length,factionResearchReport.entries.length,'Image resolution must preserve canonical count');
+ const v3Ids=new Set(githubDataV3Report.entries.map(e=>e.id));
+ const finalIds=new Set(entries.map(e=>e.id));
+ assert.equal(finalIds.size,entries.length,'Duplicate canonical IDs');
+ assert.ok([...v3Ids].every(id=>finalIds.has(id)),'Faction enrichment removed a canonical record');
+ const addedFactions=entries.filter(e=>!v3Ids.has(e.id));
+ assert.equal(addedFactions.length,factionResearchReport.added,'Faction additions must match reported count');
+ for(const e of addedFactions){assert.equal(e.kind,'Organization');assert.ok(e.source?.startsWith('https://'),e.id+' missing faction provenance');assert.ok(e.relatedSources?.some(s=>s.url===e.source),e.id+' missing primary source reference');}
+ console.log('FACTION_RESEARCH '+JSON.stringify({added:factionResearchReport.added,updated:factionResearchReport.updated,ambiguous:factionResearchReport.ambiguous}));
  const v3Audit={counts:githubDataV3Report.counts,byDataset:githubDataV3Report.byDataset,geography:githubDataV3Report.geography,review:githubDataV3Report.review,conflicts:githubDataV3Report.conflicts};
  await writeFile(join(root,'githubDataV3Audit.json'),JSON.stringify(v3Audit,null,2)+'\n');
  console.log('GITHUB_V3_DOSSIERS '+JSON.stringify({counts:v3Audit.counts,byDataset:v3Audit.byDataset,geography:v3Audit.geography}));
