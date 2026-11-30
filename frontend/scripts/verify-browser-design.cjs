@@ -95,7 +95,26 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await results.locator('.portal-grid').count(),1,name+' reset restores flat grid');
       await page.keyboard.press('Escape');
     }
-    if(['collectibles','trophies','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
+    if(['collectibles','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
+    if(name==='trophies'){
+      const index=page.getByTestId('trophies-index'),rows=index.getByTestId('trophy-row');
+      assert.equal(await rows.count(),55,'all trophy records');assert.equal(await index.locator('select').count(),0,'site-only filters');
+      assert.equal(await page.getByTestId('page-hero').count(),0);
+      assert.equal(await index.getByRole('link',{name:'Just Like Paradise',exact:true}).count(),0,'hidden title protected');
+      await index.getByRole('button',{name:'Reveal hidden trophies'}).click();assert.equal(await index.getByRole('link',{name:'Just Like Paradise',exact:true}).count(),1);
+      const search=index.getByRole('textbox',{name:'Search trophies'});await search.fill('Cunning Stunts');assert.equal(await rows.count(),1);
+      await rows.first().getByRole('button',{name:'Mark complete: Cunning Stunts'}).click();assert.equal(await rows.first().getByRole('button',{name:'Mark incomplete: Cunning Stunts'}).getAttribute('aria-pressed'),'true');
+      await index.getByTestId('trophies-platform-xbox').click();assert.equal(await rows.first().getByRole('button',{name:'Mark complete: Cunning Stunts'}).getAttribute('aria-pressed'),'false');assert.ok((await rows.first().innerText()).includes('40G'));
+      await index.getByTestId('trophies-platform-ps5').click();assert.equal(await rows.first().getByRole('button',{name:'Mark incomplete: Cunning Stunts'}).getAttribute('aria-pressed'),'true');
+      await search.fill('');await index.getByTestId('trophy-grade').click();await page.getByRole('option',{name:'Gold',exact:true}).click();assert.equal(await rows.count(),2);await index.getByTestId('trophy-grade').click();await page.getByRole('option',{name:'All grades',exact:true}).click();
+      await index.getByRole('button',{name:'Hide spoilers'}).click();assert.equal(await rows.count(),55);
+      await rows.filter({hasText:'Cunning Stunts'}).getByRole('button',{name:'Mark incomplete: Cunning Stunts'}).click();
+      for(const legacy of ['archive/progression/trophies','archive/progression/achievements','progress/trophies','trophies-and-achievements']){
+        await page.goto('http://127.0.0.1:'+server.address().port+base+legacy,{waitUntil:'domcontentloaded'});await page.getByTestId('trophies-index').waitFor();
+        assert.equal(new URL(page.url()).pathname,base+'trophies','legacy trophy route redirect');assert.equal(await page.getByTestId('trophy-row').count(),55);
+      }
+      if(size==='mobile'){await page.setViewportSize({width:320,height:740});const width=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(width.s<=width.w+2,'320px trophy overflow');await page.setViewportSize(viewport);}
+    }
     if(['locations','activities'].includes(name)){
       const result=page.getByTestId('catalog-results');
       const coverage=page.getByTestId('coverage-status');
