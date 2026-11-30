@@ -165,6 +165,8 @@ try{
   const original=JSON.stringify(entry);
   for(const spoilers of [false,true]){
    const view=buildDossier(entry,spoilers);
+   assert.ok(view.profile.id&&view.profile.label,entry.id+' adaptive profile');
+   assert.ok(view.profile.id!=='reference',entry.kind+' missing adaptive schema');
    const fields=[...view.facts,...view.sourceFacts,...view.sections.flatMap(s=>s.rows)];
    const keys=fields.map(f=>f.name);
    assert.equal(new Set(keys).size,keys.length,entry.id+' repeated field');
@@ -187,6 +189,7 @@ try{
   }
  }
  assert.ok(entries.length>=589);
+ assert.equal(report.unknownKinds.length,0,'Every known record kind must have a dedicated schema');
  assert.equal(new Set(entries.map(e=>e.id)).size,entries.length,'Duplicate IDs');
  const sample={id:'test',title:'Example',kind:'Weapon',source:'https://example.com',category:'Handguns',subtitle:'Handguns',description:'Original overview. Extra information.',paragraphs:['Extra information.','A unique fact.'],attributes:{Type:'Handguns',Category:'Handguns',Damage:5,Range:5,Clip:10,'Clip size':10,Price:100},details:['Handguns','A unique fact.']};
  const v=buildDossier(sample,true),rows=[...v.facts,...v.sections.flatMap(s=>s.rows)];
@@ -195,6 +198,9 @@ try{
  assert.equal(rows.filter(x=>['Clip','Clip size'].includes(x.name)).length,1);
  assert.equal(v.sections[0].paragraphs.join(' '),'Original overview. Extra information. A unique fact.');
  assert.equal(v.sections[0].tags.length,0);
+ const adaptiveSample={id:'adaptive',title:'Example car',kind:'Vehicle',source:'https://example.com',attributes:{'Manufacturer':'Example','Speed rating':8,'Unlock requirement':'Story chapter','Purchase price':100,'Free spawn locations':['A','B'],'Workshop':'Shop'}};
+ const adaptiveView=buildDossier(adaptiveSample,true);assert.equal(adaptiveView.profile.id,'vehicle');assert.ok(adaptiveView.sections.findIndex(s=>s.title==='Acquisition')<adaptiveView.sections.findIndex(s=>s.title==='Performance'));assert.ok(adaptiveView.sections.some(s=>s.title==='Spawn Locations'));
+ const clothingView=buildDossier({title:'Example shirt',kind:'Clothing',attributes:{'Source-listed price':'$15','Brand':'Example','Store':'Example store'},source:'https://example.com'},true);assert.equal(clothingView.profile.id,'style');assert.ok(clothingView.sections.some(s=>s.title==='Price & Availability'));
  const credit={title:'Example',kind:'Character',source:'https://example.com',description:'Actor is credited for Host in Station, in the radio host cast. This credit establishes the role and programme, not an independent story biography.',attributes:{Role:'Host','Credited performer':'Actor',Programme:'Station','Media category':'Radio host'}};
  const creditView=buildDossier(credit,true);
  assert.equal(creditView.sections[0].paragraphs[0],'This credit establishes the role and programme, not an independent story biography.');

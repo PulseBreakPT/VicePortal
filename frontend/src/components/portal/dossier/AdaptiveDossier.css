@@ -1,0 +1,17 @@
+/* Adaptive dossier structure; existing Rockstar palette, media, effects and controls remain authoritative. */
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav{margin-block:clamp(20px,4vw,48px);border-block:1px solid var(--uc-line,#ffffff26);padding:16px 0}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav .record-section-nav{justify-content:center;flex-wrap:wrap;gap:8px}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border-radius:6px;white-space:normal}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-reading-section{scroll-margin-top:96px;margin-bottom:clamp(24px,4vw,56px)}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-reading-section .record-section-title{border-bottom:1px solid var(--uc-line,#ffffff26);padding-bottom:12px}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-specifications>div{align-items:start}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-specifications dd{min-width:0;overflow-wrap:anywhere}
+.adaptive-fact-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.adaptive-fact-list{padding-left:1.35em;margin:0;text-align:left;white-space:normal}
+.adaptive-fact-list li+li{margin-top:7px}
+.adaptive-fact-object{margin:0;text-align:left}.adaptive-fact-object>div{display:block;border-bottom:1px solid var(--uc-line,#ffffff26);padding:8px 0}.adaptive-fact-object dd{margin:4px 0 0}
+.atlas-app.va-architecture .dossier-v2:is([data-adaptive-profile="mission"],[data-adaptive-profile="collectible"],[data-adaptive-profile="progress"],[data-adaptive-profile="cheat"],[data-adaptive-profile="guide"]) :is(#record-requirements,#record-how-to-collect,#record-how-to-complete-it,#record-entry-requirements,#record-walkthrough,#record-platform-inputs){background:var(--location-surface,var(--uc-surface,#211c27));padding:clamp(16px,3vw,30px);border-radius:8px;border:1px solid var(--uc-line,#ffffff26)}
+.atlas-app.va-architecture .dossier-v2:is([data-adaptive-profile="audio"],[data-adaptive-profile="style"],[data-adaptive-profile="equipment"]) .record-image:not(.record-video)>img{object-fit:contain}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-meta-heading>span{font-size:clamp(24px,3vw,38px)}
+@media(max-width:650px){.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav .record-section-nav{display:flex;flex-wrap:wrap;overflow:visible}.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav a{font-size:13px;min-height:42px;padding:8px 10px}.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-reading-section{scroll-margin-top:72px}}
+@media print{.adaptive-chapter-nav{display:none!important}.record-reading-section{break-inside:avoid}}

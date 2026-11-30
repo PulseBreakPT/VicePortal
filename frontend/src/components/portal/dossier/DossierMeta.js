@@ -17,12 +17,12 @@ const getFacts = (item,section,dimensions) => {
   return facts;
 };
 
-export const DossierMeta = ({item,section,atlas,task,dimensions}) => {
+export const DossierMeta = ({item,section,atlas,task,dimensions,profile}) => {
   const protectedStory=item.spoiler&&!atlas.spoilers;
   const comparable=['Vehicle','Weapon'].includes(item.kind);
   const facts=getFacts(item,section,dimensions).filter(([name])=>!protectedStory||['Role','Credited performer','Credit section','Credited as','Evidence'].includes(name));
   return <aside className="record-meta" aria-label="Entry summary" data-testid="detail-summary">
-    <div className="record-meta-heading"><span>Key facts</span></div>
+    <div className="record-meta-heading"><span>{profile?.label||'Key facts'}</span></div>
     {facts.length>0&&<dl className="record-quick-facts">{facts.map(([name,value],i)=><div key={name}><dt>{name}</dt><dd data-testid={`detail-quick-fact-${i}`}>{/^[\d\s.,%×:+−–-]+$/.test(String(value))?<NeonCipher value={value} variant="number"/>:typeof value==='object'&&value!==null?JSON.stringify(value):String(value)}</dd></div>)}</dl>}
     {comparable&&<Link className="record-primary-link" to={`${item.kind==='Weapon'?'/weapons/compare':'/compare'}?a=${item.id}&b=`} data-testid="detail-compare">Compare {item.kind.toLowerCase()}<ArrowRight size={17}/></Link>}
     {item.kind==='Region'&&<Link className="record-primary-link" to="/map" data-testid="detail-region-map">Region map<ArrowRight size={17}/></Link>}
