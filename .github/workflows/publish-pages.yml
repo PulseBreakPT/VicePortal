@@ -2,6 +2,9 @@ name: Publish Vice Atlas
 on:
   push:
     branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/publish-pages.yml'
   pull_request:
     paths:
       - 'frontend/**'
@@ -34,8 +37,17 @@ jobs:
           node-version: '22'
       - name: Install Yarn Classic
         run: npm install --global yarn@1.22.22
+      - name: Locate Yarn package cache
+        id: yarn-cache
+        run: echo "dir=$(yarn cache dir)" >> "$GITHUB_OUTPUT"
+      - name: Restore dependency downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.yarn-cache.outputs.dir }}
+          key: yarn-classic-node22-${{ runner.os }}-${{ hashFiles('frontend/package.json', 'frontend/yarn.lock') }}
+          restore-keys: yarn-classic-node22-${{ runner.os }}-
       - name: Install frontend dependencies
-        run: yarn install --non-interactive --network-timeout 120000
+        run: yarn install --non-interactive --prefer-offline --network-timeout 120000
       - name: Download and validate GTA Town creator datasets
         run: node scripts/import-creator-data.mjs
       - name: Restore last validated licensed data snapshot
@@ -97,10 +109,13 @@ jobs:
       - name: Verify cinematic performance instruments
         run: node scripts/verify-performance.mjs
       - name: Audit every universal dossier and spoiler state
+        if: github.event_name == 'pull_request'
         run: node scripts/verify-universal-dossiers.mjs
       - name: Audit vehicle image availability and duplicate bytes
+        if: github.event_name == 'pull_request'
         run: node scripts/audit-vehicle-images.mjs
       - name: Upload vehicle image audit and snapshot
+        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: vehicle-image-snapshot
@@ -123,14 +138,22 @@ jobs:
         run: yarn build
       - name: Prepare project-relative assets and route fallback
         run: node scripts/prepare-pages.mjs
+      - name: Restore Chromium binaries
+        if: github.event_name == 'pull_request'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-shell-${{ runner.os }}-playwright-1.58.2
       - name: Install isolated browser QA tooling
+        if: github.event_name == 'pull_request'
         run: |
           npm install --prefix "$RUNNER_TEMP/vice-visual-qa" --no-save playwright@1.58.2
           "$RUNNER_TEMP/vice-visual-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
       - name: Verify responsive design in Chromium
+        if: github.event_name == 'pull_request'
         run: NODE_PATH="$RUNNER_TEMP/vice-visual-qa/node_modules" node scripts/verify-browser-design.cjs
       - name: Upload visual QA screenshots and report
-        if: always()
+        if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: visual-qa
@@ -142,11 +165,28 @@ jobs:
         if: github.ref == 'refs/heads/main'
         with:
           path: frontend/build
+      - name: Retain exact generated data for post-release audit
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-data-snapshot
+          path: |
+            frontend/src/data/creatorData.json
+            frontend/src/data/vehicleFeed.json
+            frontend/src/data/openDataV2.json
+            frontend/src/data/openDataV2ImportReport.json
+            frontend/src/data/githubDataV3.json
+            frontend/src/data/githubDataV3ImportReport.json
+            frontend/src/data/universalAudit.json
+          if-no-files-found: error
+          retention-days: 3
 
   deploy:
     # Only the trusted main ref can publish the artifact.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -168,15 +208,87 @@ jobs:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
           EXPECTED_SHA: ${{ github.sha }}
         run: node frontend/scripts/verify-live-pages.mjs
-      - name: Install live Chromium verifier
+
+  # Main publishes as soon as the build and fast checks pass. Heavy audits use
+  # the exact generated data and compiled Pages artifact, not a second import.
+  # Pull requests still run the complete original checks inside the build job.
+  release-quality:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [build, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PUBLIC_URL: /VicePortal
+      CI: 'false'
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore exact release datasets
+        uses: actions/download-artifact@v4
+        with:
+          name: release-data-snapshot
+          path: frontend/src/data
+      - name: Restore exact deployed artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/vice-release
+      - name: Extract deployed frontend for local visual QA
         run: |
-          npm install --prefix "$RUNNER_TEMP/vice-live-qa" --no-save playwright@1.58.2
-          "$RUNNER_TEMP/vice-live-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+          mkdir -p build
+          tar -xf "$RUNNER_TEMP/vice-release/artifact.tar" -C build
+          node -e "if (require('./build/release.json').commit !== process.env.GITHUB_SHA) process.exit(1)"
+      - name: Audit every universal dossier and spoiler state
+        run: node scripts/verify-universal-dossiers.mjs
+      - name: Audit vehicle image availability and duplicate bytes
+        run: node scripts/audit-vehicle-images.mjs
+      - name: Upload vehicle image audit and snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: vehicle-image-snapshot
+          path: |
+            frontend/src/data/vehicleImageRefs.json
+            frontend/src/data/vehicleImageMissing.json
+            frontend/src/data/vehicleImageAudit.json
+            frontend/src/data/universalAudit.json
+            frontend/src/data/creatorData.json
+            frontend/src/data/vehicleFeed.json
+            frontend/src/data/openDataV2.json
+            frontend/src/data/openDataV2ImportReport.json
+            frontend/src/data/openDataV2Audit.json
+            frontend/src/data/dossierCompletenessAudit.json
+            frontend/src/data/githubDataV3.json
+            frontend/src/data/githubDataV3ImportReport.json
+            frontend/src/data/githubDataV3Audit.json
+          if-no-files-found: error
+      - name: Restore Chromium binaries
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-shell-${{ runner.os }}-playwright-1.58.2
+      - name: Install isolated browser QA tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vice-visual-qa" --no-save playwright@1.58.2
+          "$RUNNER_TEMP/vice-visual-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Verify responsive design in Chromium
+        run: NODE_PATH="$RUNNER_TEMP/vice-visual-qa/node_modules" node scripts/verify-browser-design.cjs
+      - name: Upload visual QA screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-qa
+          path: frontend/visual-qa/
+          if-no-files-found: warn
       - name: Verify published photo archive geometry
         env:
-          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
           QA_OUTPUT: live-photo-qa
-        run: NODE_PATH="$RUNNER_TEMP/vice-live-qa/node_modules" node frontend/scripts/verify-photo-archive.cjs
+        run: cd .. && NODE_PATH="$RUNNER_TEMP/vice-visual-qa/node_modules" node frontend/scripts/verify-photo-archive.cjs
       - name: Upload published photo archive evidence
         if: always()
         uses: actions/upload-artifact@v4
