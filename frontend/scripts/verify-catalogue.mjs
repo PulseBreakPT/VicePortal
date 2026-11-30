@@ -16,6 +16,7 @@ const people=[{id:'p',title:'Jason',kind:'Character',category:'Protagonist'},{id
 check(makeGroups(people.reverse(),'characters')[0].label==='Protagonists','Featured protagonists first');
 check(groupFor({kind:'Character',collections:['characters/supporting','characters/side-contacts']},'characters')==='Side contacts','Specific classification wins');
 for(const [id,layout] of Object.entries({garage:'vehicles','vehicles/super':'vehicles',weapons:'weapons',characters:'characters',regions:'world',missions:'missions',radio:'radio',screenshots:'media',guides:'editorial',progress:'general'}))check(layoutFor({id})===layout,'Layout '+id);
+for(const [id,layout] of Object.entries({'archive/vehicles/supercars':'vehicles','archive/weapons/pistols':'weapons','archive/characters/protagonists':'characters','archive/world/cities':'world','archive/architecture/buildings':'world','archive/story/main-missions':'missions','archive/media/screenshots':'media'}))check(layoutFor({id})===layout,'Archive layout '+id);
 const many=Array.from({length:559},(_,i)=>vehicle(String(i),'Model '+i,'Supercars',i%2?'super':'standout'));
 const groups=makeGroups(many,'vehicles');
 for(let n=0;n<600;n+=PAGE_SIZE){

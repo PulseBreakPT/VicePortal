@@ -6,7 +6,15 @@ const norm=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,
 const compareText=(a,b)=>String(a).localeCompare(String(b),'en',{numeric:true,sensitivity:'base'});
 export const visibleItems=(items,spoilers)=>items.filter(e=>!hideSpoiler(e,spoilers));
 export function layoutFor(section){
- const id=typeof section==='string'?section:section?.id||'';
+ const raw=typeof section==='string'?section:section?.id||'';
+ const id=raw.startsWith('archive/')?raw.slice(8):raw;
+ if(raw.startsWith('archive/')){
+  const area=id.split('/')[0];
+  if(['world','architecture','nature','locations','animals','activities','properties'].includes(area))return 'world';
+  if(area==='story')return 'missions';
+  if(['music','radio'].includes(area))return 'radio';
+  if(['media','screenshots','artwork','videos'].includes(area))return 'media';
+ }
  if(/^(vehicles|garage)(\/|$)/.test(id))return 'vehicles';
  if(/^weapons(\/|$)/.test(id))return 'weapons';
  if(/^characters(\/|$)/.test(id))return 'characters';

@@ -56,6 +56,8 @@ const routes=[
     if(name==='experience')assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--uc-night').trim()),'#15131b',name+' universal art direction token');
+    assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--ev3-paper').trim()),'#fff1dc',name+' editorial v3 token');
+    if(name==='character-dossier'){const pager=page.getByTestId('editorial-record-pager');if(await pager.count()){const frame=await pager.locator('a').first().evaluate(el=>({height:el.getBoundingClientRect().height,photo:getComputedStyle(el.querySelector('img')).display}));assert.ok(frame.height>=130&&frame.photo!=='none','cinematic pager must retain imagery on mobile and desktop');}}
     const chapter=page.locator('[data-testid="page-hero"]');
     if(await chapter.count()){
       const variant=await chapter.getAttribute('data-chapter-layout');assert.match(variant,/^(feature|collection|utility)$/);
