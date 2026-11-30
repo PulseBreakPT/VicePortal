@@ -18,10 +18,10 @@ export default function CanonicalScopes({path,selected}){
  const {search}=useLocation();const navigate=useNavigate();
  const options=useMemo(()=>scopesFor(path,sections).filter(s=>covered.has(s.id)||s.id===selected?.id||routePlan(s.id)?.view!=='catalogue'||s.id.startsWith('guides/cheats/')||s.id.startsWith('archive/cheats/')), [path,selected?.id]);
  if(!options.length)return null;
- const choices=[['','All / overview'],...options.map(s=>[s.id,s.title+(s.id.startsWith('archive/')?' · '+(sectionById[s.parent]?.title||'Archive'):'')])];
+ const choices=[['','Overview / all entries'],...options.map(s=>[s.id,s.title+(s.id.startsWith('archive/')?' · '+(sectionById[s.parent]?.title||'Archive'):'')])];
  const update=id=>{
   const params=new URLSearchParams(search);params.delete('view');params.delete('scope');
   const rest=params.toString();navigate(id?legacyDestination(id,rest):path+(rest?'?'+rest:''));
  };
- return <div className="catalogue-destinations" data-testid="canonical-scopes"><div className="catalogue-field"><span>Browse this collection</span><SiteSelect label="Collection filter" testId="canonical-scope-select" value={selected?.id||'__all__'} options={choices.map(([id,label])=>[id||'__all__',label])} onChange={id=>update(id==='__all__'?'':id)}/></div></div>;
+ return <div className="catalogue-destinations" data-testid="canonical-scopes"><div className="catalogue-field"><span>Browse this collection</span><SiteSelect searchable={options.length>12} label="Collection filter" testId="canonical-scope-select" value={selected?.id||'__all__'} options={choices.map(([id,label])=>[id||'__all__',label])} onChange={id=>update(id==='__all__'?'':id)}/></div></div>;
 }
