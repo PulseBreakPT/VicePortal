@@ -1,3 +1,4 @@
+import {enrichTrophies} from './trophyResearch.mjs';
 import {enrichFactionDossiers} from './factionResearch.mjs';
 import {resolveRecordImages} from './imageMatching.mjs';
 import githubGeographyCreatorData from './creatorData.json';
@@ -112,7 +113,8 @@ export const categoryEnrichmentReport=enrichCategories(missionEnrichmentReport.e
 export const openDataV2Report=mergeOpenData(categoryEnrichmentReport.entries,openDataV2);
 export const githubDataV3Report=mergeGitHubData(openDataV2Report.entries,githubDataV3,githubGeographyCreatorData);
 export const factionResearchReport=enrichFactionDossiers(githubDataV3Report.entries);
-export const entries=resolveRecordImages(factionResearchReport.entries);
+export const trophyResearchReport=enrichTrophies(factionResearchReport.entries);
+export const entries=resolveRecordImages(trophyResearchReport.entries);
 export const entryById = Object.fromEntries(entries.map(x=>[x.id,x]));
 export const entriesFor = id => {const ids=descendantIds(id);return entries.filter(e=>e.collections.some(c=>ids.includes(c)));};
 export const getItemPath = item => entryById[item.id]?.path || '/explore';

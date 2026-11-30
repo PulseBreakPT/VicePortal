@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { BrowserRouter, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, useLocation } from 'react-router-dom';
 import { MotionConfig, useReducedMotion } from 'framer-motion';
 import Lenis from 'lenis';
 import { Toaster } from 'sonner';
@@ -17,7 +17,8 @@ import { RockstarExperience, RockstarRibbon } from './components/RockstarExperie
 import { ExperienceTeaser, QuickDestinations } from './components/TownEdition';
 import { Overlays } from './components/Overlays';
 import { sections, sectionById } from './data/sections';
-import { entries } from './data/portal';
+import { entries, trophyResearchReport } from './data/portal';
+import {trophyRedirect} from './data/trophyResearch.mjs';
 import {hideSpoiler} from './data/creatorRecords';
 import { CompactFooter, PortalLayout } from './components/portal/PortalLayout';
 import SectionPage from './components/portal/SectionPage';
@@ -62,7 +63,7 @@ import './ExperienceTools.css';
 function AtlasApp() {
   const atlas = useAtlas();
   const reduced = useReducedMotion();
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
   const path = pathname.replace(/\/+$/, '') || '/';
   const cinematicRoot = useRef(null);
   useCinematicEffects(cinematicRoot, path, reduced);
@@ -87,6 +88,8 @@ function AtlasApp() {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true, autoRaf: true, prevent: node => node.hasAttribute('data-lenis-prevent') });
     return () => lenis.destroy();
   }, [reduced]);
+  const redirect=trophyRedirect(path,trophyResearchReport.aliases);
+  if(redirect)return <Navigate replace to={redirect+search+hash}/>;
   return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={home?'home':area?.id||(experience?'experience':path==='/directory'?'directory':'general')} data-route-layout={home?'home':experience?'experience':section?'collection':(item||radioStation)?'record':path==='/directory'?'directory':'state'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
     {home && <RockstarRibbon/>}
