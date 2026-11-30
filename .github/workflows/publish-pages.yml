@@ -175,8 +175,23 @@ jobs:
             frontend/src/data/githubDataV3ImportReport.json
             frontend/public/open-data
           key: ${{ steps.data-snapshot.outputs.cache-primary-key }}
+      - name: Fingerprint dossier audit inputs
+        id: dossier-key
+        run: |
+          echo "key=dossier-proof-v1-$(date -u +%G-%V)-$(git rev-parse HEAD:frontend/public)-${{ hashFiles('frontend/src/data/**', '!frontend/src/data/*Audit.json', 'frontend/src/components/portal/dossier/*.mjs', 'frontend/scripts/verify-universal-dossiers.mjs', 'frontend/scripts/verify-master-archive.mjs') }}" >> "$GITHUB_OUTPUT"
+      - name: Reuse exact trusted dossier audit
+        id: dossier-proof
+        if: github.event_name == 'pull_request' && steps.data-snapshot.outputs.cache-hit == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            frontend/src/data/githubDataV3Audit.json
+            frontend/src/data/openDataV2Audit.json
+            frontend/src/data/universalImageAudit.json
+            frontend/src/data/dossierCompletenessAudit.json
+          key: ${{ steps.dossier-key.outputs.key }}
       - name: Audit every universal dossier and spoiler state
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.dossier-proof.outputs.cache-hit != 'true'
         run: node scripts/verify-universal-dossiers.mjs
       - name: Audit vehicle image availability and duplicate bytes
         if: github.event_name == 'pull_request'
@@ -327,8 +342,21 @@ jobs:
           mkdir -p build
           tar -xf "$RUNNER_TEMP/vice-release/artifact.tar" -C build
           node -e "if (require('./build/release.json').commit !== process.env.GITHUB_SHA) process.exit(1)"
+      - name: Fingerprint dossier audit inputs
+        id: dossier-key
+        run: |
+          echo "key=dossier-proof-v1-$(date -u +%G-%V)-$(git rev-parse HEAD:frontend/public)-${{ hashFiles('frontend/src/data/**', '!frontend/src/data/*Audit.json', 'frontend/src/components/portal/dossier/*.mjs', 'frontend/scripts/verify-universal-dossiers.mjs', 'frontend/scripts/verify-master-archive.mjs') }}" >> "$GITHUB_OUTPUT"
       - name: Audit every universal dossier and spoiler state
         run: node scripts/verify-universal-dossiers.mjs
+      - name: Cache successful trusted dossier audit
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            frontend/src/data/githubDataV3Audit.json
+            frontend/src/data/openDataV2Audit.json
+            frontend/src/data/universalImageAudit.json
+            frontend/src/data/dossierCompletenessAudit.json
+          key: ${{ steps.dossier-key.outputs.key }}
       - name: Audit vehicle image availability and duplicate bytes
         run: node scripts/audit-vehicle-images.mjs
       - name: Upload vehicle image audit and snapshot
