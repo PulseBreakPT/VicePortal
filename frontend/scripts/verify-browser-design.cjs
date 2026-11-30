@@ -162,126 +162,61 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(paint.visibility,'visible',name+' invisible title');
     }
     if(name==='home'){
-      const launchDesign=await page.evaluate(()=>{
-        const home=document.querySelector('.atlas-app[data-atlas-area="home"]');
-        const card=document.querySelector('#start-here .quick-photo-card');
-        const hub=document.querySelector('#jump-in .hub-tile');
-        const hero=document.querySelector('.va-opening-scene');
-        return {ink:getComputedStyle(home).getPropertyValue('--launch-ink').trim(),radius:getComputedStyle(card).borderTopLeftRadius,hubRadius:getComputedStyle(hub).borderTopLeftRadius,heroHeight:hero.getBoundingClientRect().height,quickColumns:getComputedStyle(card.parentElement).gridTemplateColumns.split(' ').length};
-      });
-      assert.equal(launchDesign.ink,'#15131b','homepage launch art direction must be loaded');
-      assert.equal(launchDesign.radius,'8px','primary imagery uses editorial corners');
-      assert.equal(launchDesign.hubRadius,'8px','secondary imagery uses editorial corners');
-      assert.ok(launchDesign.heroHeight>=480,'opening scene must remain cinematic');
-      assert.equal(launchDesign.quickColumns,size==='mobile'?2:4,'primary destination grid must remain responsive');
-      const editorial=await page.evaluate(()=>{const cards=[...document.querySelectorAll('#start-here .quick-photo-card')],img=document.querySelector('#jump-in .home-hub-image'),caption=document.querySelector('#jump-in .hub-tile-caption');return {lead:cards[0].getBoundingClientRect().width,regular:cards[1].getBoundingClientRect().width,imageBottom:img.getBoundingClientRect().bottom,captionTop:caption.getBoundingClientRect().top};});
-      if(size==='desktop')assert.ok(editorial.lead>editorial.regular*1.8,'featured navigation card must be wider');
-      assert.ok(editorial.imageBottom<=editorial.captionTop+2,'secondary navigation caption must follow photography');
-      assert.equal(await page.getByTestId('home-film-jump').getAttribute('href'),'#home-film');
-      assert.ok((await page.getByTestId('home-experience-trailer').getAttribute('href')).endsWith('/videos/trailer-2'),'trailer route must remain available');
-      for(const id of ['progress','timeline','rankings','prices','compare','weapon-compare']){
-        const photo=page.getByTestId('pause-'+id).locator('.pause-thumbnail');
-        await photo.scrollIntoViewIfNeeded();
-        await photo.evaluate(img=>img.decode());
-        const info=await photo.evaluate(img=>({src:img.currentSrc,w:img.naturalWidth,h:img.naturalHeight}));
-        assert.match(info.src,/\.webp(?:\?|$)/i,id+' must render a photographic cover');
-        assert.ok(info.w>0&&info.h>0,id+' missing thumbnail');
+      const main=page.locator('main');
+      const quick=main.locator('.ultra-quick-link');
+      assert.deepEqual(await quick.allTextContents(),['Cheats','Vehicles','Missions','Secrets','Characters','Money'],'Popular priority');
+      assert.equal(await quick.locator('img').count(),0,'No large quick photos');
+      assert.equal(await main.locator('.pause-home,.town-hub-grid,.region-grid,.gallery-grid,.wire-section,.town-experience-teaser').count(),0,'Removed large blocks must not render');
+      const group=page.getByTestId('compact-groups');
+      assert.equal(await group.locator('details').count(),7);
+      assert.equal(await group.locator('details[open]').count(),0,'Collapsed by default');
+      for(let i=0;i<7;i++){
+        const details=page.getByTestId('compact-group-'+i);
+        await details.locator('summary').click();
+        assert.equal(await details.getAttribute('open'),'','Group expands');
+        assert.equal(await group.locator('details[open]').count(),1,'Only one group open');
+        assert.ok(await details.locator('a').first().isVisible(),'Group links reachable');
       }
-      const headings=await page.locator('main h2').allTextContents();
-      for(const selector of ['.world-panorama-top','.characters-intro>.eyebrow','.section-heading .eyebrow','.pause-overline','.wire-label-row>.eyebrow']){
-       const el=page.locator(selector).first();if(await el.count())assert.equal(await el.evaluate(n=>getComputedStyle(n).display),'none',selector+' decorative label');
-      }
-      assert.equal(await page.locator('.region-card .save-button,.character-card .save-button,.article-card .save-button,.gallery-card .save-button').count(),0,'image cards must not render save buttons');
-      for(const selector of ['.region-card-copy p','.gallery-overlay small','.hub-tile-caption p','.article-card>p','.character-read','.pause-row-copy>span']){const el=page.locator(selector).first();if(await el.count())assert.equal(await el.evaluate(n=>getComputedStyle(n).display),'none',selector+' secondary text must be hidden');}
-      assert.equal(await page.getByTestId('gallery-heading').evaluate(el=>getComputedStyle(el).textAlign),'center');
-      assert.ok(headings.every(t=>!t.includes('[object Object]')),'JSX editorial heading must remain text');
-      assert.match(await page.getByTestId('gallery-heading').textContent(),/OFFICIAL\s*SCREENSHOTS/i);
-      const geometry=await page.evaluate(()=>{
-        const title=document.querySelector('.pause-title-area').getBoundingClientRect(),map=document.querySelector('.pause-art').getBoundingClientRect(),menu=document.querySelector('.pause-menu').getBoundingClientRect();
-        return {titleBottom:title.bottom,mapTop:map.top,mapBottom:map.bottom,menuTop:menu.top};
-      });
-      if(size==='mobile'){assert.ok(geometry.titleBottom<=geometry.mapTop+2,'pause map must follow introduction');assert.ok(geometry.mapBottom<=geometry.menuTop+2,'pause map overlaps menu');}
-      const selectedPaint=await page.getByTestId('pause-progress').locator('strong').evaluate(el=>({color:getComputedStyle(el).color,fill:getComputedStyle(el).webkitTextFillColor}));
-      assert.equal(selectedPaint.color,'rgb(20, 21, 38)','selected map title must be dark on cream');
-      assert.equal(selectedPaint.fill,selectedPaint.color,'selected map text fill must match color');
-      const compact=await page.evaluate(()=>{
-       const grid=sel=>{const el=document.querySelector(sel);return getComputedStyle(el).gridTemplateColumns.split(' ').length;};
-       const shelf=document.querySelector('[data-testid="home-carousel-track-destinations"]');
-       return {gallery:grid('.gallery-grid'),regions:grid('.region-grid'),characters:grid('.character-cards'),hub:shelf.children.length,hubColumns:grid('.home-destination-grid'),hubOverflow:shelf.scrollWidth>shelf.clientWidth+2};
-      });
-      assert.equal(compact.hub,6,'secondary navigation must remain focused');
-      const hubCards=page.locator('[data-testid="home-carousel-track-destinations"] .hub-tile');
-      assert.equal(await hubCards.count(),6,'all six secondary destination cards must exist');
-      const expectedHubCovers=['vice_city_12','guides-preview','grassrivers_03','garage-preview','mount_kalaga_national_park_01','vice_city_09'];
-      const renderedHubCovers=[];
-      for(let i=0;i<6;i++){
-        const card=hubCards.nth(i);
-        const img=card.locator('img.hub-cover-photo');
-        assert.equal(await img.count(),1,'destination card '+i+' requires a bundled cover');
-        await img.scrollIntoViewIfNeeded();
-        await img.evaluate(el=>el.decode());
-        const info=await img.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,boxW:r.width,boxH:r.height,display:s.display,visibility:s.visibility,opacity:Number(s.opacity)};});
-        assert.ok(info.w>0&&info.h>0&&info.boxW>0&&info.boxH>0&&info.display!=='none'&&info.visibility==='visible'&&info.opacity===1,'destination card '+i+' cover must be loaded and visible');
-        renderedHubCovers.push(new URL(info.src).pathname.split('/').pop().replace(/\.webp$/,''));
-      }
-      assert.deepEqual(renderedHubCovers,expectedHubCovers,'destination covers must match their subjects');
-      assert.equal(new Set(renderedHubCovers).size,6,'destination covers must be distinct');
-      assert.equal(compact.characters,2,'character portraits side by side');
-      if(size==='mobile'){assert.equal(compact.gallery,2,'mobile screenshot grid');assert.equal(compact.regions,2,'mobile region grid');assert.equal(compact.hubColumns,2,'mobile destination grid must have two columns');assert.equal(compact.hubOverflow,false,'secondary navigation must not scroll horizontally');}
-      if(size==='mobile'){
-        await page.getByRole('button',{name:'Next features'}).click();
-        await page.waitForFunction(()=>document.querySelector('[data-testid="home-carousel-track-features"]').scrollLeft>20);
-        await page.getByTestId('home-carousel-track-features').evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
-      }
-      const galleryTitle=await page.locator('.gallery-overlay strong').first().evaluate(el=>getComputedStyle(el).maxWidth);
-      assert.equal(galleryTitle,'none','gallery title must use available width');
-      // Verify the primary navigation contains the six highest-demand lookup tasks.
-      const quickCards=page.locator('.explore-more .quick-photo-card');
-      assert.equal(await quickCards.count(),6,'all six primary navigation cards must exist');
-      assert.deepEqual(await quickCards.allTextContents(),['Missions','Characters','Vehicles','Weapons','Cheats','Trophies']);
-      const quickSources=[];
-      for(let i=0;i<6;i++){
-        const card=quickCards.nth(i);
+      await page.getByTestId('compact-group-6').locator('summary').click();
+      assert.equal(await group.locator('details[open]').count(),0);
+      assert.equal(await main.locator('.character-card').count(),2,'Both original protagonists retained');
+      for(const id of ['jason-duval','lucia-caminos']){
+        const card=main.locator('.character-card').filter({has:page.getByTestId('character-open-'+id)});
+        assert.equal(await card.count(),1);
         await card.scrollIntoViewIfNeeded();
-        const img=card.locator('img.quick-card-photo');
-        assert.equal(await img.count(),1,'each Explore More card requires an image');
-        await img.evaluate(el=>el.decode());
-        const info=await img.evaluate(el=>({src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,box:el.getBoundingClientRect().width,display:getComputedStyle(el).display}));
-        assert.ok(info.w>0&&info.h>0&&info.box>0&&info.display!=='none','Explore More image must be loaded and visible');
-        assert.ok(new URL(info.src).pathname.includes('/images/')&&new URL(info.src).pathname.endsWith('.webp'),'Explore More must use bundled WebP images');
-        quickSources.push(info.src);
+        await card.locator('img').evaluate(img=>img.decode());
+        assert.ok(await card.locator('img').evaluate(img=>img.naturalWidth>0),'Portrait must load');
       }
-      assert.equal(new Set(quickSources).size,6,'Explore More photographs must be distinct');
-      // Check real rendered destination controls at each desktop/mobile viewport.
-      const destinations=await page.locator('main').evaluate(main=>[...main.querySelectorAll('a[href],button[data-home-destination]')].map(el=>{
-        const target=el.getAttribute('data-home-destination')||el.getAttribute('href');
-        if(!target||target.startsWith('#'))return null;
-        const url=new URL(target,location.origin);
-        return url.pathname.replace(/^\/VicePortal(?=\/|$)/,'').replace(/\/+$/,'')+url.search;
-      }).filter(Boolean));
-      assert.equal(new Set(destinations).size,destinations.length,'Duplicate homepage destination: '+destinations.filter((p,i)=>destinations.indexOf(p)!==i).join(', '));
-      assert.equal(destinations.filter(p=>p==='/map').length,1,'Single Map card outside footer/navigation');
+      assert.equal(await main.locator('.character-card .save-button').count(),0);
+      assert.equal(await main.locator('.character-cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2,'Portraits side by side');
+      const destinations=await main.evaluate(el=>[...el.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(p=>p&&!p.startsWith('#')).map(p=>{const u=new URL(p,location.origin);return u.pathname.replace(/^\/VicePortal(?=\/|$)/,'').replace(/\/+$/,'')+u.search;}));
+      assert.equal(new Set(destinations).size,destinations.length,'No duplicate destinations');
+      assert.equal(destinations.filter(p=>p==='/map').length,1,'One Map outside footer/navigation');
       assert.equal(await page.locator('footer a[href$="/map"]').count(),1,'One Map footer link');
-      assert.equal(await page.locator('.pause-art button,.pause-art a').count(),0,'Preview cannot duplicate destinations');
-      assert.ok(await page.getByTestId('home-map-card').evaluate(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.right<=document.documentElement.clientWidth+2;}),'Map card must fit viewport');
+      assert.equal(await main.evaluate(el=>el.lastElementChild?.dataset.testid),'home-map-section');
       await page.getByTestId('home-map-card').locator('img').evaluate(img=>img.decode());
-      assert.equal(await page.locator('main').evaluate(main=>main.lastElementChild?.dataset.testid),'home-map-section','Map immediately before footer');
-      const priorityOrder=await page.evaluate(()=>['.town-destinations','#jump-in','#atlas-tools','#world','#characters','.town-experience-teaser','.wire-section','.gallery-section','.home-map-section'].map(selector=>{const el=document.querySelector(selector);return [selector,el?el.getBoundingClientRect().top+window.scrollY:null];}));
-      assert.ok(priorityOrder.every((entry,index)=>index===0||entry[1]>priorityOrder[index-1][1]),'homepage sections must follow priority order');
-      for(const [selector,label] of [['.pause-home','pause-menu'],['.town-destinations','start-here'],['.town-banner','game-information'],['.town-hub-grid','secondary-navigation'],['.gallery-section','gallery'],['.home-map-section','map']]){
-        const target=page.locator(selector).first();
-        await target.scrollIntoViewIfNeeded();
+      assert.equal(await main.locator('[data-card="feature"]').count(),3,'Only two portraits and Map remain as photographic cards');
+      assert.equal(await quick.first().evaluate(el=>getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length),size==='mobile'?3:6);
+      const priorities=await main.evaluate(el=>[...el.children].map(c=>c.dataset.testid));
+      assert.deepEqual(priorities,['hero-section','compact-directory','characters-section','compact-news-media','home-map-section']);
+      await page.getByTestId('home-search').click();
+      await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
+      await page.keyboard.press('Escape');
+      await page.getByTestId('atlas-modal').waitFor({state:'hidden'});
+      for(const [marker,label] of [['compact-directory','directory'],['characters-section','protagonists'],['compact-news-media','news-media'],['home-map-section','map']]){
+        await page.getByTestId(marker).scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(out,size+'-home-'+label+'.png'),animations:'disabled',timeout:30000});
       }
-      await page.evaluate(()=>window.scrollTo(0,0));
       if(size==='mobile'){
         await page.setViewportSize({width:320,height:740});
-        const narrow=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-        assert.ok(narrow.scroll<=narrow.w+2,'320px homepage overflow');
+        await page.getByTestId('compact-group-5').locator('summary').click();
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'320px expanded directory overflow');
+        await page.getByTestId('compact-group-5').locator('summary').click();
         await page.getByTestId('quick-guides-cheats').scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(out,'mobile-320-home-start-here.png'),animations:'disabled'});
-        await page.setViewportSize(viewport);await page.evaluate(()=>window.scrollTo(0,0));
+        await page.setViewportSize(viewport);
       }
+      await page.evaluate(()=>window.scrollTo(0,0));
     }
     if(name==='character-dossier'){
       const frame=page.getByTestId('detail-media-frame');
