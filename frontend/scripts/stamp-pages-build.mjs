@@ -6,7 +6,17 @@ const build=fileURLToPath(new URL('../build/',import.meta.url));
 const sha=process.env.GITHUB_SHA;
 if(!/^[a-f0-9]{40}$/.test(sha||''))throw Error('Missing GitHub commit SHA');
 const base=(process.env.PUBLIC_URL||'/VicePortal').replace(/\/$/,'');
-const manifest=JSON.parse(await readFile(join(build,'asset-manifest.json'),'utf8'));
+let manifest;
+try{
+ const vite=JSON.parse(await readFile(join(build,'vite-manifest.json'),'utf8'));
+ const entry=vite['index.html']||Object.values(vite).find(x=>x.isEntry);
+ if(!entry?.file)throw Error('Missing Vite HTML entry');
+ const files=Object.values(vite).flatMap(x=>[x.file,...(x.css||[]),...(x.assets||[])]).filter(x=>typeof x==='string'&&/\.(js|css)$/.test(x));
+ manifest={files:{...Object.fromEntries(files.map(x=>[x,base+'/'+x])),'main.js':base+'/'+entry.file}};
+}catch(error){
+ if(error.code!=='ENOENT')throw error;
+ manifest=JSON.parse(await readFile(join(build,'asset-manifest.json'),'utf8'));
+}
 const assets=Object.values(manifest.files||{}).filter(x=>typeof x==='string'&&/\.(js|css)$/.test(x));
 if(!assets.some(x=>x.endsWith('.js'))||!assets.some(x=>x.endsWith('.css')))throw Error('Missing compiled application assets');
 const hashes={};

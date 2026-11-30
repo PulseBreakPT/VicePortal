@@ -10,6 +10,8 @@ on:
       - 'frontend/**'
       - '.github/workflows/publish-pages.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
 
 permissions:
   contents: read
@@ -49,7 +51,15 @@ jobs:
           path: ${{ steps.yarn-cache.outputs.dir }}
           key: yarn-classic-node22-${{ runner.os }}-${{ hashFiles('frontend/package.json', 'frontend/yarn.lock') }}
           restore-keys: yarn-classic-node22-${{ runner.os }}-
+      - name: Restore exact locked dependencies
+        id: installed-deps
+        if: hashFiles('frontend/yarn.lock') != ''
+        uses: actions/cache@v4
+        with:
+          path: frontend/node_modules
+          key: installed-vite8-node22-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json') }}
       - name: Install frontend dependencies
+        if: steps.installed-deps.outputs.cache-hit != 'true'
         run: |
           if [ -f yarn.lock ]; then
             yarn install --frozen-lockfile --non-interactive --prefer-offline --network-timeout 120000
@@ -64,25 +74,45 @@ jobs:
           path: frontend/yarn.lock
           if-no-files-found: error
           retention-days: 7
+      - name: Select weekly data refresh window
+        id: data-window
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Restore validated data snapshot
+        id: data-snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            frontend/src/data/creatorData.json
+            frontend/src/data/vehicleFeed.json
+            frontend/src/data/openDataV2.json
+            frontend/src/data/openDataV2ImportReport.json
+            frontend/src/data/githubDataV3.json
+            frontend/src/data/githubDataV3ImportReport.json
+            frontend/public/open-data
+          key: validated-data-v4-${{ steps.data-window.outputs.week }}-${{ hashFiles('frontend/src/data/**', 'frontend/scripts/import-*.mjs', 'frontend/scripts/verify-*data*.mjs', 'frontend/scripts/verify-vehicles.mjs') }}
       - name: Download and validate GTA Town creator datasets
+        if: steps.data-snapshot.outputs.cache-hit != 'true'
         run: node scripts/import-creator-data.mjs
       - name: Restore last validated licensed data snapshot
         id: licensed-cache
+        if: steps.data-snapshot.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v4
         with:
           path: frontend/src/data/openDataV2.json
           key: licensed-open-v2-${{ hashFiles('frontend/src/data/openDataV2.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: licensed-open-v2-${{ hashFiles('frontend/src/data/openDataV2.mjs') }}-
       - name: Import licensed GTA Atlas and GTA6Gang data
+        if: steps.data-snapshot.outputs.cache-hit != 'true'
         run: node scripts/import-open-data-v2.mjs
       - name: Import licensed pinned GitHub datasets V3
+        if: steps.data-snapshot.outputs.cache-hit != 'true'
         run: node scripts/import-github-data-v3.mjs
       - name: Verify GitHub data V3 import and merge rules
         run: node scripts/verify-github-data-v3.mjs
       - name: Verify open data V2 import and merge rules
         run: node scripts/verify-open-data-v2.mjs
       - name: Cache validated licensed data snapshot
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.data-snapshot.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: frontend/src/data/openDataV2.json
@@ -118,12 +148,26 @@ jobs:
       - name: Verify character catalogue
         run: node scripts/verify-character-catalogue.mjs
       - name: Import full public vehicle catalogue (retain reviewed snapshot if unavailable)
+        if: steps.data-snapshot.outputs.cache-hit != 'true'
         continue-on-error: true
         run: node scripts/import-vehicles.mjs
       - name: Verify vehicle catalogue
         run: node scripts/verify-vehicles.mjs
       - name: Verify cinematic performance instruments
         run: node scripts/verify-performance.mjs
+      - name: Cache refreshed validated data
+        if: github.ref == 'refs/heads/main' && steps.data-snapshot.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            frontend/src/data/creatorData.json
+            frontend/src/data/vehicleFeed.json
+            frontend/src/data/openDataV2.json
+            frontend/src/data/openDataV2ImportReport.json
+            frontend/src/data/githubDataV3.json
+            frontend/src/data/githubDataV3ImportReport.json
+            frontend/public/open-data
+          key: ${{ steps.data-snapshot.outputs.cache-primary-key }}
       - name: Audit every universal dossier and spoiler state
         if: github.event_name == 'pull_request'
         run: node scripts/verify-universal-dossiers.mjs
@@ -150,10 +194,25 @@ jobs:
             frontend/src/data/githubDataV3ImportReport.json
             frontend/src/data/githubDataV3Audit.json
           if-no-files-found: error
-      - name: Build original React frontend
+      - name: Restore exact compiled frontend
+        id: compiled
+        if: hashFiles('frontend/yarn.lock') != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: frontend/build
+          key: vite-build-v1-${{ runner.os }}-${{ hashFiles('frontend/src/**', 'frontend/public/**', 'frontend/index.html', 'frontend/vite.config.mjs', 'frontend/package.json', 'frontend/yarn.lock', 'frontend/tailwind.config.js', 'frontend/postcss.config.js', 'frontend/scripts/prepare-pages.mjs') }}
+      - name: Build React frontend with Vite
+        if: steps.compiled.outputs.cache-hit != 'true'
         run: yarn build
       - name: Prepare project-relative assets and route fallback
+        if: steps.compiled.outputs.cache-hit != 'true'
         run: node scripts/prepare-pages.mjs
+      - name: Cache unstamped compiled frontend
+        if: github.ref == 'refs/heads/main' && hashFiles('frontend/yarn.lock') != '' && steps.compiled.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: frontend/build
+          key: ${{ steps.compiled.outputs.cache-primary-key }}
       - name: Restore Chromium binaries
         if: github.event_name == 'pull_request'
         uses: actions/cache@v4
