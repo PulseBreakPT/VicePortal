@@ -101,9 +101,10 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await rows.count(),55,'all trophy records');assert.equal(await index.locator('select').count(),0,'site-only filters');
       assert.equal(await page.getByTestId('page-hero').count(),0);
       assert.equal(await index.getByRole('heading',{name:'Just Like Paradise',exact:true}).count(),0,'hidden title protected');
-      await index.getByRole('button',{name:'Reveal hidden trophies'}).click();assert.equal(await index.getByRole('link',{name:'Just Like Paradise',exact:true}).count(),1);
+      await index.getByRole('button',{name:'Reveal hidden trophies'}).click();assert.equal(await index.getByRole('heading',{name:'Just Like Paradise',exact:true}).count(),1);
       const expanded=rows.first().locator('.inline-record');await expanded.locator('summary').click();assert.equal(await expanded.getAttribute('open'),'');await expanded.locator('summary').click();
       const search=index.getByRole('textbox',{name:'Search trophies'});await search.fill('Cunning Stunts');assert.equal(await rows.count(),1);
+      const anchor=await rows.first().locator('.inline-record').getAttribute('id');await page.goto('http://127.0.0.1:'+server.address().port+base+'trophies#'+anchor,{waitUntil:'domcontentloaded'});await page.locator('[id="'+anchor+'"][open]').waitFor();await search.fill('Cunning Stunts');assert.equal(await rows.count(),1);
       await rows.first().getByRole('button',{name:'Mark complete: Cunning Stunts'}).click();assert.equal(await rows.first().getByRole('button',{name:'Mark incomplete: Cunning Stunts'}).getAttribute('aria-pressed'),'true');
       await index.getByTestId('trophies-platform-xbox').click();assert.equal(await rows.first().getByRole('button',{name:'Mark complete: Cunning Stunts'}).getAttribute('aria-pressed'),'false');assert.ok((await rows.first().innerText()).includes('40G'));
       await index.getByTestId('trophies-platform-ps5').click();assert.equal(await rows.first().getByRole('button',{name:'Mark incomplete: Cunning Stunts'}).getAttribute('aria-pressed'),'true');
