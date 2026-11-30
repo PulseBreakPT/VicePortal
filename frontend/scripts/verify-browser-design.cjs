@@ -22,10 +22,16 @@ const server=http.createServer(async(req,res)=>{
 const routes=[
  ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
  ['vehicles','page-title','vehicles'],['weapons','page-title','weapons'],['regions','page-title','regions'],
- ['map','region-map','map'],['compare','compare-select-0','compare'],['progress','progress-summary','progress'],
+ ['map','region-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['directory','directory-filter','directory'],['guides/fits','vice-fits','fits'],
  ['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
 ];
+const requestedRoutes=process.env.VICE_QA_ROUTES||'full';
+const routeNames=requestedRoutes.split(',');
+const selective=requestedRoutes!=='full'&&routeNames.every(name=>routes.some(route=>route[2]===name));
+const selectedRoutes=selective?routes.filter(route=>routeNames.includes(route[2])):routes;
+if(!selectedRoutes.length)throw Error('No browser routes selected');
+console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', '));
 (async()=>{
  await fs.mkdir(out,{recursive:true});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -38,7 +44,7 @@ const routes=[
    const viewportReport=[];
    try{
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-   for(const [route,marker,name] of routes){
+   for(const [route,marker,name] of selectedRoutes){
     errors.length=0;
     await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
     await page.getByTestId(marker).first().waitFor({state:'visible',timeout:30000});
@@ -257,7 +263,7 @@ const routes=[
    if(failures.length)throw new AggregateError(failures.map(result=>result.reason),'Viewport QA failed');
   }else for(const viewport of viewports)report.push(...await verifyViewport(viewport));
   await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
-  await require('./verify-photo-archive.cjs').verifyPhotoArchive(browser,'http://127.0.0.1:'+server.address().port+base,out);
+  if(!selective)await require('./verify-photo-archive.cjs').verifyPhotoArchive(browser,'http://127.0.0.1:'+server.address().port+base,out);
   console.log('Browser visual QA passed:',report.length,'route/viewport combinations and navigation/search smoke checks');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
