@@ -1,5 +1,6 @@
 // The single presentation contract for every dossier. Source records are immutable.
 import {isUnknown,uniqueSources} from './dossierModel.mjs';
+import {additionalSchemas,enhancedSchema,adaptiveProfile,orderAdaptiveSections} from './adaptiveDossier.mjs';
 const key=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const exact=v=>String(v??'').normalize('NFKC').trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'').toLowerCase();
 const valueText=v=>typeof v==='object'&&v!==null?JSON.stringify(v):String(v??'');
@@ -8,6 +9,7 @@ const known=v=>!isUnknown(v)&&!(Array.isArray(v)&&!v.length)&&!(v&&typeof v==='o
 const section=(title,keys,mode='facts')=>({title,keys:keys.split('|'),mode});
 const S=section;
 export const schemas={
+ ...additionalSchemas,
  Character:[S('Character Profile','Role|Credit section|Age|Gender|Occupation|Occupation / affiliation|Nationality|Birthplace|Residence|Members'),S('Early Life','Early Life|Background|Family'),S('Criminal History','Criminal History'),S('Personality','Personality'),S('Physical Appearance','Physical Appearance|Appearance'),S('Relationships','Relationships|Partner|Family members'),S('Affiliations','Affiliations|Gang|Organization|Label'),S('Story & Development','Story & Development|Key Events|Story role'),S('Mission Appearances','Mission Appearances|First documented mission|Documented mission|Documented appearances'),S('Media Appearances','Programme|Documented media appearances|Media credits|Media category|Broadcast / production type|Station music format|Talk-radio station|Podcast availability|Medium'),S('Fate','Fate|Status in story','spoiler'),S('Voice & Performance','Voice & Performance|Credited performer|Credited as|Original credit|Voice actor'),S('Trivia & Secrets','Trivia & Secrets|Trivia|Memorable Quotes')],
  Vehicle:[S('Manufacturer','Manufacturer|Brand|Maker'),S('Vehicle Specifications','Class|Type|Vehicle Specifications|Seats|Drive|Transmission|Engine|Weight|Game mode|Era'),S('Performance','Speed rating|Acceleration|Handling|Off-road rating|Strength|Top speed|Speed|Braking|Performance','performance'),S('Design','Design|Interior|Exterior|Design style'),S('Acquisition','Acquisition|Availability|How to get|Unlock|Spawn Locations|Location|GTA Town acquisition methods'),S('Pricing','Pricing|Price|Cost|Resale price|Registration cost|Sell value|Sell value (stolen)|Race rental'),S('Customization','Customization|Customisation|Modifications|Upgrades|Specialist workshop'),S('Special Features','Special Features|Features'),S('Variants','Variants|Edition|Base model'),S('Real-Life Inspiration','Real-Life Inspiration|Real life|Real-life reference'),S('History & Evolution','History & Evolution'),S('Mission Appearances','Mission Appearances|Documented mission'),S('Advantages & Drawbacks','Advantages & Drawbacks'),S('Trivia','Trivia')],
  Weapon:[S('Weapon Profile','Manufacturer|Brand|Type|Class|Category|Edition|Real life|Real-Life Inspiration|Weapon type|Firing mode'),S('Performance','Damage|Damage rating|Fire rate|Firerate|Accuracy|Handling|Range|Clip size|Clip|Magazine|Magazine size|Reload time|Performance','performance'),S('Acquisition','Availability|How to get|Unlock|Acquisition|Price|Cost|Location|Store inventory tier'),S('Customization','Attachments|Customization|Customisation|Upgrades'),S('Variants','Variants|Base weapon family'),S('Gameplay','Gameplay|Ammo|Ammunition'),S('Game Data','Technical damage (game data)|Technical capacity (game data)|In-game penetration parameter|In-game projectile speed parameter|In-game spread parameter|In-game recoil recovery parameter|In-game lock-on parameter|Reload animation multiplier|In-game weight class|In-game force on NPCs|In-game force on vehicles'),S('Advantages & Drawbacks','Advantages & Drawbacks'),S('Mission Appearances','Mission Appearances'),S('Trivia','Trivia')],
@@ -73,7 +75,7 @@ const regionTags={
 export function buildDossier(item,spoilers=false){
  const locked=Boolean(item.spoiler&&!spoilers);
  const sections=[],facts=[],omissions=[],sourceFacts=[],stats=[];
- const schema=schemas[item.kind]||[S('Profile','Type|Category|Class|Location|Area|Region'),S('Gameplay','Requirements|Availability|Controls|Rewards|Features')];
+ const schema=enhancedSchema(item.kind,schemas[item.kind]);
  const raw=Object.entries(item.attributes||{}).filter(([,v])=>known(v));
  const included=[];
  const hide=(name,reason)=>omissions.push({name,reason});
@@ -129,5 +131,5 @@ export function buildDossier(item,spoilers=false){
  // Generic overview is omitted if all available information already has a display owner.
  if(locked||paragraphs.length||tags.length||item.kind==='Video')sections.unshift({id:'record-overview',title:item.kind==='Character'?'Biography':'Overview',mode:'overview',rows:[],meters:[],paragraphs,tags,locked});
  if(context)sections.push({id:'record-gallery',title:'Gallery',mode:'gallery',rows:[],meters:[],context});
- return {subtitle,facts,sections,sourceFacts,relatedSources:uniqueSources(item),omissions,locked};
+ return {subtitle,facts,sections:orderAdaptiveSections(item.kind,sections),sourceFacts,relatedSources:uniqueSources(item),omissions,locked,profile:adaptiveProfile(item.kind)};
 }
