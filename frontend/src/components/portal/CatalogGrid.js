@@ -9,7 +9,7 @@ import { Popover,PopoverTrigger,PopoverContent } from '../ui/popover';
 import { Checkbox } from '../ui/checkbox';
 import { PAGE_SIZE,collectionDefaults,visibleItems,layoutFor,groupFor,filterItems,makeGroups,takeGroups,cardSubtitle } from './catalogueModel.mjs';
 import { entryThemeFor, entryThemeStyle } from '../../data/locationThemes';
-import {inlineSection,inlineTarget,prioritizeInline} from '../../data/inlineCatalogue.mjs';
+import {inlineSection,inlineTarget,prioritizeInline,coalesceInlineItems} from '../../data/inlineCatalogue.mjs';
 import {InlineRecord} from './InlineRecord';
 import {catalogueFacts} from './cataloguePresentation.mjs';
 import './AdaptiveCatalogue.css';
@@ -41,7 +41,7 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
  const [limit,setLimit]=useState(()=>defaults.limit);
  useEffect(()=>{if(target){setFilters(collectionDefaults(section).filters);setLimit(collectionDefaults(section).limit);}},[target,section]);
  const layout=layoutFor(section);
- const visible=useMemo(()=>visibleItems(items,atlas.spoilers),[items,atlas.spoilers]);
+ const visible=useMemo(()=>coalesceInlineItems(visibleItems(items,atlas.spoilers),target,atlas.saved),[items,atlas.spoilers,target,atlas.saved]);
  const lockedTarget=target&&items.find(e=>e.id===target&&!visible.includes(e)&&inlineSection(e));
  const vehicleCollection=visible.some(e=>e.kind==='Vehicle');
  const isCharacterCollection=visible.length>0&&visible.every(e=>e.kind==='Character');
