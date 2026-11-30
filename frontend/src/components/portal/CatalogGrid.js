@@ -2,13 +2,15 @@ import { captureCardFlight } from '../../hooks/useCardFlight';
 import { NeonCipher } from '../NeonCipher';
 import { useMemo,useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Search, SlidersHorizontal, X, LayoutGrid, List, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Search, SlidersHorizontal, X, LayoutGrid, List, Rows3, ChevronDown } from 'lucide-react';
 import { SaveButton } from '../AtlasUI';
 import { SiteSelect } from '../ui/site-select';
 import { Popover,PopoverTrigger,PopoverContent } from '../ui/popover';
 import { Checkbox } from '../ui/checkbox';
 import { PAGE_SIZE,collectionDefaults,visibleItems,layoutFor,groupFor,filterItems,makeGroups,takeGroups,cardSubtitle } from './catalogueModel.mjs';
 import { entryThemeFor, entryThemeStyle } from '../../data/locationThemes';
+import {catalogueFacts} from './cataloguePresentation.mjs';
+import './AdaptiveCatalogue.css';
 
 export const CatalogCard = ({item,atlas,prefix='catalog',order=0,groupLabel='',showKind=true,collectionCredit=false}) => {
   const [mediaState,setMediaState]=useState('pending');
@@ -18,6 +20,15 @@ export const CatalogCard = ({item,atlas,prefix='catalog',order=0,groupLabel='',s
 };
 
 
+const CatalogueRow=({item,atlas,prefix,mode,groupLabel})=>{
+ const facts=catalogueFacts(item,atlas.spoilers);const subtitle=cardSubtitle(item,groupLabel,atlas.spoilers);
+ const [failed,setFailed]=useState(false);
+ const safeImage=mode==='hybrid'&&!item.placeholderImage&&item.image&&!failed;
+ return <article className={'adaptive-catalogue-row adaptive-'+mode+'-row'} data-testid={prefix+'-row-'+item.id} data-record-kind={item.kind}>
+ {safeImage&&<Link className="adaptive-row-media" to={item.path} tabIndex={-1} aria-hidden="true"><img src={item.image} alt="" loading="lazy" decoding="async" referrerPolicy={item.imageSource?'no-referrer':undefined} onError={()=>setFailed(true)}/></Link>}
+ <div className="adaptive-row-copy"><Link className="adaptive-row-title" to={item.path} data-testid={prefix+'-open-'+item.id}><h3>{item.title}</h3><ArrowUpRight size={17}/></Link>{subtitle&&<p>{subtitle}</p>}{facts.length>0&&<dl className="adaptive-row-facts">{facts.map(f=><div key={f.name}><dt>{f.name}</dt><dd>{f.value}</dd></div>)}</dl>}</div>
+ </article>;
+};
 const unique=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 const FilterSelect=({label,value,onChange,options,testId})=><div className="catalogue-field"><span>{label}</span><SiteSelect label={label} value={value} onChange={onChange} options={options} testId={testId}/></div>;
 
@@ -40,7 +51,7 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
  const active=['kind','maker','vehicleClass','coverage','group','sort','grouped'].filter(key=>filters[key]!==defaults.filters[key]).length;
  const update=(key,value)=>{setFilters(old=>({...old,[key]:value}));setLimit(defaults.limit);};
  const reset=()=>{setFilters(defaults.filters);setLimit(defaults.limit);};
- return <section className={'catalog-section cinematic-catalogue catalogue-'+layout} data-testid={prefix+'-section'}>
+ return <section className={'catalog-section cinematic-catalogue catalogue-'+layout+' adaptive-catalogue'} data-catalogue-mode={filters.view} data-testid={prefix+'-section'}>
    <div className="portal-section-heading"><h2 data-testid={prefix+'-heading'}>{title}</h2>{(!hideCount||found.length!==visible.length)&&<span data-testid={prefix+'-count'} aria-live="polite"><NeonCipher value={String(found.length).padStart(2,'0')} variant="number"/> {found.length===1?'entry':'entries'}</span>}</div>
    <div className="catalogue-toolbar">
      <label className="portal-input catalogue-search"><Search size={18}/><input value={filters.query} onChange={e=>update('query',e.target.value)} placeholder="Find an entry..." aria-label="Search this collection" data-testid={prefix+'-filter'}/>{filters.query&&<button type="button" onClick={()=>update('query','')} aria-label="Clear filter" data-testid={prefix+'-clear'}><X size={16}/></button>}</label>
@@ -56,10 +67,10 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
          <div className="catalogue-filter-actions"><button type="button" className="catalogue-reset" onClick={reset} data-testid={prefix+'-reset-filters'}>Reset filters</button></div>
        </div></PopoverContent>
      </div></Popover>
-     <div className="catalog-view-toggle" role="group" aria-label="Collection layout">{[['grid',LayoutGrid],['list',List]].map(([mode,Icon])=><button type="button" key={mode} aria-label={mode+' view'} title={mode+' view'} aria-pressed={filters.view===mode} onClick={()=>update('view',mode)} data-testid={prefix+'-view-'+mode}><Icon size={17}/></button>)}</div>
+     <div className="catalog-view-toggle" role="group" aria-label="Collection layout">{[['grid',LayoutGrid],['list',List],['hybrid',Rows3]].map(([mode,Icon])=><button type="button" key={mode} aria-label={mode+' view'} title={mode+' view'} aria-pressed={filters.view===mode} onClick={()=>update('view',mode)} data-testid={prefix+'-view-'+mode}><Icon size={17}/></button>)}</div>
    </div>
    <div className="catalogue-result-meta"><span aria-live="polite">Showing {Math.min(limit,found.length)} of {found.length}</span>{(active>0||filters.query)&&<button type="button" onClick={reset}>Clear all <X size={13}/></button>}</div>
-   <div data-testid={prefix+'-results'} className="catalogue-results" data-result-count={found.length}>{shown.map((group,index)=><section className="catalogue-group" key={group.label} aria-labelledby={prefix+'-group-heading-'+index}>{grouped&&ordered.length>1&&<header className="catalogue-group-heading"><h3 id={prefix+'-group-heading-'+index}>{group.label}</h3><span>{group.total}</span></header>} {(!grouped||ordered.length===1)&&<h3 className="catalogue-sr-only" id={prefix+'-group-heading-'+index}>{group.label}</h3>}<div className={'portal-grid '+(filters.view==='list'?'is-list':'')}>{group.items.map((item,order)=><CatalogCard order={order} item={item} atlas={atlas} key={item.id} prefix={prefix} groupLabel={grouped&&ordered.length>1?group.label:''} showKind={kinds.length>1&&group.label!==item.kind} collectionCredit={Boolean(section&&(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&item.kind==='Vehicle')}/>)}</div></section>)}</div>
+   <div data-testid={prefix+'-results'} className="catalogue-results" data-catalogue-mode={filters.view} data-result-count={found.length}>{shown.map((group,index)=><section className="catalogue-group" key={group.label} aria-labelledby={prefix+'-group-heading-'+index}>{grouped&&ordered.length>1&&<header className="catalogue-group-heading"><h3 id={prefix+'-group-heading-'+index}>{group.label}</h3><span>{group.total}</span></header>} {(!grouped||ordered.length===1)&&<h3 className="catalogue-sr-only" id={prefix+'-group-heading-'+index}>{group.label}</h3>}<div className={'portal-grid '+(filters.view==='grid'?'':filters.view==='list'?'is-list adaptive-list':'adaptive-hybrid')}>{group.items.map((item,order)=>filters.view!=='grid'?<CatalogueRow key={item.id} item={item} atlas={atlas} prefix={prefix} mode={filters.view} groupLabel={grouped?group.label:''}/>:<CatalogCard order={order} item={item} atlas={atlas} key={item.id} prefix={prefix} groupLabel={grouped&&ordered.length>1?group.label:''} showKind={kinds.length>1&&group.label!==item.kind} collectionCredit={Boolean(section&&(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&item.kind==='Vehicle')}/>)}</div></section>)}</div>
    {!found.length&&<div className="portal-empty" data-testid={prefix+'-empty'}><Search size={30}/><h2>No matches on file.</h2><p>Try another name or category.</p><button className="portal-button" onClick={reset}>Reset filters</button></div>}
    {found.length>limit&&<div className="catalogue-more"><button type="button" className="portal-button" data-testid={prefix+'-load-more'} onClick={()=>setLimit(old=>old+PAGE_SIZE)}>Load {Math.min(PAGE_SIZE,found.length-limit)} more <ChevronDown size={17}/></button></div>}
  </section>;

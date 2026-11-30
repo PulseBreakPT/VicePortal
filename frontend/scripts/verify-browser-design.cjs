@@ -21,7 +21,7 @@ const server=http.createServer(async(req,res)=>{
 });
 const routes=[
  ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
- ['vehicles','page-title','vehicles'],['weapons','page-title','weapons'],['regions','page-title','regions'],
+ ['vehicles','page-title','vehicles'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
  ["radio","page-title","radio"],["radio/station/afrobank-fm","radio-station-detail","radio-station"],["radio/station/vcrr","radio-station-detail","radio-vcrr"],["radio/station/the-album","radio-station-detail","radio-album"],["archive/appearance","page-title","archive-appearance"],["news","page-title","news"],["news/features","page-title","news-features"],["archive/gameplay","page-title","archive-gameplay"],["archive/world/regions","page-title","archive-world-regions"],["archive/collections/1010-murals","page-title","archive-collections-1010-murals"],
  ['map','region-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['directory','directory-filter','directory'],['guides/fits','vice-fits','fits'],
@@ -84,7 +84,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       const results=page.getByTestId('catalog-results');
       assert.equal(await results.locator('.portal-grid').count(),1,name+' starts with one grid');
       assert.equal(await results.locator('.catalogue-group-heading').count(),0,name+' has no default category headings');
-      assert.equal(await results.locator('.portal-card').count(),Number(await results.getAttribute('data-result-count')),name+' shows every visible card');
+      assert.equal(await results.locator('.portal-card,.adaptive-catalogue-row').count(),Number(await results.getAttribute('data-result-count')),name+' shows every visible entry');
       assert.equal(await page.getByTestId('catalog-load-more').count(),0,name+' must not paginate');
       await page.getByTestId('catalog-filter-panel').locator('button').first().click();
       const grouping=page.getByRole('checkbox',{name:'Group by category'});
@@ -95,6 +95,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await results.locator('.portal-grid').count(),1,name+' reset restores flat grid');
       await page.keyboard.press('Escape');
     }
+    if(['collectibles','trophies','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
+    if(['locations','activities'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'hybrid');assert.ok(await result.locator('.adaptive-hybrid-row').count()>0);}
     if(['cheats','cheats-xbox','cheats-ps5','archive-cheats'].includes(name)){const index=page.getByTestId('cheats-index');assert.equal(await index.locator('img').count(),0);assert.equal(await index.getByTestId('cheat-row').count(),61);assert.equal(await index.locator('.cheats-category').count(),5);assert.equal(await page.getByTestId('page-hero').count(),0);await index.getByTestId('cheats-platform-xbox').click();assert.ok((await index.locator('.cheat-code-label').first().innerText()).includes('LB + RB'));await index.getByRole('textbox',{name:'Search cheats'}).fill('Body Armor');assert.equal(await index.getByTestId('cheat-row').count(),1);await index.getByRole('textbox',{name:'Search cheats'}).fill('');}
     if(name==='radio'){const directory=page.getByTestId('radio-directory');assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);assert.equal(await directory.locator('.radio-block').count()>=5,true);await directory.getByTestId('radio-genre-country').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),1);await directory.getByTestId('radio-genre-all').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);}
     if(['radio-station','radio-vcrr'].includes(name)){const detail=page.getByTestId('radio-station-detail');assert.ok(Number(await detail.getByTestId('radio-local-tracks').innerText())>0,name+' licensed tracklist');assert.ok(await detail.locator('.radio-detail-tracks li').count()>0);}
