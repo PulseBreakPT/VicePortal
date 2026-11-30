@@ -37,6 +37,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Determine affected route validation
+        id: qa-scope
+        env:
+          QA_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node scripts/affected-routes.mjs --self-test
+          node scripts/affected-routes.mjs
       - name: Install Yarn Classic
         run: |
           if [ "$(yarn --version 2>/dev/null || true)" != '1.22.22' ]; then
@@ -226,6 +233,8 @@ jobs:
           "$RUNNER_TEMP/vice-visual-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
       - name: Verify responsive design in Chromium
         if: github.event_name == 'pull_request'
+        env:
+          VICE_QA_ROUTES: ${{ steps.qa-scope.outputs.routes }}
         run: NODE_PATH="$RUNNER_TEMP/vice-visual-qa/node_modules" node scripts/verify-browser-design.cjs
       - name: Upload visual QA screenshots and report
         if: always() && github.event_name == 'pull_request'
