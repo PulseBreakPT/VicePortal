@@ -25,7 +25,7 @@ const routes=[
  ["radio","page-title","radio"],["archive/appearance","page-title","archive-appearance"],["news","page-title","news"],["news/features","page-title","news-features"],["archive/gameplay","page-title","archive-gameplay"],["archive/world/regions","page-title","archive-world-regions"],["archive/collections/1010-murals","page-title","archive-collections-1010-murals"],
  ['map','region-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['directory','directory-filter','directory'],['guides/fits','vice-fits','fits'],
- ['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
+ ['guides/cheats','cheats-index','cheats'],['guides/cheats/xbox','cheats-index','cheats-xbox'],['guides/cheats/playstation','cheats-index','cheats-ps5'],['archive/cheats','cheats-index','archive-cheats'],['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
 ];
 const requestedRoutes=process.env.VICE_QA_ROUTES||'full';
 const routeNames=requestedRoutes.split(',');
@@ -95,6 +95,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await results.locator('.portal-grid').count(),1,name+' reset restores flat grid');
       await page.keyboard.press('Escape');
     }
+    if(['cheats','cheats-xbox','cheats-ps5','archive-cheats'].includes(name)){const index=page.getByTestId('cheats-index');assert.equal(await index.locator('img').count(),0);assert.equal(await index.getByTestId('cheat-row').count(),61);assert.equal(await index.locator('.cheats-category').count(),5);assert.equal(await page.getByTestId('page-hero').count(),0);await index.getByTestId('cheats-platform-xbox').click();assert.ok((await index.locator('.cheat-code-label').first().innerText()).includes('LB + RB'));await index.getByRole('textbox',{name:'Search cheats'}).fill('Body Armor');assert.equal(await index.getByTestId('cheat-row').count(),1);await index.getByRole('textbox',{name:'Search cheats'}).fill('');}
     if(name==='map'){
       const cards=page.locator('.region-explorer-card');
       assert.equal(await cards.count(),6);

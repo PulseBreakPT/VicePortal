@@ -9,6 +9,8 @@ import { MapPage } from './MapPage';
 import { ProgressPage } from './ProgressPage';
 import { ComparePage } from './ComparePage';
 import ViceFitsPage from './ViceFitsPage';
+import CheatsPage from './CheatsPage';
+import {cheatRoute} from './cheatsData.mjs';
 
 const faq=[
   ['Is Vice Atlas an official Rockstar website?','No. Vice Atlas is an independent fan companion. It is not affiliated with Rockstar Games or Take-Two Interactive.'],
@@ -21,6 +23,7 @@ const faq=[
 const Coverage = () => <section data-card="panel" className="coverage-section" data-testid="coverage-status"><div><FileSearch size={26}/><h2 data-testid="coverage-heading">Nothing on file yet.</h2></div><div><span className="coverage-status" data-testid="coverage-label">PENDING SOURCE CHECK</span><p data-testid="coverage-description">An empty catalogue is not evidence that the feature is missing from GTA VI.</p><p data-testid="coverage-policy">We do not fill gaps with data from other GTA games.</p><div><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="coverage-official-source">Official GTA VI site <ArrowUpRight size={16}/></a><Link to="/guides/getting-started/source-guide" data-testid="coverage-source-policy">Sources and verification <ArrowRight size={16}/></Link></div></div></section>;
 
 export default function SectionPage({section,atlas}) {
+  if(cheatRoute(section.id))return <><Breadcrumbs section={section}/><CheatsPage section={section}/></>;
   const items=entriesFor(section.id);
   if(section.id==='guides/fits')return <><Breadcrumbs section={section}/><PageHero section={section} eyebrow="VICE FITS / LEONIDA STYLE" compact/><ViceFitsPage atlas={atlas}/></>;
   const progress=['progress','progress/checklist','saved'].includes(section.id);
