@@ -193,17 +193,34 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(new Set(destinations).size,destinations.length,'No duplicate destinations');
       assert.equal(destinations.filter(p=>p==='/map').length,1,'One Map outside footer/navigation');
       assert.equal(await page.locator('footer a[href$="/map"]').count(),1,'One Map footer link');
-      assert.equal(await main.evaluate(el=>el.lastElementChild?.dataset.testid),'home-map-section');
+      assert.equal(await main.evaluate(el=>el.lastElementChild?.dataset.testid),'home-statistics-section');
+      assert.equal(await page.getByTestId('home-statistics-section').evaluate(el=>el.previousElementSibling?.dataset.testid),'home-map-section');
+      const statistics=page.getByTestId('home-statistics-card');
+      assert.equal(await statistics.locator('[data-stat-id]').count(),13);
+      assert.ok(await statistics.evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=16));
+      assert.equal(await statistics.locator('[data-stat-status="documented"]').count(),8);
+      assert.equal(await statistics.locator('[data-stat-status="catalogue"]').count(),4);
+      assert.equal(await statistics.locator('[data-stat-status="estimated"]').count(),1);
+      const expand=page.getByTestId('statistics-expand');
+      await expand.click();
+      assert.equal(await expand.getAttribute('aria-expanded'),'true');
+      assert.ok(await statistics.locator('[data-stat-id]').count()>=70);
+      await page.getByTestId('statistics-group-0').locator('summary').click();
+      assert.ok(await page.getByTestId('statistics-group-0').locator('[data-stat-id]').first().isVisible());
+      const sources=page.getByTestId('statistics-source-toggle');await sources.click();
+      assert.ok(await statistics.locator('#statistics-sources a').count()>=7);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'Expanded statistics overflow');
+      await sources.click();await expand.click();assert.equal(await statistics.locator('[data-stat-id]').count(),13);
       await page.getByTestId('home-map-card').locator('img').evaluate(img=>img.decode());
       assert.equal(await main.locator('[data-card="feature"]').count(),3,'Only two portraits and Map remain as photographic cards');
       assert.equal(await quick.first().evaluate(el=>getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length),size==='mobile'?3:6);
       const priorities=await main.evaluate(el=>[...el.children].map(c=>c.dataset.testid));
-      assert.deepEqual(priorities,['hero-section','compact-directory','characters-section','compact-news-media','home-map-section']);
+      assert.deepEqual(priorities,['hero-section','compact-directory','characters-section','compact-news-media','home-map-section','home-statistics-section']);
       await page.getByTestId('home-search').click();
       await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
       await page.keyboard.press('Escape');
       await page.getByTestId('atlas-modal').waitFor({state:'hidden'});
-      for(const [marker,label] of [['compact-directory','directory'],['characters-section','protagonists'],['compact-news-media','news-media'],['home-map-section','map']]){
+      for(const [marker,label] of [['compact-directory','directory'],['characters-section','protagonists'],['compact-news-media','news-media'],['home-map-section','map'],['home-statistics-section','statistics']]){
         await page.getByTestId(marker).scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(out,size+'-home-'+label+'.png'),animations:'disabled',timeout:30000});
       }
