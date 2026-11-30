@@ -1,0 +1,29 @@
+name: Audit sparse catalogues
+on:
+  push:
+    branches: [audit/sparse-catalogues]
+    paths: ['.github/workflows/audit-sparse-catalogues.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46328773406
+          name: release-data-snapshot
+          path: frontend/src/data
+      - run: node scripts/audit-catalogue-density.mjs
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-audit
+          path: frontend/catalogue-audit.json
