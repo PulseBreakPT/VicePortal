@@ -1,6 +1,6 @@
 import { captureCardFlight } from '../../hooks/useCardFlight';
 import { NeonCipher } from '../NeonCipher';
-import { useMemo,useState } from 'react';
+import { useEffect,useMemo,useState } from 'react';
 import { Link,useLocation } from 'react-router-dom';
 import { ArrowUpRight, Search, SlidersHorizontal, X, LayoutGrid, List, Rows3, ChevronDown } from 'lucide-react';
 import { SaveButton } from '../AtlasUI';
@@ -39,8 +39,10 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
  const {hash}=useLocation();const target=inlineTarget(hash);
  const [filters,setFilters]=useState(()=>defaults.filters);
  const [limit,setLimit]=useState(()=>defaults.limit);
+ useEffect(()=>{if(target){setFilters(collectionDefaults(section).filters);setLimit(collectionDefaults(section).limit);}},[target,section]);
  const layout=layoutFor(section);
  const visible=useMemo(()=>visibleItems(items,atlas.spoilers),[items,atlas.spoilers]);
+ const lockedTarget=target&&items.find(e=>e.id===target&&!visible.includes(e)&&inlineSection(e));
  const vehicleCollection=visible.some(e=>e.kind==='Vehicle');
  const isCharacterCollection=visible.length>0&&visible.every(e=>e.kind==='Character');
  const kinds=unique(visible.map(e=>e.kind));
@@ -73,6 +75,7 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
      <div className="catalog-view-toggle" role="group" aria-label="Collection layout">{[['grid',LayoutGrid],['list',List],['hybrid',Rows3]].map(([mode,Icon])=><button type="button" key={mode} aria-label={mode+' view'} title={mode+' view'} aria-pressed={filters.view===mode} onClick={()=>update('view',mode)} data-testid={prefix+'-view-'+mode}><Icon size={17}/></button>)}</div>
    </div>
    <div className="catalogue-result-meta"><span aria-live="polite">Showing {Math.min(limit,found.length)} of {found.length}</span>{(active>0||filters.query)&&<button type="button" onClick={reset}>Clear all <X size={13}/></button>}</div>
+   {lockedTarget&&<InlineRecord item={lockedTarget} atlas={atlas} prefix={prefix}/>}
    <div data-testid={prefix+'-results'} className="catalogue-results" data-catalogue-mode={filters.view} data-result-count={found.length}>{shown.map((group,index)=><section className="catalogue-group" key={group.label} aria-labelledby={prefix+'-group-heading-'+index}>{grouped&&ordered.length>1&&<header className="catalogue-group-heading"><h3 id={prefix+'-group-heading-'+index}>{group.label}</h3><span>{group.total}</span></header>} {(!grouped||ordered.length===1)&&<h3 className="catalogue-sr-only" id={prefix+'-group-heading-'+index}>{group.label}</h3>}<div className={'portal-grid '+(filters.view==='grid'?'':filters.view==='list'?'is-list adaptive-list':'adaptive-hybrid')}>{group.items.map((item,order)=>inlineSection(item)?<InlineRecord key={item.id} item={item} atlas={atlas} prefix={prefix}/>:filters.view!=='grid'?<CatalogueRow key={item.id} item={item} atlas={atlas} prefix={prefix} mode={filters.view} groupLabel={grouped?group.label:''}/>:<CatalogCard order={order} item={item} atlas={atlas} key={item.id} prefix={prefix} groupLabel={grouped&&ordered.length>1?group.label:''} showKind={kinds.length>1&&group.label!==item.kind} collectionCredit={Boolean(section&&(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&item.kind==='Vehicle')}/>)}</div></section>)}</div>
    {!found.length&&<div className="portal-empty" data-testid={prefix+'-empty'}><Search size={30}/><h2>No matches on file.</h2><p>Try another name or category.</p><button className="portal-button" onClick={reset}>Reset filters</button></div>}
    {found.length>limit&&<div className="catalogue-more"><button type="button" className="portal-button" data-testid={prefix+'-load-more'} onClick={()=>setLimit(old=>old+PAGE_SIZE)}>Load {Math.min(PAGE_SIZE,found.length-limit)} more <ChevronDown size={17}/></button></div>}
