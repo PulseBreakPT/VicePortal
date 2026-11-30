@@ -13,6 +13,7 @@ import ViceFitsPage from './ViceFitsPage';
 import RadioDirectory from './RadioDirectory';
 import CheatsPage from './CheatsPage';
 import TrophiesPage from './TrophiesPage';
+import {inlineSection} from '../../data/inlineCatalogue.mjs';
 import {cheatRoute} from './cheatsData.mjs';
 
 const faq=[
@@ -26,7 +27,7 @@ const faq=[
 const Coverage = () => <section data-card="panel" className="coverage-section" data-testid="coverage-status"><div><FileSearch size={26}/><h2 data-testid="coverage-heading">Nothing on file yet.</h2></div><div><span className="coverage-status" data-testid="coverage-label">PENDING SOURCE CHECK</span><p data-testid="coverage-description">An empty catalogue is not evidence that the feature is missing from GTA VI.</p><p data-testid="coverage-policy">We do not fill gaps with data from other GTA games.</p><div><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="coverage-official-source">Official GTA VI site <ArrowUpRight size={16}/></a><Link to="/guides/getting-started/source-guide" data-testid="coverage-source-policy">Sources and verification <ArrowRight size={16}/></Link></div></div></section>;
 
 export default function SectionPage({section,atlas}) {
-  if(cheatRoute(section.id))return <><Breadcrumbs section={section}/><CheatsPage section={section}/></>;
+  if(cheatRoute(section.id))return <><Breadcrumbs section={section}/><CheatsPage section={section} items={entriesFor('guides/cheats').filter(e=>inlineSection(e)==='guides/cheats')} atlas={atlas}/></>;
   const items=entriesFor(section.id);
   if(section.id==='trophies')return <><Breadcrumbs section={section}/><TrophiesPage items={items} atlas={atlas}/></>;
   if(section.id==='radio')return <><Breadcrumbs section={section}/><RadioDirectory items={items} atlas={atlas}/></>;
@@ -38,6 +39,7 @@ export default function SectionPage({section,atlas}) {
   return <><Breadcrumbs section={section}/>{textHeader?<header className="adaptive-catalogue-heading" data-testid="adaptive-text-heading"><h1 data-testid="page-title">{section.title}</h1><p data-testid="page-description">{section.description}</p></header>:<PageHero section={section} compact={items.length>0&&!progress&&!compare}/>}<Subsections section={section}/>{section.id==='archive/progression'&&<div className="portal-return"><Link to="/trophies">Trophies &amp; achievements <ArrowRight size={17}/></Link></div>}{['guides/clothing','archive/fashion'].includes(section.id)&&<div className="portal-return"><Link to="/guides/fits">Build your look with Vice Fits <ArrowRight size={17}/></Link></div>}{section.id==='map'&&<MapPage/>}{progress&&<ProgressPage atlas={atlas} savedOnly={section.id==='saved'}/>} {compare&&<ComparePage weapons={section.id==='weapons/compare'} spoilers={atlas.spoilers}/>}
     {(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&<p className="portal-muted" data-testid="vehicle-catalogue-source">{vehicleFeedInfo.complete?'Imported public vehicle catalogue.':`${vehicleFeedInfo.count} of ${vehicleFeedInfo.publicListCount} listed vehicles imported; ${vehicleFeedInfo.hiddenCount} hidden by the source. Enable spoilers to view story-sensitive entries.`} <a href="https://gtatown.com/creators/data" target="_blank" rel="noreferrer">Data: GTA Town · CC BY 4.0</a></p>}
     {section.id==='guides/faq'&&<section className="faq-list" data-testid="faq-list">{faq.map(([q,a],i)=><details key={q}><summary data-testid={`faq-question-${i}`}>{q}<span>+</span></summary><p data-testid={`faq-answer-${i}`}>{a}</p></details>)}<a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" className="portal-source-link" data-testid="faq-source">Official GTA VI site <ArrowUpRight size={16}/></a></section>}
+    {section.id==='guides/faq'&&items.some(inlineSection)&&<CatalogGrid items={items.filter(inlineSection)} atlas={atlas} section={section}/>}
     {!progress&&!compare&&section.id!=='guides/faq'&&(items.length?<CatalogGrid items={items} atlas={atlas} section={section} title={section.id==='story'?'The faces behind the story':section.id==='media'?'Straight from the official archive':'The files'}/>:section.id!=='map'&&<Coverage/>)}
     {!items.length&&!progress&&!compare&&section.id!=='map'&&section.parent&&<div className="portal-return"><Link to={sectionById[section.parent].path} data-testid="return-parent">Explore {sectionById[section.parent].title}<ArrowRight size={17}/></Link><Link to="/directory" data-testid="return-directory">Full index <ArrowUpRight size={17}/></Link></div>}
   </>;
