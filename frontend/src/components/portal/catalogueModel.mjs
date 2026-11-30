@@ -1,10 +1,12 @@
 // Pure catalogue presentation logic; source data and routes are never rewritten.
 import {hideSpoiler} from '../../data/creatorDataModel.mjs';
+import {cataloguePresentation,catalogueFacts} from './cataloguePresentation.mjs';
 export const PAGE_SIZE=24;
 export const initialFilters={query:'',kind:'All',sort:'featured',maker:'All',vehicleClass:'All',coverage:'all',group:'All',view:'grid',grouped:true};
 // These compact collections start with every entry in one grid; the user can still group or sort.
-const flatCollections=new Set(['regions','radio','archive/appearance','news','news/features','archive/gameplay','archive/world/regions','archive/collections/1010-murals']);
-export const collectionDefaults=section=>{const id=typeof section==='string'?section:section?.id;const flat=flatCollections.has(id);return {filters:{...initialFilters,grouped:!flat},limit:flat?Infinity:PAGE_SIZE};};
+const flatCollections=new Set(['regions','radio','archive/appearance','news','news/features','archive/world/regions']);
+const completeLists=new Set(['archive/gameplay','archive/collections/1010-murals']);
+export const collectionDefaults=section=>{const id=typeof section==='string'?section:section?.id;const flat=flatCollections.has(id);const mode=cataloguePresentation(section).mode;return {filters:{...initialFilters,view:mode,grouped:!flat&&!completeLists.has(id)},limit:flat||completeLists.has(id)?Infinity:mode==='list'?60:PAGE_SIZE};};
 const norm=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const compareText=(a,b)=>String(a).localeCompare(String(b),'en',{numeric:true,sensitivity:'base'});
 export const visibleItems=(items,spoilers)=>items.filter(e=>!hideSpoiler(e,spoilers));
@@ -46,7 +48,10 @@ export function groupFor(item,layout){
    if(cats.includes('characters/media-games'))return 'In-world games';
    return item.category||'Characters';
  }
+ if(item.kind==='Trophy'){const grade=item.attributes?.Grade||item.attributes?.['Trophy grade'];if(grade&&!/unknown|not verified/i.test(String(grade)))return String(grade);}
+ if(item.kind==='Collectible'||item.kind==='Collectible set'){const set=item.attributes?.Set||item.attributes?.Collection||item.attributes?.['Collectible set'];if(typeof set==='string'&&set&&!/unknown|not verified/i.test(set))return set;}
  if(layout==='missions'){
+   const chapter=item.attributes?.Chapter;if(item.kind==='Mission'&&chapter&&!/unknown|not verified/i.test(String(chapter)))return String(chapter);
    const cats=item.collections||[];
    if(cats.includes('missions/main'))return 'Main story';
    if(cats.includes('missions/side'))return 'Side missions';
@@ -57,7 +62,7 @@ export function groupFor(item,layout){
  return item.category||item.kind||'Other entries';
 }
 const order=['Protagonists','Supporting characters','Side contacts','Additional encounters','Radio & podcasts','Television & news','In-world games','Supercars','Sports cars','Muscle cars','Coupes & convertibles','Sedans & wagons','SUVs','Compacts','Motorcycles','Off-road','Bicycles','Boats','Aircraft','Commercial & utility','Service & emergency','Military vehicles','Standout collection','Other vehicles','Handguns','Assault rifles','Shotguns','Melee','Throwables','Main story','Side missions','Random events & encounters'];
-const rank=x=>order.includes(x)?order.indexOf(x):order.length;
+const rank=x=>{const grade=['platinum','gold','silver','bronze'].indexOf(String(x).toLowerCase());return grade>=0?grade:order.includes(x)?order.indexOf(x):order.length;};
 export function filterItems(items,filters,layout){
  const q=norm(filters.query);
  const found=items.filter(e=>{
@@ -71,7 +76,7 @@ export function filterItems(items,filters,layout){
   if(filters.coverage==='missing'&&(!e.placeholderImage||e.contextImage))return false;
   if(filters.coverage==='sourced'&&e.placeholderImage)return false;
   if(filters.coverage==='placeholder'&&!e.placeholderImage)return false;
-  const hay=norm([e.title,e.category,e.subtitle,e.kind,a.Manufacturer,a['Credited performer'],a['Credited as'],a.Programme,a['Original credit'],a['Media credits'],groupFor(e,layout)].filter(Boolean).join(' '));
+  const hay=norm([e.title,e.category,e.subtitle,e.kind,a.Manufacturer,a['Credited performer'],a['Credited as'],a.Programme,a['Original credit'],a['Media credits'],...catalogueFacts(e,false).map(f=>f.value),groupFor(e,layout)].filter(Boolean).join(' '));
   return q.split(/\s+/).every(word=>hay.includes(word));
  });
  if(filters.sort==='az'||filters.sort==='za')found.sort((a,b)=>compareText(a.title,b.title)*(filters.sort==='az'?1:-1));

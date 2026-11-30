@@ -5,6 +5,7 @@ import { vehicleFeedInfo } from '../../data/vehicleRecords';
 import { sectionById } from '../../data/sections';
 import { Breadcrumbs, PageHero, Subsections } from './PortalLayout';
 import { CatalogGrid } from './CatalogGrid';
+import {cataloguePresentation} from './cataloguePresentation.mjs';
 import { MapPage } from './MapPage';
 import { ProgressPage } from './ProgressPage';
 import { ComparePage } from './ComparePage';
@@ -30,7 +31,9 @@ export default function SectionPage({section,atlas}) {
   if(section.id==='guides/fits')return <><Breadcrumbs section={section}/><PageHero section={section} eyebrow="VICE FITS / LEONIDA STYLE" compact/><ViceFitsPage atlas={atlas}/></>;
   const progress=['progress','progress/checklist','saved'].includes(section.id);
   const compare=['compare','weapons/compare'].includes(section.id);
-  return <><Breadcrumbs section={section}/><PageHero section={section} compact={items.length>0&&!progress&&!compare}/><Subsections section={section}/>{['guides/clothing','archive/fashion'].includes(section.id)&&<div className="portal-return"><Link to="/guides/fits">Build your look with Vice Fits <ArrowRight size={17}/></Link></div>}{section.id==='map'&&<MapPage/>}{progress&&<ProgressPage atlas={atlas} savedOnly={section.id==='saved'}/>} {compare&&<ComparePage weapons={section.id==='weapons/compare'} spoilers={atlas.spoilers}/>}
+  const presentation=cataloguePresentation(section);
+  const textHeader=presentation.mode==='list'&&!presentation.custom;
+  return <><Breadcrumbs section={section}/>{textHeader?<header className="adaptive-catalogue-heading" data-testid="adaptive-text-heading"><h1 data-testid="page-title">{section.title}</h1><p data-testid="page-description">{section.description}</p></header>:<PageHero section={section} compact={items.length>0&&!progress&&!compare}/>}<Subsections section={section}/>{['guides/clothing','archive/fashion'].includes(section.id)&&<div className="portal-return"><Link to="/guides/fits">Build your look with Vice Fits <ArrowRight size={17}/></Link></div>}{section.id==='map'&&<MapPage/>}{progress&&<ProgressPage atlas={atlas} savedOnly={section.id==='saved'}/>} {compare&&<ComparePage weapons={section.id==='weapons/compare'} spoilers={atlas.spoilers}/>}
     {(section.id==='garage'||section.id==='vehicles'||section.id.startsWith('vehicles/'))&&<p className="portal-muted" data-testid="vehicle-catalogue-source">{vehicleFeedInfo.complete?'Imported public vehicle catalogue.':`${vehicleFeedInfo.count} of ${vehicleFeedInfo.publicListCount} listed vehicles imported; ${vehicleFeedInfo.hiddenCount} hidden by the source. Enable spoilers to view story-sensitive entries.`} <a href="https://gtatown.com/creators/data" target="_blank" rel="noreferrer">Data: GTA Town · CC BY 4.0</a></p>}
     {section.id==='guides/faq'&&<section className="faq-list" data-testid="faq-list">{faq.map(([q,a],i)=><details key={q}><summary data-testid={`faq-question-${i}`}>{q}<span>+</span></summary><p data-testid={`faq-answer-${i}`}>{a}</p></details>)}<a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" className="portal-source-link" data-testid="faq-source">Official GTA VI site <ArrowUpRight size={16}/></a></section>}
     {!progress&&!compare&&section.id!=='guides/faq'&&(items.length?<CatalogGrid items={items} atlas={atlas} section={section} title={section.id==='story'?'The faces behind the story':section.id==='media'?'Straight from the official archive':'The files'}/>:section.id!=='map'&&<Coverage/>)}
