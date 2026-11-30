@@ -34,7 +34,10 @@ await access(new URL('../public/images/vehicle-placeholder.svg',import.meta.url)
 const portal=await read('../src/data/portal.js');
 check(portal.includes('export const carEntries = vehicleRecords;'),'Vehicle catalogue not connected');
 const grid=await read('../src/components/portal/CatalogGrid.js');
-for(const marker of ['Vehicle manufacturer','Vehicle class','Data: GTA Town','filterItems(visible,filters,layout)'])check(grid.includes(marker),'Missing catalogue integration: '+marker);
+for(const marker of ['Vehicle manufacturer','Vehicle class','filterItems(visible,filters,layout)'])check(grid.includes(marker),'Missing catalogue integration: '+marker);
+const credits=await read('../src/components/portal/CreditsPanel.js');
+check(credits.includes('https://gtatown.com/creators/data')&&credits.includes('https://creativecommons.org/licenses/by/4.0/')&&credits.includes('Changes include'),'Central catalogue attribution and modification notice must remain accessible');
+check(!grid.includes('Data: GTA Town'),'Repeated provider label in catalogue grid');
 const {filterItems,initialFilters}=await import('../src/components/portal/catalogueModel.mjs');
 const ratingFixture=[
  {id:'low',title:'Low',kind:'Vehicle',vehicleStats:{speed:2,acceleration:3,handling:4}},
