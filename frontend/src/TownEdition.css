@@ -211,3 +211,7 @@
 @media(max-width:650px){.ultra-popular{grid-template-columns:repeat(3,minmax(0,1fr))}.ultra-quick-link{font-size:13px;gap:4px;flex-direction:column;min-height:64px}.ultra-groups ul{grid-template-columns:1fr}.ultra-groups summary,.ultra-news a{font-size:14px;padding-inline:12px}.compact-hero-search{padding-inline:14px;font-size:13px}.atlas-app[data-atlas-area="home"] .ultra-directory,.atlas-app[data-atlas-area="home"] .ultra-news{padding-block:20px}}
 @media(prefers-reduced-motion:reduce){.ultra-groups summary svg{transition:none}}
 @media(forced-colors:active){.ultra-quick-link,.ultra-groups,.ultra-news nav,.compact-hero-search{border:1px solid ButtonText}}
+
+/* Override the legacy Start Here photo-grid cascade only for the compact grid. */
+.atlas-app.va-architecture[data-atlas-area="home"] #start-here nav.ultra-popular{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px;grid-auto-rows:auto!important}
+@media(max-width:650px){.atlas-app.va-architecture[data-atlas-area="home"] #start-here nav.ultra-popular{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
