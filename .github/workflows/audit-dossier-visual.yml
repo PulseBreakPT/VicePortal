@@ -1,0 +1,54 @@
+name: Dossier category visual audit
+on:
+  push:
+    branches: [audit/dossier-visual-coverage]
+    paths: ['.github/workflows/audit-dossier-visual.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46332844041
+          name: release-data-snapshot
+          path: frontend/src/data
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46332844041
+          name: github-pages
+          path: ${{ runner.temp }}/vice-release
+      - name: Extract exact Pages artifact
+        run: mkdir -p frontend/build && tar -xf "$RUNNER_TEMP/vice-release/artifact.tar" -C frontend/build
+      - run: node scripts/select-dossier-visual-samples.mjs
+        working-directory: frontend
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-shell-${{ runner.os }}-playwright-1.58.2
+      - name: Install Chromium QA
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vice-visual-qa" --no-save playwright@1.58.2
+          "$RUNNER_TEMP/vice-visual-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Audit each category on desktop and mobile
+        working-directory: frontend
+        env:
+          EXPECTED_RELEASE: 53ea2f975a7f2a55a0358b7ba7a9bc8a87b3ca31
+        run: NODE_PATH="$RUNNER_TEMP/vice-visual-qa/node_modules" node scripts/verify-dossier-category-visual.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dossier-category-visual-evidence
+          path: |
+            frontend/dossier-visual-samples.json
+            frontend/dossier-visual-qa/
+          if-no-files-found: warn
