@@ -54,6 +54,7 @@ import './LaunchHome.css';
 import './CinematicHomeV2.css';
 import './UniversalCinematic.css';
 import './EditorialChaptersV2.css';
+import './EditorialV3.css';
 
 function AtlasApp() {
   const atlas = useAtlas();

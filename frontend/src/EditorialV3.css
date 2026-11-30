@@ -1,0 +1,120 @@
+/* Editorial v3 — image-led chapter endings, distinct technical dossiers,
+   archive parity and coherent navigational surfaces. Keep existing palettes. */
+.atlas-app.va-architecture{
+ --ev3-ink:#15131b;--ev3-paper:#fff1dc;--ev3-rose:#ffc1d1;--ev3-line:#fff1dc2b;
+ --ev3-space:clamp(24px,4vw,64px);
+}
+.atlas-app.va-architecture.portal-mode .portal-hero[data-chapter-layout="feature"] .portal-hero-copy{
+ padding-bottom:clamp(56px,8vw,112px);
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-group-heading{
+ border-bottom-color:var(--ev3-line);padding-bottom:14px;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-group-heading h3{
+ font-size:clamp(28px,3.8vw,54px);line-height:1;letter-spacing:-.02em;
+}
+/* Make the catalogues visually distinct by content, including archive slugs.
+   Keep the existing list mode; card titles and provenance remain intact. */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-characters .portal-grid:not(.is-list){
+ grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-media .portal-grid:not(.is-list){
+ grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-media .portal-grid:not(.is-list) .portal-card-image{aspect-ratio:16/9}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-world .portal-grid:not(.is-list) .portal-card-image{aspect-ratio:3/2}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-missions .portal-grid:not(.is-list) .portal-card-image{aspect-ratio:16/9}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .portal-grid:not(.is-list) .portal-card-copy{
+ border-top:1px solid var(--location-surface-alt,var(--ev3-line));
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .portal-card:focus-within .portal-card-copy h3,
+.atlas-app.va-architecture.portal-mode .va-editorial-page .portal-card:hover .portal-card-copy h3{
+ color:var(--location-accent,var(--ev3-rose));
+}
+/* Technical files: a large uncropped subject alongside an aligned facts
+   panel on wide screens. Mobile and expanded mode keep the single column. */
+.atlas-app.va-architecture.portal-mode .va-technical-scene .record-image:not(.record-video){
+ aspect-ratio:16/10;background:var(--location-surface,var(--uc-raised));
+}
+.atlas-app.va-architecture.portal-mode .va-technical-scene .record-image>img{object-fit:contain}
+.atlas-app.va-architecture.portal-mode .record-media-toolbar button,
+.atlas-app.va-architecture.portal-mode .record-media-toolbar a{min-height:44px;min-width:44px}
+.atlas-app.va-architecture.portal-mode .record-meta-heading>span{
+ font:800 clamp(23px,2.4vw,34px)/1 var(--va-display);color:var(--location-accent,var(--ev3-paper));
+}
+.atlas-app.va-architecture.portal-mode .record-image-caption>span:last-child{
+ white-space:normal;font:inherit;color:var(--uc-muted);
+}
+.atlas-app.va-architecture.portal-mode .record-reading-section .record-section-title{
+ margin-bottom:clamp(16px,2vw,28px);
+}
+@media(min-width:1050px){
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .va-technical-scene .record-stage:not(.is-expanded){
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);align-items:stretch;gap:var(--uc-gap);
+ }
+ .atlas-app.va-architecture.portal-mode .va-technical-scene .record-meta{
+  align-content:start;grid-template-columns:minmax(0,1fr);gap:12px;padding:clamp(18px,2.3vw,34px);
+ }
+ .atlas-app.va-architecture.portal-mode .va-technical-scene .record-quick-facts{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;
+ }
+ .atlas-app.va-architecture.portal-mode .va-technical-scene .record-quick-facts dd{font-size:clamp(20px,2.1vw,32px)}
+ .atlas-app.va-architecture.portal-mode .va-technical-scene :is(.record-primary-link,.record-collection-link,.record-checklist){grid-column:1/-1}
+}
+/* Previous/next are cinematic chapter cards, not tiny list thumbnails.
+   Evidence placeholders remain contained and all labels remain accessible. */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager{
+ gap:var(--uc-gap);align-items:stretch;margin-top:var(--ev3-space);
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index){
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;
+ justify-content:space-between;min-height:clamp(150px,17vw,250px);
+ padding:clamp(14px,2vw,28px);background:var(--location-surface,var(--uc-surface));
+ border:0;border-radius:8px;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index)>img{
+ position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;object-fit:cover;z-index:-2;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index)>img[data-pager-evidence="placeholder"],
+.atlas-app.va-architecture.portal-mode .record-object .record-pager>a:not(.record-pager-index)>img,
+.atlas-app.va-architecture.portal-mode .record-weapon .record-pager>a:not(.record-pager-index)>img,
+.atlas-app.va-architecture.portal-mode .record-radio .record-pager>a:not(.record-pager-index)>img{object-fit:contain;padding:12px 12px 36px}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index)::after{
+ content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#15131bf5,#15131b65 37%,transparent 80%);pointer-events:none;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index)>span{
+ flex:1;text-align:center;min-width:0;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager strong{
+ color:var(--location-accent,var(--ev3-paper));font-size:clamp(24px,3vw,42px);line-height:1.04;text-shadow:0 2px 8px #0008;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index)>svg{color:var(--ev3-paper)}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager-index{
+ align-self:center;background:var(--uc-surface);border:1px solid var(--ev3-line);
+}
+/* Navigation matches the clean editorial headings, preserving scroll-hide
+   behavior and accessible native dialog controls. */
+.vice-rs-drawer .vice-rs-nav-list>a,.vice-rs-drawer .vice-rs-nav-list>button{
+ border-bottom:1px solid #fff1dc1c;padding-block:10px;color:#fff1dc;letter-spacing:-.015em;
+}
+.vice-rs-drawer .vice-rs-nav-list [aria-current=page]{color:#ffc1d1}
+.vice-rs-drawer .vice-rs-nav-list svg{color:#ffc1d1}
+.vice-rs-drawer .vice-rs-utilities{border-color:#fff1dc2b}
+.atlas-app.va-architecture .town-bottom-bar .town-bottom-item.nav-active{color:var(--ev3-rose)}
+.atlas-app.va-architecture .town-bottom-bar .town-bottom-item:focus-visible{outline:2px solid var(--ev3-rose);outline-offset:2px}
+.atlas-app.va-architecture .atlas-footer-columns nav{border-top:1px solid var(--ev3-line);padding-top:12px}
+@media(max-width:650px){
+ .atlas-app.va-architecture.portal-mode .va-editorial-page :is(.catalogue-characters,.catalogue-world,.catalogue-missions,.catalogue-media) .portal-grid:not(.is-list){
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+ }
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index){min-height:140px;padding:10px 8px;gap:5px}
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager>a:not(.record-pager-index)>img{display:block}
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager strong{font-size:clamp(20px,5.5vw,28px)}
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .record-pager-index{justify-self:center}
+}
+@media(max-width:359px){
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-media .portal-grid:not(.is-list){grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.vice-rs-drawer .vice-rs-nav-list>a,.vice-rs-drawer .vice-rs-nav-list>button{transition:none!important;transform:none!important}}
+@media(forced-colors:active){.atlas-app.va-architecture.portal-mode .record-pager>a{border:1px solid ButtonText!important}}
+@media print{.atlas-app.va-architecture.portal-mode .record-pager{display:none!important}}
