@@ -1,10 +1,12 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const {chromium}=require('playwright');
+const {availableParallelism}=require('node:os');
 // Check rendered card positions rather than CSS track counts alone.
 async function verifyPhotoArchive(browser,url,out){
  const results=[];
- for(const width of [320,390,430,768,1440]){
+ const widths=[320,390,430,768,1440];
+ const verifyWidth=async width=>{
   const columns=width>=768?3:2;
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1,reducedMotion:'no-preference'});
   try{
@@ -81,8 +83,16 @@ async function verifyPhotoArchive(browser,url,out){
    await checkRegions(2);
    await page.getByTestId('regions-filter-all-regions').click();
    await checkRegions(6);
-   results.push({width,columns,layout,regionLayout,exploreImages});
+   return {width,columns,layout,regionLayout,exploreImages};
   }finally{await context.close();}
+ };
+ const workers=availableParallelism()>=4&&process.env.VICE_QA_SERIAL!=='1'?2:1;
+ for(let i=0;i<widths.length;i+=workers){
+  const batch=await Promise.allSettled(widths.slice(i,i+workers).map(verifyWidth));
+  for(const result of batch)if(result.status==='fulfilled')results.push(result.value);
+  await fs.writeFile(out+'/photo-archive-report.json',JSON.stringify(results,null,2));
+  const failures=batch.filter(result=>result.status==='rejected');
+  if(failures.length)throw new AggregateError(failures.map(result=>result.reason),'Photo archive QA failed');
  }
  await fs.writeFile(out+'/photo-archive-report.json',JSON.stringify(results,null,2));
  console.log('Photo and region archive positions verified at 320, 390, 430, 768 and 1440px');

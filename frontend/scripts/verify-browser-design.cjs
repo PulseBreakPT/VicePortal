@@ -3,6 +3,7 @@ const http=require('node:http');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {chromium}=require('playwright');
+const {availableParallelism}=require('node:os');
 const root=path.resolve(__dirname,'../build');
 const out=path.resolve(__dirname,'../visual-qa');
 const base='/VicePortal/';
@@ -31,8 +32,11 @@ const routes=[
  let browser;const report=[];
  try{
   browser=await chromium.launch({headless:true});
-  for(const [size,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
+  const viewports=[['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]];
+  const verifyViewport=async([size,viewport])=>{
    const context=await browser.newContext({viewport,reducedMotion:'reduce',isMobile:size==='mobile',hasTouch:size==='mobile',deviceScaleFactor:1});
+   const viewportReport=[];
+   try{
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
    for(const [route,marker,name] of routes){
     errors.length=0;
@@ -214,7 +218,7 @@ const routes=[
     });
     await page.screenshot({path:path.join(out,size+'-'+name+'.png'),animations:'disabled',timeout:30000});
     const result={size,route:route||'/',...metrics,titlePaint,errors:[...errors]};
-    report.push(result);await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
+    viewportReport.push(result);await fs.writeFile(path.join(out,'report-'+size+'.json'),JSON.stringify(viewportReport,null,2));
     assert.equal(metrics.architecture,true,name+' missing root architecture');
     assert.ok(metrics.scrollWidth<=metrics.width+2,name+' horizontal overflow');
     assert.equal(metrics.h1,1,name+' must have exactly one main heading');
@@ -238,8 +242,18 @@ const routes=[
    await page.getByTestId('open-search').click();
    await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
    await page.keyboard.press('Escape');
-   await context.close();
-  }
+   return viewportReport;
+   }finally{await context.close();}
+  };
+  const parallel=availableParallelism()>=4&&process.env.VICE_QA_SERIAL!=='1';
+  console.log('Viewport QA mode:',parallel?'two isolated contexts in parallel':'serial');
+  if(parallel){
+   const completed=await Promise.allSettled(viewports.map(verifyViewport));
+   for(const result of completed)if(result.status==='fulfilled')report.push(...result.value);
+   const failures=completed.filter(result=>result.status==='rejected');
+   if(failures.length)throw new AggregateError(failures.map(result=>result.reason),'Viewport QA failed');
+  }else for(const viewport of viewports)report.push(...await verifyViewport(viewport));
+  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
   await require('./verify-photo-archive.cjs').verifyPhotoArchive(browser,'http://127.0.0.1:'+server.address().port+base,out);
   console.log('Browser visual QA passed:',report.length,'route/viewport combinations and navigation/search smoke checks');
  }finally{if(browser)await browser.close();server.close();}
