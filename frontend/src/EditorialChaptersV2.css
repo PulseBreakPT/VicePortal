@@ -1,0 +1,146 @@
+/* Editorial chapter system v2: the official site's photo-led rhythm,
+   restrained navigation and warm contrasting chapter surfaces.
+   No route-specific data mutations, new artwork, fonts or brand assets. */
+.atlas-app.va-architecture{
+ --ec-paper:#fff1dc;--ec-rose:#ffc1d1;--ec-coral:#fa967b;
+ --ec-night:#15131b;--ec-ink:#261b25;--ec-line:#fff1dc2b;
+ --ec-space:clamp(28px,5vw,76px);--ec-panel:#211c27;
+}
+.atlas-app.va-architecture.portal-mode .portal-layout.va-editorial-layout{padding-bottom:var(--ec-space)}
+.atlas-app.va-architecture.portal-mode .va-context-nav{margin-bottom:16px}
+.atlas-app.va-architecture.portal-mode .portal-breadcrumbs{padding-block:8px;line-height:1.55}
+.atlas-app.va-architecture.portal-mode .portal-breadcrumbs :is(a,span){overflow-wrap:anywhere;min-width:0}
+/* Root and deep collection chapters retain full-width imagery, with a more
+   compact reading rhythm. Tool pages separate art from the working surface. */
+.atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero:not(.tool-hero)[data-chapter-layout="feature"]{
+ min-height:clamp(490px,74svh,840px);
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero[data-chapter-layout="collection"]{
+ min-height:clamp(340px,48svh,540px);
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene .portal-hero-copy{max-width:min(100%,1080px)}
+.atlas-app.va-architecture.portal-mode .va-page-scene .portal-hero-copy h1{max-width:18ch;overflow-wrap:anywhere}
+.atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero[data-chapter-layout="utility"]{
+ display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+ align-items:stretch;isolation:isolate;min-height:0;
+ margin-inline:0;width:100%;border-radius:8px!important;background:#f4d2c1;
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-image{
+ position:relative;grid-column:1;grid-row:1;inset:auto;z-index:0;
+ height:100%;min-height:240px;max-height:430px;object-fit:cover;opacity:1;transform:none!important;padding:0;
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-scrim{display:none}
+.atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-copy{
+ grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:clamp(20px,4vw,60px);min-width:0;width:100%;color:var(--ec-ink);
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-copy h1{
+ color:var(--ec-ink);font-size:clamp(42px,5.5vw,86px);text-shadow:none;
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-copy p,
+.atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-meta,
+.atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-meta>span{color:#3f2a35}
+.atlas-app.va-architecture.portal-mode .portal-hero-meta:empty{display:none}
+/* A visible view switch, shared by every catalogue. Clear search and filtering
+   actions remain actual controls, not simulated decorations. */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .catalogue-toolbar{
+ display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:#211c27f5;
+}
+.atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalogue-search{flex:1 1 190px}
+.atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalog-view-toggle{
+ display:flex;flex:0 0 auto;min-height:48px;gap:2px;padding:3px;background:var(--ec-night);border:1px solid var(--ec-line);border-radius:999px;
+}
+.atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalog-view-toggle>button{
+ width:42px;min-height:42px;border-radius:50%;color:var(--ec-paper);
+}
+.atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalog-view-toggle>button[aria-pressed=true]{background:var(--ec-paper);color:var(--ec-night)}
+.atlas-app.va-architecture.portal-mode .catalogue-result-meta{min-height:40px;font-size:13px;color:var(--uc-muted)}
+.atlas-app.va-architecture.portal-mode .catalogue-group-heading{margin-bottom:18px}
+.atlas-app.va-architecture.portal-mode .catalogue-group-heading>span{font-variant-numeric:tabular-nums;color:var(--uc-muted)}
+.atlas-app.va-architecture.portal-mode .catalogue-more{margin-top:24px;padding-bottom:24px}
+.atlas-app.va-architecture.portal-mode .portal-grid:not(.is-list) .portal-card-copy>a:not([target="_blank"]){min-height:44px;align-items:center}
+.atlas-app.va-architecture.portal-mode .portal-grid:not(.is-list) .portal-card-copy>a>svg{color:var(--location-secondary,var(--ec-rose));width:16px}
+.atlas-app.va-architecture.portal-mode .portal-card-image.cinema-media-failed{background:var(--ec-panel)}
+/* Editorial reading: navigation is a genuine chapter index, not a row of
+   decorative counters; source references and fact values remain visible. */
+.atlas-app.va-architecture.portal-mode .editorial-chapter-nav{
+ border-block:1px solid var(--record-border,var(--ec-line));padding:18px 0;margin:24px 0 var(--ec-space);
+}
+.atlas-app.va-architecture.portal-mode .editorial-chapter-nav-label{
+ display:block;color:var(--location-accent,var(--ec-rose));font:800 clamp(23px,2.4vw,34px)/1 var(--va-display);text-align:center;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .editorial-chapter-nav .record-section-nav{
+ border:0;background:transparent;margin:0;padding:12px 0 0;justify-content:center;gap:6px;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .editorial-chapter-nav .record-section-nav>a{
+ background:transparent;border:1px solid var(--record-border,var(--ec-line));min-height:44px;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .editorial-chapter-nav .record-section-nav>a:hover,
+.atlas-app.va-architecture.portal-mode .va-editorial-page .editorial-chapter-nav .record-section-nav>a:focus-visible{
+ background:var(--ec-paper);color:var(--ec-night);
+}
+.atlas-app.va-architecture.portal-mode .record-reading-section{scroll-margin-top:24px;padding-bottom:var(--ec-space)}
+.atlas-app.va-architecture.portal-mode .record-reading-section:target .record-section-title h2{
+ text-decoration:underline;text-decoration-color:var(--location-secondary,var(--ec-rose));text-decoration-thickness:2px;text-underline-offset:8px;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-prose>.record-lead{
+ font-size:clamp(19px,2vw,27px);line-height:1.5;color:var(--location-ink,var(--ec-paper));
+}
+.atlas-app.va-architecture.portal-mode .record-specifications>div{gap:16px}
+.atlas-app.va-architecture.portal-mode .record-specifications dd{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.atlas-app.va-architecture.portal-mode .record-source-heading{color:var(--location-accent,var(--ec-rose));letter-spacing:normal}
+.atlas-app.va-architecture.portal-mode .record-source h2{overflow-wrap:anywhere}
+.atlas-app.va-architecture.portal-mode .record-media-toolbar{background:var(--location-surface,var(--ec-panel))}
+.atlas-app.va-architecture.portal-mode .record-image-caption{font-size:12px;line-height:1.5}
+.atlas-app.va-architecture.portal-mode .record-image-caption>span{min-width:0;overflow-wrap:anywhere}
+/* Directory and utilities share a restrained editorial rhythm. */
+.atlas-app.va-architecture.portal-mode .directory-toolbar{gap:12px;padding:12px;border:1px solid var(--ec-line);border-radius:8px;background:var(--ec-panel)}
+.atlas-app.va-architecture.portal-mode .directory-group{min-height:clamp(180px,20vw,270px);border-radius:8px 8px 0 0}
+.atlas-app.va-architecture.portal-mode .directory-group:after{background:linear-gradient(0deg,#15131be8,transparent 80%)}
+.atlas-app.va-architecture.portal-mode .directory-group h2{font-size:clamp(30px,3.8vw,52px);line-height:1}
+.atlas-app.va-architecture.portal-mode .editorial-directory-count{padding:10px 16px 0;font-size:12px;color:var(--uc-muted);text-align:center}
+.atlas-app.va-architecture.portal-mode .directory-area-links{padding-top:4px}
+.atlas-app.va-architecture.portal-mode .va-editorial-page :is(.progress-stats,.comparison-column,.fits-builder,.fits-intro,.faq-list details){padding-block:clamp(16px,2vw,30px)}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .portal-map.entity-theme-map{border-radius:8px}
+.atlas-app.va-architecture.portal-mode .portal-not-found,.atlas-app.va-architecture.portal-mode .va-route-state{
+ min-height:280px;padding:clamp(24px,6vw,80px) 20px;text-align:center;
+}
+.atlas-app.va-architecture.portal-mode .portal-not-found h1,.atlas-app.va-architecture.portal-mode .va-route-state h1{
+ font-size:clamp(48px,8vw,108px);line-height:.98;color:var(--ec-paper);
+}
+.atlas-app.va-architecture .atlas-footer-columns a{line-height:1.45}
+.atlas-app.va-architecture .atlas-footer-columns .footer-area-title{font:800 clamp(20px,2vw,30px)/1.1 var(--va-display)}
+.atlas-app.va-architecture .town-bottom-item.nav-active{color:var(--ec-rose)}
+.site-ui-surface.site-filter-popover,.site-ui-surface.site-destinations-menu{background:#211c27;color:#fff1dc;border-color:#fff1dc36}
+@media(min-width:1050px){
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .record-reading-grid{grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:clamp(30px,5vw,80px)}
+ .atlas-app.va-architecture.portal-mode .record-source{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:650px){
+ .atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero:not(.tool-hero)[data-chapter-layout="feature"]{min-height:clamp(390px,58svh,580px)}
+ .atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero[data-chapter-layout="collection"]{min-height:clamp(300px,42svh,420px)}
+ .atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero[data-chapter-layout="utility"]{grid-template-columns:1fr}
+ .atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-image{grid-column:1;grid-row:1;height:auto;min-height:0;aspect-ratio:16/8;max-height:220px}
+ .atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-copy{grid-column:1;grid-row:2;padding:22px 16px 28px}
+ .atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-copy h1{font-size:clamp(38px,10vw,62px)}
+ .atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalogue-search{flex-basis:100%}
+ .atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalogue-filter-panel{flex:1 1 auto}
+ .atlas-app.va-architecture.portal-mode .catalogue-toolbar .site-filter-trigger{width:100%;justify-content:center;min-height:48px}
+ .atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalog-view-toggle>button{width:42px}
+ .atlas-app.va-architecture.portal-mode .editorial-chapter-nav{margin-block:18px 28px}
+ .atlas-app.va-architecture.portal-mode .record-specifications>div{gap:10px}
+ .atlas-app.va-architecture.portal-mode .record-source{position:static;max-height:none;overflow:visible}
+ .atlas-app.va-architecture.portal-mode .directory-group{min-height:170px}
+}
+@media(prefers-reduced-motion:reduce){
+ .atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-image{transform:none!important}
+}
+@media(forced-colors:active){
+ .atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-copy{background:Canvas;color:CanvasText}
+ .atlas-app.va-architecture.portal-mode .va-page-scene[data-chapter-layout="utility"] .portal-hero-copy :is(h1,p,span){color:CanvasText}
+ .atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalog-view-toggle>button[aria-pressed=true]{background:Highlight;color:HighlightText}
+}
+@media print{
+ .atlas-app.va-architecture.portal-mode .record-source{position:static;max-height:none;overflow:visible}
+ .atlas-app.va-architecture.portal-mode .editorial-chapter-nav{display:none}
+}

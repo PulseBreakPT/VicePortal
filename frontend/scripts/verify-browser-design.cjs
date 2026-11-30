@@ -39,6 +39,9 @@ const routes=[
     await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
     await page.getByTestId(marker).first().waitFor({state:'visible',timeout:30000});
     await page.locator('.atlas-app.va-architecture').waitFor();
+    const routeLayout=await page.locator('.atlas-app').getAttribute('data-route-layout');
+    assert.equal(await page.locator('.atlas-app').getAttribute('data-atlas-area')==='home',name==='home','home-only rules must not leak into other routes');
+    assert.ok(['home','experience','collection','record','directory','state'].includes(routeLayout),'route layout missing');
     if(['characters','vehicles','weapons','regions'].includes(name)){const hero=page.getByTestId('page-hero');assert.equal(await hero.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),'0px',name+' must use full-bleed chapter');}
     if(['characters','vehicles','weapons','regions'].includes(name)){const card=page.locator('.portal-card').first();if(await card.count()){for(const selector of ['.portal-card-copy>p','.portal-card-copy>.record-status','.portal-card-image>span']){const el=card.locator(selector).first();if(await el.count())assert.equal(await el.evaluate(n=>getComputedStyle(n).display),'none',selector+' catalogue subtitle');}}}
     if(['characters','vehicles','weapons','regions'].includes(name)){
@@ -50,7 +53,10 @@ const routes=[
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--uc-night').trim()),'#15131b',name+' universal art direction token');
     const chapter=page.locator('[data-testid="page-hero"]');
-    if(await chapter.count())assert.match(await chapter.getAttribute('data-chapter-layout'),/^(feature|collection|utility)$/);
+    if(await chapter.count()){
+      const variant=await chapter.getAttribute('data-chapter-layout');assert.match(variant,/^(feature|collection|utility)$/);
+      if(variant==='utility'){const geometry=await chapter.evaluate(el=>{const img=el.querySelector('.portal-hero-image').getBoundingClientRect(),copy=el.querySelector('.portal-hero-copy').getBoundingClientRect();return {imageRight:img.right,copyLeft:copy.left,imageBottom:img.bottom,copyTop:copy.top};});assert.ok(size==='desktop'?geometry.imageRight<=geometry.copyLeft+2:geometry.imageBottom<=geometry.copyTop+2,'utility chapter art and copy must not overlap');}
+    }
     if(['characters','vehicles','weapons','regions'].includes(name)){
       const sample=page.locator('.portal-grid:not(.is-list) .portal-card').first();
       if(await sample.count()){
@@ -220,6 +226,11 @@ const routes=[
    await page.getByRole('dialog').waitFor({state:'visible'});
    await page.keyboard.press('Escape');
    await page.getByRole('dialog').waitFor({state:'hidden'});
+   await page.getByTestId('catalog-view-list').click();
+   assert.equal(await page.getByTestId('catalog-view-list').getAttribute('aria-pressed'),'true');
+   await page.locator('.portal-grid.is-list').first().waitFor({state:'visible'});
+   await page.getByTestId('catalog-view-grid').click();
+   assert.equal(await page.getByTestId('catalog-view-grid').getAttribute('aria-pressed'),'true');
    await page.getByTestId('catalog-filter').fill('zzzz-visual-qa-no-match');
    await page.getByTestId('catalog-empty').waitFor({state:'visible'});
    await page.getByTestId('catalog-clear').click();
