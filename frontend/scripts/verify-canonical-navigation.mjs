@@ -33,4 +33,5 @@ assert.equal(routePlan('archive/criminal-underworld/safes').path,'/archive/secre
 assert.equal(routePlan('archive/environment/weather').path,'/mechanics');
 assert.equal(routePlan('archive/progression/challenges').path,'/challenges');
 assert.equal(routePlan('archive/story/timeline').path,'/story/timeline');
+for(const [id,path] of Object.entries({'archive/organizations/police-departments':'/mechanics','archive/organizations/companies':'/brands','archive/organizations/record-labels':'/radio','archive/criminal-underworld':'/activities','archive/criminal-underworld/bank-robberies':'/activities','archive/criminal-underworld/hideouts':'/properties','archive/criminal-underworld/gang-territories':'/locations','archive/vehicles/manufacturers':'/brands','archive/weapons/attachments':'/archive/equipment','archive/culture/in-world-games':'/activities'}))assert.equal(routePlan(id).path,path,id);
 console.log('Canonical route verification passed: 623 unique routes; 40 destinations; 583 legacy redirects; query and anchor preservation.');
