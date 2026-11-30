@@ -39,6 +39,8 @@ jobs:
           node-version: '22'
       - name: Verify all canonical route migrations
         run: node scripts/verify-canonical-navigation.mjs
+      - name: Verify ranked search and spoiler protection
+        run: node --test scripts/verify-search.mjs
       - name: Determine affected route validation
         id: qa-scope
         env:
