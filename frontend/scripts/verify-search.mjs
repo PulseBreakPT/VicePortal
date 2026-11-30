@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {indexSearch,normalizeSearch,rankSearch} from '../src/components/searchModel.mjs';
+const rows=[{id:'desc',title:'Vice City',kind:'Region',description:'Jason Duval lives here'},{id:'jason',title:'Jason Duval',kind:'Character'},{id:'page',title:'Characters',kind:'Section'},{id:'accent',title:'Café León',kind:'Location'},{id:'vehicle',title:'Comet',kind:'Vehicle',attributes:{Manufacturer:'Pfister'}},{id:'hidden',title:'Secret',kind:'Vehicle',spoiler:true},{id:'story',title:'Cal',kind:'Character',spoiler:true,description:'Secret ending'}];
+const indexed=indexSearch(rows),hidden=(item,enabled)=>item.id==='hidden'&&!enabled;
+const find=(q,scope='All',spoilers=false)=>rankSearch(indexed,q,scope,spoilers,hidden).map(x=>x.id);
+test('title matches outrank description matches',()=>assert.deepEqual(find('Jason Duval'),['jason','desc']));
+test('accent and punctuation normalization',()=>{assert.equal(normalizeSearch('Café—León'),'cafe leon');assert.deepEqual(find('cafe leon'),['accent']);});
+test('manufacturer and title tokens',()=>assert.deepEqual(find('pfister comet'),['vehicle']));
+test('page and record scopes',()=>{assert.deepEqual(find('','Pages'),['page']);assert.ok(!find('','Dossiers').includes('page'));});
+test('spoiler fields cannot be searched while disabled',()=>{assert.deepEqual(find('secret'),[]);assert.deepEqual(find('secret','All',true),['hidden','story']);});
+test('source index order and IDs remain immutable',()=>{find('jason');assert.deepEqual(indexed.map(r=>r.item.id),rows.map(r=>r.id));});
