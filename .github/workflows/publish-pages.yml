@@ -142,6 +142,8 @@ jobs:
         run: node scripts/verify-editorial-pages.mjs
       - name: Verify art direction integration
         run: node scripts/verify-art-direction.mjs
+      - name: Verify cheat list and input metadata
+        run: node scripts/verify-cheats.mjs
       - name: Verify cinematic catalogue organization
         run: node scripts/verify-catalogue.mjs
       - name: Verify Vice Fits wardrobe model
