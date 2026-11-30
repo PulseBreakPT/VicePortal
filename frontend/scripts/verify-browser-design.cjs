@@ -298,6 +298,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    assert.equal(await page.getByRole('link',{name:'Full index',exact:true}).count(),0);
    await page.getByTestId('open-menu').click();
    await page.getByRole('dialog').waitFor({state:'visible'});
+   assert.ok(await page.getByTestId('rockstar-navigation-drawer').evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=18),'Rounded main navigation');
+   await page.screenshot({path:path.join(out,size+'-sss-menu.png'),animations:'disabled'});
    await page.keyboard.press('Escape');
    await page.getByRole('dialog').waitFor({state:'hidden'});
    await page.getByTestId('catalog-view-list').click();
@@ -307,7 +309,16 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    assert.equal(await page.getByTestId('catalog-view-grid').getAttribute('aria-pressed'),'true');
    await page.getByTestId('catalog-filter').fill('zzzz-visual-qa-no-match');
    await page.getByTestId('catalog-empty').waitFor({state:'visible'});
+   assert.equal(await page.getByTestId('catalog-empty').getAttribute('data-state-kind'),'search');
+   await page.screenshot({path:path.join(out,size+'-sss-empty.png'),animations:'disabled'});
    await page.getByTestId('catalog-clear').click();
+   await page.getByTestId('catalog-filter-panel').locator('button').first().click();
+   const filters=page.locator('.site-filter-popover');
+   await filters.waitFor({state:'visible'});
+   assert.ok(await filters.evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=14),'Rounded filters');
+   await page.screenshot({path:path.join(out,size+'-sss-filters.png'),animations:'disabled'});
+   await page.keyboard.press('Escape');
+   await filters.waitFor({state:'hidden'});
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.getByTestId('open-search').click();
    await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
@@ -336,6 +347,14 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    assert.equal(redirected.pathname.replace(/\/+$/,''),base.replace(/\/+$/,''),'Old directory route redirects home');
    assert.equal(redirected.searchParams.get('scope'),'directory','Legacy scope retained');
    assert.equal(redirected.hash,'#start-here','Legacy directory opens homepage destinations');
+   await page.goto('http://127.0.0.1:'+server.address().port+base+'guides/faq');
+   const faq=page.getByTestId('faq-list');
+   await faq.waitFor({state:'visible'});
+   assert.equal(await faq.locator('details').count(),6,'All FAQ answers retained');
+   await page.getByTestId('faq-question-0').click();
+   await page.getByTestId('faq-answer-0').waitFor({state:'visible'});
+   assert.ok(await faq.locator('details').first().evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=14),'Rounded FAQ cards');
+   await page.screenshot({path:path.join(out,size+'-sss-faq.png'),animations:'disabled'});
    return viewportReport;
    }finally{await context.close();}
   };

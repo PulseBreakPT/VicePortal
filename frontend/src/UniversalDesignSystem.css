@@ -1,0 +1,117 @@
+/* SSS editorial system. Local theme accents remain authoritative on location records.
+   Portalled controls use root tokens; content rules never target the home hero. */
+:root{--sss-ink:#15131b;--sss-surface:#211c27;--sss-raised:#2b2430;--sss-paper:#fff1dc;--sss-rose:#ffc1d1;--sss-muted:#d7cbd3;--sss-line:#fff1dc26;--sss-r-control:12px;--sss-r-card:18px;--sss-r-panel:24px;--sss-focus:#ffc1d1;--sss-shadow:0 20px 65px #0007;--sss-speed:180ms}
+.atlas-app.va-architecture.portal-mode{--uc-radius:var(--sss-r-card);--va-radius:var(--sss-r-card)}
+/* 01. Main navigation, including portalled drawer. */
+.vice-rs-overlay{background:#100e16b8!important;backdrop-filter:blur(8px) saturate(.8)}
+.vice-rs-drawer{inset:12px 12px 12px auto!important;width:min(596px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 24px);border:1px solid var(--sss-line);border-radius:var(--sss-r-panel);background:radial-gradient(ellipse at 100% 0%,#51313f50,transparent 58%),var(--sss-ink)!important;box-shadow:var(--sss-shadow);padding:clamp(20px,3vw,40px)!important;gap:14px;color:var(--sss-paper)}
+.vice-rs-drawer .vice-rs-close{border-radius:14px;background:var(--sss-surface);border-color:var(--sss-line);color:var(--sss-paper)}
+.vice-rs-drawer .vice-rs-nav-list :is(a,button){border:1px solid transparent;border-radius:14px;padding:12px 15px;min-height:48px;color:var(--sss-paper);transition:background var(--sss-speed),border-color var(--sss-speed)}
+.vice-rs-drawer .vice-rs-nav-list{display:grid;gap:5px}
+.vice-rs-drawer .vice-rs-nav-list [aria-current=page]{background:var(--sss-raised);border-color:var(--sss-line);color:var(--sss-rose)}
+.vice-rs-drawer .vice-rs-back{border-radius:var(--sss-r-control);padding:12px;background:var(--sss-surface)}
+.vice-rs-drawer .vice-rs-utilities{gap:8px;flex-wrap:wrap}
+.vice-rs-drawer .vice-rs-utilities :is(a,button){border-radius:var(--sss-r-control);min-height:44px;background:var(--sss-surface);padding:8px 11px}
+/* 02–04. Filter popovers, dropdowns and searchable selectors. */
+.site-ui-surface:is(.site-filter-popover,.site-select-content,.site-command-popover,.site-destinations-menu){background:var(--sss-ink)!important;color:var(--sss-paper)!important;border:1px solid var(--sss-line)!important;border-radius:var(--sss-r-card)!important;box-shadow:var(--sss-shadow);padding:8px;overflow:hidden}
+.site-ui-surface.site-filter-popover{padding:16px!important;overflow:auto}
+.site-ui-surface.site-command-popover{padding:0!important}
+.site-ui-surface .site-command-list{padding:8px;scrollbar-color:#ffc1d158 #15131b}
+.site-ui-surface .site-command-input{color:var(--sss-paper)!important;min-height:48px}
+.site-ui-surface .site-command-input::placeholder{color:var(--sss-muted)}
+.site-ui-surface :is(.site-select-item,.site-command-item,[role=menuitem]){border-radius:10px;padding-block:10px;color:var(--sss-paper)}
+.site-ui-surface :is(.site-select-item[data-highlighted],.site-command-item[data-selected=true],[role=menuitem][data-highlighted]){background:var(--sss-raised)!important;color:var(--sss-rose)!important}
+.site-ui-surface :is(.site-select-trigger,.site-filter-trigger){background:var(--sss-surface)!important;border-color:var(--sss-line)!important;color:var(--sss-paper)!important;border-radius:var(--sss-r-control)!important}
+.atlas-app.portal-mode .va-editorial-page :is(.portal-input,.site-filter-trigger,.site-select-trigger,.site-destinations-trigger,.cheats-search,.radio-search,.fits-field input){background:var(--sss-surface);border:1px solid var(--sss-line);border-radius:var(--sss-r-control);min-height:48px;color:var(--sss-paper)}
+.atlas-app.portal-mode .va-editorial-page :is(.portal-input,.cheats-search,.radio-search):focus-within{border-color:var(--location-accent,var(--sss-rose));box-shadow:0 0 0 3px #ffc1d117}
+.atlas-app.portal-mode .va-editorial-page :is(.portal-input,.cheats-search,.radio-search) input{min-width:0;font-size:16px}
+.atlas-app.portal-mode .va-editorial-page .catalogue-toolbar{background:var(--sss-ink);border-color:var(--sss-line)}
+.atlas-app.portal-mode .va-editorial-page :is(.portal-tabs,.cheats-platform,.cheats-categories,.radio-genres,.fits-tabs) button{min-height:44px;border-radius:var(--sss-r-control);border:1px solid var(--sss-line);color:var(--sss-muted);background:var(--sss-surface)}
+.atlas-app.portal-mode .va-editorial-page :is(.portal-tabs,.cheats-platform,.cheats-categories,.radio-genres,.fits-tabs) button:is(.active,[aria-pressed=true]){color:var(--sss-ink);background:var(--sss-paper);border-color:var(--sss-paper)}
+/* 05. Comparisons */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .comparison-column{border:1px solid var(--sss-line);border-radius:var(--sss-r-panel);padding:clamp(14px,2vw,24px);background:var(--sss-surface);min-width:0}
+.comparison-column .comparison-picker{border-bottom:1px solid var(--sss-line);padding-bottom:14px}
+.comparison-column .comparison-entry-title{gap:8px}
+.comparison-column dl>div{padding:12px 0;border-color:var(--sss-line)}
+.comparison-column dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* 06. Vice Fits */
+.atlas-app.va-architecture.portal-mode .va-editorial-page :is(.fits-intro,.fits-builder,.fits-card){border-radius:var(--sss-r-card);border:1px solid var(--sss-line);background:var(--sss-surface)}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .fits-intro{background:radial-gradient(ellipse at 100% 0%,#51313f50,transparent 65%),var(--sss-surface)}
+.fits-media,.fits-total{border-radius:var(--sss-r-control);background:var(--sss-raised)}
+.fits-selected>div:not(.editorial-state),.fits-saved>div{border-radius:var(--sss-r-control);border-color:var(--sss-line)}
+.fits-actions button,.fits-selected button,.fits-saved button,.fits-links a{border-radius:var(--sss-r-control);min-height:44px}
+/* 07. Inline records and catalog rows */
+.atlas-app.portal-mode :is(.inline-record,.adaptive-hybrid-row){border-radius:var(--sss-r-card);border:1px solid var(--sss-line);background:var(--location-surface,var(--sss-surface));min-width:0}
+.atlas-app.portal-mode .inline-record>summary{padding:16px 18px;min-height:54px}
+.atlas-app.portal-mode .inline-record[open]>summary{border-bottom:1px solid var(--sss-line);background:#fff1dc08}
+.atlas-app.portal-mode .inline-record-body{padding:18px}
+.atlas-app.portal-mode .inline-record-body img,.atlas-app.portal-mode .adaptive-row-media{border-radius:var(--sss-r-control)}
+.atlas-app.portal-mode .inline-chevron{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--sss-raised);color:var(--location-accent,var(--sss-rose))}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .portal-grid:not(.is-list) .portal-card{border-radius:var(--sss-r-card)!important}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .portal-grid.is-list .portal-card{border-radius:var(--sss-r-card)}
+/* 08. Trophies */
+.trophies-index .trophy-summary{border-radius:var(--sss-r-card);border-color:var(--sss-line)}
+.trophies-index .trophy-summary strong{color:var(--sss-rose)}
+.trophies-index :is(.trophy-spoiler,.trophy-check,.trophy-icon){border-radius:var(--sss-r-control)}
+.trophies-index .trophy-roadmap{padding:16px 18px;background:var(--sss-surface);border:1px solid var(--sss-line);border-radius:var(--sss-r-card)}
+.trophies-index .trophy-meta span{color:var(--sss-muted)}
+/* 09. Cheats */
+.cheats-index .cheats-instructions{padding:18px;background:var(--sss-surface);border:1px solid var(--sss-line);border-radius:var(--sss-r-card)}
+.cheats-index .cheat-code code span{border-radius:8px;background:var(--sss-raised)}
+.cheats-index .cheat-code button{border-radius:var(--sss-r-control);background:var(--sss-surface)}
+.cheats-index .cheats-sources{border-color:var(--sss-line)}
+/* 10. Radio */
+.radio-directory :is(.radio-tile,.radio-daily,.radio-detail-coverage){border-radius:var(--sss-r-card);border:1px solid var(--sss-line);background:var(--sss-surface)}
+.radio-directory .radio-logo{border-radius:var(--sss-r-control)}
+.radio-directory .radio-tracks{border-color:var(--sss-line)}
+.radio-directory .radio-tracks summary{min-height:44px}
+.radio-directory .radio-detail-tracks li{border-color:var(--sss-line)}
+/* 11. Progress and saved */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .progress-stats{border-radius:var(--sss-r-panel);overflow:hidden}
+.progress-page .checklist-meter{height:9px;border-radius:99px;background:var(--sss-raised);overflow:hidden}
+.progress-page .checklist-meter>span{border-radius:inherit;background:var(--sss-rose)}
+.progress-page .checklist-row{border-color:var(--sss-line);border-radius:var(--sss-r-control);padding:12px;gap:12px}
+.progress-page .checklist-row>button{width:44px;height:44px;border-radius:var(--sss-r-control)}
+/* 12. FAQ, coverage, empty and error states */
+.atlas-app.portal-mode .editorial-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:clamp(24px,5vw,56px);min-width:0;border:1px solid var(--sss-line);border-radius:var(--sss-r-panel);background:radial-gradient(ellipse at 50% 0%,#51313f28,transparent 65%),var(--sss-surface);color:var(--sss-paper)}
+.atlas-app.portal-mode .editorial-state.editorial-state-compact{padding:18px;gap:10px;border-radius:var(--sss-r-card)}
+.editorial-state-icon{display:inline-grid;place-items:center;width:64px;height:64px;flex:none;border:1px solid #ffc1d130;border-radius:20px;background:#ffc1d111;color:var(--sss-rose)}
+.editorial-state-compact .editorial-state-icon{width:42px;height:42px;border-radius:13px}
+.atlas-app.portal-mode .editorial-state h2{font:800 clamp(28px,4vw,48px)/1 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--sss-paper);margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.atlas-app.portal-mode .editorial-state-compact h2{font-size:26px}
+.atlas-app.portal-mode .editorial-state p{color:var(--sss-muted);font-size:14px;line-height:1.55;max-width:52ch;margin:8px auto 0}
+.editorial-state-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.editorial-state-actions .portal-button{min-height:44px}
+.editorial-notice{border:1px solid var(--sss-line);border-radius:var(--sss-r-control);background:var(--sss-raised);padding:14px}
+.editorial-kicker{display:block;color:var(--sss-rose);font-size:10px;font-weight:700;letter-spacing:.12em}
+.editorial-faq-intro{display:flex;align-items:center;gap:18px;padding:clamp(20px,3vw,32px);border:1px solid var(--sss-line);border-radius:var(--sss-r-panel);background:radial-gradient(ellipse at 100% 0%,#51313f50,transparent 65%),var(--sss-surface);margin-bottom:20px}
+.atlas-app.portal-mode .editorial-faq-intro h2{font:800 clamp(32px,5vw,56px)/1 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--sss-paper);margin:8px 0;text-align:left}
+.editorial-faq-intro p{margin:0;color:var(--sss-muted)}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .faq-list details{border-radius:var(--sss-r-card);border:1px solid var(--sss-line);background:var(--sss-surface);margin:0 0 10px;padding:0;overflow:hidden}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .faq-list details summary{display:flex;align-items:center;gap:14px;padding:16px;min-height:60px;text-align:left;list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list .faq-number{font-variant-numeric:tabular-nums;font-size:12px;color:var(--sss-rose);flex:none}
+.faq-list .faq-question-text{flex:1;min-width:0;color:var(--sss-paper);font-size:15px;overflow-wrap:anywhere}
+.faq-list .faq-indicator{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--sss-rose);background:var(--sss-raised)}
+.faq-list details[open] .faq-indicator svg{transform:rotate(180deg)}
+.atlas-app.portal-mode .faq-list details>p{padding:0 18px 20px 47px;margin:0;color:var(--sss-muted);max-width:75ch}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .coverage-section{border-radius:var(--sss-r-panel);border:1px solid var(--sss-line);padding:clamp(22px,4vw,44px);background:radial-gradient(ellipse at 0% 0%,#51313f38,transparent 60%),var(--sss-surface);gap:24px}
+.coverage-section .editorial-state-icon{margin-bottom:15px}
+.coverage-section .coverage-status{color:var(--sss-rose);border-radius:9px;padding:6px 10px;background:#ffc1d111}
+.atlas-app.va-architecture.portal-mode .va-editorial-page :is(.portal-not-found,.va-route-state){border-radius:var(--sss-r-panel);border:1px solid var(--sss-line);background:radial-gradient(ellipse at 50% 0%,#51313f38,transparent 65%),var(--sss-surface);padding:clamp(26px,6vw,72px);text-align:center}
+.atlas-app.portal-mode .portal-not-found .portal-kicker{display:inline-flex;padding:8px 16px;border:1px solid var(--sss-line);border-radius:var(--sss-r-control);color:var(--sss-rose)}
+/* 13. Dossiers, secondary panels, provenance and actions */
+.atlas-app.va-architecture.portal-mode .va-editorial-page :is(.record-source,.record-specifications,.record-provenance,.record-spoiler){border-radius:var(--sss-r-card);border-color:var(--record-border,var(--sss-line))}
+.atlas-app.portal-mode .record-provenance{border:1px solid var(--record-border,var(--sss-line));padding:12px;background:var(--location-surface,var(--sss-surface))}
+.atlas-app.portal-mode .record-provenance>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px}
+.atlas-app.portal-mode .record-provenance>summary:after{content:'+';margin-left:auto;color:var(--location-accent,var(--sss-rose));font-size:20px}
+.atlas-app.portal-mode .record-provenance[open]>summary:after{content:'−'}
+.atlas-app.portal-mode :is(.record-heading-actions .save-button,.record-share,.record-source-button,.record-source-download,.adaptive-chapter-nav a){border-radius:var(--sss-r-control);min-height:44px}
+.atlas-app.portal-mode .va-editorial-page .portal-button{border-radius:var(--sss-r-control);min-height:44px}
+/* Shared interaction / accessibility */
+:is(.vice-rs-drawer,.site-ui-surface,.atlas-app.portal-mode .va-editorial-page) :is(button,a,summary,input,[role=option]):focus-visible{outline:2px solid var(--location-accent,var(--sss-focus));outline-offset:2px}
+@media(hover:hover){.vice-rs-drawer .vice-rs-nav-list :is(a,button):hover,.vice-rs-drawer .vice-rs-utilities :is(a,button):hover{background:var(--sss-raised);border-color:var(--sss-line)}.atlas-app.portal-mode .faq-list summary:hover,.atlas-app.portal-mode .inline-record>summary:hover,.progress-page .checklist-row:hover{background:#fff1dc09}}
+@media(max-width:600px){:root{--sss-r-card:15px;--sss-r-panel:20px;--sss-r-control:11px}.vice-rs-drawer{inset:8px!important;width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px);padding:16px!important}.vice-rs-drawer .vice-rs-nav-list :is(a,button){font-size:clamp(27px,8vw,36px);padding:10px}.vice-rs-drawer .vice-rs-utilities{gap:6px}.vice-rs-drawer .vice-rs-utilities :is(a,button){font-size:11px;padding:8px}.editorial-faq-intro{gap:12px;align-items:flex-start}.editorial-faq-intro .editorial-state-icon{width:48px;height:48px;border-radius:15px}.atlas-app.va-architecture.portal-mode .va-editorial-page .faq-list details summary{padding:12px;gap:10px}.atlas-app.portal-mode .faq-list details>p{padding:0 14px 16px 35px}.atlas-app.portal-mode .inline-record>summary,.atlas-app.portal-mode .inline-record-body{padding:12px}.site-ui-surface.site-filter-popover{padding:12px!important}.comparison-column dl>div{gap:8px}.atlas-app.portal-mode .editorial-state{padding:24px 16px}.progress-page .checklist-row{padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){.vice-rs-drawer,.vice-rs-drawer *,.site-ui-surface,.site-ui-surface *,.atlas-app.portal-mode .editorial-state,.atlas-app.portal-mode .faq-list *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.vice-rs-drawer,.site-ui-surface,.editorial-state,.faq-list details,.inline-record{border:1px solid ButtonText!important}}
+@media print{.editorial-state,.editorial-faq-intro,.faq-list details{background:transparent!important;color:#000!important;box-shadow:none!important}}
