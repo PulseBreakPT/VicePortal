@@ -23,7 +23,7 @@ const routes=[
  ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
  ['vehicles','page-title','vehicles'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
  ["radio","page-title","radio"],["radio/station/afrobank-fm","radio-station-detail","radio-station"],["radio/station/vcrr","radio-station-detail","radio-vcrr"],["radio/station/the-album","radio-station-detail","radio-album"],["archive/appearance","page-title","archive-appearance"],["news","page-title","news"],["news/features","page-title","news-features"],["archive/gameplay","page-title","archive-gameplay"],["archive/world/regions","page-title","archive-world-regions"],["archive/collections/1010-murals","page-title","archive-collections-1010-murals"],
- ['map','region-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
+ ['map','fullscreen-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['guides/fits','vice-fits','fits'],
  ['guides/cheats','cheats-index','cheats'],['guides/cheats/xbox','cheats-index','cheats-xbox'],['guides/cheats/playstation','cheats-index','cheats-ps5'],['archive/cheats','cheats-index','archive-cheats'],['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
 ];
@@ -44,7 +44,10 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    const context=await browser.newContext({viewport,reducedMotion:'reduce',isMobile:size==='mobile',hasTouch:size==='mobile',deviceScaleFactor:1});
    const viewportReport=[];
    try{
-   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const page=await context.newPage();
+   // Stub third-party frames for deterministic layout QA; live provider availability is not asserted.
+   await page.route('https://exploregta6.com/embed',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body>Map provider test frame</body></html>'}));
+   await page.route('https://www.ign.com/maps/gta-6/leonida',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body>IGN test frame</body></html>'}));const errors=[];page.on('pageerror',e=>errors.push(e.message));
    for(const [route,marker,name] of selectedRoutes){
     errors.length=0;
     await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
@@ -140,15 +143,27 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     if(['radio-station','radio-vcrr'].includes(name)){const detail=page.getByTestId('radio-station-detail');assert.ok(Number(await detail.getByTestId('radio-local-tracks').innerText())>0,name+' licensed tracklist');assert.ok(await detail.locator('.radio-detail-tracks li').count()>0);}
     if(name==='radio-album'){const detail=page.getByTestId('radio-station-detail');assert.equal(Number(await detail.getByTestId('radio-local-tracks').innerText()),34);assert.equal(await detail.locator('.radio-detail-tracks li').count(),34);}
     if(name==='map'){
-      const cards=page.locator('.region-explorer-card');
-      assert.equal(await cards.count(),6);
-      const positions=await cards.evaluateAll(els=>els.map(e=>({x:e.offsetLeft,y:e.offsetTop})));
-      assert.ok(positions[1].x>positions[0].x&&positions[1].y===positions[0].y,'region choices must be side by side');
+      const shell=page.getByTestId('fullscreen-map');
+      assert.equal(await shell.getAttribute('data-map-provider'),'interactive');
+      assert.equal(await page.getByTestId('map-iframe').getAttribute('src'),'https://exploregta6.com/embed');
+      assert.equal(await page.getByTestId('map-open-ign').getAttribute('href'),'https://www.ign.com/maps/gta-6/leonida');
+      assert.match(await page.getByTestId('map-back').getAttribute('href'),/\/VicePortal\/?$/);
+      assert.equal(await page.locator('footer').count(),0);
+      assert.equal(await page.getByTestId('open-menu').count(),0);
+      assert.ok(await shell.evaluate(el=>Math.abs(el.getBoundingClientRect().height-window.innerHeight)<=2),'map fills viewport');
+      await shell.locator('summary').click();
+      await page.getByTestId('map-provider-ign').click();
+      assert.equal(await page.getByTestId('map-iframe').getAttribute('src'),'https://www.ign.com/maps/gta-6/leonida');
+      await shell.getByRole('button',{name:'switch map'}).click();
+      assert.equal(await shell.getAttribute('data-map-provider'),'interactive');
+      await shell.locator('summary').click();
+      await page.getByTestId('map-provider-regions').click();
+      assert.equal(await page.locator('.region-explorer-card').count(),6);
       await page.getByTestId('map-select-leonida-keys').click();
       assert.equal(await page.getByTestId('map-selected-region').textContent(),'Leonida Keys');
-      assert.equal(await page.getByTestId('map-select-leonida-keys').getAttribute('aria-pressed'),'true');
-      assert.match(await page.getByTestId('map-region-explore').getAttribute('href'),/regions\/leonida-keys$/);
-      await page.getByTestId('map-select-vice-city').click();
+      await shell.locator('summary').click();
+      await page.getByTestId('map-provider-interactive').click();
+      assert.equal(await shell.getAttribute('data-map-provider'),'interactive');
     }
     const titlePaint=await page.locator('main h1').evaluate(el=>{
       const leaves=[...el.querySelectorAll('.neon-cipher-original')];

@@ -21,6 +21,7 @@ import {trophyRedirect} from './data/trophyResearch.mjs';
 import {hideSpoiler} from './data/creatorRecords';
 import { CompactFooter, PortalLayout } from './components/portal/PortalLayout';
 import SectionPage from './components/portal/SectionPage';
+import { MapPage } from './components/portal/MapPage';
 import CanonicalScopes from './components/portal/CanonicalScopes';
 import {legacyDestination,scopeFor} from './data/canonicalNavigation.mjs';
 import {RadioStationDetail} from './components/portal/RadioDirectory';
@@ -77,6 +78,7 @@ function AtlasApp() {
   const hiddenVehicle=hideSpoiler(item,atlas.spoilers);
   useCardFlight(path,hiddenVehicle?undefined:item?.id);
   const home = path === '/';
+  const fullscreenMap = path === '/map';
   const experience = scopedSection?.id === 'experience';
   let area = section || (radioStation?sectionById.radio:sectionById[item?.collections[0]]);
   while (area?.parent) area = sectionById[area.parent];
@@ -88,14 +90,15 @@ function AtlasApp() {
     document.title = `${(hiddenVehicle?'Hidden entry':item?.title) || radioStation?.title || section?.title || 'Leonida Unfiltered'} — Vice Atlas`;
   }, [item, section, path, hiddenVehicle, radioStation]);
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || fullscreenMap) return;
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true, autoRaf: true, prevent: node => node.hasAttribute('data-lenis-prevent') });
     return () => lenis.destroy();
-  }, [reduced]);
+  }, [reduced, fullscreenMap]);
   const redirect=trophyRedirect(path,trophyResearchReport.aliases)||inlinePath(item);
   if(redirect)return <Navigate replace to={redirect.includes('#')?redirect.split('#')[0]+search+'#'+redirect.split('#')[1]:redirect+search+hash}/>;
   const migration=path==='/directory'?legacyDestination('directory',search,hash):legacySection&&legacyDestination(legacySection.id,search,hash);
   if(migration)return <Navigate replace to={migration}/>;
+  if(fullscreenMap)return <div className="atlas-app va-architecture va-fullscreen-map-root" data-atlas-area="explore" data-route-layout="collection"><main id="main-content" data-testid="main-content"><MapPage/></main></div>;
   return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={home?'home':area?.id||(experience?'experience':'general')} data-route-layout={home?'home':experience?'experience':section?'collection':(item||radioStation)?'record':'state'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
     {home && <RockstarRibbon/>}
