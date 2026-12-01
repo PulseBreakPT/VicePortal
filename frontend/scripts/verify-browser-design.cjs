@@ -46,6 +46,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    try{
    const page=await context.newPage();
    // Stub third-party frames for deterministic layout QA; live provider availability is not asserted.
+   await page.route('https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body>MapGenie test frame</body></html>'}));
    await page.route('https://exploregta6.com/embed',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body>Map provider test frame</body></html>'}));
    await page.route('https://www.ign.com/maps/gta-6/leonida',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body>IGN test frame</body></html>'}));const errors=[];page.on('pageerror',e=>errors.push(e.message));
    for(const [route,marker,name] of selectedRoutes){
@@ -144,8 +145,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     if(name==='radio-album'){const detail=page.getByTestId('radio-station-detail');assert.equal(Number(await detail.getByTestId('radio-local-tracks').innerText()),34);assert.equal(await detail.locator('.radio-detail-tracks li').count(),34);}
     if(name==='map'){
       const shell=page.getByTestId('fullscreen-map');
-      assert.equal(await shell.getAttribute('data-map-provider'),'interactive');
-      assert.equal(await page.getByTestId('map-iframe').getAttribute('src'),'https://exploregta6.com/embed');
+      assert.equal(await shell.getAttribute('data-map-provider'),'mapgenie');
+      assert.equal(await page.getByTestId('map-iframe').getAttribute('src'),'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light');
       assert.equal(await page.getByTestId('map-open-ign').getAttribute('href'),'https://www.ign.com/maps/gta-6/leonida');
       assert.match(await page.getByTestId('map-back').getAttribute('href'),/\/VicePortal\/?$/);
       assert.equal(await page.locator('footer').count(),0);
@@ -155,7 +156,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await page.getByTestId('map-provider-ign').click();
       assert.equal(await page.getByTestId('map-iframe').getAttribute('src'),'https://www.ign.com/maps/gta-6/leonida');
       await shell.getByRole('button',{name:'switch map'}).click();
-      assert.equal(await shell.getAttribute('data-map-provider'),'interactive');
+      assert.equal(await shell.getAttribute('data-map-provider'),'mapgenie');
       await shell.locator('summary').click();
       await page.getByTestId('map-provider-regions').click();
       assert.equal(await page.locator('.region-explorer-card').count(),6);
@@ -164,6 +165,19 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await shell.locator('summary').click();
       await page.getByTestId('map-provider-interactive').click();
       assert.equal(await shell.getAttribute('data-map-provider'),'interactive');
+      await shell.locator('summary').click();
+      await page.keyboard.press('Escape');
+      assert.equal(await shell.locator('details').getAttribute('open'),null);
+      await shell.locator('summary').click();
+      await page.getByTestId('map-provider-mapgenie').click();
+      assert.equal(await shell.getAttribute('data-map-provider'),'mapgenie');
+      if(size==='mobile'){
+        await page.setViewportSize({width:320,height:740});
+        assert.ok(await shell.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'320px map overflow');
+        await page.setViewportSize({width:844,height:390});
+        assert.ok(await shell.evaluate(el=>Math.abs(el.getBoundingClientRect().height-window.innerHeight)<=2),'landscape map fullscreen');
+        await page.setViewportSize(viewport);
+      }
     }
     const titlePaint=await page.locator('main h1').evaluate(el=>{
       const leaves=[...el.querySelectorAll('.neon-cipher-original')];
@@ -331,6 +345,21 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    if(failures.length)throw new AggregateError(failures.map(result=>result.reason),'Viewport QA failed');
   }else for(const viewport of viewports)report.push(...await verifyViewport(viewport));
   await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
+  // Independent live-provider check. Report actual frame load separately from deterministic UI QA.
+  if(selectedRoutes.some(route=>route[2]==='map')){
+    const liveContext=await browser.newContext({viewport:{width:1440,height:900}});
+    const live=await liveContext.newPage();
+    const probe={provider:'MapGenie',url:'https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light',verified:false};
+    try{
+      await live.goto('http://127.0.0.1:'+server.address().port+base+'map',{waitUntil:'domcontentloaded',timeout:30000});
+      await live.frameLocator('[data-testid="map-iframe"]').locator('#map canvas').first().waitFor({state:'visible',timeout:25000});
+      probe.verified=true;
+      await live.screenshot({path:path.join(out,'desktop-map-live.png'),timeout:15000});
+    }catch(error){probe.error=String(error).slice(0,600);}
+    finally{await liveContext.close();}
+    console.log('Live MapGenie iframe verification:',JSON.stringify(probe));
+    await fs.writeFile(path.join(out,'map-live-provider.json'),JSON.stringify(probe,null,2));
+  }
   if(!selective)await require('./verify-photo-archive.cjs').verifyPhotoArchive(browser,'http://127.0.0.1:'+server.address().port+base,out);
   console.log('Browser visual QA passed:',report.length,'route/viewport combinations and navigation/search smoke checks');
  }finally{if(browser)await browser.close();server.close();}

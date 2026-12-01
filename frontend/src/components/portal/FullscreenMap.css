@@ -24,3 +24,9 @@
 .va-map-regions{width:100%;height:100%;overflow:auto;padding:16px;overscroll-behavior:contain;}
 @media(max-width:480px){.va-map-toolbar{grid-template-columns:auto 1fr auto;gap:6px;padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right));}.va-map-toolbar .va-map-title{text-align:center;font-size:13px;}.va-map-back,.va-map-ign{padding:0 8px;font-size:11px;gap:4px;}.va-map-actions{gap:4px;}.va-map-back svg{width:15px;}.va-map-ign svg{width:13px;}.va-map-options summary{min-width:44px;}.va-map-regions{padding:8px;}}
 @media(max-width:340px){.va-map-title span{display:none;}}
+
+/* Keep the map usable down to 320px and on landscape phones. */
+.va-map-stage iframe{flex:1 1 0;width:100%;height:100%;min-width:0;}
+.va-map-toolbar .va-map-title{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.va-map-options:not([open]) .va-map-menu{display:none;}
+@media(max-height:440px){.va-map-toolbar{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:3px;}.va-map-credit{padding-top:2px;}}
