@@ -12,7 +12,7 @@ export const EMBED_MAP = 'https://exploregta6.com/embed';
 export const EMBED_CREDIT = 'https://exploregta6.com/map';
 
 export function MapPage() {
-  const [provider, setProvider] = useState('mapgenie');
+  const [provider, setProvider] = useState('ign');
   return <section className="va-map-shell" data-testid="fullscreen-map" data-map-provider={provider} aria-label="Leonida interactive map">
     <header className="va-map-toolbar">
       <Link to="/" className="va-map-back" data-testid="map-back"><ArrowLeft size={18} aria-hidden="true"/><span>Back to site</span></Link>
@@ -22,9 +22,9 @@ export function MapPage() {
         <details className="va-map-options" onKeyDown={e=>{if(e.key==='Escape'&&e.currentTarget.open){e.currentTarget.open=false;e.currentTarget.querySelector('summary').focus();}}}>
           <summary aria-label="Map options" title="Map options"><ChevronDown size={18} aria-hidden="true"/></summary>
           <div className="va-map-menu">
-            <button type="button" aria-pressed={provider==='mapgenie'} data-testid="map-provider-mapgenie" onClick={e=>{setProvider('mapgenie');e.currentTarget.closest('details').open=false;}}>IGN / MapGenie</button>
+            <button type="button" aria-pressed={provider==='mapgenie'} data-testid="map-provider-mapgenie" onClick={e=>{setProvider('mapgenie');e.currentTarget.closest('details').open=false;}}>MapGenie (alternative)</button>
             <button type="button" aria-pressed={provider==='interactive'} data-testid="map-provider-interactive" onClick={e=>{setProvider('interactive');e.currentTarget.closest('details').open=false;}}>ExploreGTA6 (alternative)</button>
-            <button type="button" aria-pressed={provider==='ign'} data-testid="map-provider-ign" onClick={e=>{setProvider('ign');e.currentTarget.closest('details').open=false;}}>IGN website (experimental)</button>
+            <button type="button" aria-pressed={provider==='ign'} data-testid="map-provider-ign" onClick={e=>{setProvider('ign');e.currentTarget.closest('details').open=false;}}>IGN (direct)</button>
             <button type="button" aria-pressed={provider==='regions'} data-testid="map-provider-regions" onClick={e=>{setProvider('regions');e.currentTarget.closest('details').open=false;}}>Region explorer</button>
           </div>
         </details>
@@ -33,7 +33,7 @@ export function MapPage() {
     <div className="va-map-stage">
       {provider==='regions'?<div className="va-map-regions"><RegionExplorer/></div>:<>
         <iframe key={provider} data-testid="map-iframe" src={provider==='ign'?IGN_MAP:provider==='mapgenie'?MAPGENIE_EMBED:EMBED_MAP} title={provider==='ign'?'IGN GTA VI interactive map':provider==='mapgenie'?'MapGenie GTA VI interactive map':'ExploreGTA6 interactive map'} referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>
-        {provider==='ign'?<div className="va-map-credit va-map-embed-note">If IGN cannot load here, <a href={IGN_MAP} target="_blank" rel="noopener noreferrer">open IGN</a> or <button type="button" onClick={()=>setProvider('mapgenie')}>switch map</button>.</div>:provider==='mapgenie'?<a className="va-map-credit" href={MAPGENIE_MAP} target="_blank" rel="noopener noreferrer">Map: IGN / MapGenie <ArrowUpRight size={12} aria-hidden="true"/></a>:<a className="va-map-credit" href={EMBED_CREDIT} target="_blank" rel="noopener noreferrer">Map: ExploreGTA6 <ArrowUpRight size={12} aria-hidden="true"/></a>}
+        {provider==='ign'?<div className="va-map-credit va-map-embed-note">If the IGN map is blocked, <a href={IGN_MAP} target="_blank" rel="noopener noreferrer">open IGN</a> or <button type="button" onClick={()=>setProvider('mapgenie')}>use MapGenie</button>.</div>:provider==='mapgenie'?<a className="va-map-credit" href={MAPGENIE_MAP} target="_blank" rel="noopener noreferrer">Map: MapGenie <ArrowUpRight size={12} aria-hidden="true"/></a>:<a className="va-map-credit" href={EMBED_CREDIT} target="_blank" rel="noopener noreferrer">Map: ExploreGTA6 <ArrowUpRight size={12} aria-hidden="true"/></a>}
       </>}
     </div>
   </section>;
