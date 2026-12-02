@@ -15,3 +15,23 @@
 .atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-meta-heading>span{font-size:clamp(24px,3vw,38px)}
 @media(max-width:650px){.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav .record-section-nav{display:flex;flex-wrap:wrap;overflow:visible}.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav a{font-size:13px;min-height:42px;padding:8px 10px}.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-reading-section{scroll-margin-top:72px}}
 @media print{.adaptive-chapter-nav{display:none!important}.record-reading-section{break-inside:avoid}}
+
+/* Entity-detail surfaces: scoped to dossiers; catalogue and inline routes are unchanged. */
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-reading-section{border:1px solid var(--uc-line,#ffffff26);background:var(--location-surface,var(--uc-surface,#211c27));border-radius:16px;padding:clamp(16px,2.7vw,32px);min-width:0}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-media-panel,.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-meta{border-radius:16px;overflow:hidden}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-reading-section .record-section-title{margin-bottom:16px}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .adaptive-chapter-nav a{border-radius:10px}
+.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-provenance{border-radius:14px}
+.dossier-v2 .entity-connections{margin:clamp(24px,4vw,48px) 0;padding:clamp(16px,3vw,28px);border:1px solid var(--uc-line,#ffffff26);border-radius:16px;background:var(--location-surface,var(--uc-surface,#211c27));scroll-margin-top:96px}
+.dossier-v2 .entity-panel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dossier-v2 .entity-panel-heading h2{margin:5px 0 0;font-size:clamp(22px,3vw,32px)}
+.dossier-v2 .entity-count,.dossier-v2 .entity-link small,.dossier-v2 .entity-map-action small{font-size:12px;opacity:.78}
+.dossier-v2 .entity-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.dossier-v2 .entity-link,.dossier-v2 .entity-map-action{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 15px;border:1px solid var(--uc-line,#ffffff26);border-radius:12px;color:inherit;text-decoration:none;background:var(--uc-surface,transparent)}
+.dossier-v2 .entity-link span,.dossier-v2 .entity-map-action span{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;flex:1}
+.dossier-v2 .entity-link svg,.dossier-v2 .entity-map-action svg{flex-shrink:0}
+.dossier-v2 .entity-link:hover,.dossier-v2 .entity-map-action:hover{border-color:currentColor}
+.dossier-v2 .entity-more{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:12px auto 0;padding:8px 14px;border:1px solid var(--uc-line,#ffffff26);border-radius:10px;color:inherit;background:transparent;cursor:pointer}
+.dossier-v2 .entity-map-action{margin:16px 0 0}
+.dossier-v2 :is(.entity-link,.entity-more,.entity-map-action):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:650px){.dossier-v2 .entity-connections{scroll-margin-top:72px}.dossier-v2 .entity-link-grid{grid-template-columns:minmax(0,1fr)}.atlas-app.va-architecture .dossier-v2[data-adaptive-profile] .record-reading-section{padding:16px;border-radius:12px}}
