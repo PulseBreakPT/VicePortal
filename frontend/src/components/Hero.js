@@ -4,12 +4,13 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowDown, ArrowRight, BookOpen, CarFront, Clapperboard, ListChecks, Map, Newspaper, Play, Search, Shirt } from 'lucide-react';
 import { NeonCipher } from './NeonCipher';
 import { image } from '../data/catalog';
+import { getItemPath } from '../data/portal';
 import { pauseDestinations } from './pauseNav.mjs';
 
 const icons={BookOpen,CarFront,Clapperboard,ListChecks,Map,Newspaper,Shirt};
 const title=['LEONIDA','FIELD GUIDE'];
 // Route, not a public /videos asset; construct it after the Pages asset rewrite.
-const trailerRoute=['','videos','trailer-2'].join('/');
+const trailerRoute=getItemPath({id:'trailer-2'});
 
 export function Hero({open}) {
   const reduced=useReducedMotion();
