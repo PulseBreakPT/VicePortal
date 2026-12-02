@@ -16,6 +16,13 @@
   --atlas-muted: #c4bedc;
   --atlas-rose: #ffafc5;
   --atlas-peach: #ffd2a8;
+  --atlas-coral: #ef8f9c;
+  --atlas-lilac: #a18bc5;
+  --atlas-deep: #0e1020;
+  --atlas-radius-control: 16px;
+  --atlas-radius-large: 18px;
+  --atlas-radius-dialog: 24px;
+  --atlas-backdrop: #121421b8;
   --atlas-focus: #89e1df;
   --atlas-line: #b4aed72e;
   --atlas-edge: #c4bedc40;
@@ -52,7 +59,7 @@
 @media (prefers-reduced-motion: reduce) { :root { --atlas-motion: 0ms; } }
 
 @layer base {
-  :root { --background: 232 29% 10%; --foreground: 249 100% 99%; --card: 234 30% 14%; --card-foreground: 249 100% 99%; --popover: 237 27% 20%; --popover-foreground: 249 100% 99%; --primary: 344 100% 84%; --primary-foreground: 232 29% 10%; --secondary: 237 27% 20%; --secondary-foreground: 249 100% 99%; --muted: 237 27% 20%; --muted-foreground: 252 30% 80%; --accent: 238 23% 24%; --accent-foreground: 249 100% 99%; --destructive: 0 84% 60%; --destructive-foreground: 0 0% 98%; --border: 237 19% 32%; --input: 237 19% 32%; --ring: 344 100% 84%; --radius: var(--atlas-radius-small); }
+  :root { --background: 232 29% 10%; --foreground: 249 100% 99%; --card: 234 30% 14%; --card-foreground: 249 100% 99%; --popover: 237 27% 20%; --popover-foreground: 249 100% 99%; --primary: 344 100% 84%; --primary-foreground: 232 29% 10%; --secondary: 237 27% 20%; --secondary-foreground: 249 100% 99%; --atlas-ui-muted: 237 27% 20%; --muted-foreground: 252 30% 80%; --accent: 238 23% 24%; --accent-foreground: 249 100% 99%; --destructive: 0 84% 60%; --destructive-foreground: 0 0% 98%; --border: 237 19% 32%; --muted: var(--atlas-muted); --input: 237 19% 32%; --ring: 344 100% 84%; --radius: var(--atlas-radius-small); }
   * { @apply border-border; box-sizing: border-box; }
   body { @apply bg-background text-foreground; margin: 0; font-family: var(--atlas-body); -webkit-font-smoothing: antialiased; }
   button, input { font: inherit; }
