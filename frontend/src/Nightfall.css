@@ -1,48 +1,29 @@
 /* VICE ATLAS — Nightfall. Approved GTA VI-inspired palette, not an official brand guide.
    This shared color layer deliberately leaves layouts, photography and motion untouched. */
 :root {
-  color-scheme: dark;
-  --gta-midnight: #151526;
-  --gta-pink: #F3B6CF;
-  --gta-coral: #EF8F9C;
-  --gta-peach: #F2C79E;
-  --gta-cream: #FFF1D6;
-  --gta-lilac: #A18BC5;
-  --gta-turquoise: #65BFC1;
-  --night-deep: color-mix(in srgb, var(--gta-midnight) 64%, black);
-  --night-surface: color-mix(in srgb, var(--gta-midnight) 95%, var(--gta-lilac));
-  --night-panel: color-mix(in srgb, var(--gta-midnight) 88%, var(--gta-lilac));
-  --night-panel-hover: color-mix(in srgb, var(--gta-midnight) 80%, var(--gta-lilac));
-  --night-text: color-mix(in srgb, var(--gta-cream) 83%, var(--gta-lilac));
-  --night-muted: color-mix(in srgb, var(--gta-cream) 52%, var(--gta-lilac));
-  --night-line: color-mix(in srgb, var(--gta-lilac) 21%, transparent);
-  --night-line-strong: color-mix(in srgb, var(--gta-lilac) 42%, transparent);
-  --section-accent: var(--gta-pink);
-  --ink: var(--gta-midnight);
-  --panel: var(--night-panel);
-  --cream: var(--gta-cream);
-  --pink: var(--gta-pink);
-  --pink-soft: var(--gta-pink);
-  --muted: var(--night-muted);
-  --line: var(--night-line);
-  --background: 240 29% 12%;
-  --foreground: 39 100% 92%;
-  --card: 247 25% 17%;
-  --card-foreground: 39 100% 92%;
-  --popover: 247 25% 17%;
-  --popover-foreground: 39 100% 92%;
-  --primary: 335 72% 83%;
-  --primary-foreground: 240 29% 12%;
-  --secondary: 247 25% 20%;
-  --secondary-foreground: 39 100% 92%;
-  --muted-foreground: 265 22% 72%;
-  --accent: 247 25% 22%;
-  --accent-foreground: 39 100% 92%;
-  --destructive: 352 75% 75%;
-  --destructive-foreground: 240 29% 12%;
-  --border: 257 18% 28%;
-  --input: 257 18% 28%;
-  --ring: 335 72% 83%;
+  --gta-midnight: var(--atlas-ink);
+  --gta-pink: var(--atlas-rose);
+  --gta-coral: var(--atlas-coral);
+  --gta-peach: var(--atlas-peach);
+  --gta-cream: var(--atlas-paper);
+  --gta-lilac: var(--atlas-lilac);
+  --gta-turquoise: var(--atlas-focus);
+  --night-deep: var(--atlas-deep);
+  --night-surface: var(--atlas-sheet);
+  --night-panel: var(--atlas-panel);
+  --night-panel-hover: var(--atlas-raised);
+  --night-text: var(--atlas-white);
+  --night-muted: var(--atlas-muted);
+  --night-line: var(--atlas-line);
+  --night-line-strong: var(--atlas-edge);
+  --section-accent: var(--atlas-rose);
+  --ink: var(--atlas-ink);
+  --panel: var(--atlas-panel);
+  --cream: var(--atlas-paper);
+  --pink: var(--atlas-rose);
+  --pink-soft: var(--atlas-rose);
+  --muted: var(--atlas-muted);
+  --line: var(--atlas-line);
 }
 .atlas-app[data-atlas-area="explore"],.atlas-app[data-atlas-area="progress"] { --section-accent:var(--gta-turquoise) }
 .atlas-app[data-atlas-area="garage"],.atlas-app[data-atlas-area="guides"],.atlas-app[data-atlas-area="game"] { --section-accent:var(--gta-peach) }
