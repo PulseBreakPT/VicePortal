@@ -68,6 +68,7 @@ import './TownResponsive.css';
 import './FusionHomepage.css';
 import './ControlRoom.css';
 import './CinemaEdition.css';
+import './TownSystem.css';
 
 function AtlasApp() {
   const atlas = useAtlas();

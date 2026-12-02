@@ -1,0 +1,101 @@
+/*
+ * Vice Atlas shared visual primitives. Keep the Cinema Edition layout and footage;
+ * use GTA Town's restrained ink, cream titles, rose accents and light selection.
+ * Root tokens are available to Radix content portalled outside .atlas-app.
+ */
+:root{
+ --vt-ink:#0e1020;--vt-sheet:#17192e;--vt-panel:#20223b;--vt-raised:#292c47;
+ --vt-paper:#fff2cf;--vt-white:#f8f6ff;--vt-muted:#c6bedc;--vt-rose:#ffb2c6;--vt-focus:#89e1df;
+ --vt-line:#aab0e035;--vt-edge:#c2c6ef55;--vt-small:9px;--vt-card:13px;--vt-overlay:22px;
+ --vt-shadow:0 12px 30px #04061152;--vt-deep-shadow:0 20px 60px #08091199;
+ --vt-display:'Vice Display','Barlow Condensed','Arial Narrow',sans-serif;
+}
+.atlas-app.va-architecture{
+ --uc-void:var(--vt-ink);--uc-base:var(--vt-ink);--uc-surface:var(--vt-sheet);
+ --uc-paper:var(--vt-paper);--uc-muted:var(--vt-muted);--uc-accent:var(--vt-rose);
+}
+.atlas-app.va-architecture.portal-mode{
+ --uc-void:var(--vt-ink);--uc-base:var(--vt-ink);--uc-surface:var(--vt-sheet);
+ --uc-paper:var(--vt-paper);--uc-muted:var(--vt-muted);--uc-accent:var(--vt-rose);
+ background:radial-gradient(ellipse at 63% 0,#232541 0,transparent 58vh),var(--vt-ink);
+}
+.atlas-app.va-architecture[data-atlas-area="home"]{--vf-studio:var(--vt-panel);--vf-line:var(--vt-line);--vf-text:var(--vt-paper);--vf-muted:var(--vt-muted);--vf-rose:var(--vt-rose)}
+.atlas-app.va-architecture :is(.portal-section-heading,.record-section-title,.record-related-heading,.atlas-footer-index-heading,.vf-chapter-heading) h2{
+ font-family:var(--vt-display);letter-spacing:.005em;color:var(--vt-paper);
+}
+.atlas-app.va-architecture.portal-mode :is(.va-page-scene .portal-hero-copy,.adaptive-catalogue-heading,.va-editorial-page .record-heading) h1{
+ color:var(--vt-paper);letter-spacing:-.012em;font-family:var(--vt-display);
+}
+.atlas-app.va-architecture.portal-mode :is(.portal-breadcrumbs,.portal-section-heading>span,.catalogue-result-meta,.portal-hero-copy>p){color:var(--vt-muted)}
+.atlas-app.va-architecture.portal-mode :is(.portal-card,.comparison-column,.progress-stats,.record-specifications,.faq-list,.vp-dossier-disclosure,.coverage-section,.editorial-state){
+ border-color:var(--vt-line);border-radius:var(--vt-card);background-color:var(--vt-sheet);box-shadow:none;
+}
+.atlas-app.va-architecture.portal-mode .portal-card:hover{border-color:var(--vt-rose);box-shadow:var(--vt-shadow)}
+.atlas-app.va-architecture.portal-mode .portal-card-copy h3{color:var(--vt-paper)}
+.atlas-app.va-architecture.portal-mode .adaptive-catalogue-row{
+ background:transparent;border-color:var(--vt-line);box-shadow:none;
+}
+.atlas-app.va-architecture.portal-mode .adaptive-catalogue-row:hover{background:#242644b3}
+.atlas-app.va-architecture :is(.portal-button,.site-select-trigger,.site-filter-trigger,.catalog-view-toggle>button,.record-share){
+ border-color:var(--vt-edge);border-radius:999px;background-color:var(--vt-panel);color:var(--vt-white);
+}
+.atlas-app.va-architecture :is(.portal-button,.site-select-trigger,.site-filter-trigger,.record-share):hover{
+ background-color:var(--vt-raised);border-color:var(--vt-rose);color:var(--vt-paper)
+}
+.atlas-app.va-architecture .catalog-view-toggle{gap:4px;padding:4px;border-radius:999px;background:var(--vt-ink);border-color:var(--vt-line)}
+.atlas-app.va-architecture .catalog-view-toggle>button[aria-pressed=true]{
+ background:var(--vt-white);color:var(--vt-ink);border-color:transparent;
+}
+.atlas-app.va-architecture .catalogue-toolbar{
+ border-radius:var(--vt-card);background:var(--vt-sheet);border-color:var(--vt-line);box-shadow:none;
+}
+.atlas-app.va-architecture :is(.catalogue-search,.portal-input,.site-command-input){
+ border-color:var(--vt-line);background-color:var(--vt-ink);color:var(--vt-white);
+}
+.atlas-app.va-architecture :is(.catalogue-search,.portal-input){border-radius:999px}
+.atlas-app.va-architecture .catalogue-search:focus-within{border-color:var(--vt-rose)}
+.atlas-app.va-architecture .catalogue-search input::placeholder{color:var(--vt-muted)}
+.atlas-app.va-architecture .vp-section-switcher .vp-section-tabs{border-bottom-color:var(--vt-line)}
+.atlas-app.va-architecture .vp-section-tabs>a:is(:hover,:focus-visible,[aria-current=page]){
+ color:var(--vt-paper);border-color:var(--vt-rose)
+}
+.atlas-app.va-architecture :is(.vp-section-collapse,.vp-masthead-panel,.vp-masthead-links a){
+ background:var(--vt-panel);border-color:var(--vt-line)
+}
+.atlas-app.va-architecture .vp-masthead-panel{box-shadow:var(--vt-deep-shadow)}
+.atlas-app.va-architecture .vp-masthead-dropdown>button[aria-expanded=true]{color:var(--vt-rose);background:var(--vt-panel)}
+.atlas-app.va-architecture .town-header.vice-rs-header.is-stuck{background:#111325f3;border-color:var(--vt-line)}
+.atlas-app.va-architecture .town-floating-nav .town-bottom-bar{background:#232542f3;border-color:var(--vt-line)}
+.atlas-app.va-architecture.va-fullscreen-map-root .va-map-toolbar{background:#1b1d34;border-color:var(--vt-line)}
+/* Floating overlays get elevation; daily navigation surfaces and cards do not. */
+.site-ui-surface{
+ background:var(--vt-panel)!important;color:var(--vt-white)!important;
+ border-color:var(--vt-edge)!important;box-shadow:var(--vt-deep-shadow);border-radius:16px;
+}
+.site-select-item[data-highlighted],.site-command-item[data-selected=true],.site-destinations-menu [role=menuitem][data-highlighted]{
+ background:var(--vt-raised)!important;color:var(--vt-paper)!important;
+}
+.vice-rs-drawer{background:linear-gradient(165deg,#262744,#15182c 55%,#111322);border-color:var(--vt-line);box-shadow:var(--vt-deep-shadow)}
+.vice-rs-drawer .vice-rs-nav-list :is(a,button):hover{color:var(--vt-rose)}
+.vice-search-editorial.atlas-modal{
+ --search-ink:var(--vt-ink);--search-rose:var(--vt-rose);--search-paper:var(--vt-paper);
+ --search-muted:var(--vt-muted);--search-surface:var(--vt-sheet);--search-raised:var(--vt-panel);--search-line:var(--vt-edge);
+}
+.vice-search-editorial .search-command-header{background:linear-gradient(145deg,#2c2d4d,#171a30)}
+.vice-search-editorial .search-field{background:var(--vt-ink)}
+.vice-search-editorial .portal-search-result.search-match:is(:hover,:focus-visible){background:var(--vt-raised);border-color:var(--vt-edge)}
+.atlas-app.va-architecture footer{border-top:1px solid var(--vt-line)}
+.atlas-app.va-architecture footer .footer-area-title{color:var(--vt-rose)}
+/* Keyboard focus remains visible above neighbours; preserve existing Radix/ARIA state. */
+.atlas-app.va-architecture :is(.portal-button,.site-select-trigger,.site-filter-trigger,.catalog-view-toggle>button,.vp-section-tabs>a,.record-share,.ultra-quick-link,.vp-masthead-dropdown>button):focus-visible,
+.site-ui-surface :is(button,input,[role=option],[role=menuitem]):focus-visible{
+ outline:2px solid var(--vt-focus);outline-offset:3px;
+}
+@media(max-width:980px){
+ .atlas-app.va-architecture :is(.portal-button,.site-filter-trigger,.site-select-trigger){min-height:44px}
+ html:has(.atlas-app:not(.va-fullscreen-map-root)) {scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media(forced-colors:active){
+ .atlas-app.va-architecture :is(.portal-button,.site-select-trigger,.site-filter-trigger,.catalog-view-toggle>button[aria-pressed=true]){border:1px solid ButtonText}
+ .atlas-app.va-architecture :is(.portal-button,.site-select-trigger,.site-filter-trigger):focus-visible{outline-color:Highlight}
+}

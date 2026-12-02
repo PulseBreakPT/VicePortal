@@ -312,6 +312,9 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    await page.getByRole('dialog').waitFor({state:'hidden'});
    await page.getByTestId('catalog-view-list').click();
    assert.equal(await page.getByTestId('catalog-view-list').getAttribute('aria-pressed'),'true');
+   const activeSurface=await page.getByTestId('catalog-view-list').evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
+   assert.equal(activeSurface.bg,'rgb(248, 246, 255)','Selected view uses the shared light surface');
+   assert.equal(activeSurface.fg,'rgb(14, 16, 32)','Selected view retains dark contrast');
    await page.locator('.portal-grid.is-list').first().waitFor({state:'visible'});
    await page.getByTestId('catalog-view-grid').click();
    assert.equal(await page.getByTestId('catalog-view-grid').getAttribute('aria-pressed'),'true');
@@ -324,6 +327,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    const filters=page.locator('.site-filter-popover');
    await filters.waitFor({state:'visible'});
    assert.ok(await filters.evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=14),'Rounded filters');
+   assert.equal(await filters.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(32, 34, 59)','Portalled filters inherit the same sheet colours');
    await page.screenshot({path:path.join(out,size+'-sss-filters.png'),animations:'disabled'});
    await page.keyboard.press('Escape');
    await filters.waitFor({state:'hidden'});
