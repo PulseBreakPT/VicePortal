@@ -1,0 +1,87 @@
+/* Leonida Field Operations: a precision cartographic interface, not NASA branding. */
+.atlas-app.va-architecture{
+ --ops-bg:#0d131e;--ops-panel:#151e2b;--ops-edge:#9bc6e13a;
+ --ops-cyan:#9bdfe4;--ops-ivory:#edf2f6;--ops-muted:#adbbcf;
+ --ops-mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;
+ --ops-grid:linear-gradient(90deg,#9bc6e112 1px,transparent 1px),linear-gradient(#9bc6e112 1px,transparent 1px);
+ --ops-radius:9px;
+}
+.atlas-app.va-architecture[data-atlas-area="home"]{--vf-ink:var(--ops-bg);--vf-studio:var(--ops-panel);--vf-line:var(--ops-edge);--vf-text:var(--ops-ivory);--vf-muted:var(--ops-muted);--vf-route:var(--ops-cyan)}
+.atlas-app.va-architecture .town-header.vice-rs-header.is-stuck{background:#0d131ef5;border-bottom:1px solid var(--ops-edge)}
+.atlas-app.va-architecture .vp-masthead-panel{background:#121c2a;border-color:var(--ops-edge)}
+.atlas-app.va-architecture .vp-masthead-links a{background:#192637}
+.atlas-app.va-architecture .vp-section-tabs>a:is(:hover,:focus-visible,[aria-current=page]){border-color:var(--ops-cyan)}
+.atlas-app.va-architecture .vp-section-collapse{background:#182431;border-color:var(--ops-edge)}
+.atlas-app.va-architecture .town-floating-nav .town-bottom-bar{background:#152331f5;border-color:var(--ops-edge)}
+.atlas-app.va-architecture :is(.vp-section-collapse,.vf-route,.ultra-quick-link,.home-map-card) :focus-visible{outline-color:var(--ops-cyan)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-opening{
+ background:radial-gradient(ellipse at 75% 0,#294556 0%,transparent 60%),var(--ops-grid),var(--ops-bg);
+ background-size:auto,44px 44px,44px 44px,auto;
+}
+.ops-mission-line{max-width:var(--vf-width);margin:0 auto 9px;min-height:31px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ops-muted);font:700 10px/1.3 var(--ops-mono);letter-spacing:.11em}
+.ops-mission-line span:first-child{color:var(--ops-cyan);display:flex;align-items:center;gap:7px}
+.ops-mission-line i{width:7px;height:7px;border-radius:1px;background:var(--ops-cyan);flex:none}
+.vf-frame,.ops-index,.vf-pause-bar{position:relative}
+.vf-frame::before,.vf-frame::after{content:'';position:absolute;z-index:5;pointer-events:none;width:15px;height:15px;border-color:var(--ops-cyan);border-style:solid}
+.vf-frame::before{top:-3px;left:-3px;border-width:2px 0 0 2px}
+.vf-frame::after{bottom:-3px;right:-3px;border-width:0 2px 2px 0}
+.atlas-app.va-architecture[data-atlas-area="home"] :is(.vf-poster,.vf-map-preview,.vf-trailer,.vf-route){
+ border-radius:var(--ops-radius);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-poster-image img{object-position:center 49%;filter:saturate(.87)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-poster{min-height:clamp(420px,40vw,590px)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-overline{font-family:var(--ops-mono);color:var(--ops-cyan);letter-spacing:.14em}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-overline>i{background:var(--ops-cyan);box-shadow:none;border-radius:1px}
+.ops-chart{background-color:#10202c;background-image:var(--ops-grid),radial-gradient(circle at center,#5ed7e834 1px,transparent 2px);background-size:27px 27px,27px 27px,27px 27px}
+.ops-chart::before{content:'';position:absolute;inset:12% 12%;border:1px dashed #91c6dc40;border-radius:50%;pointer-events:none;z-index:-1}
+.ops-chart img{filter:hue-rotate(304deg) saturate(.72);padding:17px 13px 36px}
+.ops-chart figcaption>span,.ops-chart-label{font:700 9px/1.25 var(--ops-mono);letter-spacing:.12em}
+.ops-chart figcaption>span{color:var(--ops-cyan)}
+.ops-chart-label{position:absolute;top:11px;left:12px;color:var(--ops-muted);pointer-events:none}
+.ops-index{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:var(--vf-width);
+ margin:17px auto 0;border:1px solid var(--ops-edge);border-radius:var(--ops-radius);overflow:hidden;background:var(--ops-panel);
+}
+.ops-index>div{display:grid;grid-template-areas:'number' 'label';gap:5px;padding:12px clamp(8px,2vw,24px);min-width:0}
+.ops-index>div+div{border-left:1px solid var(--ops-edge)}
+.ops-index dd{grid-area:number;margin:0;font:800 clamp(23px,3vw,40px)/.95 var(--vf-display);font-variant-numeric:tabular-nums;color:var(--ops-cyan)}
+.ops-index dt{grid-area:label;margin:0;color:var(--ops-muted);font:650 10px/1.3 var(--ops-mono);letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.vf-pause-bar .vf-route:hover{background:#253a44;border-color:var(--ops-cyan)}
+.atlas-app.va-architecture[data-atlas-area="home"] main :is(.vf-directory .ultra-quick-link,.vf-media nav a,.vf-map-finale .home-map-card,.character-cards .character-card){border-radius:var(--ops-radius);border-color:var(--ops-edge)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-archive .ultra-groups details{background:var(--ops-panel);border-color:var(--ops-edge)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-archive .ultra-groups summary small{color:var(--ops-cyan)}
+.atlas-app.va-architecture[data-atlas-area="home"] footer{--vf-rose:var(--ops-cyan);border-top-color:var(--ops-edge)}
+.atlas-app.va-architecture.portal-mode{
+ --uc-void:#0d131e;--uc-base:#0e1722;--uc-surface:#151e2b;--uc-paper:var(--ops-ivory);--uc-muted:var(--ops-muted);
+ background:radial-gradient(ellipse at 58% 0,#213849 0,transparent 66vh),var(--ops-bg);
+}
+.atlas-app.va-architecture.portal-mode :is(.portal-card,.catalogue-toolbar,.record-specifications,.vp-dossier-disclosure,.faq-list,.comparison-column,.progress-stats){
+ border-radius:var(--ops-radius);border-color:var(--ops-edge);background-color:var(--ops-panel);
+}
+.atlas-app.va-architecture.portal-mode :is(.adaptive-catalogue-row,.record-reading-section,.portal-breadcrumbs){border-color:var(--ops-edge)}
+.atlas-app.va-architecture.portal-mode :is(.portal-breadcrumbs,.record-heading-kicker,.portal-kicker,.catalogue-result-meta){font-family:var(--ops-mono)}
+.atlas-app.va-architecture.portal-mode :is(.record-heading,.adaptive-catalogue-heading,.portal-section-heading){border-bottom-color:var(--ops-edge)}
+.atlas-app.va-architecture.portal-mode .adaptive-catalogue-row:hover{background:#1b2c39}
+.atlas-app.va-architecture.portal-mode .portal-card:hover{border-color:var(--ops-cyan)}
+.atlas-app.va-architecture.va-fullscreen-map-root .va-map-toolbar{background:#111e2c;border-bottom:1px solid var(--ops-edge)}
+.atlas-app.va-architecture.va-fullscreen-map-root .va-map-back{color:var(--ops-ivory)}
+@supports (background:linear-gradient(120deg in oklch,red,blue)){
+ .atlas-app.va-architecture[data-atlas-area="home"] .vf-opening{
+  background:radial-gradient(ellipse at 75% 0 in oklch,oklch(.35 .062 226 / .83) 0%,transparent 60%),var(--ops-grid),var(--ops-bg);
+  background-size:auto,44px 44px,44px 44px,auto;
+ }
+}
+@media(max-width:760px){
+ .ops-mission-line{font-size:8px;letter-spacing:.06em;min-height:24px}
+ .ops-chart-label{display:none}
+ .ops-chart img{padding:0}
+ .atlas-app.va-architecture[data-atlas-area="home"] .vf-poster{min-height:clamp(352px,105vw,475px)}
+ .ops-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:11px}
+ .ops-index>div:nth-child(odd){border-left:0}
+ .ops-index>div:nth-child(n+3){border-top:1px solid var(--ops-edge)}
+ .ops-index dt{font-size:9px}
+}
+@media(forced-colors:active){
+ .ops-mission-line span,.ops-index dt,.ops-index dd{color:CanvasText}
+ .ops-index,.vf-frame::before,.vf-frame::after{border-color:ButtonText}
+}
