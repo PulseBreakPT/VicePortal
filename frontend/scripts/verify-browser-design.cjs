@@ -82,7 +82,10 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       }
     }
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
-    assert.equal(await page.locator('main h1').evaluate(el=>getComputedStyle(el).textAlign),'center',name+' heading alignment');
+    const editorialHeading=page.locator('main h1').first();
+    const townHeading=await editorialHeading.evaluate(el=>Boolean(el.closest('.vp-pause,.portal-hero,.adaptive-catalogue-heading,.record-heading')));
+    assert.equal(await editorialHeading.evaluate(el=>getComputedStyle(el).textAlign),townHeading?'left':'center',name+' heading alignment');
+    if(['vehicles','weapons'].includes(name))assert.equal(await page.getByTestId('catalog-results').getAttribute('data-catalogue-mode'),'hybrid',name+' defaults to illustrated rows');
     assert.equal(await page.locator('img[src*="leonida-night"],img[src*="hub-map"],.night-map').count(),0,name+' obsolete purple map');
     if(['regions','archive-appearance','news','news-features','archive-gameplay','archive-world-regions','archive-collections-1010-murals'].includes(name)){
       const results=page.getByTestId('catalog-results');

@@ -3,7 +3,7 @@ const listRoots=new Set(['missions','collectibles','trophies','challenges','mech
 const archiveList=new Set(['story','collections','racing','stunts','economy','gameplay','progression','cheats','digital-world','secrets','criminal-underworld']);
 const archiveGrid=new Set(['vehicles','weapons','characters','organizations','real-estate','corporations','stores-services','wildlife','fashion','appearance','equipment','environment','items']);
 const listExact=new Set(['story/timeline','progress/100-percent','vehicles/rankings','vehicles/customisation','weapons/customisation','news/updates','game/prices','game/trivia','game/development','game/reception','game/editions']);
-const hybridRoots=new Set(['locations','activities','radio','television','explore','universe','online','game','news','nightlife']);
+const hybridRoots=new Set(['vehicles','weapons','locations','activities','radio','television','explore','universe','online','game','news','nightlife']);
 const special=new Set(['experience','map','progress','progress/checklist','saved','compare','weapons/compare','guides/fits','guides/faq','radio']);
 export function cataloguePresentation(section){
  const id=typeof section==='string'?section:section?.id||'';

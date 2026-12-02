@@ -82,3 +82,17 @@
   }
   .atlas-app.va-architecture footer :is(.footer-headline-row h2,.va-footer-signoff strong){font-size:28px}
 }
+.atlas-app.va-architecture .vp-pause-intro h1,.atlas-app.va-architecture.portal-mode
+:is(.va-page-scene .portal-hero-copy,.adaptive-catalogue-heading,.va-editorial-page .record-heading) h1{
+  text-align:left!important;
+}
+.atlas-app.va-architecture.portal-mode :is(.va-page-scene .portal-hero-copy,.va-editorial-page .record-heading-copy){
+  text-align:left;
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene .portal-hero-copy :is(p,.portal-hero-meta){
+  margin-inline:0;justify-content:flex-start;
+}
+@media(min-width:761px) and (max-width:900px){
+  .atlas-app .vp-masthead-nav{gap:4px}
+  .atlas-app .vp-masthead-nav a{padding-inline:9px}
+}
