@@ -99,3 +99,18 @@
  .atlas-app.va-architecture :is(.portal-button,.site-select-trigger,.site-filter-trigger,.catalog-view-toggle>button[aria-pressed=true]){border:1px solid ButtonText}
  .atlas-app.va-architecture :is(.portal-button,.site-select-trigger,.site-filter-trigger):focus-visible{outline-color:Highlight}
 }
+
+/* A missing address offers the same searchable Atlas as a catalogue page. */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .portal-not-found{
+ border-color:var(--vt-edge);border-radius:var(--vt-overlay);margin:clamp(20px,5vw,56px) auto;
+ background:radial-gradient(ellipse at 50% 0%,#34365c,transparent 68%),var(--vt-sheet);
+ max-width:860px;
+}
+.portal-not-found .portal-kicker{color:var(--vt-rose);letter-spacing:.13em}
+.atlas-app .portal-not-found h1{color:var(--vt-paper);font-family:var(--vt-display);font-size:clamp(2.6rem,8vw,5.4rem);margin-block:14px 0}
+.atlas-app .portal-not-found p{color:var(--vt-muted);max-width:38ch;margin:16px auto 24px;line-height:1.55}
+.va-recovery-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.atlas-app.va-architecture .va-recovery-actions .portal-button{min-height:44px}
+.atlas-app.va-architecture .va-recovery-actions button.portal-button{background:var(--vt-paper);color:var(--vt-ink);border-color:transparent}
+.atlas-app.va-architecture .va-recovery-actions button.portal-button:hover{background:var(--vt-rose)}
+@media(max-width:480px){.va-recovery-actions .portal-button{width:100%;justify-content:center}}

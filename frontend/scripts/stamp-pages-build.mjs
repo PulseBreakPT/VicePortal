@@ -2,6 +2,7 @@ import { readFile,writeFile,access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { writeRouteShells } from './pages-routes.mjs';
 const build=fileURLToPath(new URL('../build/',import.meta.url));
 const sha=process.env.GITHUB_SHA;
 if(!/^[a-f0-9]{40}$/.test(sha||''))throw Error('Missing GitHub commit SHA');
@@ -25,12 +26,15 @@ for(const asset of new Set(assets)){
  const file=join(build,asset.slice(base.length+1));
  hashes[asset]=createHash('sha256').update(await readFile(file)).digest('hex');
 }
+let routeShellCount;
 for(const name of ['index.html','404.html']){
  const file=join(build,name);
  const html=await readFile(file,'utf8');
  if(!html.includes('id="root"')||!html.includes('</head>')||!html.includes(manifest.files['main.js']))throw Error('Invalid app shell: '+name);
- await writeFile(file,html.replace('</head>','<meta name="viceportal-commit" content="'+sha+'"/></head>'));
+ const stamped=html.replace('</head>','<meta name="viceportal-commit" content="'+sha+'"/></head>');
+ await writeFile(file,stamped);
+ if(name==='index.html')routeShellCount=await writeRouteShells(build,stamped);
 }
 await access(join(build,'.nojekyll'));
 await writeFile(join(build,'release.json'),JSON.stringify({commit:sha,assets:hashes,entrypoint:manifest.files['main.js']},null,2)+'\n');
-console.log('Verified build for commit',sha,'with',Object.keys(hashes).length,'compiled assets');
+console.log('Verified build for commit',sha,'with',Object.keys(hashes).length,'compiled assets and',routeShellCount,'direct routes');
