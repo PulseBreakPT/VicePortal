@@ -114,3 +114,13 @@
 .atlas-app.va-architecture .va-recovery-actions button.portal-button{background:var(--vt-paper);color:var(--vt-ink);border-color:transparent}
 .atlas-app.va-architecture .va-recovery-actions button.portal-button:hover{background:var(--vt-rose)}
 @media(max-width:480px){.va-recovery-actions .portal-button{width:100%;justify-content:center}}
+
+/* Garage: one catalogue total and a direct way past the cover art. */
+.atlas-app.va-architecture .va-page-scene .va-catalogue-jump{
+ display:inline-flex;align-items:center;gap:10px;justify-content:center;
+ min-height:44px;margin-top:clamp(14px,2.4vw,25px);
+ background:var(--vt-paper);color:var(--vt-ink);border-color:transparent;
+}
+.atlas-app.va-architecture .va-page-scene .va-catalogue-jump:hover{background:var(--vt-rose);color:var(--vt-ink)}
+#vehicle-catalogue-heading{scroll-margin-block-start:112px}
+#vehicle-catalogue-heading:focus-visible{outline:2px solid var(--vt-focus);outline-offset:5px;border-radius:4px}

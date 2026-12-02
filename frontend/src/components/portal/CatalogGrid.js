@@ -35,7 +35,7 @@ const CatalogueRow=({item,atlas,prefix,mode,groupLabel,staticRow=false})=>{
 const unique=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 const FilterSelect=({label,value,onChange,options,testId})=><div className="catalogue-field"><span>{label}</span><SiteSelect label={label} value={value} onChange={onChange} options={options} testId={testId}/></div>;
 
-export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file',hideCount=false}) => {
+export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file',hideCount=false,headingId}) => {
  const defaults=collectionDefaults(section);
  const {hash,pathname}=useLocation();const target=inlineTarget(hash);
  const missionIndex=pathname.replace(/\/+$/,'')==='/missions';
@@ -60,7 +60,7 @@ export const CatalogGrid = ({items,atlas,section,prefix='catalog',title='On file
  const update=(key,value)=>{setFilters(old=>({...old,[key]:value}));setLimit(defaults.limit);};
  const reset=()=>{setFilters(defaults.filters);setLimit(defaults.limit);};
  return <section className={'catalog-section cinematic-catalogue catalogue-'+layout+' adaptive-catalogue'} data-catalogue-mode={view} data-testid={prefix+'-section'}>
-   <div className="portal-section-heading"><h2 data-testid={prefix+'-heading'}>{title}</h2>{(!hideCount||found.length!==visible.length)&&<span data-testid={prefix+'-count'} aria-live="polite"><NeonCipher value={String(found.length).padStart(2,'0')} variant="number"/> {found.length===1?'entry':'entries'}</span>}</div>
+   <div className="portal-section-heading"><h2 id={headingId} tabIndex={headingId?-1:undefined} data-testid={prefix+'-heading'}>{title}</h2>{(!hideCount||found.length!==visible.length)&&<span data-testid={prefix+'-count'} aria-live="polite"><NeonCipher value={String(found.length).padStart(2,'0')} variant="number"/> {found.length===1?'entry':'entries'}</span>}</div>
    <div className="catalogue-toolbar">
      <label className="portal-input catalogue-search"><Search size={18}/><input value={filters.query} onChange={e=>update('query',e.target.value)} placeholder="Find an entry..." aria-label="Search this collection" data-testid={prefix+'-filter'}/>{filters.query&&<button type="button" onClick={()=>update('query','')} aria-label="Clear filter" data-testid={prefix+'-clear'}><X size={16}/></button>}</label>
      <Popover><div className="catalogue-filter-panel" data-testid={prefix+'-filter-panel'}>
