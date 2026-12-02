@@ -137,3 +137,36 @@
 .va-garage-presets button[aria-pressed=true]{background:var(--vt-paper);color:var(--vt-ink);border-color:var(--vt-paper)}
 .va-garage-presets button:focus-visible{outline:2px solid var(--vt-focus);outline-offset:2px}
 @media(forced-colors:active){.va-garage-presets button[aria-pressed=true]{outline:1px solid Highlight;color:Highlight}}
+
+/* Garage dossiers: pull the controls and display bay into the title's rhythm. */
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .va-dossier-opening{
+ padding-top:clamp(12px,2.4vw,36px);
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-heading{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:end;gap:14px 28px;
+ margin-bottom:0;padding:0 0 clamp(16px,2.1vw,30px);
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-heading-copy{text-align:start}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-heading-copy>p{margin-inline:0;color:var(--vt-muted)}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-heading-kicker{justify-content:flex-start}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-heading h1{
+ font-size:clamp(2.6rem,6.7vw,6.3rem);line-height:.98;margin:12px 0 8px;text-wrap:pretty;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-heading-actions{
+ justify-content:flex-start;align-items:center;margin:0;
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-media-panel{
+ border:1px solid var(--vt-edge);border-radius:var(--vt-card);background:var(--vt-sheet);
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-image:not(.record-video){
+ background:radial-gradient(ellipse at 50% 52%,var(--vt-raised),var(--vt-ink) 81%);
+}
+.atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-meta{
+ border:1px solid var(--vt-line);border-radius:var(--vt-card);background:var(--vt-sheet);
+}
+.atlas-app.va-architecture.portal-mode .record-object .record-heading-actions button:focus-visible{
+ outline:2px solid var(--vt-focus);outline-offset:3px;
+}
+@media(max-width:720px){
+ .atlas-app.va-architecture.portal-mode .va-editorial-page .record-object .record-heading{grid-template-columns:minmax(0,1fr);align-items:start}
+}
