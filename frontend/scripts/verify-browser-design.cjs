@@ -242,7 +242,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       const search=index.getByRole('textbox',{name:'Search trophies'});await search.fill('Cunning Stunts');assert.equal(await rows.count(),1);
       const how=rows.first().getByText('How to unlock',{exact:true});
       await how.click();
-      assert.ok(await rows.first().getByText(/stunt counter reaches 250/).isVisible());
+      await rows.first().getByText(/stunt counter reaches 250/).waitFor({state:'visible'});
       const credits=rows.first().getByText('References & licensing',{exact:true});
       await credits.click();
       assert.ok(await rows.first().getByRole('link',{name:'GTA Base — guia em português'}).isVisible());
