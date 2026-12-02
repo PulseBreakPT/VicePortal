@@ -90,6 +90,21 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.match(await page.getByTestId('catalog-count').innerText(),/^00 entries$/);
       await search.fill('');
       await page.waitForFunction(count=>Number(document.querySelector('[data-testid="catalog-results"]')?.dataset.resultCount)===count,resultTotal);
+      const quick=page.getByTestId('garage-quick-categories');
+      const supers=quick.getByRole('button',{name:'Supercars'});
+      const all=quick.getByRole('button',{name:'All entries'});
+      await supers.focus();await page.keyboard.press('Space');
+      assert.equal(await supers.getAttribute('aria-pressed'),'true');
+      const filteredTotal=Number(await result.getAttribute('data-result-count'));
+      assert.ok(filteredTotal>0&&filteredTotal<resultTotal,'Quick category uses the catalogue filter');
+      assert.equal(await quick.locator('[aria-pressed="true"]').count(),1);
+      const filterTrigger=page.getByTestId('catalog-filter-panel').getByRole('button',{name:'Filters (1)'});
+      await filterTrigger.click();
+      assert.equal((await page.getByTestId('catalog-group').innerText()).trim(),'Supercars');
+      await page.keyboard.press('Escape');
+      await all.click();
+      assert.equal(await all.getAttribute('aria-pressed'),'true');
+      assert.equal(Number(await result.getAttribute('data-result-count')),resultTotal);
       await page.setViewportSize(viewport);
       await page.evaluate(()=>window.scrollTo(0,0));
     }
