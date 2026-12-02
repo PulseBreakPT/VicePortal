@@ -124,3 +124,16 @@
 .atlas-app.va-architecture .va-page-scene .va-catalogue-jump:hover{background:var(--vt-rose);color:var(--vt-ink)}
 #vehicle-catalogue-heading{scroll-margin-block-start:112px}
 #vehicle-catalogue-heading:focus-visible{outline:2px solid var(--vt-focus);outline-offset:5px;border-radius:4px}
+
+/* Garage categories share state with the full filter panel. */
+.va-garage-presets{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 2px}
+.va-garage-presets button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:6px clamp(10px,1.5vw,16px);border:1px solid var(--vt-edge);border-radius:999px;
+ background:var(--vt-sheet);color:var(--vt-muted);
+ font-size:.82rem;font-weight:600;line-height:1.1;
+}
+.va-garage-presets button:hover{border-color:var(--vt-rose);color:var(--vt-paper)}
+.va-garage-presets button[aria-pressed=true]{background:var(--vt-paper);color:var(--vt-ink);border-color:var(--vt-paper)}
+.va-garage-presets button:focus-visible{outline:2px solid var(--vt-focus);outline-offset:2px}
+@media(forced-colors:active){.va-garage-presets button[aria-pressed=true]{outline:1px solid Highlight;color:Highlight}}
