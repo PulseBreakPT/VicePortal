@@ -9,7 +9,7 @@ import { hideSpoiler } from '../data/creatorRecords';
 import { pauseDestinations } from './pauseNav.mjs';
 
 const icons={BookOpen,CarFront,Clapperboard,ListChecks,Map,Newspaper,Shirt};
-const title=['LEONIDA','FIELD GUIDE'];
+const title=['YOUR GTA VI','FIELD GUIDE'];
 // Route, not a public /videos asset; construct it after the Pages asset rewrite.
 const trailerRoute=getItemPath({id:'trailer-2'});
 const indexTotals=spoilers=>{
@@ -45,7 +45,7 @@ export function Hero({open,spoilers=false}) {
         <div className="vf-poster-copy">
           <span className="vf-overline"><i/> GRAND THEFT AUTO VI · INDEPENDENT GUIDE</span>
           <h1 id="vice-opening-title" data-testid="hero-heading">{title.map(line=><span key={line}><NeonCipher value={line} block/></span>)}</h1>
-          <p>From the streets of Vice City to the edges of Leonida. Your independent guide to the people, places and stories of GTA VI.</p>
+          <p>Your independent GTA VI map and database: {displayCount.format(totals.archive)} visible records, {displayCount.format(totals.vehicle)} vehicle records.</p>
           <div className="vf-actions">
             <Link to="/map" className="vf-primary" data-testid="pause-map-cta"><Map size={17} aria-hidden="true"/> Open the map <ArrowRight size={17} aria-hidden="true"/></Link>
             <button type="button" className="vf-secondary" data-testid="home-search" onClick={()=>open({type:'search'})} aria-label="Search GTA VI"><Search size={16} aria-hidden="true"/> Search the atlas</button>
@@ -59,7 +59,7 @@ export function Hero({open,spoilers=false}) {
       <nav className="vf-route-dock" aria-label="Quick access" data-testid="pause-routes">
         {pauseDestinations.map(({label,path,image:cover,icon,hint})=>{
           const Icon=icons[icon];
-          return <Link key={path} to={path} className="vf-route" title={hint}><img src={image(cover)} width="82" height="70" loading="lazy" decoding="async" alt=""/><span><Icon size={15} aria-hidden="true"/><strong>{label}</strong></span></Link>;
+          return <Link key={path} to={path} className="vf-route" title={hint}><img src={image(cover)} width="82" height="70" loading="lazy" decoding="async" alt=""/><span><Icon size={15} aria-hidden="true"/><span className="vf-route-text"><strong>{label}</strong><small>{hint}</small></span></span></Link>;
         })}
       </nav>
     </div>

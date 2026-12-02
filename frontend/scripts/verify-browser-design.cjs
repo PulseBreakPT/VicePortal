@@ -68,6 +68,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();assert.equal(await page.getByTestId('dossier-page').getAttribute('data-adaptive-profile'),'character');assert.equal(await page.getByTestId('adaptive-section-nav').count(),1);const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
     if(name==='media'){
+      assert.equal(await page.locator('.atlas-app').getAttribute('data-editorial-theme'),'media');
       const sheet=page.getByTestId('media-contact-sheet');
       const covers=sheet.getByRole('link');
       assert.equal(await covers.count(),5);
@@ -343,7 +344,18 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await search.fill('');
     }
     if(['radio-station','radio-vcrr'].includes(name)){const detail=page.getByTestId('radio-station-detail');assert.ok(Number(await detail.getByTestId('radio-local-tracks').innerText())>0,name+' licensed tracklist');assert.ok(await detail.locator('.radio-detail-tracks li').count()>0);}
-    if(name==='radio-album'){const detail=page.getByTestId('radio-station-detail');assert.equal(Number(await detail.getByTestId('radio-local-tracks').innerText()),34);assert.equal(await detail.locator('.radio-detail-tracks li').count(),34);}
+    if(name==='radio-album'){assert.equal(await page.locator('.atlas-app').getAttribute('data-editorial-theme'),'music');const detail=page.getByTestId('radio-station-detail');assert.equal(Number(await detail.getByTestId('radio-local-tracks').innerText()),34);assert.equal(await detail.locator('.radio-detail-tracks li').count(),34);
+      const preview=detail.locator('.radio-detail-tracks li:visible');
+      assert.equal(await preview.count(),6,'Six-track editorial preview');
+      const expand=detail.getByRole('button',{name:'See all 34 tracks'});
+      await expand.click();
+      assert.equal(await preview.count(),34,'Expand keeps all indexed tracks reachable');
+      await detail.getByRole('button',{name:'Show fewer tracks'}).click();
+      assert.equal(await preview.count(),6);
+      await detail.getByRole('textbox',{name:'Search tracks'}).fill('a');
+      assert.equal(await detail.locator('.radio-detail-tracks li[hidden]').count(),0,'Search includes tracks beyond preview');
+      await detail.getByRole('textbox',{name:'Search tracks'}).clear();
+    }
     if(name==='map'){
       const shell=page.getByTestId('fullscreen-map');
       assert.equal(await shell.getAttribute('data-map-provider'),'ign');
@@ -393,14 +405,32 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     if(name==='home'){
       const main=page.locator('main');
-      assert.ok(await main.locator('.vf-poster').evaluate(el=>{const box=el.getBoundingClientRect();return Math.abs(box.left)<2&&box.width>=document.documentElement.clientWidth-2;}),'Premiere artwork is full bleed');
+      const hero=main.getByTestId('hero-section');
+      assert.equal(await main.locator('.vf-poster-image').isVisible(),false,'Text-first opening has no cinematic background');
+      assert.equal(await hero.evaluate(el=>getComputedStyle(el).display),'grid');
+      assert.equal(await main.getByTestId('hero-heading').isVisible(),true);
+      assert.equal(await main.getByTestId('pause-map-illustration').isVisible(),true);
+      for(const width of [viewport.width,size==='mobile'?320:768]){
+        await page.setViewportSize({width,height:viewport.height});
+        const geom=await hero.evaluate(el=>{
+          const box=s=>el.querySelector(s).getBoundingClientRect();
+          const title=box('.vf-frame'),map=box('.vc-atlas-feature'),stats=box('.ops-index'),routes=box('.vf-pause-bar'),first=box('.vf-route'),thumb=box('.vf-route img'),copy=box('.vf-route-text');
+          return {titleX:title.x,titleY:title.y,titleBottom:title.bottom,mapX:map.x,mapY:map.y,mapBottom:map.bottom,statsY:stats.y,statsBottom:stats.bottom,routesY:routes.y,thumbX:thumb.x,copyX:copy.x,firstHeight:first.height,columns:getComputedStyle(el.querySelector('.vf-route-dock')).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+2};
+        });
+        assert.equal(geom.overflow,false,'Homepage fits '+width+'px');
+        assert.ok(geom.titleX>=12&&geom.titleY>=72,'Intro is inset below masthead');
+        assert.ok(geom.thumbX>geom.copyX&&geom.firstHeight>=44,'Directory rows use right-aligned thumbnails');
+        if(width<=760){assert.ok(geom.statsY>=geom.titleBottom-2&&geom.mapY>=geom.statsBottom-2&&geom.routesY>=geom.mapBottom-2,'Mobile intro, totals, map and directory follow reference order');assert.equal(geom.columns,1);}
+        else{assert.ok(geom.mapX>geom.titleX&&geom.routesY>=geom.statsBottom-2,'Desktop map sits alongside the intro');assert.equal(geom.columns,2);}
+      }
+      await page.setViewportSize(viewport);
       assert.equal(await main.locator('.vc-atlas-feature').getAttribute('href'),base+'map','Editorial Atlas card opens the interactive map');
       const index=main.getByTestId('ops-index');
       assert.deepEqual(await index.locator('dt').allTextContents(),['Visible records','Vehicle records','Mission records','Source domains']);
       const totals=(await index.locator('dd').allTextContents()).map(n=>Number(n.replaceAll(',','')));
       assert.equal(totals.length,4);
       assert.ok(totals[0]>=1000&&totals.slice(1).every(n=>Number.isFinite(n)&&n>0&&n<=totals[0]),'Operational totals come from the local index');
-      assert.equal(await index.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),size==='desktop'?4:2);
+      assert.equal(await index.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4);
       const quick=main.locator('.ultra-quick-link');
       assert.deepEqual(await quick.allTextContents(),['Cheats','Vehicles','Missions','Secrets','Characters','Money'],'Popular priority');
       assert.equal(await quick.locator('img').count(),6,'Six illustrated quick destinations');
@@ -442,12 +472,11 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await main.getByTestId('pause-map-illustration').locator('img').evaluate(img=>img.decode());
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.getByTestId('masthead-navigation').waitFor({state:size==='desktop'?'visible':'hidden'});
-      await page.getByTestId('home-search').click();
+      await page.getByTestId(size==='mobile'?'open-search':'home-search').click();
       await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
       await page.keyboard.press('Escape');
       await page.getByTestId('atlas-modal').waitFor({state:'hidden'});
-      const sunset=await page.getByTestId('pause-map-cta').evaluate(el=>({supported:CSS.supports('background','linear-gradient(120deg in oklch,red,blue)'),applied:getComputedStyle(el).backgroundImage}));
-      if(sunset.supported)assert.match(sunset.applied,/in oklch|oklch\(/,'Perceptual sunset gradient reaches the homepage');
+      assert.equal(await page.getByTestId('pause-map-cta').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 175, 197)','Map CTA uses the screenshot rose accent');
       await page.getByTestId('vf-trailer').click();
       await page.getByTestId('cinema-play').waitFor({state:'visible'});
       assert.equal(new URL(page.url()).pathname,base+'videos/trailer-2','Trailer uses the exact Pages route');
@@ -503,8 +532,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    await page.getByTestId('catalog-view-list').click();
    assert.equal(await page.getByTestId('catalog-view-list').getAttribute('aria-pressed'),'true');
    const activeSurface=await page.getByTestId('catalog-view-list').evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
-   assert.equal(activeSurface.bg,'rgb(248, 246, 255)','Selected view uses the shared light surface');
-   assert.equal(activeSurface.fg,'rgb(14, 16, 32)','Selected view retains dark contrast');
+   assert.equal(activeSurface.bg,'rgb(249, 248, 255)','Selected view uses the shared light surface');
+   assert.equal(activeSurface.fg,'rgb(18, 20, 33)','Selected view retains dark contrast');
    await page.locator('.portal-grid.is-list').first().waitFor({state:'visible'});
    await page.getByTestId('catalog-view-grid').click();
    assert.equal(await page.getByTestId('catalog-view-grid').getAttribute('aria-pressed'),'true');
@@ -517,7 +546,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    const filters=page.locator('.site-filter-popover');
    await filters.waitFor({state:'visible'});
    assert.ok(await filters.evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=14),'Rounded filters');
-   assert.equal(await filters.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(32, 34, 59)','Portalled filters inherit the same sheet colours');
+   assert.equal(await filters.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(37, 38, 65)','Portalled filters inherit the same sheet colours');
    await page.screenshot({path:path.join(out,size+'-sss-filters.png'),animations:'disabled'});
    await page.keyboard.press('Escape');
    await filters.waitFor({state:'hidden'});
