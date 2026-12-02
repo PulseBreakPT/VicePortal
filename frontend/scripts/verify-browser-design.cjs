@@ -393,14 +393,32 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     if(name==='home'){
       const main=page.locator('main');
-      assert.ok(await main.locator('.vf-poster').evaluate(el=>{const box=el.getBoundingClientRect();return Math.abs(box.left)<2&&box.width>=document.documentElement.clientWidth-2;}),'Premiere artwork is full bleed');
+      const hero=main.getByTestId('hero-section');
+      assert.equal(await main.locator('.vf-poster-image').isVisible(),false,'Text-first opening has no cinematic background');
+      assert.equal(await hero.evaluate(el=>getComputedStyle(el).display),'grid');
+      assert.equal(await main.getByTestId('hero-heading').isVisible(),true);
+      assert.equal(await main.getByTestId('pause-map-illustration').isVisible(),true);
+      for(const width of [viewport.width,size==='mobile'?320:768]){
+        await page.setViewportSize({width,height:viewport.height});
+        const geom=await hero.evaluate(el=>{
+          const box=s=>el.querySelector(s).getBoundingClientRect();
+          const title=box('.vf-frame'),map=box('.vc-atlas-feature'),stats=box('.ops-index'),routes=box('.vf-pause-bar'),first=box('.vf-route'),thumb=box('.vf-route img'),copy=box('.vf-route-text');
+          return {titleX:title.x,titleY:title.y,titleBottom:title.bottom,mapX:map.x,mapY:map.y,mapBottom:map.bottom,statsY:stats.y,statsBottom:stats.bottom,routesY:routes.y,thumbX:thumb.x,copyX:copy.x,firstHeight:first.height,columns:getComputedStyle(el.querySelector('.vf-route-dock')).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+2};
+        });
+        assert.equal(geom.overflow,false,'Homepage fits '+width+'px');
+        assert.ok(geom.titleX>=12&&geom.titleY>=72,'Intro is inset below masthead');
+        assert.ok(geom.thumbX>geom.copyX&&geom.firstHeight>=44,'Directory rows use right-aligned thumbnails');
+        if(width<=760){assert.ok(geom.statsY>=geom.titleBottom-2&&geom.mapY>=geom.statsBottom-2&&geom.routesY>=geom.mapBottom-2,'Mobile intro, totals, map and directory follow reference order');assert.equal(geom.columns,1);}
+        else{assert.ok(geom.mapX>geom.titleX&&geom.routesY>=geom.statsBottom-2,'Desktop map sits alongside the intro');assert.equal(geom.columns,2);}
+      }
+      await page.setViewportSize(viewport);
       assert.equal(await main.locator('.vc-atlas-feature').getAttribute('href'),base+'map','Editorial Atlas card opens the interactive map');
       const index=main.getByTestId('ops-index');
       assert.deepEqual(await index.locator('dt').allTextContents(),['Visible records','Vehicle records','Mission records','Source domains']);
       const totals=(await index.locator('dd').allTextContents()).map(n=>Number(n.replaceAll(',','')));
       assert.equal(totals.length,4);
       assert.ok(totals[0]>=1000&&totals.slice(1).every(n=>Number.isFinite(n)&&n>0&&n<=totals[0]),'Operational totals come from the local index');
-      assert.equal(await index.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),size==='desktop'?4:2);
+      assert.equal(await index.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4);
       const quick=main.locator('.ultra-quick-link');
       assert.deepEqual(await quick.allTextContents(),['Cheats','Vehicles','Missions','Secrets','Characters','Money'],'Popular priority');
       assert.equal(await quick.locator('img').count(),6,'Six illustrated quick destinations');
@@ -442,12 +460,11 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await main.getByTestId('pause-map-illustration').locator('img').evaluate(img=>img.decode());
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.getByTestId('masthead-navigation').waitFor({state:size==='desktop'?'visible':'hidden'});
-      await page.getByTestId('home-search').click();
+      await page.getByTestId(size==='mobile'?'open-search':'home-search').click();
       await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
       await page.keyboard.press('Escape');
       await page.getByTestId('atlas-modal').waitFor({state:'hidden'});
-      const sunset=await page.getByTestId('pause-map-cta').evaluate(el=>({supported:CSS.supports('background','linear-gradient(120deg in oklch,red,blue)'),applied:getComputedStyle(el).backgroundImage}));
-      if(sunset.supported)assert.match(sunset.applied,/in oklch|oklch\(/,'Perceptual sunset gradient reaches the homepage');
+      assert.equal(await page.getByTestId('pause-map-cta').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 175, 197)','Map CTA uses the screenshot rose accent');
       await page.getByTestId('vf-trailer').click();
       await page.getByTestId('cinema-play').waitFor({state:'visible'});
       assert.equal(new URL(page.url()).pathname,base+'videos/trailer-2','Trailer uses the exact Pages route');
@@ -517,7 +534,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    const filters=page.locator('.site-filter-popover');
    await filters.waitFor({state:'visible'});
    assert.ok(await filters.evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=14),'Rounded filters');
-   assert.equal(await filters.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(32, 34, 59)','Portalled filters inherit the same sheet colours');
+   assert.equal(await filters.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(37, 38, 65)','Portalled filters inherit the same sheet colours');
    await page.screenshot({path:path.join(out,size+'-sss-filters.png'),animations:'disabled'});
    await page.keyboard.press('Escape');
    await filters.waitFor({state:'hidden'});
