@@ -203,6 +203,12 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     if(name==='home'){
       const main=page.locator('main');
+      const index=main.getByTestId('ops-index');
+      assert.deepEqual(await index.locator('dt').allTextContents(),['Visible records','Vehicle records','Mission records','Source domains']);
+      const totals=(await index.locator('dd').allTextContents()).map(n=>Number(n.replaceAll(',','')));
+      assert.equal(totals.length,4);
+      assert.ok(totals[0]>=1000&&totals.slice(1).every(n=>Number.isFinite(n)&&n>0&&n<=totals[0]),'Operational totals come from the local index');
+      assert.equal(await index.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),size==='desktop'?4:2);
       const quick=main.locator('.ultra-quick-link');
       assert.deepEqual(await quick.allTextContents(),['Cheats','Vehicles','Missions','Secrets','Characters','Money'],'Popular priority');
       assert.equal(await quick.locator('img').count(),6,'Six illustrated quick destinations');
