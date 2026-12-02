@@ -22,7 +22,7 @@ const server=http.createServer(async(req,res)=>{
 });
 const routes=[
  ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
- ['vehicles','page-title','vehicles'],['vehicles/vehicle-cheetah-classic','detail-title','vehicle-dossier'],['media','page-title','media'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
+ ['vehicles','page-title','vehicles'],['vehicles/vehicle-cheetah-classic','detail-title','vehicle-dossier'],['media','page-title','media'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['properties','page-title','properties'],['properties/mcclane-garage','detail-title','property-map-only'],['locations/gtatown-locations-garage-persistence-road-garage-1a1vs2e','detail-title','property-purchasable'],['locations/gtatown-locations-garage-del-rio-boulevard-garage-vanessas-qnq000','detail-title','property-spoiler'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
  ["radio","page-title","radio"],["radio/station/afrobank-fm","radio-station-detail","radio-station"],["radio/station/vcrr","radio-station-detail","radio-vcrr"],["radio/station/the-album","radio-station-detail","radio-album"],["archive/appearance","page-title","archive-appearance"],["news","page-title","news"],["news/features","page-title","news-features"],["archive/gameplay","page-title","archive-gameplay"],["archive/world/regions","page-title","archive-world-regions"],["archive/collections/1010-murals","page-title","archive-collections-1010-murals"],
  ['map','fullscreen-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['guides/fits','vice-fits','fits'],
@@ -223,6 +223,32 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
         assert.equal(new URL(page.url()).pathname,base+'trophies','legacy trophy route redirect');assert.equal(await page.getByTestId('trophy-row').count(),55);
       }
       if(size==='mobile'){await page.setViewportSize({width:320,height:740});const width=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(width.s<=width.w+2,'320px trophy overflow');await page.setViewportSize(viewport);}
+    }
+    if(name==='properties'){
+      const results=page.getByTestId('catalog-results');
+      assert.equal(await results.getAttribute('data-result-count'),'26');
+      await page.getByTestId('catalog-filter').fill('McClane');
+      assert.equal(await results.getAttribute('data-result-count'),'1');
+      assert.equal(await results.getByRole('link',{name:/McClane Garage/}).first().getAttribute('href'),base+'properties/mcclane-garage');
+      await page.getByTestId('catalog-filter').fill('');
+    }
+    if(['property-map-only','property-purchasable','property-spoiler'].includes(name)){
+      const dossier=page.getByTestId('dossier-page');
+      const reference=dossier.locator('summary').filter({hasText:'References & licensing'});
+      await reference.click();
+      assert.equal(new URL(await dossier.getByTestId('detail-official-source').getAttribute('href')).hostname,'www.gtabase.com');
+      await reference.click();
+      if(name==='property-purchasable')assert.ok((await dossier.innerText()).includes('$9,500'));
+      if(name==='property-map-only')assert.equal(await dossier.getByText('Vehicle capacity',{exact:true}).count(),0);
+      if(name==='property-spoiler'){
+        assert.equal(await dossier.getByText('92665',{exact:true}).count(),0);
+        await page.evaluate(()=>localStorage.setItem('vice-atlas-spoilers','true'));
+        await page.reload({waitUntil:'domcontentloaded'});
+        await dossier.getByText('92665',{exact:true}).waitFor();
+        await page.evaluate(()=>localStorage.removeItem('vice-atlas-spoilers'));
+        await page.reload({waitUntil:'domcontentloaded'});
+        await dossier.waitFor();
+      }
     }
     if(name==='locations'){
       const locations=page.getByTestId('location-region-strip');

@@ -6,7 +6,7 @@ export const initialFilters={query:'',kind:'All',sort:'featured',maker:'All',veh
 // These compact collections start with every entry in one grid; the user can still group or sort.
 const flatCollections=new Set(['regions','radio','archive/appearance','news','news/features','archive/world/regions']);
 const completeLists=new Set(['archive/gameplay','archive/collections/1010-murals']);
-export const collectionDefaults=section=>{const id=typeof section==='string'?section:section?.id;const flat=flatCollections.has(id);const mode=cataloguePresentation(section).mode;return {filters:{...initialFilters,view:mode,grouped:!flat&&!completeLists.has(id)},limit:flat||completeLists.has(id)?Infinity:mode==='list'?60:PAGE_SIZE};};
+export const collectionDefaults=section=>{const id=typeof section==='string'?section:section?.id;const flat=flatCollections.has(id);const mode=cataloguePresentation(section).mode;return {filters:{...initialFilters,view:mode,grouped:!flat&&!completeLists.has(id)},limit:id==='properties'||flat||completeLists.has(id)?Infinity:mode==='list'?60:PAGE_SIZE};};
 const norm=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const compareText=(a,b)=>String(a).localeCompare(String(b),'en',{numeric:true,sensitivity:'base'});
 export const visibleItems=(items,spoilers)=>items.filter(e=>!hideSpoiler(e,spoilers));
@@ -61,7 +61,7 @@ export function groupFor(item,layout){
  if(layout==='radio')return item.category||'Radio stations';
  return item.category||item.kind||'Other entries';
 }
-const order=['Protagonists','Supporting characters','Side contacts','Additional encounters','Radio & podcasts','Television & news','In-world games','Supercars','Sports cars','Muscle cars','Coupes & convertibles','Sedans & wagons','SUVs','Compacts','Motorcycles','Off-road','Bicycles','Boats','Aircraft','Commercial & utility','Service & emergency','Military vehicles','Standout collection','Other vehicles','Handguns','Assault rifles','Shotguns','Melee','Throwables','Main story','Side missions','Random events & encounters'];
+const order=['Protagonists','Supporting characters','Side contacts','Additional encounters','Radio & podcasts','Television & news','In-world games','Supercars','Sports cars','Muscle cars','Coupes & convertibles','Sedans & wagons','SUVs','Compacts','Motorcycles','Off-road','Bicycles','Boats','Aircraft','Commercial & utility','Service & emergency','Military vehicles','Standout collection','Other vehicles','Handguns','Assault rifles','Shotguns','Melee','Throwables','Main story','Side missions','Random events & encounters','Purchasable garages','Story garages','Reward garages','Edition and membership garages','Safehouses','Map-only garage references'];
 const rank=x=>{const grade=['platinum','gold','silver','bronze'].indexOf(String(x).toLowerCase());return grade>=0?grade:order.includes(x)?order.indexOf(x):order.length;};
 export function filterItems(items,filters,layout){
  const q=norm(filters.query);
