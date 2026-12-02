@@ -57,6 +57,18 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     assert.equal(response?.status(),name==='404'?404:200,'Unexpected status for /'+route);
     await page.getByTestId(marker).first().waitFor({state:'visible',timeout:30000});
     await page.locator('.atlas-app.va-architecture').waitFor();
+    const rootDesign=await page.locator('.atlas-app').evaluate(el=>{
+      const root=getComputedStyle(document.documentElement),app=getComputedStyle(el);
+      const token=(style,key)=>style.getPropertyValue(key).trim();
+      return {ink:token(root,'--atlas-ink'),paper:token(root,'--atlas-paper'),accent:token(root,'--atlas-rose'),touch:token(root,'--atlas-touch'),appInk:token(app,'--uc-night'),appAccent:token(app,'--uc-rose'),font:token(app,'--va-display')};
+    });
+    assert.equal(rootDesign.ink,'#121421',name+' canonical ink');
+    assert.equal(rootDesign.paper,'#fff6c9',name+' canonical paper');
+    assert.equal(rootDesign.accent,'#ffafc5',name+' canonical accent');
+    assert.equal(rootDesign.touch,'44px');
+    assert.equal(rootDesign.appInk,rootDesign.ink,name+' inherits root ink');
+    assert.equal(rootDesign.appAccent,rootDesign.accent,name+' inherits root accent');
+    assert.match(rootDesign.font,/Vice Display/,name+' inherits display family');
     const routeLayout=await page.locator('.atlas-app').getAttribute('data-route-layout');
     assert.equal(await page.locator('.atlas-app').getAttribute('data-atlas-area')==='home',name==='home','home-only rules must not leak into other routes');
     assert.ok(['home','experience','collection','record','directory','state'].includes(routeLayout),'route layout missing');
