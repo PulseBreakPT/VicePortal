@@ -22,7 +22,7 @@ const server=http.createServer(async(req,res)=>{
 });
 const routes=[
  ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
- ['vehicles','page-title','vehicles'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
+ ['vehicles','page-title','vehicles'],['vehicles/vehicle-cheetah-classic','detail-title','vehicle-dossier'],['media','page-title','media'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
  ["radio","page-title","radio"],["radio/station/afrobank-fm","radio-station-detail","radio-station"],["radio/station/vcrr","radio-station-detail","radio-vcrr"],["radio/station/the-album","radio-station-detail","radio-album"],["archive/appearance","page-title","archive-appearance"],["news","page-title","news"],["news/features","page-title","news-features"],["archive/gameplay","page-title","archive-gameplay"],["archive/world/regions","page-title","archive-world-regions"],["archive/collections/1010-murals","page-title","archive-collections-1010-murals"],
  ['map','fullscreen-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['guides/fits','vice-fits','fits'],
@@ -66,6 +66,46 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await page.getByTestId('page-kicker').evaluate(el=>getComputedStyle(el).display),'none','decorative hero overline');
     }
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();assert.equal(await page.getByTestId('dossier-page').getAttribute('data-adaptive-profile'),'character');assert.equal(await page.getByTestId('adaptive-section-nav').count(),1);const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
+    if(name==='media'){
+      const sheet=page.getByTestId('media-contact-sheet');
+      const covers=sheet.getByRole('link');
+      assert.equal(await covers.count(),5);
+      assert.ok(await page.getByTestId('catalog-results').isVisible(),'Existing media index stays usable');
+      for(const width of [viewport.width,size==='mobile'?320:768]){
+        await page.setViewportSize({width,height:viewport.height});
+        assert.ok(await sheet.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Media contact sheet fits '+width+'px');
+        const lead=await covers.first().boundingBox(),other=await covers.nth(1).boundingBox();
+        assert.ok(lead.width>other.width,'Lead frame is visually distinct');
+        assert.equal(lead.y===other.y,width>720,'Lead frame stacks on narrow screens');
+      }
+      await page.setViewportSize(viewport);
+      for(const cover of await covers.all()){
+        await cover.scrollIntoViewIfNeeded();
+        await cover.locator('img').evaluate(img=>img.decode());
+        assert.ok(await cover.locator('img').evaluate(img=>img.naturalWidth>0));
+      }
+      await covers.first().focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/scope=screenshots/);
+      await sheet.waitFor({state:'detached'});
+      await page.getByRole('heading',{name:'Screenshots',exact:true,level:1}).waitFor();
+      await page.goBack();await sheet.waitFor();
+      await page.evaluate(()=>window.scrollTo(0,0));
+    }
+    if(name==='vehicle-dossier'){
+      const copy=page.locator('.record-heading-copy'),stage=page.getByTestId('detail-stage');
+      const share=page.getByTestId('detail-share');
+      for(const width of [viewport.width,size==='mobile'?320:768]){
+        await page.setViewportSize({width,height:viewport.height});
+        const geom=await copy.evaluate(el=>{const box=el.getBoundingClientRect();return {x:box.x,text:getComputedStyle(el).textAlign};});
+        assert.ok(['start','left'].includes(geom.text));
+        assert.ok(Math.abs((await stage.boundingBox()).x-geom.x)<2,'Title and display bay align');
+        assert.ok((await share.boundingBox()).height>=44,'Share remains a touch target');
+        await share.focus();assert.ok(await share.evaluate(el=>el===document.activeElement));
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'Vehicle dossier fits '+width+'px');
+      }
+      await page.setViewportSize(viewport);await page.evaluate(()=>window.scrollTo(0,0));
+    }
     if(name==='vehicles'){
       const jump=page.getByTestId('browse-vehicles');
       const heading=page.getByRole('heading',{name:'Vehicle catalogue',exact:true});
