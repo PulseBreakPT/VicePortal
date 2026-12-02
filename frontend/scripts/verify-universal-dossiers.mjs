@@ -19,13 +19,39 @@ try{
  }
  const {inlineSection,inlinePath,inlineTarget,coalesceInlineItems}=await import(pathToFileURL(join(dir,'inlineCatalogue.mjs')).href);
  const {sectionById}=await import(pathToFileURL(join(dir,'sections.mjs')).href);
- const {entries,entriesFor,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report,factionResearchReport,trophyResearchReport}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
+ const {entries,entriesFor,gtaTownExtendedReport,missionEnrichmentReport,categoryEnrichmentReport,openDataV2Report,githubDataV3Report,factionResearchReport,trophyResearchReport,propertyResearchReport}=await import(pathToFileURL(join(dir,'portal.mjs')).href);
  const openAudit={counts:openDataV2Report.counts,review:openDataV2Report.review,conflicts:openDataV2Report.conflicts};
  assert.equal(openDataV2Report.entries.length,categoryEnrichmentReport.entries.length,'Open data must preserve canonical record count');
  assert.equal(githubDataV3Report.entries.length,openDataV2Report.entries.length+githubDataV3Report.counts.added,'V3 canonical count');
  assert.equal(factionResearchReport.entries.length,githubDataV3Report.entries.length+factionResearchReport.added,'Faction canonical count');
- assert.equal(entries.length,trophyResearchReport.entries.length,'Image resolution must preserve canonical count');
- assert.equal(entries.length,factionResearchReport.entries.length-trophyResearchReport.originalCount+55,'Unified trophy count');
+ assert.equal(entries.length,propertyResearchReport.entries.length,'Image resolution must preserve canonical count');
+ assert.equal(entries.length,factionResearchReport.entries.length-trophyResearchReport.originalCount+55+propertyResearchReport.added,'Unified trophy and property counts');
+ const props=entriesFor('properties');
+ assert.equal(props.length,26,'23 individual dossiers and three map-only references');
+ assert.equal(new Set(props.map(e=>e.propertyReviewId)).size,26);
+ assert.equal(propertyResearchReport.updated,24);
+ assert.equal(propertyResearchReport.added,2);
+ for(const e of props){
+  assert.equal(e.kind,'Property');
+  assert.equal(new URL(e.source).hostname,'www.gtabase.com');
+  assert.ok(e.attributes.Location&&e.attributes.Unlock);
+  assert.ok([e.source,...e.relatedSources.map(s=>s.url)].some(url=>url.startsWith('https://www.gtabase.com/gta-6/map/')));
+  if(e.category==='Map-only garage references'){
+   assert.equal(e.attributes['Story mode price'],undefined);
+   assert.equal(e.attributes['Vehicle capacity'],undefined);
+  }
+  if(e.category==='Safehouses')assert.equal(e.attributes['Vehicle capacity'],undefined);
+  if(e.category!=='Map-only garage references'){
+   assert.ok(e.relatedSources.some(s=>s.label==='GTA Base · this property in Portuguese'));
+  }
+  const closed=JSON.stringify(buildDossier(e,false));
+  const open=JSON.stringify(buildDossier(e,true));
+  if(e.propertyReviewId==='del-rio-boulevard-garage'){
+   assert.ok(!closed.includes('92665'));
+   assert.ok(open.includes('92665'));
+  }
+ }
+
  const inline=entries.filter(inlineSection);
  const counts={};
  for(const e of inline){
@@ -52,7 +78,7 @@ try{
  const finalIds=new Set(entries.map(e=>e.id));
  assert.equal(finalIds.size,entries.length,'Duplicate canonical IDs');
  assert.ok(githubDataV3Report.entries.filter(e=>!['Trophy','Achievement'].includes(e.kind)).every(e=>finalIds.has(e.id)),'Non-trophy canonical record removed');
- const addedFactions=entries.filter(e=>!v3Ids.has(e.id)&&e.kind!=='Trophy');
+ const addedFactions=entries.filter(e=>!v3Ids.has(e.id)&&e.kind!=='Trophy'&&!e.propertyReviewId);
  assert.equal(addedFactions.length,factionResearchReport.added,'Faction additions must match reported count');
  for(const e of addedFactions){assert.equal(e.kind,'Organization');assert.ok(e.source?.startsWith('https://'),e.id+' missing faction provenance');assert.ok(e.relatedSources?.some(s=>s.url===e.source),e.id+' missing primary source reference');}
  console.log('FACTION_RESEARCH '+JSON.stringify({added:factionResearchReport.added,updated:factionResearchReport.updated,ambiguous:factionResearchReport.ambiguous}));
@@ -80,7 +106,7 @@ try{
  assert.ok(extended.length>=150,'Missing extended GTA Town records');
  for(const e of extended){
   assert.ok(e.collections.every(c=>allSections.has(c)),e.id+' unknown section');
-  assert.ok(e.source.startsWith('https://gtatown.com/'),e.id+' missing provenance');
+  assert.ok(e.source.startsWith('https://gtatown.com/')||(e.propertyReviewId&&e.relatedSources.some(r=>r.label==='Original map listing'&&r.url.startsWith('https://gtatown.com/'))),e.id+' missing provenance');
  }
  const externalIds=entries.map(e=>e.gtaTownEntityId).filter(Boolean);
  assert.equal(new Set(externalIds).size,externalIds.length,'Duplicate GTA Town source identity');
@@ -214,7 +240,9 @@ try{
     assert.ok(keys.includes(name)||view.omissions.some(x=>x.name===name),entry.id+' missing '+name);
     report.attributes++;
    }
-   for(const f of fields)assert.deepEqual(f.value,entry.attributes[f.name],entry.id+' modified '+f.name);
+   const storyProjection=entry.propertyStory?(spoilers?entry.propertyStory:{'Story details':'Enable spoilers to reveal mission names and story rewards.'}):{};
+   const expectedFields={...entry.attributes,...storyProjection};
+   for(const f of fields)assert.deepEqual(f.value,expectedFields[f.name],entry.id+' modified '+f.name);
    if(entry.spoiler&&!spoilers){
     assert.equal(view.subtitle,'');
     assert.ok(view.sections.every(s=>!s.paragraphs?.length&&!s.tags?.length&&s.mode!=='gallery'&&!s.meters.length),entry.id+' spoiler content');

@@ -32,7 +32,7 @@ const faq=[
 const Coverage = () => <section data-card="panel" className="coverage-section" data-testid="coverage-status"><div><span className="editorial-state-icon" aria-hidden="true"><FileSearch size={30}/></span><span className="editorial-kicker">ARCHIVE / COVERAGE</span><h2 data-testid="coverage-heading">Nothing on file yet.</h2></div><div><span className="coverage-status" data-testid="coverage-label">PENDING SOURCE CHECK</span><p data-testid="coverage-description">An empty catalogue is not evidence that the feature is missing from GTA VI.</p><p data-testid="coverage-policy">We do not fill gaps with data from other GTA games.</p><div><a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer" data-testid="coverage-official-source">Official GTA VI site <ArrowUpRight size={16}/></a><Link to="/guides/getting-started/source-guide" data-testid="coverage-source-policy">Sources and verification <ArrowRight size={16}/></Link></div></div></section>;
 
 // The unfiltered canonical catalogue includes every mapped taxonomy, without cloning records.
-const custom=new Set(['map','progress','radio','guides/fits','compare','weapons/compare','trophies','guides/cheats']);
+const custom=new Set(['map','progress','properties','radio','guides/fits','compare','weapons/compare','trophies','guides/cheats']);
 const canonicalItems=new Map();
 function collectionItems(section,path){
  if(!path||custom.has(section.id))return entriesFor(section.id);

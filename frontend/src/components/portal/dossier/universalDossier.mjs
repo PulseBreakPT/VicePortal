@@ -17,7 +17,7 @@ export const schemas={
  Region:[S('Geography','Area|Region|District|Category|Type|Geography|Climate'),S('Points of Interest','Points of Interest|Landmarks|Place tags'),S('Activities','Activities|Services'),S('Accessibility','Accessibility|Access|Transport')],
  Location:[S('Geography','Area|Region|District|City|Location|Place type|Type|Category'),S('Map Reference','X|Y|Z|Map x|Map y|Map z|Latitude|Longitude|Coordinates|Open GTA 6 Map position|GTADB position (source units)|Coordinate system|GTADB landmark ID'),S('Points of Interest','Place tags|Landmarks|Real-life reference'),S('Activities & Services','Activities|Service|Services|Features'),S('Accessibility','Accessibility|Access|Requirements')],
  Animal:[S('Species','Species|Type|Category|Scientific name'),S('Habitat','Habitat|Location|Region|Area'),S('Behavior','Behavior|Behaviour|Diet'),S('Interactions','Interactions|Gameplay|Activities')],
- Property:[S('Property Profile','Type|Category|Owner|Features'),S('Location','Location|Area|Region|District|Address'),S('Pricing','Price|Cost|Rent'),S('Acquisition','Acquisition|Availability|Requirements|Unlock')],
+ Property:[S('Property Profile','Type|Category|Property style|Owner|Features|Vehicle capacity|Parked vehicle'),S('Location','Location|Area|Region|District|Address'),S('Pricing','Price|Cost|Rent|Story mode price'),S('Acquisition','Acquisition|Availability|Requirements|Unlock|Eligibility|Little Boxes|Story mission|Unlock details|Chapter|Reward vehicle|Laptop answer|Garage code|Residents|Room|Story context|Additional features|Story details')],
  'Radio station':[S('Station Profile','Genre|Station type|Type|Category|Frequency|Format|Hosts|Host|Catalogued recordings'),S('Tracklist','Tracklist|Tracks|Songs')],
  Business:[S('Company Profile','Company|Industry|Type|Category|Brand|Owner'),S('Services','Service|Services|Products|Features'),S('Locations','Location|Locations|Region|Area|Address')],
  Collectible:[S('Collection Profile','Set|Set name|Collection|Collectible set|Type|Category|Number|Pin number|Ordinal|Index'),S('Locations','Location|Area|Region|District|X|Y|Z|Coordinates|Latitude|Longitude|Map x|Map y'),S('Requirements','Requirements|Unlock|Availability'),S('Rewards','Rewards|Reward|Payout')],
@@ -76,7 +76,8 @@ export function buildDossier(item,spoilers=false){
  const locked=Boolean(item.spoiler&&!spoilers);
  const sections=[],facts=[],omissions=[],sourceFacts=[],stats=[];
  const schema=enhancedSchema(item.kind,schemas[item.kind]);
- const raw=Object.entries(item.attributes||{}).filter(([,v])=>known(v));
+ const propertyStory=item.kind==='Property'&&item.propertyStory?(spoilers?item.propertyStory:{'Story details':'Enable spoilers to reveal mission names and story rewards.'}):{};
+ const raw=Object.entries({...item.attributes,...propertyStory}).filter(([,v])=>known(v));
  const included=[];
  const hide=(name,reason)=>omissions.push({name,reason});
  for(const [name,value] of raw){
