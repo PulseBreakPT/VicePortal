@@ -41,11 +41,11 @@ function collectionItems(section,path){
  return canonicalItems.get(path);
 }
 export default function SectionPage({section,atlas,canonicalPath}) {
-  if(cheatRoute(section.id))return <><Breadcrumbs section={section}/><CheatsPage section={section} items={entriesFor('guides/cheats').filter(e=>inlineSection(e)==='guides/cheats')} atlas={atlas}/></>;
+  if(cheatRoute(section.id))return <><Breadcrumbs section={section}/><Subsections section={section}/><CheatsPage section={section} items={entriesFor('guides/cheats').filter(e=>inlineSection(e)==='guides/cheats')} atlas={atlas}/></>;
   const items=collectionItems(section,canonicalPath);
-  if(section.id==='trophies')return <><Breadcrumbs section={section}/><TrophiesPage items={items} atlas={atlas}/></>;
+  if(section.id==='trophies')return <><Breadcrumbs section={section}/><Subsections section={section}/><TrophiesPage items={items} atlas={atlas}/></>;
   if(section.id==='radio')return <><Breadcrumbs section={section}/><RadioDirectory items={items} atlas={atlas}/></>;
-  if(section.id==='guides/fits')return <><Breadcrumbs section={section}/><PageHero section={section} eyebrow="VICE FITS / LEONIDA STYLE" compact/><ViceFitsPage atlas={atlas}/></>;
+  if(section.id==='guides/fits')return <><Breadcrumbs section={section}/><PageHero section={section} eyebrow="VICE FITS / LEONIDA STYLE" compact/><Subsections section={section}/><ViceFitsPage atlas={atlas}/></>;
   const progress=['progress','progress/checklist','saved'].includes(section.id);
   const compare=['compare','weapons/compare'].includes(section.id);
   const presentation=cataloguePresentation(section);

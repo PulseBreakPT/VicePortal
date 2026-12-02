@@ -103,6 +103,14 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await page.keyboard.press('Escape');
     }
     if(['collectibles','challenges','missions','archive-gameplay','archive-collections-1010-murals'].includes(name)){const result=page.getByTestId('catalog-results');assert.equal(await result.getAttribute('data-catalogue-mode'),'list');assert.equal(await result.locator('img').count(),0);assert.ok(await result.locator('.adaptive-list-row,.inline-record').count()>0);assert.equal(await page.getByTestId('page-hero').count(),0);}
+    if(name==='missions'){
+     const rows=page.getByTestId('catalog-results').locator('[data-record-kind="Mission"]');
+     assert.ok(await rows.count()>0,'Mission list displays records');
+     await rows.first().locator('h3').click();
+     assert.equal(new URL(page.url()).pathname.replace(/\/+$/,''),'/VicePortal/missions','Mission title stays on the list');
+     assert.equal(await rows.locator('a,button,summary,[tabindex]').count(),0,'Mission records cannot open or expand');
+     assert.equal(await page.getByRole('group',{name:'Collection layout'}).count(),0,'Mission list cannot be changed into links');
+    }
     if(name==='trophies'){
       const index=page.getByTestId('trophies-index'),rows=index.getByTestId('trophy-row');
       assert.equal(await rows.count(),55,'all trophy records');assert.equal(await index.locator('select').count(),0,'site-only filters');

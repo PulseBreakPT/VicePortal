@@ -7,6 +7,7 @@ import { sectionById } from '../data/sections';
 import { navigationGroups,navigationTitle } from '../data/canonicalNavigation.mjs';
 import { entries } from '../data/portal';
 import { pauseDestinations } from './pauseNav.mjs';
+import { TownMasthead } from './TownMasthead';
 import '../RockstarNavigation.css';
 
 
@@ -52,15 +53,13 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   const afterClose=event=>{
     event.preventDefault();
     if(pendingSearch.current){pendingSearch.current=false;open({type:'search'});return;}
-    const target=window.scrollY>40&&!window.matchMedia('(max-width:760px)').matches?moreButtonRef.current:headerTrigger.current;
+    const target=headerTrigger.current;
     target?.focus({preventScroll:true});
   };
   return <>
     <header className={`town-header vice-rs-header ${scrolled?'is-stuck':''} ${pathname!=='/'?'portal-header':''}`} data-testid="site-header">
       <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">Vice Atlas</span></Link>
-      <nav className="vp-masthead-nav" aria-label="Primary navigation" data-testid="masthead-navigation">
-        {pauseDestinations.slice(0,5).map(({label,path})=><Link key={path} to={path} aria-current={currentTab===path?'page':undefined}>{label}</Link>)}
-      </nav>
+      <TownMasthead activePath={currentTab}/>
       <div className="town-header-actions">
         <button type="button" className="vice-rs-spoilers" aria-label="Toggle story spoilers" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={19}/>:<EyeOff size={19}/>}<span>Spoilers {spoilers?'on':'off'}</span></button>
         <button type="button" className="vice-rs-search" data-testid="open-search" aria-label="Search Vice Atlas" onClick={()=>open({type:'search'})}><Search size={20}/></button>

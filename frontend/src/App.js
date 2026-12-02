@@ -64,6 +64,7 @@ import './SearchEditorial.css';
 import './UniversalDesignSystem.css';
 import './PauseDesign.css';
 import './TownInterior.css';
+import './TownResponsive.css';
 
 function AtlasApp() {
   const atlas = useAtlas();

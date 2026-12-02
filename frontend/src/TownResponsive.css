@@ -1,0 +1,121 @@
+/* GTA Town-inspired masthead and navigation rails, with Vice Atlas content. */
+.atlas-app{--vp-header-height:66px;--vp-nav-bottom:calc(78px + env(safe-area-inset-bottom))}
+html:has(.vp-masthead-dropdown){scroll-padding-top:82px}
+.atlas-app .vp-masthead-nav.vp-masthead-dropdown{gap:clamp(4px,1vw,18px)}
+.vp-masthead-dropdown>button{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  padding-inline:clamp(10px,1.05vw,16px);border-radius:999px;white-space:nowrap;
+  color:var(--vp-text);font:inherit;
+}
+.vp-masthead-dropdown>button:is(:hover,[aria-expanded=true]){background:#ffffff16;color:var(--vp-pink)}
+.vp-masthead-dropdown>button[data-selected=true]:not([aria-expanded=true]){background:#fff;color:#131425}
+.vp-masthead-panel{
+  position:absolute;z-index:40;top:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,1.25fr);gap:10px;
+  width:min(660px,calc(100vw - 32px));padding:10px;border:1px solid #ffffff24;
+  border-radius:18px;background:#161729;box-shadow:0 16px 54px #000b;
+}
+.vp-masthead-feature{min-width:0;min-height:215px;position:relative;overflow:hidden;border-radius:12px;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:17px}
+.vp-masthead-feature img,.vp-masthead-feature::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.vp-masthead-feature::before{content:'';background:linear-gradient(0deg,#101121 6%,#10112172 56%,transparent);z-index:-1}
+.vp-masthead-feature strong,.vp-masthead-feature small{display:block;color:var(--vp-paper)}
+.vp-masthead-feature strong{font:800 39px/.96 'Vice Display','Barlow Condensed',sans-serif;text-transform:uppercase}
+.vp-masthead-feature small{margin-top:5px;font:500 13px/1.35 'Plus Jakarta Sans',sans-serif}
+.vp-masthead-feature>svg{flex:none;color:var(--vp-pink)}
+.vp-masthead-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;padding:4px;list-style:none}
+.vp-masthead-links li{min-width:0}
+.vp-masthead-links a{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:100%;padding:11px;border-radius:10px;background:#202139;color:var(--vp-text);white-space:normal;font-size:13px;overflow-wrap:anywhere}
+.vp-masthead-links a:hover,.vp-masthead-links a:focus-visible{background:#353452;color:var(--vp-pink)}
+.vp-masthead-links a svg{flex:none}
+.atlas-app .vp-section-tabs{
+  display:flex;gap:6px;max-width:1160px;margin:0 auto 20px;
+  padding:0 clamp(16px,2.1vw,27px);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;
+  scroll-padding-inline:16px;border-bottom:1px solid #fff2;
+}
+.vp-section-tabs>a{
+  flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;
+  color:var(--vp-muted);border-bottom:2px solid transparent;font-size:13px;white-space:nowrap;
+}
+.vp-section-tabs>a:is(:hover,:focus-visible,[aria-current=page]){color:var(--vp-paper);border-color:var(--vp-pink)}
+.atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .portal-grid.adaptive-hybrid{
+  grid-template-columns:minmax(0,1fr);gap:0;
+}
+.atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .adaptive-hybrid-row{
+  min-height:72px;align-items:center;padding:11px 8px;gap:14px;
+}
+.atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .adaptive-hybrid-row .adaptive-row-copy{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:clamp(12px,3vw,56px);align-items:center;
+}
+.atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .adaptive-hybrid-row .adaptive-row-title h3{
+  font:700 clamp(16px,1.7vw,22px)/1.2 'Plus Jakarta Sans',system-ui,sans-serif;
+}
+.atlas-app.va-architecture .adaptive-hybrid-row .adaptive-row-copy>p{grid-area:2/1;margin:4px 0 0}
+.atlas-app.va-architecture .adaptive-hybrid-row .adaptive-row-title{grid-area:1/1}
+.atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .adaptive-hybrid-row .adaptive-row-facts{
+  grid-area:1/2/3/3;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:0;padding-left:13px;border-left:1px solid #fff2;
+}
+.atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .adaptive-hybrid-row .adaptive-row-media{width:62px;flex-basis:62px}
+@media(min-width:981px){
+  .atlas-app .town-header.vice-rs-header.is-stuck,.atlas-app.portal-mode .town-header.vice-rs-header.portal-header.is-stuck{
+    opacity:1;visibility:visible;transform:none;pointer-events:auto;
+    height:var(--vp-header-height);background:#111222f2;backdrop-filter:blur(14px);
+  }
+  .atlas-app .town-floating-nav{display:none}
+}
+@media(max-width:980px){
+  .atlas-app .vp-masthead-nav.vp-masthead-dropdown{display:none}
+  .atlas-app .town-header.vice-rs-header.is-stuck,.atlas-app.portal-mode .town-header.vice-rs-header.portal-header.is-stuck{
+    opacity:1;visibility:visible;transform:none;pointer-events:auto;height:var(--vp-header-height);background:#111222f2;backdrop-filter:blur(14px);
+  }
+  .atlas-app .town-floating-nav:not(.vp-menu-is-open){opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .atlas-app .town-floating-nav .town-bottom-bar{grid-template-columns:repeat(5,minmax(0,1fr));border-radius:999px;background:#242541f6;padding:6px 9px}
+  .atlas-app .vp-bottom-more{display:none}
+  .atlas-app:not(.va-fullscreen-map-root)>footer{padding-bottom:var(--vp-nav-bottom)}
+}
+@media(max-width:700px){
+  .atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .adaptive-hybrid-row .adaptive-row-copy{display:block}
+  .atlas-app.va-architecture .adaptive-catalogue:is(.catalogue-vehicles,.catalogue-weapons) .adaptive-hybrid-row .adaptive-row-facts{
+    border-left:0;padding-left:0;margin-top:8px;
+  }
+  .atlas-app .vp-section-tabs{margin-bottom:14px;gap:0}
+  .vp-section-tabs>a{font-size:12px;padding-inline:10px}
+  .atlas-app.va-architecture .catalogue-toolbar{min-width:0}
+  .atlas-app.va-architecture .catalogue-toolbar :is(input,button){min-height:44px}
+  .atlas-app.va-architecture .record-section-nav{scroll-padding-inline:12px}
+}
+@media(max-height:500px) and (max-width:980px){
+  .atlas-app .town-floating-nav .town-bottom-bar{padding-block:3px}
+  .atlas-app .town-floating-nav .town-bottom-item{min-height:39px}
+}
+@media(forced-colors:active){
+  .vp-masthead-panel,.vp-masthead-dropdown>button,.vp-section-tabs>a{border:1px solid ButtonText}
+}
+.vp-dossier-disclosure{margin-block:20px;min-width:0;border:1px solid #fff3;border-radius:14px;background:#17182b}
+.vp-dossier-disclosure summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(13px,3vw,23px);color:var(--vp-paper);cursor:pointer}
+.vp-dossier-disclosure summary::-webkit-details-marker{display:none}
+.vp-dossier-disclosure summary strong{font:800 clamp(24px,3vw,34px)/1 'Vice Display','Barlow Condensed',sans-serif;display:block}
+.vp-dossier-disclosure summary small{color:var(--vp-muted);font-size:12px;display:block;margin-top:4px}
+.vp-dossier-disclosure summary>svg{flex:none;color:var(--vp-pink)}
+.vp-dossier-disclosure[open] summary>svg{transform:rotate(180deg)}
+.vp-dossier-disclosure>div{padding-inline:clamp(10px,2.4vw,25px);border-top:1px solid #fff2}
+.vp-dossier-disclosure :is(section,summary){scroll-margin-top:16px}
+.vp-masthead-panel::after{content:'';position:absolute;inset:auto 0 100%;height:11px}
+.vp-section-collapse{display:none}
+@media(max-width:760px){
+ .atlas-app .vp-section-switcher .vp-section-tabs{display:none}
+ .vp-section-collapse{display:block;margin:0 clamp(16px,4vw,25px) 18px;border:1px solid #fff2;border-radius:12px;background:#23243b}
+ .vp-section-collapse summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:8px;padding:8px 11px;color:var(--vp-paper);cursor:pointer}
+ .vp-section-collapse summary::-webkit-details-marker{display:none}
+ .vp-section-collapse summary strong{min-width:0;overflow-wrap:anywhere;font-size:13px}
+ .vp-section-collapse summary span{margin-left:auto;color:var(--vp-muted);font-size:11px;text-align:right}
+ .vp-section-collapse summary svg{flex:none}
+ .vp-section-collapse[open] summary svg{transform:rotate(180deg)}
+ .vp-section-collapse nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px;border-top:1px solid #fff2}
+ .vp-section-collapse nav a{display:flex;align-items:center;min-height:44px;padding:8px;border-radius:8px;color:var(--vp-text);font-size:12px;overflow-wrap:anywhere}
+ .vp-section-collapse nav a:is(:hover,[aria-current=page]){background:#393a58;color:var(--vp-paper)}
+}
+@media(max-width:980px){
+ .atlas-app .town-floating-nav .town-bottom-item.nav-active{background:#fff;color:#131425}
+ .atlas-app .town-floating-nav .town-bottom-item.nav-active::before{display:none}
+ .atlas-app .town-floating-nav .town-bottom-item.nav-active>svg{color:#131425}
+}

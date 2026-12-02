@@ -1,4 +1,4 @@
-// Factual unlock conditions and source-listed inputs: GTA Town community reference.
+// Effect summaries paraphrase the source-backed creator data. Unlocks and source-listed inputs are retained.
 // Other sequences are reported in the earlier research list and remain unverified.
 export const cheatGroups=[
   {
@@ -8,6 +8,7 @@ export const cheatGroups=[
       {
         "id": "money-250000",
         "name": "$250,000",
+        "effect": "Credits $250,000 to your cash balance for the session; reloading discards it.",
         "requirement": "Make $250,000 from fenced goods",
         "code": "↑→↓←↑←↓→",
         "status": "source-listed",
@@ -17,6 +18,7 @@ export const cheatGroups=[
       {
         "id": "drunk",
         "name": "Drunk",
+        "effect": "Immediately applies the drunk state to both you and your partner.",
         "requirement": "Spend $2,500 on alcohol",
         "code": "↑←→↑↑←→↑←→",
         "status": "source-listed",
@@ -25,6 +27,7 @@ export const cheatGroups=[
       {
         "id": "raise-heat-level",
         "name": "Raise Heat Level",
+        "effect": "Increases police heat across Leonida, not just your personal wanted level.",
         "requirement": "Lose a 3-star wanted level 25 times",
         "code": "←↓→↓↑↓↑",
         "status": "source-listed",
@@ -33,6 +36,7 @@ export const cheatGroups=[
       {
         "id": "raise-wanted-level",
         "name": "Raise Wanted Level",
+        "effect": "Increases your current wanted level.",
         "requirement": "Lose a 3-star wanted level 50 times",
         "code": "←↓→↓↑→↑",
         "status": "source-listed",
@@ -41,15 +45,17 @@ export const cheatGroups=[
       {
         "id": "unlimited-focus",
         "name": "Unlimited Focus",
+        "effect": "Stops the Focus meter from draining.",
         "requirement": "After finishing the story",
         "code": "↓↑↑↓↑↓↑↓↑→",
         "status": "source-listed",
         "source": "https://gtatown.com/cheats/unlimited-focus",
-        "note": "GTA Town lists story completion; other guides also report 100 enemy headshots."
+        "note": "Some community reports also list 100 enemy headshots; check the in-game requirement."
       },
       {
         "id": "no-fall-damage",
         "name": "No Fall Damage",
+        "effect": "Prevents your character from taking damage from falls.",
         "requirement": "Survive a freefall from 12 meters 20 times",
         "code": "↓↑↑↑↑↑↑↑↓",
         "status": "reported",
@@ -58,6 +64,7 @@ export const cheatGroups=[
       {
         "id": "parachute",
         "name": "Parachute",
+        "effect": "Adds a parachute to your equipment.",
         "requirement": "Complete 50 skydives or base jumps from 91.5 meters or higher",
         "code": "→↑←↑→↑←↑→",
         "status": "reported",
@@ -66,6 +73,7 @@ export const cheatGroups=[
       {
         "id": "body-armor",
         "name": "Body Armor",
+        "effect": "Adds body armour to your equipment.",
         "requirement": "Complete 100 workouts",
         "code": "↓↑←↑↑↑↑↑↓↓",
         "status": "source-listed",
@@ -74,6 +82,7 @@ export const cheatGroups=[
       {
         "id": "repair-vehicle",
         "name": "Repair Vehicle",
+        "effect": "Restores the vehicle you are currently occupying to full condition.",
         "requirement": "Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club, and Boone Speedway",
         "code": "→↓↓→↓→→↓",
         "status": "reported",
@@ -82,6 +91,7 @@ export const cheatGroups=[
       {
         "id": "unlimited-nitrous",
         "name": "Unlimited Nitrous",
+        "effect": "Prevents both nitrous and fuel from running out.",
         "requirement": "Complete 50 stunt jumps",
         "code": "→↓↓→↓→→←",
         "status": "reported",
@@ -96,6 +106,7 @@ export const cheatGroups=[
       {
         "id": "max-ammo",
         "name": "Max Ammo",
+        "effect": "Refills ammunition for the weapons you currently carry.",
         "requirement": "Win 25 bronze medals or higher at shooting ranges",
         "code": "↓↑→↓←←↑↑↓←",
         "status": "source-listed",
@@ -105,6 +116,7 @@ export const cheatGroups=[
       {
         "id": "infinite-ammo",
         "name": "Infinite Ammo",
+        "effect": "Lets you keep firing without exhausting your ammunition supply.",
         "requirement": "Win 25 silver medals or higher at shooting ranges",
         "code": "↓↑→↓←←↑↓↓↓",
         "status": "source-listed",
@@ -113,6 +125,7 @@ export const cheatGroups=[
       {
         "id": "no-reload",
         "name": "No Reload",
+        "effect": "Removes reloads and gives you unlimited ammunition.",
         "requirement": "Win 25 gold medals at shooting ranges",
         "code": "↓↑→↓←←↑↓↓↑",
         "status": "source-listed",
@@ -121,6 +134,7 @@ export const cheatGroups=[
       {
         "id": "all-explosive-weapons",
         "name": "All Explosive Weapons",
+        "effect": "Adds the explosive weapons to your loadout and fills their ammunition.",
         "requirement": "Throw 100 grenades",
         "code": "→↑←↑→↑←↑←",
         "status": "reported",
@@ -130,6 +144,7 @@ export const cheatGroups=[
       {
         "id": "incendiary-ammo",
         "name": "Incendiary Ammo",
+        "effect": "Makes fired rounds ignite the targets they hit.",
         "requirement": "Burn 100 enemies with fire damage",
         "code": "↓↑→↓←↓↑→↓↓",
         "status": "reported",
@@ -138,6 +153,7 @@ export const cheatGroups=[
       {
         "id": "exploding-bottles",
         "name": "Exploding Bottles",
+        "effect": "Makes bottles in the environment detonate when damaged.",
         "requirement": "Throw 100 molotovs",
         "code": "↓↑←←→↓↓↑←",
         "status": "reported",
@@ -146,6 +162,7 @@ export const cheatGroups=[
       {
         "id": "explosive-shotgun",
         "name": "Explosive Shotgun",
+        "effect": "Adds a Mason & Keen Shortstraw that fires explosive shells.",
         "requirement": "Hit 100 enemies with explosive damage",
         "code": "↓↑→↓←↓↑→↓←",
         "status": "reported",
@@ -154,6 +171,7 @@ export const cheatGroups=[
       {
         "id": "hauners-h-at",
         "name": "Hauners H-AT",
+        "effect": "Adds the Hauners H-AT launcher to your equipment.",
         "requirement": "Blow up 100 vehicles",
         "code": "→↑←↑→↑←↑↑",
         "status": "reported",
@@ -162,15 +180,17 @@ export const cheatGroups=[
       {
         "id": "attack-force",
         "name": "Attack Force",
+        "effect": "Makes gunfire and melee hits knock targets into the air.",
         "requirement": "After finishing the story",
         "code": "↓↑←←→↓↓↑↓",
         "status": "source-listed",
         "source": "https://gtatown.com/cheats/attack-force",
-        "note": "GTA Town lists story completion; other guides report 100 melee takedowns."
+        "note": "Some community reports also list 100 melee takedowns; check the in-game requirement."
       },
       {
         "id": "exploding-balls",
         "name": "Exploding Balls",
+        "effect": "Makes sports balls detonate when they strike a surface.",
         "requirement": "Hit 20 enemies with explosive damage",
         "code": "↓↑←←→↓↓↑→",
         "status": "source-listed",
@@ -179,6 +199,7 @@ export const cheatGroups=[
       {
         "id": "vehicle-force",
         "name": "Vehicle Force",
+        "effect": "Throws people into the air when you hit them with a vehicle.",
         "requirement": "Kill 25 enemies with a vehicle",
         "code": "↓↑←←→↓←↑↓",
         "status": "source-listed",
@@ -193,6 +214,7 @@ export const cheatGroups=[
       {
         "id": "spawn-interstate-ambulance",
         "name": "Interstate Ambulance",
+        "effect": "Makes the Interstate Ambulance appear near your character.",
         "requirement": "Discover the Interstate Ambulance in the Progress menu",
         "code": "←↑→↓←→→→",
         "status": "reported",
@@ -201,6 +223,7 @@ export const cheatGroups=[
       {
         "id": "spawn-airboat-09",
         "name": "Airboat 09",
+        "effect": "Makes the Airboat 09 appear near your character.",
         "requirement": "Complete 5 survival challenges",
         "code": "←↑→↓←↓↑→",
         "status": "reported",
@@ -209,6 +232,7 @@ export const cheatGroups=[
       {
         "id": "spawn-bravado-banshee",
         "name": "Bravado Banshee",
+        "effect": "Makes the Bravado Banshee appear near your character.",
         "requirement": "Complete all combat challenges",
         "code": "←↑→↓←→↑←",
         "status": "reported",
@@ -217,6 +241,7 @@ export const cheatGroups=[
       {
         "id": "spawn-tuff-bmx",
         "name": "Tuff BMX",
+        "effect": "Makes the Tuff BMX appear near your character.",
         "requirement": "Complete 5 fitness challenges",
         "code": "←↑→↓←←↑→",
         "status": "reported",
@@ -225,6 +250,7 @@ export const cheatGroups=[
       {
         "id": "spawn-maibatsu-boomazoom",
         "name": "Maibatsu Boomazoom",
+        "effect": "Makes the Maibatsu Boomazoom appear near your character.",
         "requirement": "Complete 5 shopping challenges",
         "code": "←↑→↓←←↑←",
         "status": "source-listed",
@@ -233,6 +259,7 @@ export const cheatGroups=[
       {
         "id": "spawn-nagasaki-carbon-rs",
         "name": "Nagasaki Carbon RS",
+        "effect": "Makes the Nagasaki Carbon RS appear near your character.",
         "requirement": "Complete all exploration challenges",
         "code": "←↑→↓←←↑↑",
         "status": "reported",
@@ -241,6 +268,7 @@ export const cheatGroups=[
       {
         "id": "spawn-65-vapid-dominator",
         "name": "'65 Vapid Dominator",
+        "effect": "Makes the '65 Vapid Dominator appear near your character.",
         "requirement": "Complete all fitness challenges",
         "code": "←↑→↓←→←→",
         "status": "reported",
@@ -249,6 +277,7 @@ export const cheatGroups=[
       {
         "id": "spawn-progen-emerus",
         "name": "Progen Emerus",
+        "effect": "Makes the Progen Emerus appear near your character.",
         "requirement": "Complete all vehicle challenges",
         "code": "←↑→↓←→↑→",
         "status": "reported",
@@ -257,6 +286,7 @@ export const cheatGroups=[
       {
         "id": "spawn-inflatable-flamingo",
         "name": "Inflatable Flamingo",
+        "effect": "Makes the Inflatable Flamingo appear near your character.",
         "requirement": "Destroy 50 cocaine flamingos",
         "code": "←↑→↓←↓↑↓",
         "status": "reported",
@@ -265,6 +295,7 @@ export const cheatGroups=[
       {
         "id": "spawn-mtl-pumper",
         "name": "MTL Pumper",
+        "effect": "Makes the MTL Pumper appear near your character.",
         "requirement": "Discover the MTL Pumper in the Progress menu",
         "code": "←↑→↓←→→↑",
         "status": "source-listed",
@@ -273,6 +304,7 @@ export const cheatGroups=[
       {
         "id": "spawn-vapid-stanier-g2-taxi",
         "name": "Vapid Stanier G2 Taxi",
+        "effect": "Makes the Vapid Stanier G2 Taxi appear near your character.",
         "requirement": "Complete 5 sports challenges",
         "code": "←↑→↓←→→←",
         "status": "reported",
@@ -281,6 +313,7 @@ export const cheatGroups=[
       {
         "id": "spawn-hauners-p-996-lazer",
         "name": "Hauners P-996 Lazer",
+        "effect": "Makes the Hauners P-996 Lazer appear near your character.",
         "requirement": "Complete all challenges",
         "code": "←↑→↓←↑↑↓",
         "status": "reported",
@@ -289,6 +322,7 @@ export const cheatGroups=[
       {
         "id": "spawn-hvy-bulldozer",
         "name": "HVY Bulldozer",
+        "effect": "Makes the HVY Bulldozer appear near your character.",
         "requirement": "Discover the HVY Bulldozer in the Progress menu",
         "code": "←↑→↓←→→↓",
         "status": "source-listed",
@@ -297,6 +331,7 @@ export const cheatGroups=[
       {
         "id": "spawn-lapwing-mallard",
         "name": "Lapwing Mallard",
+        "effect": "Makes the Lapwing Mallard appear near your character.",
         "requirement": "Complete 5 vehicle challenges",
         "code": "←↑→↓←↑↑↑",
         "status": "reported",
@@ -305,6 +340,7 @@ export const cheatGroups=[
       {
         "id": "spawn-brimstone-golfer",
         "name": "Brimstone Golfer",
+        "effect": "Makes the Brimstone Golfer appear near your character.",
         "requirement": "Complete all sports challenges",
         "code": "←↑→↓←→↑↓",
         "status": "reported",
@@ -313,6 +349,7 @@ export const cheatGroups=[
       {
         "id": "spawn-hauners-rhino-tank",
         "name": "Hauners Rhino Tank",
+        "effect": "Makes the Hauners Rhino Tank appear near your character.",
         "requirement": "Complete all survival challenges",
         "code": "←↑→↓←→←↑",
         "status": "reported",
@@ -321,6 +358,7 @@ export const cheatGroups=[
       {
         "id": "spawn-maibatsu-sanchez",
         "name": "Maibatsu Sanchez",
+        "effect": "Makes the Maibatsu Sanchez appear near your character.",
         "requirement": "Complete 5 criminal challenges",
         "code": "←↑→↓←←→↑",
         "status": "reported",
@@ -329,6 +367,7 @@ export const cheatGroups=[
       {
         "id": "spawn-nagasaki-sea-sparrow",
         "name": "Nagasaki Sea Sparrow",
+        "effect": "Makes the Nagasaki Sea Sparrow appear near your character.",
         "requirement": "Complete 5 exploration challenges",
         "code": "←↑→↓←↑↑→",
         "status": "reported",
@@ -337,6 +376,7 @@ export const cheatGroups=[
       {
         "id": "spawn-speeder-700-gt",
         "name": "Speeder 700 GT",
+        "effect": "Makes the Speeder 700 GT appear near your character.",
         "requirement": "Complete 5 combat challenges",
         "code": "←↑→↓←↓↑↑",
         "status": "reported",
@@ -345,6 +385,7 @@ export const cheatGroups=[
       {
         "id": "spawn-truffade-thrax",
         "name": "Truffade Thrax",
+        "effect": "Makes the Truffade Thrax appear near your character.",
         "requirement": "Complete all shopping challenges",
         "code": "←↑→↓←→↑↑",
         "status": "reported",
@@ -353,6 +394,7 @@ export const cheatGroups=[
       {
         "id": "spawn-western-zombie-bobber",
         "name": "Western Zombie Bobber",
+        "effect": "Makes the Western Zombie Bobber appear near your character.",
         "requirement": "Complete all criminal challenges",
         "code": "←↑→↓←←↑↓",
         "status": "reported",
@@ -367,6 +409,7 @@ export const cheatGroups=[
       {
         "id": "move-time-forward",
         "name": "Move Time Forward",
+        "effect": "Advances the in-game clock.",
         "requirement": "Find 10 collectible watches",
         "code": "↓→↑↓→↑↑",
         "status": "reported",
@@ -375,6 +418,7 @@ export const cheatGroups=[
       {
         "id": "pause-time-of-day",
         "name": "Pause Time of Day",
+        "effect": "Stops the in-game clock from progressing, holding the current time of day.",
         "requirement": "Find 20 collectible watches",
         "code": "↓→↑↓→↑←",
         "status": "reported",
@@ -383,6 +427,7 @@ export const cheatGroups=[
       {
         "id": "cycle-weather",
         "name": "Cycle Weather",
+        "effect": "Advances the weather to the next preset.",
         "requirement": "Reveal the entire map",
         "code": "↓→↑↓→↑→",
         "status": "source-listed",
@@ -398,6 +443,7 @@ export const cheatGroups=[
       {
         "id": "filter-golden-hour",
         "name": "Golden Hour",
+        "effect": "Adds a warm golden colour grade and widescreen framing.",
         "requirement": "Spend 4 hours holding hands",
         "code": "↓↓↑→→↑←←↑↑",
         "status": "reported",
@@ -406,6 +452,7 @@ export const cheatGroups=[
       {
         "id": "filter-powdered-sugar",
         "name": "Powdered Sugar",
+        "effect": "Washes the scene in white with glittering highlights.",
         "requirement": "Scan all space debris with WAiNK",
         "code": "↓↓↑→→↑←←↑→",
         "status": "reported",
@@ -414,6 +461,7 @@ export const cheatGroups=[
       {
         "id": "filter-pinhole",
         "name": "Pinhole",
+        "effect": "Gives the image the look of a pinhole-camera shot.",
         "requirement": "Clear 25 gang operations with your partner",
         "code": "↓↓↑→→↑←←↑↓",
         "status": "reported",
@@ -422,6 +470,7 @@ export const cheatGroups=[
       {
         "id": "filter-neon-jungle",
         "name": "Neon Jungle",
+        "effect": "Makes bright neon accents stand out across the scene.",
         "requirement": "Discover all 16 Girlypop Vehicles",
         "code": "↓↓↑→→↑←←↑←",
         "status": "reported",
@@ -430,6 +479,7 @@ export const cheatGroups=[
       {
         "id": "filter-yesteryear",
         "name": "Yesteryear",
+        "effect": "Makes the game look like an old black-and-white tube television.",
         "requirement": "Discover the Ridgway",
         "code": "↓↓↑→→↑←←→↑",
         "status": "reported",
@@ -438,6 +488,7 @@ export const cheatGroups=[
       {
         "id": "filter-cataclysm",
         "name": "Cataclysm",
+        "effect": "Covers the scene in dense, dark smoke.",
         "requirement": "Discover Martha's Vamos in the Progress menu",
         "code": "↓↓↑→→↑←←→→",
         "status": "source-listed",
@@ -446,6 +497,7 @@ export const cheatGroups=[
       {
         "id": "filter-videotape",
         "name": "Videotape",
+        "effect": "Makes the image look like footage playing from a VHS cassette.",
         "requirement": "Complete 50 activities with your partner",
         "code": "↓↓↑→→↑←←→↓",
         "status": "source-listed",
@@ -455,6 +507,7 @@ export const cheatGroups=[
       {
         "id": "filter-dark-mirror",
         "name": "Dark Mirror",
+        "effect": "Turns the image upside down and reduces its brightness.",
         "requirement": "Make $500,000 selling vehicles",
         "code": "↓↓↑→→↑←←→←",
         "status": "source-listed",
@@ -463,6 +516,7 @@ export const cheatGroups=[
       {
         "id": "filter-migraine",
         "name": "Migraine",
+        "effect": "Blurs and distorts the image.",
         "requirement": "Survive 6 minutes with a 6-star wanted level",
         "code": "↓↓↑→→↑←←↓↑",
         "status": "reported",
@@ -471,6 +525,7 @@ export const cheatGroups=[
       {
         "id": "filter-dollhouse",
         "name": "Dollhouse",
+        "effect": "Uses more vivid colours and narrows the visible frame.",
         "requirement": "Spend 8 hours with your partner",
         "code": "↓↓↑→→↑←←↓→",
         "status": "source-listed",
@@ -479,6 +534,7 @@ export const cheatGroups=[
       {
         "id": "filter-bubblegum",
         "name": "Bubblegum",
+        "effect": "Tints the scene purple and yellow and adds a sparkling effect.",
         "requirement": "Find all 24 collectible cards for the Vice City Flamingos",
         "code": "↓↓↑→→↑←←↓↓",
         "status": "reported",
@@ -487,6 +543,7 @@ export const cheatGroups=[
       {
         "id": "filter-fast-forward",
         "name": "Fast Forward",
+        "effect": "Adds motion blur and speeds up the movement of clouds.",
         "requirement": "Complete 50 meditations",
         "code": "↓↓↑→→↑←←↓←",
         "status": "reported",
@@ -495,6 +552,7 @@ export const cheatGroups=[
       {
         "id": "filter-fisheye",
         "name": "Fisheye",
+        "effect": "Curves the image like a fisheye lens.",
         "requirement": "Catch 100 fish",
         "code": "↓↓↑→→↑←←←↑",
         "status": "reported",
@@ -503,6 +561,7 @@ export const cheatGroups=[
       {
         "id": "filter-faded-glory",
         "name": "Faded Glory",
+        "effect": "Gives the image the appearance of an old colour tube television.",
         "requirement": "Rob 50 stores with your partner",
         "code": "↓↓↑→→↑←←←→",
         "status": "source-listed",
@@ -511,6 +570,7 @@ export const cheatGroups=[
       {
         "id": "filter-pixel-art",
         "name": "Pixel Art",
+        "effect": "Renders the game view with a retro, pixelated look.",
         "requirement": "Make $250,000 selling collectibles",
         "code": "↓↓↑→→↑←←←↓",
         "status": "reported",
@@ -519,6 +579,7 @@ export const cheatGroups=[
       {
         "id": "filter-hellscape",
         "name": "Hellscape",
+        "effect": "Adds a red-orange colour grade and heat distortion.",
         "requirement": "Steal 100 cop vehicles",
         "code": "↓↓↑→→↑←←←←",
         "status": "reported",

@@ -1,3 +1,4 @@
+import {TownSectionTabs} from '../TownMasthead';
 import { NeonCipher } from '../NeonCipher';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -42,6 +43,7 @@ export default function DetailPage({item,atlas}) {
   return <article data-dossier-layout={mode} data-adaptive-profile={view.profile.id} className={`dossier-v2 record-${mode} ${entryTheme?`${entryTheme.kind}-detail-theme`:''}`} data-entry-theme={entryTheme?.label} data-record-kind={item.kind} style={entryThemeStyle(item)} data-testid="dossier-page"><Breadcrumbs section={section} item={item}/>
     <div className={`va-dossier-opening ${['Vehicle','Weapon','Radio station'].includes(item.kind)&&!expanded?'va-technical-scene ':''}${['Character','Region'].includes(item.kind)&&!item.placeholderImage&&item.image&&!expanded?'va-profile-scene':''}`}><header className="record-heading"><div className="record-heading-copy"><div className="record-heading-kicker"><span data-testid="detail-kind">{typeLabel(item)}</span><span className={`record-status-label ${item.status==='Official source'?'is-official':''}`} data-testid="detail-status">{item.status}</span></div><h1 data-testid="detail-title"><NeonCipher value={item.title} block/></h1>{subtitle&&<p data-testid="detail-subtitle">{subtitle}</p>}</div><div className="record-heading-actions"><SaveButton item={item} saved={atlas.saved} toggleSave={atlas.toggleSave} prefix="detail-save" text compact/><button type="button" className="record-share" title="Copy page link" aria-label="Copy page link" onClick={share} data-testid="detail-share"><Share2 size={17}/></button></div></header>
     <div className={`record-stage ${expanded?'is-expanded':''}`} data-testid="detail-stage"><DossierMedia key={item.id} item={item} expanded={expanded} setExpanded={setExpanded} onDimensions={setDimensions}/><DossierMeta item={meta} section={section} atlas={atlas} task={task} dimensions={dimensions} profile={view.profile}/></div></div>
+    <TownSectionTabs parent={section.path}/>
     <DossierMapAction url={mapReference}/>
     <DossierContent item={item} atlas={atlas} view={view} related={related} connections={connections}/>
     <DossierConnections key={item.id} connections={connections}/>
