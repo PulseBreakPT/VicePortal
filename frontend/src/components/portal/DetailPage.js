@@ -1,5 +1,5 @@
 import { NeonCipher } from '../NeonCipher';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -15,7 +15,11 @@ import { DossierContent } from './dossier/DossierContent';
 import { DossierPager } from './dossier/DossierPager';
 import { buildDossier } from './dossier/universalDossier.mjs';
 import { entryThemeFor, entryThemeStyle } from '../../data/locationThemes';
+import {createConnectionIndex,dossierConnections,dossierMapReference} from './dossier/entityConnections.mjs';
+import {DossierConnections,DossierMapAction} from './dossier/DossierConnections';
 import './dossier/AdaptiveDossier.css';
+const connectionIndexes=new Map();
+function connectionIndex(spoilers){const key=Boolean(spoilers);if(!connectionIndexes.has(key))connectionIndexes.set(key,createConnectionIndex(entries.filter(e=>!hideSpoiler(e,key)),key));return connectionIndexes.get(key);}
 
 export default function DetailPage({item,atlas}) {
   const [expanded,setExpanded]=useState(false);
@@ -30,13 +34,17 @@ export default function DetailPage({item,atlas}) {
   const share=async()=>{try{await navigator.clipboard.writeText(new URL(window.location.pathname,window.location.origin).href);toast.success('Page link copied.');}catch{toast.error('Could not copy. You can share the page address instead.');}};
   const view=buildDossier(item,atlas.spoilers);
   const {subtitle}=view;
+  const connections=useMemo(()=>dossierConnections(item,buildDossier(item,atlas.spoilers),connectionIndex(atlas.spoilers)),[item,atlas.spoilers]);
+  const mapReference=dossierMapReference(item,view);
   const meta={...item,attributes:Object.fromEntries(view.facts.map(({name,value})=>[name,value])),description:'',paragraphs:view.sections.flatMap(s=>s.paragraphs||[])};
   const mode=item.kind==='Radio station'?'radio':item.kind==='Character'?'person':item.kind==='Weapon'?'weapon':item.kind==='Vehicle'?'object':['Image','Artwork'].includes(item.kind)?'gallery':item.kind==='Video'?'video':'landscape';
   const entryTheme=entryThemeFor(item);
   return <article data-dossier-layout={mode} data-adaptive-profile={view.profile.id} className={`dossier-v2 record-${mode} ${entryTheme?`${entryTheme.kind}-detail-theme`:''}`} data-entry-theme={entryTheme?.label} data-record-kind={item.kind} style={entryThemeStyle(item)} data-testid="dossier-page"><Breadcrumbs section={section} item={item}/>
     <div className={`va-dossier-opening ${['Vehicle','Weapon','Radio station'].includes(item.kind)&&!expanded?'va-technical-scene ':''}${['Character','Region'].includes(item.kind)&&!item.placeholderImage&&item.image&&!expanded?'va-profile-scene':''}`}><header className="record-heading"><div className="record-heading-copy"><div className="record-heading-kicker"><span data-testid="detail-kind">{typeLabel(item)}</span><span className={`record-status-label ${item.status==='Official source'?'is-official':''}`} data-testid="detail-status">{item.status}</span></div><h1 data-testid="detail-title"><NeonCipher value={item.title} block/></h1>{subtitle&&<p data-testid="detail-subtitle">{subtitle}</p>}</div><div className="record-heading-actions"><SaveButton item={item} saved={atlas.saved} toggleSave={atlas.toggleSave} prefix="detail-save" text compact/><button type="button" className="record-share" title="Copy page link" aria-label="Copy page link" onClick={share} data-testid="detail-share"><Share2 size={17}/></button></div></header>
     <div className={`record-stage ${expanded?'is-expanded':''}`} data-testid="detail-stage"><DossierMedia key={item.id} item={item} expanded={expanded} setExpanded={setExpanded} onDimensions={setDimensions}/><DossierMeta item={meta} section={section} atlas={atlas} task={task} dimensions={dimensions} profile={view.profile}/></div></div>
-    <DossierContent item={item} atlas={atlas} view={view} related={related}/>
+    <DossierMapAction url={mapReference}/>
+    <DossierContent item={item} atlas={atlas} view={view} related={related} connections={connections}/>
+    <DossierConnections key={item.id} connections={connections}/>
     {related.length>0&&<section id="record-related" className="record-related"><div className="record-related-heading"><div><span className="portal-kicker">{section.title}</span><h2 data-testid="detail-related-heading">{item.kind==='Weapon'?'Related weapons':item.kind==='Character'&&relationshipIds.length?'Connections and related profiles':'Connected files'}</h2></div><Link to={section.path} data-testid="detail-back-to-collection">Back to the collection<ArrowUpRight size={18}/></Link></div><div className="portal-grid">{related.map((entry,i)=><Reveal key={entry.id} delay={i*.05}><CatalogCard item={entry} atlas={atlas} prefix="related"/></Reveal>)}</div></section>}
     {peers.length<2&&!related.length&&<Link className="record-return" to={section.path} data-testid="detail-back-to-collection">Back to {section.title.toLowerCase()}<ArrowRight size={17}/></Link>}
     <DossierPager item={item} peers={peers} section={section}/>
