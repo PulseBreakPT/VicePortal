@@ -46,7 +46,7 @@ export function dossierConnections(item,view,index){
  const seen=new Set([item.id]),out=[];
  for(const hit of [...rows.flatMap(r=>index.match(r.name,r.value,item)),...(index.reverse.get(item.id)||[])]){
   if(seen.has(hit.entry.id))continue;seen.add(hit.entry.id);
-  out.push({id:hit.entry.id,title:hit.entry.title,kind:hit.entry.kind,label:hit.label,path:route(hit.entry)});
+  out.push({id:hit.entry.id,title:hit.entry.title,kind:hit.entry.kind,label:hit.label,path:route(hit.entry),image:hit.entry.placeholderImage?null:hit.entry.image});
  }
  return out;
 }
@@ -55,5 +55,24 @@ export function dossierMapReference(item,view){
  if(view.locked)return null;
  const links=[...view.sections.flatMap(s=>s.rows).filter(r=>/^(map url|map link)$/i.test(r.name)).map(r=>r.value),...(view.relatedSources||[]).map(s=>s.url)];
  for(const value of links){if(typeof value!=='string')continue;try{const u=new URL(value);if(u.protocol==='https:'&&u.hostname==='gtatown.com'&&u.pathname==='/map'&&u.searchParams.get('find'))return u.href;}catch{}}
+ return null;
+}
+
+// Preserve an exact marker where available. GTA Base's garage/safehouse views
+// are category filters, not individual pins, and are labelled accordingly.
+export function dossierMapLink(item,view){
+ if(view.locked)return null;
+ const exact=dossierMapReference(item,view);
+ if(exact)return {url:exact,provider:'GTA Town',scope:'record'};
+ if(item.kind!=='Property')return null;
+ const candidates=[item.source,...(view.relatedSources||[]).map(s=>s.url)];
+ for(const href of candidates){
+  try{
+   const url=new URL(href);
+   if(url.protocol==='https:'&&url.host==='www.gtabase.com'&&!url.username&&!url.password&&url.pathname==='/gta-6/map/'&&['garages','safehouses'].includes(url.searchParams.get('feature'))){
+    return {url:url.href,provider:'GTA Base',scope:'category'};
+   }
+  }catch{}
+ }
  return null;
 }

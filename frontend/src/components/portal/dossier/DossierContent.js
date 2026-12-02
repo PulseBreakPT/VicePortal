@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Download, Eye, Info, Link2 } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Download, Eye, Info, Link2, Activity, BookOpen, ClipboardList, MapPin, Music2, Users, Images, ShoppingBag } from 'lucide-react';
 import { sourceLabel } from '../../../data/sections';
 import { PerformanceMeter } from './PerformanceMeter';
 import { performanceScale } from './performanceModel.mjs';
+import { sectionDisplay } from './detailPresentation.mjs';
 import { fieldPresentation } from './adaptiveDossier.mjs';
 
+const chapterIcons={performance:Activity,overview:BookOpen,fields:ClipboardList,map:MapPin,tracklist:Music2,relationships:Users,media:Images,acquisition:ShoppingBag};
 const display=value=>typeof value==='object'&&value!==null?JSON.stringify(value):String(value??'');
 const fieldId=name=>name.toLowerCase().replaceAll(' ','-');
 const FactValue=({name,value})=>{
@@ -43,9 +45,9 @@ export function DossierContent({item,atlas,view,related=[],connections=[]}){
   if(!disclosure.current||!hash||!grouped.some(s=>'#'+s.id===hash))return;
   disclosure.current.open=true;
  },[hash,grouped]);
- const chapter=s=><section id={s.id} key={s.id} className="record-reading-section" data-dossier-section={s.mode} data-adaptive-section={s.id}><div className="record-section-title"><h2 data-testid={s.mode==='overview'?'detail-overview-heading':s.id==='record-specifications'?'detail-specifications-heading':undefined}>{s.title}</h2></div>
+ const chapter=s=>{const style=sectionDisplay(s);const Icon=chapterIcons[style];return <section id={s.id} key={s.id} className="record-reading-section" data-dossier-section={s.mode} data-adaptive-section={s.id} data-chapter-style={style}><div className="record-section-title"><span className="fieldguide-chapter-icon" aria-hidden="true"><Icon size={17}/></span><h2 data-testid={s.mode==='overview'?'detail-overview-heading':s.id==='record-specifications'?'detail-specifications-heading':undefined}>{s.title}</h2></div>
  {s.mode==='overview'?<Overview section={s} item={item} atlas={atlas}/>:s.mode==='gallery'?<ContextGallery context={s.context}/>:s.mode==='spoiler'?<details><summary>Reveal details</summary><FactRows rows={s.rows}/></details>:<>{s.meters.length>0&&<><StatMeters meters={s.meters}/><p className="record-footnote"><Info size={14}/>Community-reported 0–10 ratings, not measured speed or timings.</p></>}{s.rows.length>0&&(s.mode==='performance'?<PerformanceRows rows={s.rows}/>:<FactRows rows={s.rows}/>)}{s.mode==='performance'&&item.kind==='Weapon'&&<p className="record-footnote"><Info size={14}/>Values use the source's original units and scales; they are not independently measured ballistics.</p>}</>}
- </section>;
+ </section>;};
  return <>
  <div className="editorial-chapter-nav adaptive-chapter-nav" data-testid="adaptive-section-nav"><span className="editorial-chapter-nav-label">On this page</span><nav className="record-section-nav universal-dossier-nav" aria-label="On this page">{ordered.map(s=><a key={s.id} onClick={()=>{if(groupedIds.has(s.id)&&disclosure.current)disclosure.current.open=true;}} href={'#'+s.id} data-testid={s.id==='record-overview'?'detail-jump-overview':undefined}>{s.title}</a>)}{connections.length>0&&<a href="#record-cross-references">Catalogue links</a>}{related.length>0&&<a href="#record-related" data-testid="detail-jump-connections">Related</a>}<a href="#record-source" data-testid="detail-jump-source">References</a></nav></div>
  <div className={`record-reading-grid ${item.kind==='Weapon'?'weapon-reading-grid':''}`}><div className="record-main-text">
