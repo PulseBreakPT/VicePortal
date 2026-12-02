@@ -3,16 +3,64 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Vice Atlas: canonical design tokens. All aliases and route variants consume this palette.
+   Colors are sampled/approximated from the supplied design references, not official assets. */
+:root {
+  color-scheme: dark;
+  --atlas-ink: #121421;
+  --atlas-sheet: #191b2e;
+  --atlas-panel: #252641;
+  --atlas-raised: #30314c;
+  --atlas-paper: #fff6c9;
+  --atlas-white: #f9f8ff;
+  --atlas-muted: #c4bedc;
+  --atlas-rose: #ffafc5;
+  --atlas-peach: #ffd2a8;
+  --atlas-focus: #89e1df;
+  --atlas-line: #b4aed72e;
+  --atlas-edge: #c4bedc40;
+  --atlas-plum: #412a49;
+  --atlas-plum-panel: #563a58;
+  --atlas-plum-raised: #694568;
+  --atlas-news: #292a44;
+  --atlas-media: #272840;
+  --atlas-copy: #f6efff;
+  --atlas-display: 'Vice Display', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --atlas-body: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+  --atlas-article: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --atlas-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --atlas-radius-small: 9px;
+  --atlas-radius-card: 13px;
+  --atlas-radius-panel: 22px;
+  --atlas-radius-pill: 999px;
+  --atlas-space-1: 4px;
+  --atlas-space-2: 8px;
+  --atlas-space-3: 12px;
+  --atlas-space-4: 16px;
+  --atlas-space-5: 24px;
+  --atlas-space-6: 32px;
+  --atlas-gutter: clamp(16px, 4vw, 48px);
+  --atlas-content: 1200px;
+  --atlas-gap: clamp(10px, 1.8vw, 24px);
+  --atlas-touch: 44px;
+  --atlas-motion: 180ms;
+  --atlas-ease: cubic-bezier(.16,1,.3,1);
+  --atlas-shadow: 0 12px 30px #04061152;
+  --atlas-overlay-shadow: 0 20px 60px #08091199;
+  --atlas-background: linear-gradient(180deg,var(--atlas-sheet),var(--atlas-ink) 800px);
+}
+@media (prefers-reduced-motion: reduce) { :root { --atlas-motion: 0ms; } }
+
 @layer base {
-  :root { --background: 222 38% 5%; --foreground: 30 50% 96%; --card: 222 30% 8%; --card-foreground: 30 50% 96%; --popover: 222 30% 8%; --popover-foreground: 30 50% 96%; --primary: 337 100% 70%; --primary-foreground: 222 38% 5%; --secondary: 222 20% 13%; --secondary-foreground: 30 50% 96%; --muted: 222 20% 13%; --muted-foreground: 220 12% 70%; --accent: 222 20% 16%; --accent-foreground: 30 50% 96%; --destructive: 0 84% 60%; --destructive-foreground: 0 0% 98%; --border: 222 18% 20%; --input: 222 18% 20%; --ring: 337 100% 70%; --radius: 0.25rem; }
+  :root { --background: 232 29% 10%; --foreground: 249 100% 99%; --card: 234 30% 14%; --card-foreground: 249 100% 99%; --popover: 237 27% 20%; --popover-foreground: 249 100% 99%; --primary: 344 100% 84%; --primary-foreground: 232 29% 10%; --secondary: 237 27% 20%; --secondary-foreground: 249 100% 99%; --muted: 237 27% 20%; --muted-foreground: 252 30% 80%; --accent: 238 23% 24%; --accent-foreground: 249 100% 99%; --destructive: 0 84% 60%; --destructive-foreground: 0 0% 98%; --border: 237 19% 32%; --input: 237 19% 32%; --ring: 344 100% 84%; --radius: var(--atlas-radius-small); }
   * { @apply border-border; box-sizing: border-box; }
-  body { @apply bg-background text-foreground; margin: 0; font-family: 'Outfit', sans-serif; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-background text-foreground; margin: 0; font-family: var(--atlas-body); -webkit-font-smoothing: antialiased; }
   button, input { font: inherit; }
   button, a { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
   a { color: inherit; text-decoration: none; }
-  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #ff77a4; outline-offset: 5px; }
-  ::selection { background: #ff77a4; color: #080b12; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--atlas-focus); outline-offset: 3px; }
+  ::selection { background: var(--atlas-rose); color: var(--atlas-ink); }
   html { scroll-padding-top: 95px; }
   [data-debug-wrapper='true'] { display: contents !important; }
 }
