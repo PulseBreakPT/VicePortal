@@ -33,6 +33,11 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   while(current?.parent)current=sectionById[current.parent];
   const root=current?.id;
   const moreActive=['news'].includes(root)||pathname==='/saved';
+  const currentTab=pathname.startsWith('/progress')||['progress','collectibles','trophies','challenges'].includes(root)?'/progress'
+    :pathname.startsWith('/guides/clothing')||pathname.startsWith('/guides/fits')||pathname.startsWith('/brands')||pathname.startsWith('/archive/stores-services')?'/guides/clothing'
+    :/^(\/vehicles|\/weapons|\/compare)/.test(pathname)||['garage','vehicles','weapons'].includes(root)?'/vehicles'
+    :/^(\/map|\/locations|\/properties)/.test(pathname)?'/map'
+    :pathname==='/'?null:'/guides';
   const groups=navigationGroups.slice(1).map(([title,paths])=>({title,path:paths[0],area:sectionById[paths[0].slice(1)]?.id,links:paths.slice(1).map(path=>[navigationTitle(path,sectionById),path])}));
   useEffect(()=>{
     const handler=()=>{setScrolled(window.scrollY>40);setScrolling(true);window.clearTimeout(scrollTimer.current);scrollTimer.current=window.setTimeout(()=>setScrolling(false),220);};
@@ -54,7 +59,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
     <header className={`town-header vice-rs-header ${scrolled?'is-stuck':''} ${pathname!=='/'?'portal-header':''}`} data-testid="site-header">
       <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">Vice Atlas</span></Link>
       <nav className="vp-masthead-nav" aria-label="Primary navigation" data-testid="masthead-navigation">
-        {pauseDestinations.slice(0,5).map(({label,path})=><Link key={path} to={path} aria-current={pathname===path?'page':undefined}>{label}</Link>)}
+        {pauseDestinations.slice(0,5).map(({label,path})=><Link key={path} to={path} aria-current={currentTab===path?'page':undefined}>{label}</Link>)}
       </nav>
       <div className="town-header-actions">
         <button type="button" className="vice-rs-spoilers" aria-label="Toggle story spoilers" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={19}/>:<EyeOff size={19}/>}<span>Spoilers {spoilers?'on':'off'}</span></button>
@@ -66,7 +71,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
     </header>
     <div className={`town-floating-nav ${scrolled&&!scrolling&&!menuOpen?'is-visible':''} ${menuOpen?'vp-menu-is-open':''}`} data-testid="floating-navigation">
       <nav className="town-bottom-bar" aria-label="Primary bottom navigation">
-        {bottomNavItems.map(({title,path,Icon})=>{const active=pathname===path||pathname.startsWith(path+'/');return <Link key={path} to={path} className={`town-bottom-item ${active?'nav-active':''}`} aria-current={active?'page':undefined}><Icon size={20}/><span>{title}</span></Link>;})}
+        {bottomNavItems.map(({title,path,Icon})=>{const active=currentTab===path;return <Link key={path} to={path} className={`town-bottom-item ${active?'nav-active':''}`} aria-current={active?'page':undefined}><Icon size={20}/><span>{title}</span></Link>;})}
         <button ref={moreButtonRef} className={`town-bottom-item vp-bottom-more ${moreActive||menuOpen?'nav-active':''}`} type="button" aria-label="Open more destinations" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={()=>showMenu()}><Ellipsis size={21}/><span>More</span></button>
       </nav>
     </div>
