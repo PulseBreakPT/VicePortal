@@ -66,6 +66,33 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await page.getByTestId('page-kicker').evaluate(el=>getComputedStyle(el).display),'none','decorative hero overline');
     }
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();assert.equal(await page.getByTestId('dossier-page').getAttribute('data-adaptive-profile'),'character');assert.equal(await page.getByTestId('adaptive-section-nav').count(),1);const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
+    if(name==='vehicles'){
+      const jump=page.getByTestId('browse-vehicles');
+      const heading=page.getByRole('heading',{name:'Vehicle catalogue',exact:true});
+      const result=page.getByTestId('catalog-results');
+      assert.equal(await page.getByTestId('page-meta').count(),0,'Vehicle catalogue should not display a conflicting hero count');
+      const resultTotal=Number(await result.getAttribute('data-result-count'));
+      assert.ok(resultTotal>0);
+      assert.match(await page.getByTestId('catalog-count').innerText(),new RegExp('^'+resultTotal+' entries$'));
+      for(const width of [viewport.width,size==='mobile'?320:768]){
+        await page.setViewportSize({width,height:viewport.height});
+        await jump.scrollIntoViewIfNeeded();
+        await jump.focus();await page.keyboard.press('Enter');
+        await page.waitForFunction(()=>document.activeElement?.id==='vehicle-catalogue-heading');
+        assert.ok(await heading.evaluate(el=>{const box=el.getBoundingClientRect();return box.top>=0&&box.bottom<window.innerHeight;}),'Vehicle catalogue heading comes into view');
+        await page.keyboard.press('Tab');
+        assert.equal(await page.getByTestId('catalog-filter').evaluate(el=>document.activeElement===el),true);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'Vehicle jump page fits '+width+'px');
+      }
+      const search=page.getByTestId('catalog-filter');
+      await search.fill('no-such-record-vp-browser-qa');
+      await page.getByTestId('catalog-empty').waitFor();
+      assert.match(await page.getByTestId('catalog-count').innerText(),/^00 entries$/);
+      await search.fill('');
+      await page.waitForFunction(count=>Number(document.querySelector('[data-testid="catalog-results"]')?.dataset.resultCount)===count,resultTotal);
+      await page.setViewportSize(viewport);
+      await page.evaluate(()=>window.scrollTo(0,0));
+    }
     if(name==='404'){
       const recovery=page.getByTestId('not-found-search');
       await recovery.click();await page.getByTestId('catalog-search-input').waitFor();
