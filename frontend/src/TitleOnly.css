@@ -34,11 +34,11 @@
 .atlas-app .pause-map-caption .pause-map-cta{position:absolute;right:12px;bottom:12px}
 .atlas-app .pause-photo-caption strong{flex:1;text-align:center}
 .atlas-app .fits-card:has(.fits-media) h3{text-align:center}
-/* Major titles are centred independently from the body text and utility controls. */
-.atlas-app.va-architecture :is(main h1,main h2,.footer-headline-row h2,.atlas-footer-index-heading h2,.va-footer-signoff>strong,.rs-feature-copy h3,.directory-group h2){
+/* Major titles are centred except in explicitly left-anchored editorial indexes. */
+.atlas-app.va-architecture :is(main h1,main h2,.footer-headline-row h2,.atlas-footer-index-heading h2,.va-footer-signoff>strong,.rs-feature-copy h3,.directory-group h2):not(:where(.va-location-title>h1,.va-location-browse-title>h2)){
  text-align:center!important;text-wrap:balance;
 }
-.atlas-app.va-architecture :is(main h1,main h2,.rs-feature-copy h3){margin-inline:auto}
+.atlas-app.va-architecture :is(main h1,main h2,.rs-feature-copy h3):not(:where(.va-location-title>h1,.va-location-browse-title>h2)){margin-inline:auto}
 .atlas-app.va-architecture .va-opening-copy{margin-inline:auto;text-align:center}
 .atlas-app.va-architecture .va-opening-copy>p{margin-inline:auto}
 .atlas-app.va-architecture .va-opening-copy .pause-title{width:100%}

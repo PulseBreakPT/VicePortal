@@ -1,0 +1,18 @@
+.va-location-title{padding:clamp(20px,4vw,47px) 0 clamp(19px,3vw,35px);border-bottom:1px solid var(--vt-line);margin-bottom:20px;text-align:start}
+.va-location-title>span,.va-location-type{color:var(--vt-rose);font-size:.68rem;letter-spacing:.11em;font-weight:700;text-transform:uppercase}
+.atlas-app .va-location-title>h1{font:800 clamp(3.2rem,7.4vw,7.5rem)/.93 var(--vt-display);text-align:start;margin:8px 0 12px;color:var(--vt-paper);text-transform:uppercase}
+.va-location-title>p{font-size:clamp(.9rem,1.3vw,1.04rem);max-width:60ch;color:var(--vt-muted);line-height:1.55;margin:0}
+.va-location-browse{margin:clamp(21px,4vw,46px) 0 clamp(20px,4vw,50px)}
+.va-location-browse-title{padding-bottom:12px;border-bottom:1px solid var(--vt-line);margin-bottom:14px}
+.atlas-app .va-location-browse-title h2{color:var(--vt-paper);font:800 clamp(1.95rem,3.8vw,3.4rem)/1 var(--vt-display);text-align:start;text-transform:uppercase;margin:0}
+.va-location-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);padding:0;margin:0;list-style:none}
+.va-location-photo-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--vt-line);border-radius:var(--vt-card);overflow:hidden;background:var(--vt-sheet);color:var(--vt-paper);text-decoration:none}
+.va-location-photo{aspect-ratio:16/10;background:var(--vt-panel);overflow:hidden}
+.va-location-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.va-location-caption{padding:clamp(9px,1.4vw,16px);display:grid;gap:6px;min-width:0}
+.va-location-name{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 clamp(1.08rem,2.1vw,1.85rem)/1 var(--vt-display);text-transform:uppercase;overflow-wrap:anywhere}
+.va-location-name svg{color:var(--vt-rose);flex:none}
+.va-location-description{font-size:.75rem;line-height:1.4;color:var(--vt-muted)}
+.va-location-photo-card:focus-visible{outline:2px solid var(--vt-focus);outline-offset:3px}
+@media(hover:hover){.va-location-photo-card:hover{background:var(--vt-panel);border-color:var(--vt-rose)}}
+@media(max-width:820px){.va-location-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -175,8 +175,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
     const editorialHeading=page.locator('main h1').first();
-    const townHeading=await editorialHeading.evaluate(el=>Boolean(el.closest('.vp-pause,.portal-hero,.adaptive-catalogue-heading,.record-heading')));
-    assert.equal(await editorialHeading.evaluate(el=>getComputedStyle(el).textAlign),townHeading?'left':'center',name+' heading alignment');
+    const townHeading=await editorialHeading.evaluate(el=>Boolean(el.closest('.vp-pause,.portal-hero,.adaptive-catalogue-heading,.record-heading,.va-location-title')));
+    assert.equal(await editorialHeading.evaluate(el=>getComputedStyle(el).textAlign.replace('start','left')),townHeading?'left':'center',name+' heading alignment');
     if(['vehicles','weapons'].includes(name))assert.equal(await page.getByTestId('catalog-results').getAttribute('data-catalogue-mode'),'hybrid',name+' defaults to illustrated rows');
     assert.equal(await page.locator('img[src*="leonida-night"],img[src*="hub-map"],.night-map').count(),0,name+' obsolete purple map');
     if(['regions','archive-appearance','news','news-features','archive-gameplay','archive-world-regions','archive-collections-1010-murals'].includes(name)){
@@ -223,6 +223,33 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
         assert.equal(new URL(page.url()).pathname,base+'trophies','legacy trophy route redirect');assert.equal(await page.getByTestId('trophy-row').count(),55);
       }
       if(size==='mobile'){await page.setViewportSize({width:320,height:740});const width=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(width.s<=width.w+2,'320px trophy overflow');await page.setViewportSize(viewport);}
+    }
+    if(name==='locations'){
+      const locations=page.getByTestId('location-region-strip');
+      const covers=locations.getByRole('link');
+      assert.equal(await covers.count(),4);
+      assert.equal(await page.getByTestId('page-hero').count(),0,'Index is led by typography');
+      const heading=page.getByTestId('page-title'),crumb=page.getByTestId('breadcrumbs');
+      assert.ok(['start','left'].includes(await heading.evaluate(el=>getComputedStyle(el).textAlign)));
+      assert.ok(Math.abs((await heading.boundingBox()).x-(await crumb.boundingBox()).x)<2,'Title and breadcrumb share an edge');
+      for(const width of [viewport.width,size==='mobile'?320:768]){
+        await page.setViewportSize({width,height:viewport.height});
+        assert.ok(await locations.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Region strip fits '+width+'px');
+        const a=await covers.first().boundingBox(),b=await covers.nth(1).boundingBox(),c=await covers.nth(2).boundingBox();
+        assert.equal(a.y,b.y);assert.equal(a.y===c.y,width>820,'Two columns at narrow widths');
+      }
+      await page.setViewportSize(viewport);
+      for(const cover of await covers.all()){
+        await cover.scrollIntoViewIfNeeded();
+        await cover.locator('img').evaluate(img=>img.decode());
+        const image=await cover.locator('img').boundingBox(),caption=await cover.locator('.va-location-caption').boundingBox();
+        assert.ok(image.y+image.height<=caption.y+1,'Caption stays outside the image');
+      }
+      await covers.first().focus();await page.keyboard.press('Enter');
+      await page.waitForURL(/regions\/vice-city/);
+      await page.getByTestId('detail-title').waitFor();
+      await page.goBack();await locations.waitFor();
+      await page.evaluate(()=>window.scrollTo(0,0));
     }
     if(['locations','activities'].includes(name)){
       const result=page.getByTestId('catalog-results');
