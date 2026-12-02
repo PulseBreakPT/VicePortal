@@ -68,6 +68,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();assert.equal(await page.getByTestId('dossier-page').getAttribute('data-adaptive-profile'),'character');assert.equal(await page.getByTestId('adaptive-section-nav').count(),1);const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
     if(name==='media'){
+      assert.equal(await page.locator('.atlas-app').getAttribute('data-editorial-theme'),'media');
       const sheet=page.getByTestId('media-contact-sheet');
       const covers=sheet.getByRole('link');
       assert.equal(await covers.count(),5);
@@ -343,7 +344,18 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await search.fill('');
     }
     if(['radio-station','radio-vcrr'].includes(name)){const detail=page.getByTestId('radio-station-detail');assert.ok(Number(await detail.getByTestId('radio-local-tracks').innerText())>0,name+' licensed tracklist');assert.ok(await detail.locator('.radio-detail-tracks li').count()>0);}
-    if(name==='radio-album'){const detail=page.getByTestId('radio-station-detail');assert.equal(Number(await detail.getByTestId('radio-local-tracks').innerText()),34);assert.equal(await detail.locator('.radio-detail-tracks li').count(),34);}
+    if(name==='radio-album'){assert.equal(await page.locator('.atlas-app').getAttribute('data-editorial-theme'),'music');const detail=page.getByTestId('radio-station-detail');assert.equal(Number(await detail.getByTestId('radio-local-tracks').innerText()),34);assert.equal(await detail.locator('.radio-detail-tracks li').count(),34);
+      const preview=detail.locator('.radio-detail-tracks li:visible');
+      assert.equal(await preview.count(),6,'Six-track editorial preview');
+      const expand=detail.getByRole('button',{name:'See all 34 tracks'});
+      await expand.click();
+      assert.equal(await preview.count(),34,'Expand keeps all indexed tracks reachable');
+      await detail.getByRole('button',{name:'Show fewer tracks'}).click();
+      assert.equal(await preview.count(),6);
+      await detail.getByRole('textbox',{name:'Search tracks'}).fill('a');
+      assert.equal(await detail.locator('.radio-detail-tracks li[hidden]').count(),0,'Search includes tracks beyond preview');
+      await detail.getByRole('textbox',{name:'Search tracks'}).clear();
+    }
     if(name==='map'){
       const shell=page.getByTestId('fullscreen-map');
       assert.equal(await shell.getAttribute('data-map-provider'),'ign');
@@ -520,8 +532,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    await page.getByTestId('catalog-view-list').click();
    assert.equal(await page.getByTestId('catalog-view-list').getAttribute('aria-pressed'),'true');
    const activeSurface=await page.getByTestId('catalog-view-list').evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
-   assert.equal(activeSurface.bg,'rgb(248, 246, 255)','Selected view uses the shared light surface');
-   assert.equal(activeSurface.fg,'rgb(14, 16, 32)','Selected view retains dark contrast');
+   assert.equal(activeSurface.bg,'rgb(249, 248, 255)','Selected view uses the shared light surface');
+   assert.equal(activeSurface.fg,'rgb(18, 20, 33)','Selected view retains dark contrast');
    await page.locator('.portal-grid.is-list').first().waitFor({state:'visible'});
    await page.getByTestId('catalog-view-grid').click();
    assert.equal(await page.getByTestId('catalog-view-grid').getAttribute('aria-pressed'),'true');
