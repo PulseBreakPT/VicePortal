@@ -2,19 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Eye, EyeOff, Search, Bookmark, ArrowUpRight, ArrowLeft, ChevronRight, X, Map as MapIcon, BookOpen, ListChecks, CarFront, Ellipsis } from 'lucide-react';
+import { Eye, EyeOff, Search, Bookmark, ArrowUpRight, ArrowLeft, ChevronRight, X, Map as MapIcon, BookOpen, ListChecks, CarFront, Ellipsis, Shirt } from 'lucide-react';
 import { sectionById } from '../data/sections';
 import { navigationGroups,navigationTitle } from '../data/canonicalNavigation.mjs';
 import { entries } from '../data/portal';
+import { pauseDestinations } from './pauseNav.mjs';
 import '../RockstarNavigation.css';
 
 
-const bottomNavItems = [
-  { title:'Map', path:'/map', area:'explore', Icon:MapIcon },
-  { title:'Story', path:'/missions', area:'story', Icon:BookOpen },
-  { title:'Progress', path:'/progress', area:'progress', Icon:ListChecks },
-  { title:'Garage', path:'/vehicles', area:'garage', Icon:CarFront },
-];
+const bottomIcons={Map:MapIcon,ListChecks,Shirt,CarFront,BookOpen};
+const bottomNavItems=pauseDestinations.slice(0,5).map(({label,path,icon})=>({title:label,path,Icon:bottomIcons[icon]}));
 
 export const TownMark = () => <svg width="30" height="34" viewBox="0 0 38 44" fill="currentColor" aria-hidden="true"><path d="M0 1h7l5 12L17 1h7l-9 21H9L0 1Zm26 0h7v21h-7V1ZM1 27l5-3h10v6H8l-1 1v6l1 1h8v6H6l-5-3V27Zm19-3h15v6h-8v2h7v5h-7v2h8v5H20V24Z"/></svg>;
 
@@ -35,7 +32,7 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   let current=sectionById[pathname.slice(1)] || sectionById[entries.find(e=>e.path===pathname)?.collections[0]];
   while(current?.parent)current=sectionById[current.parent];
   const root=current?.id;
-  const moreActive=['guides','news'].includes(root)||pathname==='/saved';
+  const moreActive=['news'].includes(root)||pathname==='/saved';
   const groups=navigationGroups.slice(1).map(([title,paths])=>({title,path:paths[0],area:sectionById[paths[0].slice(1)]?.id,links:paths.slice(1).map(path=>[navigationTitle(path,sectionById),path])}));
   useEffect(()=>{
     const handler=()=>{setScrolled(window.scrollY>40);setScrolling(true);window.clearTimeout(scrollTimer.current);scrollTimer.current=window.setTimeout(()=>setScrolling(false),220);};
@@ -50,23 +47,27 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   const afterClose=event=>{
     event.preventDefault();
     if(pendingSearch.current){pendingSearch.current=false;open({type:'search'});return;}
-    const target=window.scrollY>40?moreButtonRef.current:headerTrigger.current;
+    const target=window.scrollY>40&&!window.matchMedia('(max-width:760px)').matches?moreButtonRef.current:headerTrigger.current;
     target?.focus({preventScroll:true});
   };
   return <>
     <header className={`town-header vice-rs-header ${scrolled?'is-stuck':''} ${pathname!=='/'?'portal-header':''}`} data-testid="site-header">
-      <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">VICE<br/>ATLAS</span></Link>
+      <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">Vice Atlas</span></Link>
+      <nav className="vp-masthead-nav" aria-label="Primary navigation" data-testid="masthead-navigation">
+        {pauseDestinations.slice(0,5).map(({label,path})=><Link key={path} to={path} aria-current={pathname===path?'page':undefined}>{label}</Link>)}
+      </nav>
       <div className="town-header-actions">
-        <button type="button" className="vice-rs-spoilers" aria-label="Toggle story spoilers" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={19}/>:<EyeOff size={19}/>}<span>{spoilers?'On':'Off'}</span></button>
+        <button type="button" className="vice-rs-spoilers" aria-label="Toggle story spoilers" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={19}/>:<EyeOff size={19}/>}<span>Spoilers {spoilers?'on':'off'}</span></button>
         <button type="button" className="vice-rs-search" data-testid="open-search" aria-label="Search Vice Atlas" onClick={()=>open({type:'search'})}><Search size={20}/></button>
+        <Link className="vice-rs-search vp-masthead-saved" to="/progress?view=tab&scope=saved" aria-label="Saved atlas"><Bookmark size={18} aria-hidden="true"/></Link>
         <button ref={headerTrigger} type="button" className="vice-rs-trigger" data-testid="open-menu" aria-label="Expand navigation menu" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={()=>showMenu()}><span className="vice-rs-lines" aria-hidden="true"><i/><i/></span></button>
       </div>
       <motion.div className="reading-progress" style={{scaleX:progress}} aria-hidden="true"/>
     </header>
-    <div className={`town-floating-nav ${scrolled&&!scrolling&&!menuOpen?'is-visible':''}`} data-testid="floating-navigation">
+    <div className={`town-floating-nav ${scrolled&&!scrolling&&!menuOpen?'is-visible':''} ${menuOpen?'vp-menu-is-open':''}`} data-testid="floating-navigation">
       <nav className="town-bottom-bar" aria-label="Primary bottom navigation">
-        {bottomNavItems.map(({title,path,area,Icon})=><Link key={path} to={path} className={`town-bottom-item ${root===area?'nav-active':''}`} aria-current={root===area?'page':undefined}><Icon size={20}/><span>{title}</span></Link>)}
-        <button ref={moreButtonRef} className={`town-bottom-item ${moreActive||menuOpen?'nav-active':''}`} type="button" aria-label="Open more destinations" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={()=>showMenu()}><Ellipsis size={21}/><span>More</span></button>
+        {bottomNavItems.map(({title,path,Icon})=>{const active=pathname===path||pathname.startsWith(path+'/');return <Link key={path} to={path} className={`town-bottom-item ${active?'nav-active':''}`} aria-current={active?'page':undefined}><Icon size={20}/><span>{title}</span></Link>;})}
+        <button ref={moreButtonRef} className={`town-bottom-item vp-bottom-more ${moreActive||menuOpen?'nav-active':''}`} type="button" aria-label="Open more destinations" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={()=>showMenu()}><Ellipsis size={21}/><span>More</span></button>
       </nav>
     </div>
     <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>

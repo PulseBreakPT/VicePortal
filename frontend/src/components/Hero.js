@@ -1,20 +1,42 @@
-import { NeonCipher } from './NeonCipher';
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, Search } from 'lucide-react';
+import { ArrowDown, ArrowRight, BookOpen, CarFront, Clapperboard, ListChecks, Map, Newspaper, Search, Shirt } from 'lucide-react';
+import { NeonCipher } from './NeonCipher';
 import { image } from '../data/catalog';
+import { pauseDestinations } from './pauseNav.mjs';
 
-export const Hero=({open})=>{
+const icons={BookOpen,CarFront,Clapperboard,ListChecks,Map,Newspaper,Shirt};
+const title=['YOUR GUIDE TO','GTA VI'];
+
+export function Hero({open}) {
   const reduced=useReducedMotion();
-  const sceneRef=useRef(null);
-  const {scrollYProgress:sceneProgress}=useScroll({target:sceneRef,offset:['start start','end start']});
-  const sceneY=useTransform(sceneProgress,[0,1],[0,70]);
-  return <div id="home" className="va-home-opening" data-testid="hero-section">
-    <section ref={sceneRef} className="va-opening-scene" aria-labelledby="vice-opening-title">
-      <motion.picture className="va-opening-art" style={reduced?{}:{y:sceneY}}><source media="(max-width:650px)" srcSet={image('rs-launch-mobile')}/><img src={image('rs-launch')} alt="" fetchPriority="high" decoding="async"/></motion.picture>
-      <div className="va-opening-shade"/>
-      <div className="va-opening-copy"><span className="pause-overline">YOUR INDEPENDENT GTA VI FIELD GUIDE</span><h1 id="vice-opening-title" className="pause-title" data-testid="hero-heading">{['LEONIDA', 'UNFILTERED'].map((line, i) => <span className="pause-mask" key={line}><motion.span initial={reduced ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: .85, delay: .12 + i * .1, ease: [.16, 1, .3, 1] }}><NeonCipher value={line} block/></motion.span></span>)}</h1><p>Your independent guide to the people, places and gameplay of Grand Theft Auto VI.</p><div className="home-opening-actions"><a className="va-opening-cta" href="#start-here">Explore the atlas <ArrowDown size={18}/></a><button type="button" className="compact-hero-search" data-testid="home-search" onClick={()=>open({type:'search'})}><Search size={18} aria-hidden="true"/> Search GTA VI</button></div></div>
-      <span className="va-opening-credit">LEONIDA</span>
-    </section>
-  </div>;
-};
+  const scene=useRef(null);
+  const {scrollYProgress}=useScroll({target:scene,offset:['start start','end start']});
+  const sceneY=useTransform(scrollYProgress,[0,1],[0,28]);
+  return <section ref={scene} id="home" className="vp-pause" aria-labelledby="vice-opening-title" data-testid="hero-section">
+    <div className="vp-pause-intro">
+      <h1 id="vice-opening-title" data-testid="hero-heading">{title.map(line=><span key={line}><NeonCipher value={line} block/></span>)}</h1>
+      <p>Vice Atlas is your independent guide to the map, missions, vehicles and people of Leonida.</p>
+      <div className="vp-pause-actions">
+        <Link to="/map" className="vp-pause-cta" data-testid="pause-map-cta"><Map size={17} aria-hidden="true"/>Open the map<ArrowRight size={17} aria-hidden="true"/></Link>
+        <button type="button" className="vp-pause-search" data-testid="home-search" onClick={()=>open({type:'search'})} aria-label="Search GTA VI"><Search size={18} aria-hidden="true"/></button>
+      </div>
+      <a className="vp-pause-directory" href="#start-here">Browse the database <ArrowDown size={14} aria-hidden="true"/></a>
+    </div>
+    <nav className="vp-pause-routes" aria-label="Quick access" data-testid="pause-routes">
+      {pauseDestinations.map(({label,path,image:cover,icon,hint})=>{
+        const Icon=icons[icon];
+        return <Link key={path} to={path} className="vp-pause-row">
+          <Icon size={18} aria-hidden="true"/>
+          <span><strong>{label}</strong><small>{hint}</small></span>
+          <img src={image(cover)} width="82" height="70" loading="lazy" decoding="async" alt=""/>
+        </Link>;
+      })}
+    </nav>
+    <motion.figure className="vp-pause-art" style={reduced?{}:{y:sceneY}} data-testid="pause-map-illustration">
+      <img src={process.env.PUBLIC_URL+'/images/vice-atlas-night.svg'} width="620" height="800" fetchPriority="high" decoding="async" alt="Illustrated coastline with violet road lines and pink city lights"/>
+      <figcaption>LEONIDA <span aria-hidden="true">/</span> ILLUSTRATED OVERVIEW</figcaption>
+    </motion.figure>
+  </section>;
+}

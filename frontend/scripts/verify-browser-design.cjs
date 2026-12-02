@@ -218,9 +218,9 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       }
       assert.equal(await main.locator('.character-card .save-button').count(),0);
       assert.equal(await main.locator('.character-cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2,'Portraits side by side');
-      const destinations=await main.evaluate(el=>[...el.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(p=>p&&!p.startsWith('#')).map(p=>{const u=new URL(p,location.origin);return u.pathname.replace(/^\/VicePortal(?=\/|$)/,'').replace(/\/+$/,'')+u.search;}));
+      const destinations=await main.evaluate(el=>[...el.querySelectorAll('a[href]')].filter(a=>!a.closest('[data-testid="hero-section"]')).map(a=>a.getAttribute('href')).filter(p=>p&&!p.startsWith('#')).map(p=>{const u=new URL(p,location.origin);return u.pathname.replace(/^\/VicePortal(?=\/|$)/,'').replace(/\/+$/,'')+u.search;}));
       assert.equal(new Set(destinations).size,destinations.length,'No duplicate destinations');
-      assert.equal(destinations.filter(p=>p==='/map').length,1,'One Map outside footer/navigation');
+      assert.equal(destinations.filter(p=>p==='/map').length,1,'One Map in the editorial index');
       assert.equal(await page.locator('footer a[href$="/map"]').count(),1,'One Map footer link');
       assert.equal(await main.evaluate(el=>el.lastElementChild?.dataset.testid),'home-map-section');
       await page.getByTestId('home-map-card').locator('img').evaluate(img=>img.decode());
@@ -228,6 +228,10 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await quick.first().evaluate(el=>getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length),size==='mobile'?3:6);
       const priorities=await main.evaluate(el=>[...el.children].map(c=>c.dataset.testid));
       assert.deepEqual(priorities,['hero-section','compact-directory','characters-section','compact-news-media','home-map-section']);
+      assert.deepEqual(await main.getByTestId('pause-routes').locator('strong').allTextContents(),['Map','Progress','Style','Garage','Guides','Story','News']);
+      assert.ok((await main.getByTestId('pause-map-cta').getAttribute('href')).endsWith('/map'));
+      await main.getByTestId('pause-map-illustration').locator('img').evaluate(img=>img.decode());
+      assert.equal(await page.getByTestId('masthead-navigation').isVisible(),size==='desktop');
       await page.getByTestId('home-search').click();
       await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
       await page.keyboard.press('Escape');

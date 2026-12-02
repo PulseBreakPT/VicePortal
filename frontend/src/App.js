@@ -11,7 +11,7 @@ import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
 import { Characters } from './components/Stories';
 import { Footer } from './components/Gallery';
-import { RockstarExperience, RockstarRibbon } from './components/RockstarExperience';
+import { RockstarExperience } from './components/RockstarExperience';
 import { CompactDirectory, CompactNewsMedia, HomeMapCard } from './components/TownEdition';
 import { Overlays } from './components/Overlays';
 import { sections, sectionById } from './data/sections';
@@ -62,6 +62,7 @@ import './EditorialV3.css';
 import './ExperienceTools.css';
 import './SearchEditorial.css';
 import './UniversalDesignSystem.css';
+import './PauseDesign.css';
 
 function AtlasApp() {
   const atlas = useAtlas();
@@ -101,7 +102,6 @@ function AtlasApp() {
   if(fullscreenMap)return <div className="atlas-app va-architecture va-fullscreen-map-root" data-atlas-area="explore" data-route-layout="collection"><main id="main-content" data-testid="main-content"><MapPage/></main></div>;
   return <MotionConfig reducedMotion="user"><div ref={cinematicRoot} className={`atlas-app va-architecture ${!home?'portal-mode':''}`} data-atlas-area={home?'home':area?.id||(experience?'experience':'general')} data-route-layout={home?'home':experience?'experience':section?'collection':(item||radioStation)?'record':'state'}>
     <a href="#main-content" className="skip-link" data-testid="skip-content">Skip to content</a>
-    {home && <RockstarRibbon/>}
     <Navigation {...atlas}/>
     <main id="main-content" tabIndex={-1} data-testid="main-content">{home?<><Hero {...atlas}/><CompactDirectory/><Characters {...atlas}/><CompactNewsMedia/><HomeMapCard/></>:experience?<div className="experience-page va-editorial-page"><CanonicalScopes path={path} selected={scopedSection}/><header className="experience-page-heading"><Link to="/media" data-testid="experience-back">← Media</Link><h1 data-testid="experience-title"><KineticTitle value="THE GTA VI EXPERIENCE"/></h1></header><RockstarExperience {...atlas}/></div>:<PortalLayout><div key={path+search} className="cinema-route va-editorial-page"><CanonicalScopes path={path} selected={scopedSection}/>{radioStation?<RadioStationDetail row={radioStation} atlas={atlas}/>:section?<SectionPage section={section} atlas={atlas} canonicalPath={scopedSection?null:path}/>:hiddenVehicle?<div className="portal-empty va-route-state"><h1>Spoiler-protected entry</h1><p>This file contains story-sensitive information.</p><button className="portal-button" onClick={()=>atlas.setSpoilers(true)}>Show spoilers</button><Link to={sectionById[item?.collections[0]]?.path||"/"}>Browse collection</Link></div>:item?<DetailPage item={item} atlas={atlas}/>:<div className="portal-not-found" data-testid="not-found"><span className="portal-kicker">404</span><h1 data-testid="not-found-title">Wrong turn, pal.</h1><p>Check the address or head back to Leonida.</p><Link to="/" className="portal-button" data-testid="not-found-directory">Back home</Link></div>}</div></PortalLayout>}</main>
     {home?<Footer {...atlas}/>:<CompactFooter hideLegal={path==='/guides/faq'}/>}<Overlays {...atlas}/>
