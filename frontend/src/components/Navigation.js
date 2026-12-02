@@ -58,10 +58,10 @@ export const Navigation = ({open,saved,spoilers,setSpoilers}) => {
   };
   return <>
     <header className={`town-header vice-rs-header ${scrolled?'is-stuck':''} ${pathname!=='/'?'portal-header':''}`} data-testid="site-header">
-      <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">Vice Atlas</span></Link>
+      <Link to="/" className="town-brand" aria-label="Vice Atlas home" data-testid="header-logo"><TownMark/><span className="town-wordmark">{pathname==='/'?'Vice Atlas':bottomNavItems.find(item=>item.path===currentTab)?.title||'Vice Atlas'}</span></Link>
       <TownMasthead activePath={currentTab}/>
       <div className="town-header-actions">
-        <button type="button" className="vice-rs-spoilers" aria-label="Toggle story spoilers" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={19}/>:<EyeOff size={19}/>}<span>Spoilers {spoilers?'on':'off'}</span></button>
+        <button type="button" className="vice-rs-spoilers" aria-label="Toggle story spoilers" aria-pressed={spoilers} onClick={()=>setSpoilers(!spoilers)}>{spoilers?<Eye size={19}/>:<EyeOff size={19}/>}<span>{spoilers?'On':'Off'}</span></button>
         <button type="button" className="vice-rs-search" data-testid="open-search" aria-label="Search Vice Atlas" onClick={()=>open({type:'search'})}><Search size={20}/></button>
         <Link className="vice-rs-search vp-masthead-saved" to="/progress?view=tab&scope=saved" aria-label="Saved atlas"><Bookmark size={18} aria-hidden="true"/></Link>
         <button ref={headerTrigger} type="button" className="vice-rs-trigger" data-testid="open-menu" aria-label="Expand navigation menu" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={()=>showMenu()}><span className="vice-rs-lines" aria-hidden="true"><i/><i/></span></button>
