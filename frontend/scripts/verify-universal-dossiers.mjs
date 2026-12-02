@@ -1,4 +1,5 @@
 import './verify-master-archive.mjs';
+import './verify-trophy-gtabase.mjs';
 import assert from 'node:assert/strict';
 import { readFile,writeFile,mkdtemp,rm,readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

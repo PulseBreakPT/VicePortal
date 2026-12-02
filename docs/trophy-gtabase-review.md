@@ -1,0 +1,7 @@
+# GTA Base trophy review · 2 Dec 2026
+
+Compared all 55 rows in the [Portuguese guide](https://www.gtabase.com/pt/artigos/gta-6/lista-de-conquistas-e-trofeus-do-gta-6-para-ps5-e-xbox-series-xs) and its [English edition](https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series) against the existing canonical trophies. All PS5 grades, Xbox scores and the 28 hidden flags matched the review; no identifiers or platform progress changed.
+
+Researched relevant pages, including the [100% checklist](https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist), [missions](https://www.gtabase.com/gta-6/missions/), [stranger missions](https://www.gtabase.com/gta-6/strangers-missions/), [wildlife](https://www.gtabase.com/gta-6/animals/), [vehicle index](https://www.gtabase.com/gta-6/vehicles/), [map](https://www.gtabase.com/gta-6/map/), [gangs](https://www.gtabase.com/gta-6/gangs/) and [properties](https://www.gtabase.com/gta-6/properties/). Related mission dossiers consulted include Daily Driver, Down to Earth, Coffee Break, Breakfast Run, Veteran Hunted, Hit Kingpin Bowling, That's Where the Money Is… and Randy's Key Cloner mission. Relevant sources are linked inside each applicable entry.
+
+The 55 instructions are original summaries, not copied article prose. Uncertain triggers, the incomplete stranger roster and the possible early meditation missability remain qualified. No new images, rarity sample update, invented guide totals or stand-alone trophy pages were introduced.
