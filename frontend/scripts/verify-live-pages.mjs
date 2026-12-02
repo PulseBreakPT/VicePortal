@@ -18,11 +18,13 @@ async function verify(){
  const release=await (await get('release.json')).json();
  assert.equal(release.commit,expected,'Public site serves a stale commit');
  assert.ok(release.entrypoint&&release.assets?.[release.entrypoint],'Release lacks its main bundle');
- for(const path of ['', '404.html', 'characters/jason-duval']){
-  const html=await (await get(path,path==='characters/jason-duval'?[200,404]:[200])).text();
+ for(const path of ['', '404.html', 'vehicles', 'vehicles/vehicle-emerus/', 'characters/jason-duval', 'radio/station/afrobank-fm/']){
+  const html=await (await get(path)).text();
   assert.ok(html.includes(marker),'Stale or missing app shell: '+path);
   assert.ok(html.includes(release.entrypoint),'Wrong bundle in '+path);
  }
+ const missing=await (await get('__vice_atlas_missing_route__/',[404])).text();
+ assert.ok(missing.includes(marker),'Missing route did not serve the site 404');
  for(const [path,hash] of Object.entries(release.assets)){
   assert.ok(path.startsWith(root.pathname+'static/'),'Asset outside project');
   const bytes=Buffer.from(await (await get(path)).arrayBuffer());

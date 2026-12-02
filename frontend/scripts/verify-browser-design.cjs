@@ -14,9 +14,10 @@ const server=http.createServer(async(req,res)=>{
   if(!pathname.startsWith(base)){res.writeHead(404);res.end();return;}
   let file=path.resolve(root,pathname.slice(base.length)||'index.html');
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+  let status=200;
   try{if((await fs.stat(file)).isDirectory())file=path.join(file,'index.html');await fs.access(file);}
-  catch{if(path.extname(file)){res.writeHead(404);res.end();return;}file=path.join(root,'404.html');}
-  const bytes=await fs.readFile(file);res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes);
+  catch{if(path.extname(file)){res.writeHead(404);res.end();return;}file=path.join(root,'404.html');status=404;}
+  const bytes=await fs.readFile(file);res.writeHead(status,{'content-type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes);
  }catch(e){res.writeHead(500);res.end(String(e));}
 });
 const routes=[
@@ -51,7 +52,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    await page.route('https://www.ign.com/maps/gta-6/leonida',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body>IGN test frame</body></html>'}));const errors=[];page.on('pageerror',e=>errors.push(e.message));
    for(const [route,marker,name] of selectedRoutes){
     errors.length=0;
-    await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
+    const response=await page.goto('http://127.0.0.1:'+server.address().port+base+route,{waitUntil:'domcontentloaded',timeout:45000});
+    assert.equal(response?.status(),name==='404'?404:200,'Unexpected status for /'+route);
     await page.getByTestId(marker).first().waitFor({state:'visible',timeout:30000});
     await page.locator('.atlas-app.va-architecture').waitFor();
     const routeLayout=await page.locator('.atlas-app').getAttribute('data-route-layout');
@@ -64,6 +66,14 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.equal(await page.getByTestId('page-kicker').evaluate(el=>getComputedStyle(el).display),'none','decorative hero overline');
     }
     if(name==='character-dossier'){await page.locator('.va-dossier-opening').waitFor();assert.equal(await page.getByTestId('dossier-page').getAttribute('data-adaptive-profile'),'character');assert.equal(await page.getByTestId('adaptive-section-nav').count(),1);const related=page.locator('.record-related .portal-card').first();if(await related.count())assert.ok(await related.evaluate(el=>el.getBoundingClientRect().height>150),'related card artwork must not collapse');}
+    if(name==='404'){
+      const recovery=page.getByTestId('not-found-search');
+      await recovery.click();await page.getByTestId('catalog-search-input').waitFor();
+      await page.keyboard.press('Escape');
+      await page.getByTestId('catalog-search-input').waitFor({state:'hidden'});
+      await page.waitForFunction(()=>document.activeElement?.dataset.testid==='not-found-search');
+      if(size==='mobile'){await page.setViewportSize({width:320,height:740});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'320px recovery overflow');await page.setViewportSize(viewport);}
+    }
     if(name==='experience'){assert.ok(await page.locator('#rs-trailer').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#rs-key-art')) & Node.DOCUMENT_POSITION_FOLLOWING)));const grid=page.getByTestId('experience-editorial-grid');assert.equal(await grid.locator('.rs-feature').count(),2);assert.equal(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),size==='desktop'?2:1,'experience photo layout');}
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--va-cream').trim()),'#fff1dc',name+' shared cream token');
     assert.equal(await page.locator('.atlas-app').evaluate(el=>getComputedStyle(el).getPropertyValue('--uc-night').trim()),'#15131b',name+' universal art direction token');
