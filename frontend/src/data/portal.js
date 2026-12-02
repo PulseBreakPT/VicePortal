@@ -2,6 +2,7 @@ import {inlineSection,inlinePath} from './inlineCatalogue.mjs';
 import {enrichTrophies} from './trophyResearch.mjs';
 import {enrichFactionDossiers} from './factionResearch.mjs';
 import {resolveRecordImages} from './imageMatching.mjs';
+import {enrichCreatorDossiers} from './creatorDossierEnrichment.mjs';
 import githubGeographyCreatorData from './creatorData.json';
 import openDataV2 from './openDataV2.json';
 import githubDataV3 from './githubDataV3.json';
@@ -115,7 +116,8 @@ export const openDataV2Report=mergeOpenData(categoryEnrichmentReport.entries,ope
 export const githubDataV3Report=mergeGitHubData(openDataV2Report.entries,githubDataV3,githubGeographyCreatorData);
 export const factionResearchReport=enrichFactionDossiers(githubDataV3Report.entries);
 export const trophyResearchReport=enrichTrophies(factionResearchReport.entries);
-export const entries=resolveRecordImages(trophyResearchReport.entries);
+export const creatorDossierEnrichmentReport=enrichCreatorDossiers(trophyResearchReport.entries,githubGeographyCreatorData);
+export const entries=resolveRecordImages(creatorDossierEnrichmentReport.entries);
 export const entryById = Object.fromEntries(entries.map(x=>[x.id,x]));
 export const entriesFor = id => {const ids=descendantIds(id);return entries.filter(e=>e.collections.some(c=>ids.includes(c))||inlineSection(e)===id);};
 export const getItemPath = item => inlinePath(entryById[item.id]) || entryById[item.id]?.path || '/explore';
