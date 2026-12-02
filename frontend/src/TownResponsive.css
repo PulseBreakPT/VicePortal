@@ -119,3 +119,23 @@ html:has(.vp-masthead-dropdown){scroll-padding-top:82px}
  .atlas-app .town-floating-nav .town-bottom-item.nav-active::before{display:none}
  .atlas-app .town-floating-nav .town-bottom-item.nav-active>svg{color:#131425}
 }
+.atlas-app .vp-masthead-nav .vp-masthead-feature{
+ display:flex;align-items:flex-end;justify-content:space-between;min-height:215px;
+ border-radius:12px;padding:17px;white-space:normal;
+}
+.atlas-app .vp-masthead-nav .vp-masthead-links a{
+ display:flex;align-items:center;justify-content:space-between;min-height:44px;
+ border-radius:10px;padding:10px 11px;white-space:normal;
+}
+.atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero:not(.tool-hero){
+ min-height:clamp(245px,27vw,350px);
+ margin-bottom:clamp(13px,3vw,34px);
+}
+@media(max-width:760px){
+ .atlas-app.va-architecture.portal-mode .va-page-scene.portal-hero:not(.tool-hero){
+  min-height:clamp(210px,55vw,300px);margin-bottom:20px;
+ }
+}
+@media(max-width:980px){
+ .atlas-app .town-floating-nav .town-bottom-item.nav-active>span{color:#131425}
+}

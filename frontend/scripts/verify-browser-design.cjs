@@ -380,6 +380,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     await fs.writeFile(path.join(out,'map-live-provider.json'),JSON.stringify(probe,null,2));
   }
   if(!selective)await require('./verify-photo-archive.cjs').verifyPhotoArchive(browser,'http://127.0.0.1:'+server.address().port+base,out);
+  if(!selective)await require('./verify-town-responsive.cjs').verifyTownResponsive(browser,'http://127.0.0.1:'+server.address().port+base);
   console.log('Browser visual QA passed:',report.length,'route/viewport combinations and navigation/search smoke checks');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

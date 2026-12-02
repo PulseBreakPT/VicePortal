@@ -44,7 +44,8 @@ export function TownSectionTabs({parent}){
  const area=townArea(parent||pathname);
  if(!area)return null;
  const tab=pauseDestinations.find(item=>item.path===area);
- const links=[[tab.label,tab.path],...townLinks[area].filter(([,path])=>path!==tab.path)];
+ const entryLabel=townLinks[area].find(([,href])=>href===tab.path)?.[0]||tab.label;
+ const links=[[entryLabel,tab.path],...townLinks[area].filter(([,path])=>path!==tab.path)];
  const selected=links.find(([,href])=>href===pathname+search)?.[0]||tab.label;
  const items=()=>links.map(([label,href])=><Link key={href} to={href} aria-current={href===pathname+search?'page':undefined}>{label}</Link>);
  return <div className="vp-section-switcher" data-testid="town-section-tabs">
