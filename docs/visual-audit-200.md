@@ -2,15 +2,15 @@
 
 **Âmbito:** 100 ideias a partir do GTA Town e 100 a partir do site oficial de GTA VI. O inventário combina padrões observados e adaptações propostas; não implica copiar código, textos, fontes, logótipos ou novos recursos de terceiros. Dados, rotas, spoilers, créditos e funcionalidades atuais ficam intactos. Se um elemento condicionado não existir, substituir a proposta por outra do mesmo âmbito visual em vez de adicionar funcionalidade.
 
-**Estado:** itens assinalados estão implementados neste lote no código; a publicação tem de ser confirmada separadamente. Itens em aberto são candidatos: antes de fechar, confirmar que a diferença é visível face à versão publicada e não está duplicada noutra proposta. Em cada lote, validar telemóvel, tablet, desktop e teclado quando aplicável.
+**Estado:** itens assinalados estão implementados no código dos lotes entregues; a publicação tem de ser confirmada separadamente. Itens em aberto são candidatos: antes de fechar, confirmar que a diferença é visível face à versão publicada e não está duplicada noutra proposta. Em cada lote, validar telemóvel, tablet, desktop e teclado quando aplicável.
 
 ## [GTA Town](https://gtatown.com/) · 100 aspetos
 
 ### 001–010 · [Cabeçalhos e navegação](https://gtatown.com/locations)
 
-- [ ] **GT-001** Cabeçalho tipográfico compacto nos índices sem necessidade de capa.
-- [ ] **GT-002** Breadcrumb, título e conteúdo com a mesma margem.
-- [ ] **GT-003** Descrição mais próxima do título nos cabeçalhos compactos.
+- [x] **GT-001** Cabeçalho tipográfico compacto nos índices sem necessidade de capa.
+- [x] **GT-002** Breadcrumb, título e conteúdo com a mesma margem.
+- [x] **GT-003** Descrição mais próxima do título nos cabeçalhos compactos.
 - [ ] **GT-004** Data de revisão existente em linha de metadados discreta.
 - [ ] **GT-005** Ícone, nome e contagem existente agrupados nos separadores internos.
 - [ ] **GT-006** Sublinhado fino para o separador interno selecionado.
@@ -60,15 +60,15 @@
 
 ### 041–050 · [Mapa e locais](https://gtatown.com/explore)
 
-- [ ] **GT-041** Faixa em destaque para uma seleção de locais existentes.
-- [ ] **GT-042** Proporção horizontal comum nas imagens da seleção de locais.
-- [ ] **GT-043** Nome e localização secundária abaixo da imagem, sem sobreposição.
-- [ ] **GT-044** Hierarquia distinta para localização geográfica e tipo de local.
+- [x] **GT-041** Faixa em destaque para uma seleção de locais existentes.
+- [x] **GT-042** Proporção horizontal comum nas imagens da seleção de locais.
+- [x] **GT-043** Nome e localização secundária abaixo da imagem, sem sobreposição.
+- [x] **GT-044** Hierarquia distinta para localização geográfica e tipo de local.
 - [ ] **GT-045** Dar peso visual aos indicadores de destinos já disponíveis no mapa.
 - [ ] **GT-046** Subtítulo editorial curto entre secção e galeria de regiões.
 - [ ] **GT-047** Título e espaços distintos para zonas geográficas e categorias temáticas.
 - [ ] **GT-048** Crédito de cartografia compacto numa linha própria.
-- [ ] **GT-049** Seleção fotográfica de locais em duas colunas no telemóvel.
+- [x] **GT-049** Seleção fotográfica de locais em duas colunas no telemóvel.
 - [ ] **GT-050** Alinhamento consistente das fotografias com ou sem legendas de crédito.
 
 ### 051–060 · [Guias](https://gtatown.com/guides)
