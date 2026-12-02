@@ -205,7 +205,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       const main=page.locator('main');
       const quick=main.locator('.ultra-quick-link');
       assert.deepEqual(await quick.allTextContents(),['Cheats','Vehicles','Missions','Secrets','Characters','Money'],'Popular priority');
-      assert.equal(await quick.locator('img').count(),0,'No large quick photos');
+      assert.equal(await quick.locator('img').count(),6,'Six illustrated quick destinations');
       assert.equal(await main.locator('.pause-home,.town-hub-grid,.region-grid,.gallery-grid,.wire-section,.town-experience-teaser').count(),0,'Removed large blocks must not render');
       const group=page.getByTestId('compact-groups');
       assert.equal(await group.locator('details').count(),7);
@@ -248,6 +248,12 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
       await page.keyboard.press('Escape');
       await page.getByTestId('atlas-modal').waitFor({state:'hidden'});
+      const sunset=await page.getByTestId('pause-map-cta').evaluate(el=>({supported:CSS.supports('background','linear-gradient(120deg in oklch,red,blue)'),applied:getComputedStyle(el).backgroundImage}));
+      if(sunset.supported)assert.match(sunset.applied,/in oklch|oklch\(/,'Perceptual sunset gradient reaches the homepage');
+      await page.getByTestId('vf-trailer').click();
+      await page.getByTestId('cinema-play').waitFor({state:'visible'});
+      assert.equal(new URL(page.url()).pathname,base+'videos/trailer-2','Trailer uses the exact Pages route');
+      await page.goto('http://127.0.0.1:'+server.address().port+base,{waitUntil:'domcontentloaded'});
       for(const [marker,label] of [['compact-directory','directory'],['characters-section','protagonists'],['compact-news-media','news-media'],['home-map-section','map']]){
         await page.getByTestId(marker).scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(out,size+'-home-'+label+'.png'),animations:'disabled',timeout:30000});
