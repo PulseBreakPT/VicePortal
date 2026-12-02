@@ -1,9 +1,9 @@
 /* SSS editorial system. Local theme accents remain authoritative on location records.
    Portalled controls use root tokens; content rules never target the home hero. */
-:root{--sss-ink:#15131b;--sss-surface:#211c27;--sss-raised:#2b2430;--sss-paper:#fff1dc;--sss-rose:#ffc1d1;--sss-muted:#d7cbd3;--sss-line:#fff1dc26;--sss-r-control:12px;--sss-r-card:18px;--sss-r-panel:24px;--sss-focus:#ffc1d1;--sss-shadow:0 20px 65px #0007;--sss-speed:180ms}
+:root{--sss-ink:var(--atlas-ink);--sss-surface:var(--atlas-sheet);--sss-raised:var(--atlas-raised);--sss-paper:var(--atlas-paper);--sss-rose:var(--atlas-rose);--sss-muted:var(--atlas-muted);--sss-line:var(--atlas-line);--sss-r-control:var(--atlas-radius-small);--sss-r-card:var(--atlas-radius-large);--sss-r-panel:var(--atlas-radius-dialog);--sss-focus:var(--atlas-focus);--sss-shadow:var(--atlas-overlay-shadow);--sss-speed:var(--atlas-motion)}
 .atlas-app.va-architecture.portal-mode{--uc-radius:var(--sss-r-card);--va-radius:var(--sss-r-card)}
 /* 01. Main navigation, including portalled drawer. */
-.vice-rs-overlay{background:#100e16b8!important;backdrop-filter:blur(8px) saturate(.8)}
+.vice-rs-overlay{background:var(--atlas-backdrop)!important;backdrop-filter:blur(8px) saturate(.8)}
 .vice-rs-drawer{inset:12px 12px 12px auto!important;width:min(596px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 24px);border:1px solid var(--sss-line);border-radius:var(--sss-r-panel);background:radial-gradient(ellipse at 100% 0%,#51313f50,transparent 58%),var(--sss-ink)!important;box-shadow:var(--sss-shadow);padding:clamp(20px,3vw,40px)!important;gap:14px;color:var(--sss-paper)}
 .vice-rs-drawer .vice-rs-close{border-radius:14px;background:var(--sss-surface);border-color:var(--sss-line);color:var(--sss-paper)}
 .vice-rs-drawer .vice-rs-nav-list :is(a,button){border:1px solid transparent;border-radius:14px;padding:12px 15px;min-height:48px;color:var(--sss-paper);transition:background var(--sss-speed),border-color var(--sss-speed)}
@@ -16,7 +16,7 @@
 .site-ui-surface:is(.site-filter-popover,.site-select-content,.site-command-popover,.site-destinations-menu){background:var(--sss-ink)!important;color:var(--sss-paper)!important;border:1px solid var(--sss-line)!important;border-radius:var(--sss-r-card)!important;box-shadow:var(--sss-shadow);padding:8px;overflow:hidden}
 .site-ui-surface.site-filter-popover{padding:16px!important;overflow:auto}
 .site-ui-surface.site-command-popover{padding:0!important}
-.site-ui-surface .site-command-list{padding:8px;scrollbar-color:#ffc1d158 #15131b}
+.site-ui-surface .site-command-list{padding:8px;scrollbar-color:#ffc1d158 var(--atlas-ink)}
 .site-ui-surface .site-command-input{color:var(--sss-paper)!important;min-height:48px}
 .site-ui-surface .site-command-input::placeholder{color:var(--sss-muted)}
 .site-ui-surface :is(.site-select-item,.site-command-item,[role=menuitem]){border-radius:10px;padding-block:10px;color:var(--sss-paper)}
