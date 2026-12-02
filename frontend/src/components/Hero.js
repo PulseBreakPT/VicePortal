@@ -7,7 +7,7 @@ import { image } from '../data/catalog';
 import { pauseDestinations } from './pauseNav.mjs';
 
 const icons={BookOpen,CarFront,Clapperboard,ListChecks,Map,Newspaper,Shirt};
-const title=['YOUR GUIDE TO','GTA VI'];
+const title=['YOUR GTA VI','FIELD GUIDE'];
 
 export function Hero({open}) {
   const reduced=useReducedMotion();

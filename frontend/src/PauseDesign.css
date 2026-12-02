@@ -1,3 +1,10 @@
+@font-face {
+  font-family:'Vice Display';
+  src:url('/fonts/barlow-condensed-latin-800.woff2') format('woff2');
+  font-weight:800;
+  font-style:normal;
+  font-display:swap;
+}
 /* Pause landing and masthead. No external style, branding, or asset requests. */
 .atlas-app {
   --vp-night:#101120;
@@ -31,7 +38,7 @@
   background:#29273e;border-color:#fff4;
 }
 .atlas-app .vice-rs-header .vice-rs-spoilers{
-  min-height:44px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;width:auto;border-radius:999px;display:inline-flex;align-items:center;flex-direction:row;gap:8px;
   padding-inline:13px;font-size:12px;white-space:nowrap;
 }
 .atlas-app .vice-rs-header .vice-rs-spoilers[aria-pressed=true]{background:var(--vp-pink);color:var(--vp-night)}
@@ -49,7 +56,7 @@
 .vp-pause-intro{grid-area:intro;min-width:0}
 .vp-pause-intro h1{
   display:block;margin:0 0 12px;color:var(--vp-paper);text-transform:uppercase;
-  font:800 clamp(66px,6.1vw,118px)/.87 'Barlow Condensed','Arial Narrow',sans-serif;
+  font:800 clamp(66px,6.1vw,118px)/.87 'Vice Display','Barlow Condensed','Arial Narrow',sans-serif;
   letter-spacing:-.012em;
 }
 .vp-pause-intro h1>span{display:block}
@@ -70,7 +77,7 @@
 }
 .vp-pause-row:first-child,.vp-pause-row:hover{background:#fff;color:#131425}
 .vp-pause-routes:has(.vp-pause-row:hover) .vp-pause-row:first-child:not(:hover){background:transparent;color:var(--vp-text)}
-.vp-pause-row strong{display:block;font:800 clamp(24px,2vw,36px)/1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
+.vp-pause-row strong{display:block;font:800 clamp(24px,2vw,36px)/1 'Vice Display','Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
 .vp-pause-row small{display:block;margin-top:3px;color:var(--vp-muted);font:500 clamp(11px,.9vw,15px)/1.35 'Plus Jakarta Sans',system-ui,sans-serif}
 .vp-pause-row:first-child small,.vp-pause-row:hover small{color:#55566a}
 .vp-pause-routes:has(.vp-pause-row:hover) .vp-pause-row:first-child:not(:hover) small{color:var(--vp-muted)}
@@ -82,6 +89,7 @@
 .vp-pause :focus-visible{outline:2px solid var(--vp-pink);outline-offset:3px}
 @media(max-width:1050px){
   .vp-masthead-nav{gap:20px;font-size:13px}
+  .atlas-app .vice-rs-header .vice-rs-spoilers{width:44px;padding:0}
   .atlas-app .vice-rs-header .vice-rs-spoilers span{display:none}
 }
 @media(max-width:760px){

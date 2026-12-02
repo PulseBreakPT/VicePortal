@@ -20,7 +20,7 @@
   background:linear-gradient(180deg,#12132320 0%,#11122265 28%,var(--vp-night) 99%),linear-gradient(90deg,#11122290,transparent 82%);
 }
 .atlas-app.va-architecture.portal-mode :is(.va-page-scene .portal-hero-copy,.adaptive-catalogue-heading,.va-editorial-page .record-heading) h1{
-  color:var(--vp-paper);font-size:clamp(39px,5.25vw,82px);line-height:.98;letter-spacing:-.014em;text-shadow:none;
+  color:var(--vp-paper);font-family:'Vice Display','Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(39px,5.25vw,82px);line-height:.98;letter-spacing:-.014em;text-shadow:none;
 }
 .atlas-app.va-architecture.portal-mode .va-page-scene .portal-hero-copy p{color:var(--vp-muted);font-size:14px}
 .atlas-app.va-architecture.portal-mode :is(.catalogue-toolbar,.portal-scope-panel,.progress-stats){

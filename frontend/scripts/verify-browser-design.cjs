@@ -234,7 +234,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       assert.deepEqual(await main.getByTestId('pause-routes').locator('strong').allTextContents(),['Map','Progress','Style','Garage','Guides','Story','News']);
       assert.ok((await main.getByTestId('pause-map-cta').getAttribute('href')).endsWith('/map'));
       await main.getByTestId('pause-map-illustration').locator('img').evaluate(img=>img.decode());
-      assert.equal(await page.getByTestId('masthead-navigation').isVisible(),size==='desktop');
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.getByTestId('masthead-navigation').waitFor({state:size==='desktop'?'visible':'hidden'});
       await page.getByTestId('home-search').click();
       await page.getByTestId('catalog-search-input').waitFor({state:'visible'});
       await page.keyboard.press('Escape');
