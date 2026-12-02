@@ -203,6 +203,8 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     if(name==='home'){
       const main=page.locator('main');
+      assert.ok(await main.locator('.vf-poster').evaluate(el=>{const box=el.getBoundingClientRect();return Math.abs(box.left)<2&&box.width>=document.documentElement.clientWidth-2;}),'Premiere artwork is full bleed');
+      assert.equal(await main.locator('.vc-atlas-feature').getAttribute('href'),base+'map','Editorial Atlas card opens the interactive map');
       const index=main.getByTestId('ops-index');
       assert.deepEqual(await index.locator('dt').allTextContents(),['Visible records','Vehicle records','Mission records','Source domains']);
       const totals=(await index.locator('dd').allTextContents()).map(n=>Number(n.replaceAll(',','')));

@@ -43,7 +43,7 @@ async function verifyPhotoArchive(browser,url,out){
    await page.getByTestId('characters-section').screenshot({path:out+'/protagonists-'+width+'.png',animations:'disabled',timeout:30000});
    const map=page.getByTestId('home-map-card');await map.scrollIntoViewIfNeeded();await map.locator('img').evaluate(im=>im.decode());
    assert.equal(await page.locator('main [data-testid="home-map-section"] a[href$="/map"]').count(),1);
-   assert.equal(await page.getByTestId('hero-section').locator('a[href$="/map"]').count(),2,'Map CTA plus quick-access item');
+   assert.equal(await page.getByTestId('hero-section').locator('a[href$="/map"]').count(),3,'Map CTA, quick access and Atlas editorial card');
    assert.ok(await page.evaluate(()=>document.fonts.load('800 32px "Vice Display"').then(faces=>faces.some(font=>font.status==='loaded'))),'Self-hosted heading font loads at '+width);
    assert.equal(await page.locator('footer a[href$="/map"]').count(),1);
    assert.equal(await page.locator('main').evaluate(el=>el.lastElementChild.dataset.testid),'home-map-section');

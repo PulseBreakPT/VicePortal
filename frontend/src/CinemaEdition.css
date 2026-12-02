@@ -1,0 +1,102 @@
+/* Vice Atlas Cinema Edition. Full-bleed artwork and strong editorial pacing. */
+.atlas-app.va-architecture{
+ --vc-night:#15111d;--vc-plum:#221923;--vc-surface:#231d2b;
+ --vc-line:#f8cfdf30;--vc-paper:#fff2df;--vc-muted:#d7c3d1;--vc-rose:#f8a9c5;--vc-amber:#ffd3a6;
+}
+.atlas-app.va-architecture[data-atlas-area="home"]{--vf-ink:var(--vc-night);--vf-studio:var(--vc-surface);--vf-line:var(--vc-line);--vf-text:var(--vc-paper);--vf-muted:var(--vc-muted);--vf-rose:var(--vc-rose);--vf-route:var(--vc-rose);background:var(--vc-night)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-opening{padding:0 0 clamp(20px,5vw,58px);background:#15111d}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-frame{display:block;width:100%;max-width:none;margin:0}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-frame::before,.atlas-app.va-architecture[data-atlas-area="home"] .vf-frame::after{display:none}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-poster{
+ width:100%;min-height:clamp(580px,86svh,1060px);border:0;border-bottom:1px solid var(--vc-line);border-radius:0;
+ background:#251725;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-poster-image img{filter:none;object-position:58% 47%}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-poster::after{
+ background:linear-gradient(180deg,#14101cce 0%,transparent 24%),linear-gradient(0deg,#15111d 0%,#15111d9e 24%,transparent 61%),linear-gradient(90deg,#150f1ab0 0%,#150f1a3b 52%,transparent 75%);
+}
+.vf-poster .vf-poster-copy{width:100%;max-width:var(--vf-width);margin-inline:auto;padding:100px var(--vf-space) clamp(55px,9vh,112px)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-poster h1{
+ font-size:clamp(86px,11vw,194px);line-height:.77;letter-spacing:-.018em;color:var(--vc-paper);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-poster h1>span:last-child .neon-cipher-original{
+ color:var(--vc-amber);-webkit-text-fill-color:var(--vc-amber);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-overline{font:800 11px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.16em;color:var(--vc-rose)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-overline>i{background:var(--vc-rose);border-radius:50%}
+.vf-poster .vf-poster-copy p{max-width:45ch;margin-block:21px;color:#faecec;text-shadow:0 1px 5px #12101d}
+.vf-poster .vf-poster-credit{top:auto;bottom:15px;right:var(--vf-space)}
+.atlas-app.va-architecture[data-atlas-area="home"] :is(.vf-pause-bar,.vc-feature-pair,.ops-index){
+ width:calc(100% - var(--vf-space) * 2);max-width:var(--vf-width);margin-inline:auto;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-pause-bar{padding-top:10px;margin-top:8px;border-top:0}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-route{
+ min-height:49px;justify-content:center;gap:8px;border-radius:10px;background:#1f1826;color:var(--vc-paper);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-route:hover{background:#332331;border-color:var(--vc-rose)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair{
+ display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);grid-template-rows:none;gap:10px;margin-top:clamp(18px,4vw,48px);
+}
+.vc-atlas-feature{display:block;min-width:0;min-height:0;border-radius:17px}
+.atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair :is(.vf-map-preview,.vf-trailer){
+ min-height:clamp(190px,29vw,420px);height:100%;border-radius:17px;background:#261b2d;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair .vf-map-preview img{
+ padding:0;object-fit:contain;object-position:68% 48%;filter:hue-rotate(7deg) saturate(.91);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair :is(figcaption,.vf-trailer>span){padding:clamp(12px,2.1vw,30px)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair :is(figcaption strong,.vf-trailer strong){
+ font-size:clamp(28px,5vw,70px);color:var(--vc-paper);
+}
+.vc-feature-pair :is(figcaption small,figcaption>span,.vf-trailer small){color:var(--vc-rose)}
+.vc-feature-pair .vf-map-preview>i,.vc-feature-pair .vf-trailer>i{
+ display:grid;width:44px;height:44px;place-items:center;flex:none;margin:0 clamp(8px,2vw,20px) clamp(8px,2vw,20px) 0;
+ background:var(--vc-rose);color:#16111a;border-radius:50%;
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .ops-index{background:none;border:0;border-radius:0;border-bottom:1px solid var(--vc-line);margin-top:22px}
+.atlas-app.va-architecture[data-atlas-area="home"] .ops-index dd{color:var(--vc-amber)}
+.atlas-app.va-architecture[data-atlas-area="home"] .ops-index dt{font-family:inherit;color:var(--vc-muted)}
+.atlas-app.va-architecture[data-atlas-area="home"] .ops-index>div{border-color:var(--vc-line)}
+.atlas-app.va-architecture[data-atlas-area="home"] .characters-section{
+ background:#211623;border-block-color:var(--vc-line);
+}
+.atlas-app.va-architecture[data-atlas-area="home"] .characters-section .characters-backdrop{opacity:.55}
+.atlas-app.va-architecture[data-atlas-area="home"] .characters-inner{gap:clamp(20px,5vw,80px)}
+.atlas-app.va-architecture[data-atlas-area="home"] :is(.character-cards .character-card,.vf-media nav a,.vf-map-finale .home-map-card){border-radius:17px;border-color:var(--vc-line)}
+.atlas-app.va-architecture[data-atlas-area="home"] .vf-archive .ultra-groups details{background:#241a28;border-color:var(--vc-line)}
+.atlas-app.va-architecture[data-atlas-area="home"] footer{--vf-rose:var(--vc-rose);background:#19121d;border-top-color:var(--vc-line)}
+.atlas-app.va-architecture.portal-mode{
+ --uc-void:#15111d;--uc-base:#191420;--uc-surface:#231d2b;--uc-paper:var(--vc-paper);--uc-muted:var(--vc-muted);
+ background:radial-gradient(ellipse at 63% 0,#352440 0,transparent 58vh),var(--vc-night);
+}
+.atlas-app.va-architecture.portal-mode :is(.portal-card,.catalogue-toolbar,.record-specifications,.vp-dossier-disclosure,.faq-list,.comparison-column,.progress-stats){
+ border-radius:13px;border-color:var(--vc-line);background-color:var(--vc-surface);
+}
+.atlas-app.va-architecture.portal-mode :is(.adaptive-catalogue-row,.record-reading-section,.portal-breadcrumbs){border-color:var(--vc-line)}
+.atlas-app.va-architecture.portal-mode :is(.portal-breadcrumbs,.record-heading-kicker,.portal-kicker,.catalogue-result-meta){font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.atlas-app.va-architecture.portal-mode .adaptive-catalogue-row:hover{background:#312330}
+.atlas-app.va-architecture .town-header.vice-rs-header.is-stuck{background:#17111ef5;border-color:var(--vc-line)}
+.atlas-app.va-architecture .vp-masthead-panel{background:#21182a;border-color:var(--vc-line)}
+.atlas-app.va-architecture .vp-masthead-links a,.atlas-app.va-architecture .vp-section-collapse{background:#2b2034}
+.atlas-app.va-architecture .vp-section-tabs>a:is(:hover,:focus-visible,[aria-current=page]){border-color:var(--vc-rose)}
+.atlas-app.va-architecture .town-floating-nav .town-bottom-bar{background:#241a2df5;border-color:var(--vc-line)}
+.atlas-app.va-architecture.va-fullscreen-map-root .va-map-toolbar{background:#201827;border-color:var(--vc-line)}
+@supports (background:linear-gradient(120deg in oklch,red,blue)){
+ .atlas-app.va-architecture[data-atlas-area="home"] .vf-poster::after{
+  background:linear-gradient(180deg,#140f1bd4,transparent 24%),linear-gradient(0deg in oklch,oklch(.185 .028 305) 0%,oklch(.19 .043 322 / .62) 26%,transparent 65%),linear-gradient(90deg,#150f1a99,transparent 72%);
+ }
+}
+@media(max-width:760px){
+ .atlas-app.va-architecture[data-atlas-area="home"] .vf-poster{min-height:clamp(565px,78svh,790px);}
+ .atlas-app.va-architecture[data-atlas-area="home"] .vf-poster-image img{object-position:center 42%}
+ .vf-poster .vf-poster-copy{padding:125px var(--vf-space) 55px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .vf-poster h1{font-size:clamp(62px,17vw,124px)}
+ .vf-poster .vf-poster-copy p{margin-block:15px}
+ .vf-poster .vf-poster-credit{bottom:9px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair :is(.vf-map-preview,.vf-trailer){min-height:145px;border-radius:10px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair :is(figcaption,.vf-trailer>span){padding:8px}
+ .atlas-app.va-architecture[data-atlas-area="home"] .vc-feature-pair :is(figcaption strong,.vf-trailer strong){font-size:clamp(18px,5.1vw,29px)}
+ .vc-feature-pair .vf-map-preview>i,.vc-feature-pair .vf-trailer>i{width:28px;height:28px;margin:0 6px 6px 0}
+ .vc-feature-pair i svg{width:14px}
+}
