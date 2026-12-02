@@ -19,7 +19,7 @@ check(select.includes('<CommandInput')&&select.includes('<CommandList')&&select.
 check(grid.includes('<SiteSelect')&&grid.includes('<PopoverContent')&&grid.includes('<Checkbox'),'Catalogue controls migrated');
 check(compare.includes('<SiteSelect')&&compare.includes('searchable={!weapons}')&&compare.includes('disabled:selected.some'),'Comparison selection and duplicate protection');
 check(directory.includes('<SiteSelect'),'Directory migrated');
-check(scopes.includes('<SiteSelect')&&scopes.includes('legacyDestination')&&layout.includes('Subsections=()=>null'),'Subcategory navigation migrated to canonical scopes');
+check(scopes.includes('<SiteSelect')&&scopes.includes('legacyDestination')&&layout.includes('<TownSectionTabs/>'),'Subcategory navigation migrated to canonical scopes');
 check(!nav.includes('mobile-atlas-toggle')&&!layout.includes('MobileAtlasNavigation'),'Redundant Browse navigation removed');
 check(css.includes('prefers-reduced-motion:reduce')&&css.includes('100dvh')&&css.includes('44px'),'Mobile and accessibility styles');
 check(app.includes("import './SiteUI.css'"),'Site theme loaded');

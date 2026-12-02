@@ -1,4 +1,5 @@
 import {sectionMedia} from '../../data/imageMatching.mjs';
+import {TownSectionTabs} from '../TownMasthead';
 import { NeonCipher } from '../NeonCipher';
 import { Link } from 'react-router-dom';
 import {useRef} from 'react';
@@ -30,6 +31,6 @@ export const PageHero = ({section,eyebrow,children,compact=false}) => {
 };
 
 // The canonical scope selector replaces standalone category links.
-export const Subsections=()=>null;
+export const Subsections=()=> <TownSectionTabs/>;
 export const AtlasFooterLinks=({prefix='footer-index'})=><section className="atlas-footer-index"><div className="atlas-footer-index-heading"><h2 data-testid={prefix+'-heading'}>Your next stop</h2></div><div className="atlas-footer-columns">{navigationGroups.slice(1).map(([title,paths])=><nav key={title} aria-label={'Footer '+title}><span className="footer-area-title">{title}</span>{paths.map(path=><Link key={path} to={path} data-testid={prefix+'-'+tid(path.slice(1))}>{navigationTitle(path,sectionById)}</Link>)}</nav>)}</div></section>;
 export const CompactFooter = ({hideLegal=false}) => <footer data-testid="portal-footer"><AtlasFooterLinks/><div className="va-footer-signoff"><span aria-hidden="true">LEONIDA / FIELD GUIDE</span><strong aria-hidden="true">VICE<span> ATLAS.</span></strong><button type="button" className="va-footer-up" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}><ArrowUpRight size={24}/></button></div><div className="portal-footer"><Link to="/" data-testid="portal-footer-home">VICE ATLAS</Link>{!hideLegal&&<p data-testid="portal-footer-disclaimer">Independent GTA VI field guide.<br/>Not affiliated with the game’s publisher.</p>}<div><Link to="/media?view=overview&scope=experience" data-testid="portal-footer-experience">The experience</Link><Link to="/about" data-testid="portal-footer-about">About & credits</Link></div></div></footer>;

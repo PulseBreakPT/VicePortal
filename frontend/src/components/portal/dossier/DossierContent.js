@@ -1,4 +1,6 @@
-import { ArrowUpRight, Download, Eye, Info, Link2 } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+import { ArrowUpRight, ChevronDown, Download, Eye, Info, Link2 } from 'lucide-react';
 import { sourceLabel } from '../../../data/sections';
 import { PerformanceMeter } from './PerformanceMeter';
 import { performanceScale } from './performanceModel.mjs';
@@ -26,9 +28,32 @@ const SourcePanel=({item,view})=>{
  return <aside id="record-source" className="record-source"><details className="record-provenance"><summary className="record-source-heading"><Link2 size={18}/><span>References & licensing</span></summary><h2 data-testid="detail-source-label">{sourceLabel(item.source)}</h2><p data-testid="detail-disclaimer">{note}</p>{item.source&&<a className="record-source-button" href={item.source} target="_blank" rel="noreferrer" data-testid="detail-official-source">{item.kind==='Video'?'Watch on YouTube':'Open data source'}<ArrowUpRight size={17}/></a>}{view.relatedSources.length>0&&<div className="record-related-sources"><h3>Follow the sources</h3>{view.relatedSources.map(s=><p key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label||s.url} <ArrowUpRight size={14}/></a></p>)}</div>}{view.sourceFacts.length>0&&<FactRows rows={view.sourceFacts}/>}
  {item.verifiedOn&&<p className="record-footnote">Sources checked: {item.verifiedOn}</p>}{media&&<a className="record-source-download" href={item.image} download data-testid="detail-download"><Download size={16}/>Download image</a>}<p className="record-rights-note" data-testid="detail-rights-note">Images belong to their respective rights holders.</p>{item.imageSource&&<p className="record-footnote">Image reference: {item.imageSource}</p>}{item.dataCredit&&<p className="record-footnote">Data: {item.dataCredit}</p>}</details></aside>;
 };
-export const DossierContent=({item,atlas,view,related=[],connections=[]})=><>
- <div className="editorial-chapter-nav adaptive-chapter-nav" data-testid="adaptive-section-nav"><span className="editorial-chapter-nav-label">On this page</span><nav className="record-section-nav universal-dossier-nav" aria-label="On this page">{view.sections.map(s=><a key={s.id} href={'#'+s.id} data-testid={s.id==='record-overview'?'detail-jump-overview':undefined}>{s.title}</a>)}{connections.length>0&&<a href="#record-cross-references">Catalogue links</a>}{related.length>0&&<a href="#record-related" data-testid="detail-jump-connections">Related</a>}<a href="#record-source" data-testid="detail-jump-source">References</a></nav></div>
- <div className={`record-reading-grid ${item.kind==='Weapon'?'weapon-reading-grid':''}`}><div className="record-main-text">{view.sections.map(s=><section id={s.id} key={s.id} className="record-reading-section" data-dossier-section={s.mode} data-adaptive-section={s.id}><div className="record-section-title"><h2 data-testid={s.mode==='overview'?'detail-overview-heading':s.id==='record-specifications'?'detail-specifications-heading':undefined}>{s.title}</h2></div>
+const dossierGrouping=(kind,sections)=>{
+ const label=kind==='Vehicle'?'Vehicle details':kind==='Character'?'Character details':null;
+ const primary=label?sections.filter(s=>s.mode==='overview'||(kind==='Vehicle'&&s.mode==='performance')):sections;
+ return {label,primary,grouped:label?sections.filter(s=>!primary.includes(s)):[]};
+};
+export function DossierContent({item,atlas,view,related=[],connections=[]}){
+ const {hash}=useLocation();
+ const disclosure=useRef(null);
+ const {label,primary,grouped}=dossierGrouping(item.kind,view.sections);
+ const ordered=[...primary,...grouped];
+ const groupedIds=new Set(grouped.map(s=>s.id));
+ useEffect(()=>{
+  if(!disclosure.current||!hash||!grouped.some(s=>'#'+s.id===hash))return;
+  disclosure.current.open=true;
+ },[hash,grouped]);
+ const chapter=s=><section id={s.id} key={s.id} className="record-reading-section" data-dossier-section={s.mode} data-adaptive-section={s.id}><div className="record-section-title"><h2 data-testid={s.mode==='overview'?'detail-overview-heading':s.id==='record-specifications'?'detail-specifications-heading':undefined}>{s.title}</h2></div>
  {s.mode==='overview'?<Overview section={s} item={item} atlas={atlas}/>:s.mode==='gallery'?<ContextGallery context={s.context}/>:s.mode==='spoiler'?<details><summary>Reveal details</summary><FactRows rows={s.rows}/></details>:<>{s.meters.length>0&&<><StatMeters meters={s.meters}/><p className="record-footnote"><Info size={14}/>Community-reported 0–10 ratings, not measured speed or timings.</p></>}{s.rows.length>0&&(s.mode==='performance'?<PerformanceRows rows={s.rows}/>:<FactRows rows={s.rows}/>)}{s.mode==='performance'&&item.kind==='Weapon'&&<p className="record-footnote"><Info size={14}/>Values use the source's original units and scales; they are not independently measured ballistics.</p>}</>}
- </section>)}</div><SourcePanel item={item} view={view}/></div>
+ </section>;
+ return <>
+ <div className="editorial-chapter-nav adaptive-chapter-nav" data-testid="adaptive-section-nav"><span className="editorial-chapter-nav-label">On this page</span><nav className="record-section-nav universal-dossier-nav" aria-label="On this page">{ordered.map(s=><a key={s.id} onClick={()=>{if(groupedIds.has(s.id)&&disclosure.current)disclosure.current.open=true;}} href={'#'+s.id} data-testid={s.id==='record-overview'?'detail-jump-overview':undefined}>{s.title}</a>)}{connections.length>0&&<a href="#record-cross-references">Catalogue links</a>}{related.length>0&&<a href="#record-related" data-testid="detail-jump-connections">Related</a>}<a href="#record-source" data-testid="detail-jump-source">References</a></nav></div>
+ <div className={`record-reading-grid ${item.kind==='Weapon'?'weapon-reading-grid':''}`}><div className="record-main-text">
+  {primary.map(chapter)}
+  {grouped.length>0&&<details ref={disclosure} className="vp-dossier-disclosure" data-testid="dossier-grouped-sections">
+   <summary><span><strong>{label}</strong><small>{grouped.length} {grouped.length===1?'section':'sections'}</small></span><ChevronDown size={20} aria-hidden="true"/></summary>
+   <div>{grouped.map(chapter)}</div>
+  </details>}
+ </div><SourcePanel item={item} view={view}/></div>
  </>;
+}
