@@ -9,7 +9,7 @@ for(const selector of ['.va-opening-scene','.pause-home','.portal-hero','.record
 for(const marker of ['@media(max-width:650px)','@media(max-width:359px)','@media(prefers-reduced-motion:reduce)','@media(forced-colors:active)','@media print','focus-visible'])assert.ok(css.includes(marker),marker);
 assert.equal((hero.match(/<h1 /g)||[]).length,1);
 assert.ok(hero.includes('data-testid="home-search"')&&hero.includes('href="#start-here"')&&hero.includes('id="home"'));
-assert.ok(hero.includes('rs-launch-mobile')&&hero.includes('fetchPriority="high"')&&hero.includes('reduced?{}:{y:sceneY}'));
+assert.ok(hero.includes('vice-atlas-night.svg')&&hero.includes('fetchPriority="high"')&&hero.includes('reduced?{}:{y:sceneY}'));
 for(const marker of ['popularDestinations.map','compactGroups.map','<details','<summary','compactNewsMedia.map','home-map-card'])assert.ok(edition.includes(marker),marker);
 for(const marker of ['data-media-evidence','placeholderImage','captureCardFlight','SaveButton','setMediaState','visibleItems(items,atlas.spoilers)'])assert.ok(card.includes(marker),marker);
 for(const marker of ['DossierMedia','DossierMeta','DossierContent','DossierPager','entryThemeStyle(item)'])assert.ok(detail.includes(marker),marker);
