@@ -43,7 +43,7 @@
  background-color:var(--vt-raised);border-color:var(--vt-rose);color:var(--vt-paper)
 }
 .atlas-app.va-architecture .catalog-view-toggle{gap:4px;padding:4px;border-radius:999px;background:var(--vt-ink);border-color:var(--vt-line)}
-.atlas-app.va-architecture .catalog-view-toggle>button[aria-pressed=true]{
+.atlas-app.va-architecture.portal-mode .catalogue-toolbar .catalog-view-toggle>button[aria-pressed=true]{
  background:var(--vt-white);color:var(--vt-ink);border-color:transparent;
 }
 .atlas-app.va-architecture .catalogue-toolbar{
@@ -68,7 +68,7 @@
 .atlas-app.va-architecture .town-floating-nav .town-bottom-bar{background:#232542f3;border-color:var(--vt-line)}
 .atlas-app.va-architecture.va-fullscreen-map-root .va-map-toolbar{background:#1b1d34;border-color:var(--vt-line)}
 /* Floating overlays get elevation; daily navigation surfaces and cards do not. */
-.site-ui-surface{
+.site-ui-surface,.site-ui-surface:is(.site-filter-popover,.site-select-content,.site-command-popover,.site-destinations-menu){
  background:var(--vt-panel)!important;color:var(--vt-white)!important;
  border-color:var(--vt-edge)!important;box-shadow:var(--vt-deep-shadow);border-radius:16px;
 }
