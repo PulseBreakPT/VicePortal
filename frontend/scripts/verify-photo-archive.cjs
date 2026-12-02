@@ -44,7 +44,12 @@ async function verifyPhotoArchive(browser,url,out){
    const map=page.getByTestId('home-map-card');await map.scrollIntoViewIfNeeded();await map.locator('img').evaluate(im=>im.decode());
    assert.equal(await page.locator('main a[href$="/map"]').count(),1);
    assert.equal(await page.locator('footer a[href$="/map"]').count(),1);
-   assert.equal(await page.locator('main').evaluate(el=>el.lastElementChild.dataset.testid),'home-map-section');
+   assert.equal(await page.locator('main').evaluate(el=>el.lastElementChild.dataset.testid),'home-statistics-section');
+   const stats=page.getByTestId('home-statistics-section');assert.equal(await stats.evaluate(el=>el.previousElementSibling.dataset.testid),'home-map-section');
+   await stats.scrollIntoViewIfNeeded();assert.equal(await stats.locator('[data-stat-id]').count(),13);
+   await page.getByTestId('statistics-expand').click();await page.getByTestId('statistics-group-0').locator('summary').click();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'Statistics overflow '+width);
+   await page.getByTestId('statistics-expand').click();await stats.screenshot({path:out+'/statistics-'+width+'.png',animations:'disabled',timeout:30000});
    assert.equal(await page.locator('main [data-card="feature"]').count(),3);
    await map.screenshot({path:out+'/map-'+width+'.png',animations:'disabled',timeout:30000});
    return {width,portraitGeometry,quickLinks:6,groups:7,mapCount:1};

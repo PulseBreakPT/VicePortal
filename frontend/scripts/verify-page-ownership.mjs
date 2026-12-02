@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {popularDestinations,compactGroups,compactNewsMedia,homepageDestinations,mapDestination} from '../src/components/homeContent.mjs';
+import {headlineStatistics,statisticsGroups,statisticsSources,allStatistics} from '../src/data/gameStatistics.mjs';
 import {cardSubtitle} from '../src/components/portal/catalogueModel.mjs';
 import {splitDossier} from '../src/components/portal/dossier/dossierModel.mjs';
 import {canonicalPaths,routePlan} from '../src/data/canonicalNavigation.mjs';
@@ -19,7 +20,14 @@ assert.ok(!hub.includes('hub-map-open')&&!hub.includes('banner-explore-map'));
 assert.ok(!stories.includes('characters-watch-trailer'));
 assert.ok(!experience.includes('rs-poster-watch'));
 assert.ok(edition.includes('home-experience-trailer')&&edition.includes('data-testid="home-map-card"'));
-assert.ok(app.includes('<CompactNewsMedia/><HomeMapCard/></>'),'Map must close the homepage before the footer');
+assert.ok(app.includes('<CompactNewsMedia/><HomeMapCard/><HomeStatistics/></>'),'Statistics must be below Map, before footer');
+assert.equal(headlineStatistics.length,13);
+assert.ok(allStatistics.length>=70);
+assert.equal(new Set(allStatistics.map(x=>x.id)).size,allStatistics.length);
+for(const row of allStatistics){assert.ok(Number.isInteger(row.count)&&row.count>0);assert.ok(statisticsSources[row.source]?.url.startsWith('https://'));assert.ok(['documented','catalogue','estimated'].includes(row.status));assert.ok(row.scope);}
+assert.ok(headlineStatistics.every((x,i)=>i===0||headlineStatistics[i-1].count>=x.count));
+const counts=Object.fromEntries(allStatistics.map(x=>[x.id,x.count]));
+assert.equal(counts.basevehicles+counts.standout,counts.vehicles);assert.equal(counts.standard+counts.weaponvariants,counts.weapons);assert.equal(counts.bridge+counts.jumps+counts.knife+counts.basejump,counts.stunts);assert.equal(counts.bronze+counts.silver+counts.gold+counts.platinum,counts.trophies);
 assert.ok(app.includes('<Characters {...atlas}/>'),'Original protagonists retained');
 for(const marker of ['<TownHub','<QuickDestinations','<World','<Marquee','<Gallery','<Wire','<ExperienceTeaser'])assert.ok(!app.includes(marker),'Removed homepage block still rendered '+marker);
 assert.ok(gallery.includes('footer-disclaimer')&&!gallery.includes('NOT AFFILIATED WITH ROCKSTAR GAMES'));
