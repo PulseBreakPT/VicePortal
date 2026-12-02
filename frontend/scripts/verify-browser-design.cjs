@@ -24,6 +24,7 @@ const routes=[
  ['', 'hero-heading','home'],['characters','page-title','characters'],['characters/jason-duval','detail-title','character-dossier'],
  ['vehicles','page-title','vehicles'],['vehicles/vehicle-cheetah-classic','detail-title','vehicle-dossier'],['media','page-title','media'],['collectibles','page-title','collectibles'],['trophies','page-title','trophies'],['challenges','page-title','challenges'],['missions','page-title','missions'],['locations','page-title','locations'],['properties','page-title','properties'],['properties/mcclane-garage','detail-title','property-map-only'],['locations/gtatown-locations-garage-persistence-road-garage-1a1vs2e','detail-title','property-purchasable'],['locations/gtatown-locations-garage-del-rio-boulevard-garage-vanessas-qnq000','detail-title','property-spoiler'],['activities','page-title','activities'],['weapons','page-title','weapons'],['regions','page-title','regions'],
  ["radio","page-title","radio"],["radio/station/afrobank-fm","radio-station-detail","radio-station"],["radio/station/vcrr","radio-station-detail","radio-vcrr"],["radio/station/the-album","radio-station-detail","radio-album"],["archive/appearance","page-title","archive-appearance"],["news","page-title","news"],["news/features","page-title","news-features"],["archive/gameplay","page-title","archive-gameplay"],["archive/world/regions","page-title","archive-world-regions"],["archive/collections/1010-murals","page-title","archive-collections-1010-murals"],
+ ['vehicles/vehicle-67-vapid-dominator-buggy','detail-title','performance-dossier'],['weapons/weapon-38','detail-title','weapon-dossier'],['animals/master-animal-american-alligator','detail-title','wildlife-dossier'],['archive/organizations/gangs/gtatown-extra-organization-kingfishers-xyj4ld','detail-title','faction-dossier'],['archive/racing/competitions/gtatown-extra-race-programme-boone-speedway-racing-programme-1cx4r7h','detail-title','activity-dossier'],['videos/trailer-2','detail-title','media-dossier'],
  ['map','fullscreen-map','map'],['compare','compare-select-0','compare'],['weapons/compare','compare-select-0','weapon-compare'],['progress','progress-summary','progress'],
  ['saved','page-title','saved'],['guides/fits','vice-fits','fits'],
  ['guides/cheats','cheats-index','cheats'],['guides/cheats/xbox','cheats-index','cheats-xbox'],['guides/cheats/playstation','cheats-index','cheats-ps5'],['archive/cheats','cheats-index','archive-cheats'],['guides/faq','faq-list','faq'],['experience','experience-title','experience'],['visual-qa-invalid-route','not-found','404']
@@ -91,6 +92,34 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       await page.getByRole('heading',{name:'Screenshots',exact:true,level:1}).waitFor();
       await page.goBack();await sheet.waitFor();
       await page.evaluate(()=>window.scrollTo(0,0));
+    }
+    const templateNames={'vehicle-dossier':'vehicle','performance-dossier':'vehicle','weapon-dossier':'weapon','character-dossier':'character','property-map-only':'property','property-purchasable':'property','wildlife-dossier':'wildlife','faction-dossier':'faction','activity-dossier':'activity','media-dossier':'media'};
+    if(templateNames[name]){
+      const dossier=page.getByTestId('dossier-page');
+      assert.equal(await dossier.getAttribute('data-detail-template'),templateNames[name],name);
+      const chapter=dossier.locator('.record-reading-section:visible').first();
+      await chapter.waitFor();
+      assert.equal(await chapter.locator('.fieldguide-chapter-icon').isVisible(),true,name+' chapter icon');
+      await page.setViewportSize({width:size==='mobile'?320:768,height:viewport.height});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),name+' dossier fits narrow screen');
+      await page.setViewportSize(viewport);
+      assert.equal(await dossier.locator('.entity-link[href*="/missions/"]').count(),0,'Mission references do not open mission fiches');
+      if(name==='performance-dossier'){
+        const performance=dossier.locator('[data-chapter-style="performance"]');
+        assert.equal(await performance.isVisible(),true,'Performance remains outside the details disclosure');
+        assert.ok(await performance.getByRole('meter').count()>0,'Documented ratings retain accessible meters');
+        assert.match(await performance.evaluate(n=>getComputedStyle(n).backgroundImage),/oklch/);
+        const grouped=dossier.getByTestId('dossier-grouped-sections');
+        assert.equal(await grouped.getAttribute('open'),null);
+        const firstGroup=await grouped.locator('section').first().getAttribute('id');
+        await dossier.getByRole('navigation',{name:'On this page'}).locator('a[href="#'+firstGroup+'"]').click();
+        assert.equal(await grouped.getAttribute('open'),'');
+      }
+      if(name==='property-map-only'){
+        const map=dossier.getByTestId('detail-map-reference');
+        assert.equal(await map.getAttribute('data-map-scope'),'category');
+        assert.match(await map.innerText(),/not an individual pin/);
+      }
     }
     if(name==='vehicle-dossier'){
       const copy=page.locator('.record-heading-copy'),stage=page.getByTestId('detail-stage');
@@ -213,7 +242,7 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
       const search=index.getByRole('textbox',{name:'Search trophies'});await search.fill('Cunning Stunts');assert.equal(await rows.count(),1);
       const how=rows.first().getByText('How to unlock',{exact:true});
       await how.click();
-      assert.ok(await rows.first().getByText(/stunt counter reaches 250/).isVisible());
+      await rows.first().getByText(/stunt counter reaches 250/).waitFor({state:'visible'});
       const credits=rows.first().getByText('References & licensing',{exact:true});
       await credits.click();
       assert.ok(await rows.first().getByRole('link',{name:'GTA Base — guia em português'}).isVisible());
@@ -305,6 +334,14 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
     }
     if(['cheats','cheats-xbox','cheats-ps5','archive-cheats'].includes(name)){const index=page.getByTestId('cheats-index');assert.equal(await index.locator('img').count(),0);assert.equal(await index.getByTestId('cheat-row').count(),61);assert.equal(await index.locator('.cheats-category').count(),5);assert.equal(await page.getByTestId('page-hero').count(),0);await index.getByTestId('cheats-platform-xbox').click();assert.ok((await index.locator('.cheat-code-label').first().innerText()).includes('LB + RB'));await index.getByRole('textbox',{name:'Search cheats'}).fill('Body Armor');assert.equal(await index.getByTestId('cheat-row').count(),1);await index.getByRole('textbox',{name:'Search cheats'}).fill('');}
     if(name==='radio'){const directory=page.getByTestId('radio-directory');assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);assert.equal(await directory.locator('.radio-block').count()>=5,true);await directory.getByTestId('radio-genre-country').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),1);await directory.getByTestId('radio-genre-all').click();assert.equal(await directory.getByTestId('radio-directory-entry').count(),34);}
+    if(['radio-station','radio-vcrr','radio-album'].includes(name)){
+      const module=page.getByTestId('station-track-module');
+      await module.getByRole('heading',{name:'Tracklist'}).waitFor();
+      const search=module.getByRole('textbox',{name:'Search tracks'});
+      await search.fill('viceportal-nonexistent-track-qa');
+      assert.match(await module.getByRole('status').innerText(),/^0 recordings$/);
+      await search.fill('');
+    }
     if(['radio-station','radio-vcrr'].includes(name)){const detail=page.getByTestId('radio-station-detail');assert.ok(Number(await detail.getByTestId('radio-local-tracks').innerText())>0,name+' licensed tracklist');assert.ok(await detail.locator('.radio-detail-tracks li').count()>0);}
     if(name==='radio-album'){const detail=page.getByTestId('radio-station-detail');assert.equal(Number(await detail.getByTestId('radio-local-tracks').innerText()),34);assert.equal(await detail.locator('.radio-detail-tracks li').count(),34);}
     if(name==='map'){

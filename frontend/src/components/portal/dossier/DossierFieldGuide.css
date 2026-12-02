@@ -1,0 +1,42 @@
+/* GTA Base's editorial hierarchy, expressed in the Vice Atlas palette. No copied assets. */
+.atlas-app.va-architecture .dossier-v2[data-detail-template]{
+ --fg-accent:#f6b8db;--fg-panel:#201b2a;--fg-line:var(--uc-line,#ffffff26);
+}
+.atlas-app.va-architecture .dossier-v2:is([data-detail-template="property"],[data-detail-template="place"]){--fg-accent:#f3c199}
+.atlas-app.va-architecture .dossier-v2[data-detail-template="wildlife"]{--fg-accent:#b9dfbd}
+.atlas-app.va-architecture .dossier-v2[data-detail-template="faction"]{--fg-accent:#f4b39b}
+.atlas-app.va-architecture .dossier-v2:is([data-detail-template="radio"],[data-detail-template="media"]){--fg-accent:#d5c6ff}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-stage .record-media-panel{border:1px solid var(--fg-line);border-radius:16px}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-stage .record-meta{background:var(--location-surface,var(--uc-surface,#211c27));border:1px solid var(--fg-line);border-radius:16px;padding:clamp(14px,2vw,24px)}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-stage .record-meta-heading>span{font-size:clamp(19px,2vw,27px);color:var(--location-accent,var(--fg-accent))}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section:not([data-chapter-style="overview"]){padding:clamp(12px,2.2vw,24px);background:var(--location-surface,var(--uc-surface,#211c27))}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-section-title{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin:0 0 14px}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-section-title>.fieldguide-chapter-icon{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;margin:0;border:1px solid var(--fg-line);border-radius:8px;color:var(--location-accent,var(--fg-accent));background:#ffffff08}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section[data-chapter-style="map"]{border-inline-start:3px solid var(--location-accent,var(--fg-accent))}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-specifications>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(10px,2vw,24px);padding:11px 8px;align-items:start}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-specifications>div:nth-child(odd){background:#ffffff05;border-radius:4px}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-specifications dd{text-align:right;font-size:clamp(12px,1vw,15px);overflow-wrap:anywhere}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-specifications :is(dt,dd){min-width:0;overflow-wrap:anywhere}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section[data-chapter-style="performance"]{
+ --fg-panel:#1d1930;background:var(--fg-panel);background:linear-gradient(145deg in oklch,#2a2140,var(--fg-panel) 65%);border-top:2px solid #e489ca;color:#fff4fb;
+}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] [data-chapter-style="performance"] :is(h2,.performance-metric,.performance-reading){color:#fff4fb}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] [data-chapter-style="performance"] .performance-fill{background:linear-gradient(90deg,#ff75bd,#b191ff);background:linear-gradient(90deg in oklch,#ff75bd,#b191ff)}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .entity-map-action{border-inline-start:3px solid var(--location-accent,var(--fg-accent));min-height:64px}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .fieldguide-connection-image{width:44px;height:44px;flex:none;object-fit:cover;border-radius:7px}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .entity-link:is(div){cursor:default}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .entity-link:is(div):hover{border-color:var(--fg-line)}
+@media(max-width:767px){
+ .atlas-app.va-architecture .dossier-v2[data-detail-template] .record-stage .record-meta{width:100%;margin-inline:0}
+ .atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-grid{padding-block:16px 22px;gap:12px}
+ .atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-section-title h2{overflow-wrap:anywhere;min-width:0}
+}
+@media(max-width:360px){
+ .atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-specifications>div{grid-template-columns:1fr;gap:4px}
+ .atlas-app.va-architecture .dossier-v2[data-detail-template] .record-reading-section .record-specifications dd{text-align:left}
+}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-media-toolbar{border-top:1px solid var(--fg-line);border-bottom:0}
+.atlas-app.va-architecture .dossier-v2[data-detail-template] .record-media-toolbar :is(button,a){min-height:44px;min-width:44px}
+@media (forced-colors:active){
+ .atlas-app.va-architecture .dossier-v2[data-detail-template] [data-chapter-style="performance"] .performance-fill{background:Highlight;forced-color-adjust:none}
+}

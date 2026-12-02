@@ -42,3 +42,24 @@ assert.equal(dossierMapReference(car,{...asView(car),relatedSources:[{url:'https
 assert.equal(dossierMapReference(car,{...asView(car),relatedSources:[{url:'https://gtatown.com.example/map?find=a-123'}]}),null);
 assert.equal(dossierMapReference(car,{...asView(car),locked:true,relatedSources:[{url:'https://gtatown.com/map?find=a-123'}]}),null);
 console.log('Entity connections: exact identity, ambiguity, inline routing, spoiler boundaries and credited map links verified.');
+
+import {detailTemplate,sectionDisplay} from '../src/components/portal/dossier/detailPresentation.mjs';
+import {dossierMapLink} from '../src/components/portal/dossier/entityConnections.mjs';
+assert.equal(detailTemplate({kind:'Animal'}),'wildlife');
+assert.equal(detailTemplate({kind:'Organization'}),'faction');
+assert.equal(detailTemplate({kind:'Activity'}),'activity');
+assert.equal(sectionDisplay({id:'record-habitat',mode:'facts'}),'map');
+assert.equal(sectionDisplay({id:'record-performance',mode:'performance'}),'performance');
+assert.equal(sectionDisplay({id:'record-tracklist',mode:'facts'}),'tracklist');
+const propertyView={...asView(car),relatedSources:[{url:'https://www.gtabase.com/gta-6/map/?feature=garages'}]};
+const property={...car,kind:'Property'};
+assert.equal(dossierMapLink(property,propertyView).scope,'category');
+assert.equal(dossierMapLink(property,{...propertyView,relatedSources:[...propertyView.relatedSources,{url:'https://gtatown.com/map?find=garage-123'}]}).scope,'record');
+assert.equal(dossierMapLink(car,propertyView),null);
+assert.equal(dossierMapLink(property,{...propertyView,locked:true}),null);
+assert.equal(dossierMapLink(property,{...propertyView,relatedSources:[{url:'https://www.gtabase.com.example/gta-6/map/?feature=garages'}]}),null);
+console.log('Dossier presentation families and precise/category map attribution verified.');
+const {orderAdaptiveSections}=await import('../src/components/portal/dossier/adaptiveDossier.mjs');
+const order=(kind,titles)=>orderAdaptiveSections(kind,titles.map(title=>({title,mode:'facts'}))).map(s=>s.title);
+assert.deepEqual(order('Property',['Pricing','Location','Property Profile','Acquisition']),['Acquisition','Location','Property Profile','Pricing']);
+assert.deepEqual(order('Animal',['Species','Habitat']),['Habitat','Species']);
