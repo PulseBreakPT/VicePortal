@@ -538,6 +538,15 @@ console.log('Route verification:',selectedRoutes.map(route=>route[2]).join(', ')
    await page.getByTestId('open-menu').click();
    await page.getByRole('dialog').waitFor({state:'visible'});
    assert.ok(await page.getByTestId('rockstar-navigation-drawer').evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=18),'Rounded main navigation');
+   const referenceDrawer=await page.getByTestId('rockstar-navigation-drawer').evaluate(el=>{
+    const css=getComputedStyle(el), item=el.querySelector('.vice-rs-nav-list a');
+    return {right:css.right,top:css.top,width:parseFloat(css.width),viewport:window.innerWidth,background:css.backgroundImage,case:getComputedStyle(item).textTransform,active:getComputedStyle(el.querySelector('.vice-rs-nav-list [aria-current=page]')||item).color};
+   });
+   assert.equal(referenceDrawer.right,'0px','Reference menu docks to the right edge');
+   assert.equal(referenceDrawer.top,'0px','Reference menu docks to the top edge');
+   assert.ok(referenceDrawer.width<=referenceDrawer.viewport*.85+2,'Reference menu preserves an exposed backdrop');
+   assert.match(referenceDrawer.background,/linear-gradient/,'Reference menu uses navy gradient');
+   assert.equal(referenceDrawer.case,'uppercase','Reference navigation uses uppercase display titles');
    await page.screenshot({path:path.join(out,size+'-sss-menu.png'),animations:'disabled'});
    await page.keyboard.press('Escape');
    await page.getByRole('dialog').waitFor({state:'hidden'});
