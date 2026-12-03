@@ -54,7 +54,38 @@
   --atlas-ease: cubic-bezier(.16,1,.3,1);
   --atlas-shadow: 0 12px 30px #04061152;
   --atlas-overlay-shadow: 0 20px 60px #08091199;
+  /* Rockstar reference families: navy editorial, plum music, rose/peach actions. */
+  --atlas-menu-ink: #10111e;
+  --atlas-menu-top: #1d1e32;
+  --atlas-menu-text: #d3c7ef;
+  --atlas-menu-control: #303150;
+  --atlas-edition-ink: #281b2d;
+  --atlas-edition-paper: #fff8fa;
+  --atlas-edition-row: #754e75;
+  --atlas-track-row: #462f50;
+  --atlas-track-muted: #d9c6e2;
+  --atlas-media-top: #202139;
+  --atlas-media-bottom: #171829;
+  --atlas-news-bottom: #1d1e32;
+  --atlas-music-top: #452f50;
+  --atlas-music-middle: #251c36;
+  --atlas-music-bottom: #1d172b;
+  --atlas-editions-top: #714967;
+  --atlas-editions-middle: #48304f;
+  --atlas-editions-bottom: #2c233b;
+  --atlas-menu-bg: linear-gradient(180deg,var(--atlas-menu-top),var(--atlas-menu-ink));
+  --atlas-news-bg: linear-gradient(180deg,var(--atlas-news),var(--atlas-news-bottom) 75%);
+  --atlas-media-bg: linear-gradient(180deg,var(--atlas-media-top),var(--atlas-media-bottom) 75%);
+  --atlas-music-bg: linear-gradient(165deg,var(--atlas-music-top),var(--atlas-music-middle) 40%,var(--atlas-music-bottom));
+  --atlas-editions-bg: linear-gradient(160deg,var(--atlas-editions-top),var(--atlas-editions-middle) 68%,var(--atlas-editions-bottom));
   --atlas-background: linear-gradient(180deg,var(--atlas-sheet),var(--atlas-ink) 800px);
+  --atlas-action-bg: var(--atlas-peach);
+  --atlas-active-bg: var(--atlas-rose);
+  --atlas-editorial-radius: 12px;
+  --atlas-editorial-title: clamp(26px,4vw,48px);
+  --atlas-editorial-copy: clamp(15px,1.3vw,18px);
+  --atlas-menu-size: clamp(30px,5vw,52px);
+  --atlas-reading-width: 70ch;
 }
 @media (prefers-reduced-motion: reduce) { :root { --atlas-motion: 0ms; } }
 
